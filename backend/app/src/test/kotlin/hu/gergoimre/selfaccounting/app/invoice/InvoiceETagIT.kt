@@ -15,6 +15,7 @@ import hu.gergoimre.selfaccounting.app.intake.TestMails
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceService
 import hu.gergoimre.selfaccounting.app.invoice.api.Invoices
+import hu.gergoimre.selfaccounting.app.writeWhileAnotherCommits
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.assertions.withClue
 import io.kotest.matchers.shouldBe
@@ -32,6 +33,7 @@ import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.multipart
 import org.springframework.test.web.servlet.patch
 import org.springframework.test.web.servlet.post
+import org.springframework.transaction.support.TransactionTemplate
 import java.time.LocalDate
 import java.util.UUID
 
@@ -49,6 +51,8 @@ class InvoiceETagIT : IntegrationTest() {
     @Autowired lateinit var invoices: InvoiceService
 
     @Autowired lateinit var stored: Invoices
+
+    @Autowired lateinit var tx: TransactionTemplate
 
     /** A correct reading of a domestic purchase addressed to the owner. */
     private val read =
@@ -313,6 +317,25 @@ class InvoiceETagIT : IntegrationTest() {
         val now = stored.find(id)!!
         now.paymentDueDate shouldBe LocalDate.parse("2026-11-20")
         now.version shouldBe seen.version + 1
+    }
+
+    /**
+     * The Telegram button names no version, so it must not write back a copy read before a background
+     * job's change (here NAV's due date, stored by the sync) that committed while it was confirming.
+     */
+    @Test
+    fun `a confirmation from Telegram while a background job writes the invoice keeps the job's change`() {
+        val id = extracted()
+
+        val confirmed =
+            writeWhileAnotherCommits(tx, jdbc, "invoice", other = {
+                val seen = stored.lock(id)!!
+                stored.saveAt(seen.copy(paymentDueDate = LocalDate.parse("2026-11-20")), withLines = false)
+            }) { invoices.confirm(id, null, "TELEGRAM", "telegram:1", ifMatch = null) }
+
+        confirmed.invoice.paymentDueDate shouldBe LocalDate.parse("2026-11-20")
+        stored.find(id)!!.paymentDueDate shouldBe LocalDate.parse("2026-11-20")
+        count("audit_log", "action = 'INVOICE_CONFIRM'") shouldBe 1
     }
 
     @Test
