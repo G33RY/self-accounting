@@ -3,6 +3,7 @@ package hu.gergoimre.selfaccounting.app.invoice.api
 import com.fasterxml.jackson.annotation.JsonFormat
 import hu.gergoimre.platform.core.money.Money
 import hu.gergoimre.selfaccounting.app.document.api.DocumentId
+import hu.gergoimre.selfaccounting.app.document.api.IncomingFile
 import hu.gergoimre.selfaccounting.app.inbox.events.QuestionAnswered
 import hu.gergoimre.selfaccounting.app.invoice.internal.DocumentInvoiceDrafts
 import hu.gergoimre.selfaccounting.app.invoice.internal.InvoiceClassifier
@@ -138,6 +139,12 @@ class InvoiceService(
         data: InvoiceData,
         actor: String,
     ): InvoiceId = drafts.fromDocument(data, actor)
+
+    /** The owner starts an invoice by hand from its [file]: stored, not read, with an empty draft to fill in. */
+    fun startByHand(
+        file: IncomingFile,
+        actor: String,
+    ): ByHandDraft = drafts.byHand(file, actor)
 
     /** An empty draft for the owner to fill in by hand, with a question pointing at it. */
     fun createManualDraft(
@@ -276,4 +283,10 @@ data class SupplyDateWait(
     val invoiceId: InvoiceId,
     val issueDate: LocalDate?,
     val what: Text,
+)
+
+/** The draft the owner fills in by hand, and the document it was made from. */
+data class ByHandDraft(
+    val invoiceId: InvoiceId,
+    val documentId: DocumentId,
 )

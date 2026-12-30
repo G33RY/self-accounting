@@ -3,7 +3,7 @@ import LoadMore from '@/components/LoadMore.vue'
 import { isId } from '@/lib/ids'
 import { computed, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { CircleAlert, FileStack, FileUp, ReceiptText, RefreshCw } from '@lucide/vue'
+import { CircleAlert, FileStack, FileUp, PenLine, ReceiptText, RefreshCw } from '@lucide/vue'
 import { api, unwrap } from '@/api/client'
 import { startJob } from '@/lib/jobs'
 import { listInvoices, needsFix } from '@/api/review'
@@ -158,6 +158,10 @@ const sync = useAction(async () => {
           <RefreshCw :size="16" aria-hidden="true" :class="{ spin: sync.pending.value }" />
           {{ sync.pending.value ? t('documents.sync.running') : t('documents.sync.action') }}
         </button>
+        <RouterLink :to="paths.byHand" class="btn">
+          <PenLine :size="16" aria-hidden="true" />
+          {{ t('documents.byHand.action') }}
+        </RouterLink>
         <RouterLink :to="paths.upload" class="btn btn-primary">
           <FileUp :size="18" aria-hidden="true" />
           {{ t('documents.upload') }}

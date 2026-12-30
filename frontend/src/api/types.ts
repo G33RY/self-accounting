@@ -31,6 +31,7 @@ export type Document = S['Document']
 export type DocumentStatus = Document['status']
 export type FilingDocumentRole = NonNullable<Document['filingRole']>
 export type UploadResult = S['UploadResult']
+export type ByHandDraft = S['ByHandDraft']
 export type Invoice = S['Invoice']
 export type InvoiceDetail = S['InvoiceDetail']
 export type InvoiceCheck = S['InvoiceCheck']

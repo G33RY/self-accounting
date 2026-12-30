@@ -117,3 +117,15 @@ describe('DocumentsView, the invoices waiting for review', () => {
     expect(chip.find('.chip-count').text()).toBe('1')
   })
 })
+
+// The owner's request (2026-12-30): "The documents page has no way to start entering an invoice by hand".
+describe('DocumentsView, entering an invoice by hand', () => {
+  it('offers to enter an invoice by hand next to Upload, in both languages', async () => {
+    await open()
+    const link = () => w!.findAllComponents(RouterLinkStub).find((l) => l.props('to') === '/documents/by-hand')
+    expect(link()?.text()).toBe('Enter by hand')
+    setLocale('hu')
+    await flushPromises()
+    expect(link()?.text()).toBe('Kézi rögzítés')
+  })
+})

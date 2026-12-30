@@ -1067,6 +1067,45 @@
         }
       }
     },
+    "/api/v1/invoices/by-hand": {
+      "post": {
+        "tags": [
+          "invoice-controller"
+        ],
+        "summary": "Start an invoice by hand from its file (multipart part `file`): the file is stored but not read, and an empty draft of it is made. The same file again answers the invoice already made from it.",
+        "operationId": "byHand",
+        "requestBody": {
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "file": {
+                    "type": "string",
+                    "format": "binary"
+                  }
+                },
+                "required": [
+                  "file"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/ByHandDraft"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/intake/email": {
       "post": {
         "tags": [
@@ -6927,6 +6966,23 @@
         "required": [
           "amount",
           "date"
+        ]
+      },
+      "ByHandDraft": {
+        "type": "object",
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "documentId": {
+            "type": "string",
+            "format": "uuid"
+          }
+        },
+        "required": [
+          "documentId",
+          "invoiceId"
         ]
       },
       "IntakeAccepted": {

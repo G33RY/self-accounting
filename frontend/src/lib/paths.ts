@@ -19,6 +19,7 @@ export const paths = {
   documentsOfInvoices: (ids: readonly string[]) => `/documents?ids=${ids.join(',')}`,
   incomingFiles: '/documents?view=files',
   upload: '/documents/upload',
+  byHand: '/documents/by-hand',
   invoice: (id: string) => `/documents/invoice/${id}`,
   document: (id: string) => `/documents/file/${id}`,
   /** The Web Share Target action (manifest `share_target.action`, see sw.ts). */

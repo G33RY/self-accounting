@@ -811,6 +811,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/invoices/by-hand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start an invoice by hand from its file (multipart part `file`): the file is stored but not read, and an empty draft of it is made. The same file again answers the invoice already made from it. */
+        post: operations["byHand"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/job-runs": {
         parameters: {
             query?: never;
@@ -1472,6 +1489,12 @@ export interface components {
             remember?: boolean;
             /** @enum {string|null} */
             taxType?: "VAT" | "SZJA" | "TB" | "SZOCHO" | "HIPA" | null;
+        };
+        ByHandDraft: {
+            /** Format: uuid */
+            documentId: string;
+            /** Format: uuid */
+            invoiceId: string;
         };
         CashPayment: {
             amount: components["schemas"]["Money"];
@@ -4771,6 +4794,33 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["InvoiceProposal"];
+                };
+            };
+        };
+    };
+    byHand: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ByHandDraft"];
                 };
             };
         };

@@ -55,6 +55,7 @@ const routes: RouteRecordRaw[] = [
   },
   { path: '/documents', name: 'documents', component: () => import('@/views/DocumentsView.vue'), meta: { title: 'common.nav.documents', section: 'documents' } },
   { path: '/documents/upload', name: 'upload', component: () => import('@/views/UploadView.vue'), meta: { title: 'common.routes.upload', section: 'documents' } },
+  { path: '/documents/by-hand', name: 'by-hand', component: () => import('@/views/ByHandView.vue'), meta: { title: 'common.routes.byHand', section: 'documents' } },
   {
     path: `/documents/invoice/:id(${ID_PATTERN})`,
     name: 'invoice',

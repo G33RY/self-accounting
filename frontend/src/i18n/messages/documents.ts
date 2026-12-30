@@ -3,6 +3,14 @@ import type { Catalog } from '../catalog'
 /** The Documents page (invoices and incoming files) and the incoming-file detail page. */
 export const en = {
   upload: 'Upload',
+  byHand: {
+    action: 'Enter by hand',
+    title: 'Enter an invoice by hand',
+    intro: 'Add the invoice’s file (a PDF or a photo). It is kept with the invoice, but the app does not read it: you fill in the details yourself on the next page.',
+    dropTitle: 'Choose the invoice’s file',
+    dropHint: 'One PDF or photo, up to 25 MB.',
+    starting: 'Storing the file and opening the empty invoice…',
+  },
   sync: {
     action: 'NAV sync',
     running: 'Syncing…',
@@ -70,6 +78,14 @@ export const en = {
 
 export const hu: Catalog<typeof en> = {
   upload: 'Feltöltés',
+  byHand: {
+    action: 'Kézi rögzítés',
+    title: 'Számla kézi rögzítése',
+    intro: 'Add hozzá a számla fájlját (PDF-et vagy fotót). A számlával együtt megőrzi, de az app nem olvassa ki: az adatait a következő oldalon te töltöd ki.',
+    dropTitle: 'Válaszd ki a számla fájlját',
+    dropHint: 'Egy PDF vagy fotó, legfeljebb 25 MB.',
+    starting: 'A fájl mentése és az üres számla megnyitása…',
+  },
   sync: {
     action: 'NAV-szinkron',
     running: 'Szinkron…',

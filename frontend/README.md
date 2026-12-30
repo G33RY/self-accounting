@@ -162,6 +162,14 @@ looks the number up (`GET /api/v1/partners?q=<törzsszám>`) and, when another p
 that partner and asks for the reason. In the bank editor a link the server made (from the paid invoice or the name) is
 shown but not sent back, so it stays automatic; the owner's own choice is sent as `partnerId`.
 
+## Entering an invoice by hand
+
+Documents › "Enter by hand" (`/documents/by-hand`) takes one file and sends it to
+`POST /api/v1/invoices/by-hand`: the server keeps the file without reading it and makes an empty draft
+of it, which opens on the invoice page to be filled in. The same file again opens the draft already
+made from it, and a reading already under way when the owner chose to enter it by hand adds no
+second invoice.
+
 ## Partners
 
 `/partners` lists the partners: a debounced server search (`q`), the All / Suppliers / Customers
