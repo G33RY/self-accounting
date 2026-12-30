@@ -115,15 +115,32 @@ class SelfCheckSurchargeTest {
         SelfCheckSurcharge.compute(rule(), refund).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
     }
 
+    /**
+     * Art. 211. § (3) c): "az önellenőrzést a bevallás benyújtásától, de legkésőbb az esedékességétől
+     * számított tizenöt napon belül nyújtja be": 15 days from the filing, or from the due date when the
+     * return was filed after it; nothing ends the window at the due date. The day the count starts on
+     * does not count (Air. 52. § (1)). Due date 29 January.
+     */
     @Test
-    fun `the eÁFA exemption needs both the 15 days and the due date`() {
+    fun `the eÁFA exemption runs 15 days from the filing, or from the due date for a late return`() {
         val rule = rule(exemptions = setOf(SurchargeExemption.EAFA_WITHIN_15_DAYS))
-        val late = input(selfCheckDate = LocalDate.of(2030, 1, 31), originalSubmitted = LocalDate.of(2030, 1, 20))
-        val slow = input(selfCheckDate = LocalDate.of(2030, 1, 28), originalSubmitted = LocalDate.of(2030, 1, 10))
 
-        SelfCheckSurcharge.compute(rule, late).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
-        // Before the due date nothing accrues anyway: no day is charged.
-        SelfCheckSurcharge.compute(rule, slow).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe Forint.ZERO
+        fun check(
+            filed: LocalDate,
+            selfCheck: LocalDate,
+        ) = SelfCheckSurcharge.compute(rule, input(selfCheckDate = selfCheck, originalSubmitted = filed))
+        val exempt = SelfCheckSurcharge.Result.Exempt(SurchargeExemption.EAFA_WITHIN_15_DAYS)
+
+        // Filed 20 January: the 15 days end on 4 February, after the due date.
+        check(LocalDate.of(2030, 1, 20), LocalDate.of(2030, 1, 31)) shouldBe exempt
+        check(LocalDate.of(2030, 1, 20), LocalDate.of(2030, 2, 4)) shouldBe exempt
+        check(LocalDate.of(2030, 1, 20), LocalDate.of(2030, 2, 5)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
+        // Filed late, on 10 February: the 15 days run from the due date and end on 13 February.
+        check(LocalDate.of(2030, 2, 10), LocalDate.of(2030, 2, 13)) shouldBe exempt
+        check(LocalDate.of(2030, 2, 10), LocalDate.of(2030, 2, 14)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
+        // Filed 10 January, self-checked on 28 January: outside the 15 days, but before the due date no day is charged.
+        check(LocalDate.of(2030, 1, 10), LocalDate.of(2030, 1, 28)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe
+            Forint.ZERO
     }
 
     /**

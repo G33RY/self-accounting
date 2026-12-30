@@ -115,8 +115,7 @@ object SelfCheckSurcharge {
 
             SurchargeExemption.EAFA_WITHIN_15_DAYS in granted &&
                 submitted != null &&
-                !input.selfCheckDate.isAfter(submitted.plusDays(EAFA_DAYS)) &&
-                !input.selfCheckDate.isAfter(input.dueDate) -> {
+                !input.selfCheckDate.isAfter(minOf(submitted, input.dueDate).plusDays(EAFA_DAYS)) -> {
                 SurchargeExemption.EAFA_WITHIN_15_DAYS
             }
 
@@ -126,5 +125,9 @@ object SelfCheckSurcharge {
         }
     }
 
+    /**
+     * Art. 211. § (3) c): "a bevallás benyújtásától, de legkésőbb az esedékességétől számított tizenöt
+     * napon belül"; the day the count starts on is not one of the 15 (Air. 52. § (1)).
+     */
     private const val EAFA_DAYS = 15L
 }

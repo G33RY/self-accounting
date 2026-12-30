@@ -54,7 +54,10 @@ enum class SurchargeExemption {
     /** Filed before the original return's due date. */
     BEFORE_DUE_DATE,
 
-    /** A self-check of a return filed in eÁFA, within 15 days of that filing and no later than its due date. */
+    /**
+     * A self-check of a return filed in eÁFA within 15 days of that filing, counted from the due date
+     * instead when the return was filed after it; the filing day itself does not count.
+     */
     EAFA_WITHIN_15_DAYS,
 }
 
