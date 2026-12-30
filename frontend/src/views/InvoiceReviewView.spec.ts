@@ -492,7 +492,8 @@ describe('InvoiceReviewView supply date', () => {
     expect(w!.find('#confirm-supply-open').exists()).toBe(false)
   })
 
-  it('lists the supply date’s question once among the problems, as a pointer to the full text under “Supply date”', async () => {
+  // The owner's request (2026-12-30): the supply-date question shown once per invoice, not three times.
+  it('lists the supply date’s question once among the problems, as a pointer to the full text under “Supply date”, and nowhere else', async () => {
     const question = 'Invoice EP-1120 bills a period, but not which one, and its supply date depends on it (Áfa tv. 58. §); set the period’s first and last day'
     await open(
       invoiceDetailFixture({
@@ -514,9 +515,7 @@ describe('InvoiceReviewView supply date', () => {
     const problems = w!.findAll('section[aria-labelledby="checks-title"] li')
     expect(problems).toHaveLength(1)
     expect(problems[0]!.text()).toContain(pointer)
-    for (const field of ['billingPeriodStart', 'billingPeriodEnd']) {
-      expect(w!.find(`[data-field="f-${field}"] .msgs`).text()).toContain(pointer)
-    }
+    expect(w!.text().split(pointer)).toHaveLength(2)
     expect(w!.text().split('its supply date depends on it')).toHaveLength(2)
   })
 

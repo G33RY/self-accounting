@@ -69,12 +69,18 @@ export function reviewOf(invoice: InvoiceDetail): InvoiceReview {
     provenance[field] = entry
   }
   const checks = withoutRepeats(invoice, invoice.checks.map(check)).map(supplyPointer)
-  return { verification: invoice.verification, provenance, checks, problems: oncePerLinesTotal(oncePerSupplyDate(checks)), findings: invoice.findings.map(check) }
+  return {
+    verification: invoice.verification,
+    provenance,
+    checks: checks.filter((c) => c.code !== SUPPLY_DATE_UNKNOWN),
+    problems: oncePerLinesTotal(oncePerSupplyDate(checks)),
+    findings: invoice.findings.map(check),
+  }
 }
 
 /**
- * The supply date's question is written out in full once, under "Supply date" (its `supplyDate`);
- * the checks on the fields it asks for point there.
+ * The supply date's question is written out in full once, under "Supply date" (its `supplyDate`), with
+ * the fields it asks for right under it; the problems list points there once, and the fields repeat nothing.
  */
 function supplyPointer(c: Check): Check {
   return c.code === SUPPLY_DATE_UNKNOWN ? { ...c, message: t('invoice.supply.checkPointer') } : c
