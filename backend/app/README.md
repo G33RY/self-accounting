@@ -305,7 +305,8 @@ the file.
   transaction ids in `filing_payment_match`. A different amount, a late payment or a payment
   matching nothing is a warning. `mark-paid` stays the manual fallback.
 - **Obligations.** Core's `ObligationCalendar` with done-tracking: filing-backed obligations are
-  done when submitted and paid; the monthly statement upload when every `MONTHLY` account's imports
+  done when submitted and paid; the A60 when its VAT return is submitted, or when that return needs
+  no A60 (the calendar offers no by-hand mark for these, blocked or not); the monthly statement upload when every `MONTHLY` account's imports
   cover the month; the quarterly statement upload (`QUIET_ACCOUNT_CHECK`) when every `QUARTERLY`
   account's imports cover the quarter, when no account is quarterly, or when the BinX question the
   app asked before for that quarter was answered NO; the year-change task when its question is
