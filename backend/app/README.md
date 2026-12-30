@@ -619,7 +619,14 @@ which permission. Every request under `/api` must carry a Cloudflare Access JWT 
 `Cf-Access-Jwt-Assertion`, checked against the team's keys, the issuer and `ACCESS_AUD`, so reaching
 the app around the tunnel gives no access. The only path open without one is `GET /api/v1/health`.
 Everything outside `/api` (the frontend) goes through `SpaSecurityConfiguration`: the same token,
-frame denial, HSTS and a report-only Content-Security-Policy.
+frame denial, HSTS and a report-only Content-Security-Policy. It is the one owner of the frontend's
+response headers, as platform-security's API chain is of the API's (`default-src 'none'`). The
+browser posts each violation of the frontend's policy to `POST /api/v1/csp-reports` (`report-uri`,
+`application/csp-report`) with the page's own Access cookie and no Idempotency-Key; the operations
+module logs it as one WARN line (`CspViolationReports`): at most 16 KiB a report (413
+`error.cspReport.tooLarge` over it), each value cut to 200 characters without its query string, and
+at most 20 lines a minute, then one line counting the rest. Once a deploy shows no violation the
+policy can be made enforcing.
 
 | Caller | Identified by | Role | May call |
 | --- | --- | --- | --- |

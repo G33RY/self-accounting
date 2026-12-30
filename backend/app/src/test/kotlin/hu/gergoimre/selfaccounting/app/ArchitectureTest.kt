@@ -170,6 +170,7 @@ class ArchitectureTest {
         methods()
             .that()
             .areAnnotatedWith(PostMapping::class.java)
+            .and(DescribedPredicate.not(SENT_BY_THE_BROWSER))
             .should()
             .beAnnotatedWith(RequiresIdempotencyKey::class.java)
             .because("the client sends one Idempotency-Key per intent and may retry with it")
@@ -222,6 +223,13 @@ class ArchitectureTest {
 
         /** Open without a token: the health status (§4.8) and, in the local profile only, the dev token. */
         private val PUBLIC_ENDPOINTS = setOf("HealthController.health", "DevTokenController.token")
+
+        /** POSTs the browser makes on its own, which carry no Idempotency-Key; repeating one only logs it again. */
+        private val SENT_BY_THE_BROWSER: DescribedPredicate<JavaMethod> =
+            DescribedPredicate.describe("posted by the browser itself") {
+                "${it.owner.simpleName}.${it.name}" ==
+                    "CspReportController.report"
+            }
 
         private val PUBLIC_ENDPOINT: DescribedPredicate<JavaMethod> =
             DescribedPredicate.describe("public endpoints") { "${it.owner.simpleName}.${it.name}" in PUBLIC_ENDPOINTS }

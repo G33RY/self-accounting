@@ -69,14 +69,21 @@ class SpaSecurityConfiguration(
     }
 
     companion object {
+        /** Where the browser reports a violation of [SPA_CONTENT_SECURITY_POLICY] (the operations module logs it). */
+        const val CSP_REPORT_PATH = "/api/v1/csp-reports"
+
         /**
          * What the built frontend loads: its own scripts, styles, fonts and service worker; `blob:`
          * for document previews (`<object>` PDFs, rendered page images); `data:` images. Report-only
-         * until a deploy shows no violation (§7.1 item 9).
+         * until a deploy shows no violation (§7.1 item 9). Violations go to [CSP_REPORT_PATH] with
+         * `report-uri`, which every browser posts at once with the page's own cookies (so through
+         * Access). Not `report-to` as well: a browser with the Reporting API then ignores `report-uri`
+         * (CSP Level 3, 6.5.1) and delivers its batches later, which headless Chrome never did here.
          */
         const val SPA_CONTENT_SECURITY_POLICY =
             "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; " +
                 "connect-src 'self'; worker-src 'self' blob:; manifest-src 'self'; object-src blob:; frame-src blob:; " +
-                "base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+                "base-uri 'self'; form-action 'self'; frame-ancestors 'none'; " +
+                "report-uri $CSP_REPORT_PATH"
     }
 }
