@@ -74,11 +74,26 @@ describe('HipaAdvancePanel', () => {
     await flushPromises()
     expect((w.find('#hipa-advance-amount').element as HTMLInputElement).value).toBe('18,000')
     expect(w.text()).not.toContain('Not recorded yet')
+    expect(w.find('[data-hipa-recorded]').text().replace(/[\u00a0\u202f]/g, ' ')).toBe('Recorded: HUF 18,000')
 
     await w.find('#hipa-advance-amount').setValue('25000')
     await w.find('form').trigger('submit')
     await flushPromises()
     expect(put.mock.calls[0]![1].params.header).toEqual({ 'If-Match': '"2"' })
+  })
+
+  it('says what is recorded in Hungarian too, and after a save shows the new amount', async () => {
+    setLocale('hu')
+    serve({ amountHuf: { amount: '18000', currency: 'HUF' }, version: 2 })
+    const w = mount(HipaAdvancePanel, { props: { year: 2026 } })
+    await flushPromises()
+    const recorded = () => w.find('[data-hipa-recorded]').text().replace(/[\u00a0\u202f]/g, ' ')
+    expect(recorded()).toBe('Rögzítve: 18 000 Ft')
+
+    await w.find('#hipa-advance-amount').setValue('25000')
+    await w.find('form').trigger('submit')
+    await flushPromises()
+    expect(recorded()).toBe('Rögzítve: 25 000 Ft')
   })
 
   it('refuses an empty or negative amount and sends nothing', async () => {
