@@ -173,6 +173,31 @@ class CatalogTest {
             .endsWith("add meg a szerver beállításaiban, és indítsd újra az alkalmazást.")
     }
 
+    // The owner's words: the Notes box shows a note "starting with a lowercase" field name.
+
+    /**
+     * An invoice check's text stands alone in the page's notes and problems, so it opens with a capital;
+     * a `navLine` is one item of a lines note's list.
+     */
+    @Test
+    fun `an invoice check's text starts with a capital letter in both languages, its field name first or not`() {
+        val lowercase =
+            Language.entries.flatMap { language ->
+                app
+                    .getValue(
+                        language,
+                    ).keys
+                    .filter { it.startsWith("check.invoice.") && !it.startsWith("check.invoice.navLine") }
+                    .mapNotNull { key ->
+                        val params =
+                            Catalog.placeholders(app.getValue(language).getValue(key)).associateWith { "1" } + ("field" to "invoiceNumber")
+                        val text = Catalog.render(key, params, language)
+                        "$language $key: $text".takeIf { text.first().isLowerCase() }
+                    }
+            }
+        assertThat(lowercase).isEmpty()
+    }
+
     /** The log names an alert by its text alone, without its details, so a colon there would introduce nothing. */
     @Test
     fun `no alert text ends in a colon, as it also stands alone`() {

@@ -214,11 +214,12 @@ class NavLinesIT : IntegrationTest() {
                 }
         }
         note("en") shouldBe
-            "VAT lines: NAV's lines are used: 27%, net HUF\u00A013,500, VAT HUF\u00A03,645; 27%, net HUF\u00A08,500, VAT HUF\u00A02,295. " +
+            "NAV's VAT lines are used: 27%, net HUF\u00A013,500, VAT HUF\u00A03,645; 27%, net HUF\u00A08,500, VAT HUF\u00A02,295. " +
             "The document was read as: 27%, net HUF\u00A022,000, VAT HUF\u00A05,940."
         note("hu") shouldBe
-            "áfasorok: a NAV-os sorok érvényesek: 27%, nettó 13\u00A0500\u00A0Ft, áfa 3\u00A0645\u00A0Ft; 27%, nettó 8\u00A0500\u00A0Ft, " +
-            "áfa 2\u00A0295\u00A0Ft. A dokumentumról ez lett kiolvasva: 27%, nettó 22\u00A0000\u00A0Ft, áfa 5\u00A0940\u00A0Ft."
+            "Eltérés a NAV-tól (áfasorok): a NAV-os sorok érvényesek: " +
+            "27%, nettó 13\u00A0500\u00A0Ft, áfa 3\u00A0645\u00A0Ft; 27%, nettó 8\u00A0500\u00A0Ft, áfa 2\u00A0295\u00A0Ft. " +
+            "A dokumentumról ez lett kiolvasva: 27%, nettó 22\u00A0000\u00A0Ft, áfa 5\u00A0940\u00A0Ft."
     }
 
     @Test
