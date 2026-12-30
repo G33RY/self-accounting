@@ -57,7 +57,8 @@ enum class ObligationCondition(
     EU_TRADE_IN_PERIOD(
         Template(
             "obligation.condition.EU_TRADE_IN_PERIOD",
-            "Only if the period had an EU service supplied or received (VAT Act, Annex 4/A, I. 8.)",
+            "Only if the period had an EU service supplied or received, or goods acquired from another member state " +
+                "(VAT Act, Annex 4/A, I. 8.)",
         ).text(),
     ),
     SELF_ASSESSED_OR_EU_TRADE(
