@@ -1,6 +1,6 @@
 # eÁFA M2M: beadás, jogosultságok, analitika és A60
 
-Állapot: 2026-12-29. Ez a dokumentum írja le, hogyan adható be a havi ÁFA-bevallás (2665/2765) és az A60 összesítő nyilatkozat az eÁFA M2M felületen, mit kell ehhez a tulajdonos ügyeihez az analitikába írni, és hol tart a kód. Minden NAV-működésre vonatkozó állítás forrással szerepel; ahol a forrás hallgat vagy kétértelmű, az a [Nyitott kérdések](#nyitott-kérdések) közé került.
+Állapot: 2026-12-30. Ez a dokumentum írja le, hogyan adható be a havi ÁFA-bevallás (2665/2765) és az A60 összesítő nyilatkozat az eÁFA M2M felületen, mit kell ehhez a tulajdonos ügyeihez az analitikába írni, és hol tart a kód. Minden NAV-működésre vonatkozó állítás forrással szerepel; ahol a forrás hallgat vagy kétértelmű, az a [Nyitott kérdések](#nyitott-kérdések) közé került.
 
 Források és jelölésük:
 
@@ -21,7 +21,7 @@ Az eÁFA M2M gép-gép felület: az adózó szoftvere tételes, bizonylatszintű
 
 (spec 214–215. o.; az éles listában a `queryDeclarationVersion` sora elírásból `api-test`-re mutat, spec 215. o.)
 
-A repó előkészít és a tulajdonos parancsára bead: a jóváhagyott ÁFA-bevallást és A60-at az app egyszer elküldi a NAV-nak ellenőrzésre, beadni viszont csak a tulajdonos kifejezett parancsára ad be, és a beadás mindig kihagyható (a tulajdonos döntései, 2026-12-29; lásd [Mit csinál most a kód](#mit-csinál-most-a-kód-és-mit-nem)). Élő teszthívás még nem sikerült.
+A repó előkészít és a tulajdonos parancsára bead: a jóváhagyott ÁFA-bevallást és A60-at az app egyszer elküldi a NAV-nak ellenőrzésre, beadni viszont csak a tulajdonos kifejezett parancsára ad be, és a beadás mindig kihagyható (a tulajdonos döntései, 2026-12-29; lásd [Mit csinál most a kód](#mit-csinál-most-a-kód-és-mit-nem)). Élő teszthívás még nem sikerült: a NAV átjárója a fejlesztői gépről és a szerverről is elutasítja (lásd [Mit csinál most a kód](#mit-csinál-most-a-kód-és-mit-nem)).
 
 ## A beadás folyamata
 
@@ -300,9 +300,16 @@ Az önellenőrzési pótlék szabálya (Art. 211–212. §) forrásolt RuleBook-
 
 A tiltás nem eÁFA-hibaválasz: a spec szerint ezek XML-ek (`GeneralExceptionResponse`/`GeneralErrorResponse`, spec 205–212. o.), és már a hitelesítés nélküli OpenAPI-oldal is tiltva van. **A jogosultságok ezért nincsenek ellenőrizve, eÁFA-adatot nem kaptunk.** Az Online Számla TEST-be feltöltött számlák (27% belföldi, EUFAD37 uniós szolgáltatás, AAM, STORNO) mind `DONE` státuszt kaptak, figyelmeztetés nélkül; ezekre a `queryInvoiceTaxCode` lesz az első valódi próba.
 
+**Élő teszt, 2026-12-30, szerver:** a NAV átjárója a szerverről indított éles kapcsolatpróbát is elutasította. A tiltás tehát nem egy hálózathoz (a fejlesztői gép címéhez) kötött. A tulajdonos aznap jelezte a NAV-nak a Levélküldés űrlapon (lásd lent, „Hová jelezzük”).
+
+### Hová jelezzük
+
+- **Éles hiba:** a NAV Levélküldés űrlapja, https://nav.gov.hu/ugyfeliranytu/keressen_minket/levelkuldes, „az eÁFA-rendszer gép-gép kapcsolatát érintő informatikai hibák” tárggyal (forrás: https://nav.gov.hu/print/ado/eafa/informaciok/Felkeszules_az_eAFA_hasznalatara).
+- **M2M fejlesztői kérdés:** `eafa_m2m@nav.gov.hu`. Ez váltja a spec 216. oldalán szereplő `init.eafa_teszt_support@nav.gov.hu` címet.
+
 ## Nyitott kérdések
 
-1. **WAF-tiltás oka.** Kiszolgálóoldali IP-szűrés, geo-szabály vagy kliensjellemző (TLS, User-Agent)? A teszttel kapcsolatos fejlesztői segítség: `init.eafa_teszt_support@nav.gov.hu`, a teljes HTTP-kéréssel (fejléc és törzs) és a pontos időponttal; éles ügyben a nav.gov.hu levélküldő űrlapja, „eÁFA, informatikai problémák” tárggyal (spec 216. o.). A spec azt is kéri, hogy tesztrendszeri *feldolgozási* hibát ne jelentsünk, mert a tesztkörnyezet rendelkezésre állása nem garantált (spec 212. o.); a hálózati tiltás viszont nem ilyen.
+1. **WAF-tiltás oka.** Mivel a szerverről is tiltott (2026-12-30), nem a fejlesztői gép hálózata az ok; marad a geo-szabály, a kliensjellemző (TLS, User-Agent) vagy egy általános tiltás. A spec a teljes HTTP-kérést (fejléc és törzs) és a pontos időpontot kéri a bejelentéshez (spec 216. o.); hová: lásd „Hová jelezzük”. A spec azt is kéri, hogy tesztrendszeri *feldolgozási* hibát ne jelentsünk, mert a tesztkörnyezet rendelkezésre állása nem garantált (spec 212. o.); a hálózati tiltás viszont nem ilyen.
 2. **`requestVersion`.** A spec szerint jelenleg az egyetlen elfogadott érték az `1.0` (spec 17. o.), más érték `INVALID_REQUEST_VERSION` (spec 210. o.); az URL-beli `v2` a szolgáltatás verziója, nem az adatmodellé (spec 25. o.). A `REQUEST_VERSION_NOT_ALLOWED` „jövőben bevezetendő” kód, `2.0` jelöléssel (spec 208–209. o.). Az `1.0` marad, amíg az első sikeres hívás meg nem erősíti.
 3. **Megvannak-e a VM2M-jogok?** Nem tudjuk, hogy a technikai felhasználónak van-e eÁFA-interfész-hozzáférése és milyen VM2M-joga van; a tiltás miatt nem ellenőrizhető.
 4. **Kapható-e csak lekérdezési jog?** A spec 12. oldala szerint az M2M technikai felhasználó „teljes jogú”, a 11. oldal és az operációnkénti jogok szerint viszont a jogok külön állíthatók. Az app-terv biztonsági szabálya ezen múlik.
@@ -329,8 +336,8 @@ A tiltás nem eÁFA-hibaválasz: a spec szerint ezek XML-ek (`GeneralExceptionRe
 
 ## Teendők a tulajdonosnak
 
-1. **Hálózati próba:** ugyanazt a három lekérdezést (vagy legalább a `GET …/v2/xmlapi/public/openapi/`-t) futtasd le egy másik hálózatról is (a szerverről, mobilnetről). Ha ott működik, a tiltás a fejlesztői gép IP-címének szól; ha ott sem, akkor a kliensnek vagy általános.
-2. **NAV-megkeresés**, ha a tiltás marad: e-mail a `init.eafa_teszt_support@nav.gov.hu` címre a három support ID-val, a hívások pontos idejével (UTC), a forrás-IP-vel és a teljes kéréssel, ahogy a spec kéri (spec 216. o.). Kérdezd meg ugyanott a 4., 8. és 10. nyitott kérdést is.
+1. **Hálózati próba:** kész (2026-12-30). A szerverről is tiltott, tehát a tiltás nem egy hálózathoz kötött.
+2. **NAV-megkeresés:** az éles hibát a tulajdonos 2026-12-30-án jelezte a Levélküldés űrlapon; a NAV válaszát várjuk. A 4., 8. és 10. nyitott kérdés fejlesztői kérdés: ezek az `eafa_m2m@nav.gov.hu` címre mennek.
 3. **Jogok a tesztkörnyezetben:** a NAV Felhasználókezelőben engedélyezd a teszt technikai felhasználónak az eÁFA gépi interfészt (spec 11. o., 4.1); az eÁFA teszt webes felületén add meg neki a „VM2M Kényelmi szolgáltatások, lekérdezések” jogot. A 0.d próbabeadáshoz – csak a tesztben – a „VM2M Bevallás kezelés” és a „VM2M Bevallás jóváhagyás” jogot is (spec 11. o., 4.2).
 4. **Éles felhasználó:** egy technikai felhasználó, mindhárom VM2M joggal (a tulajdonos döntése, 2026-12-29); a beállítás lépései a `docs/deploy.md`-ben.
 5. **Az első sikeres hívás után:** a `queryTaxCodeCatalog` válaszával igazold a fenti kódokat (MP07, DH91 DH92, MP18 MD67, MP27 MD67, MD66, KL V00), erősítsd meg a `requestVersion` = `1.0`-t, futtasd le a `queryInvoiceTaxCode`-ot a beküldött tesztszámlákra (EUFAD37, AAM, STORNO), és frissítsd ezt a dokumentumot.
