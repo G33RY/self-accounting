@@ -130,6 +130,25 @@ class BankPartnerLinksIT : IntegrationTest() {
     }
 
     @Test
+    fun `a card payment collected by a payment processor is linked to the merchant behind its prefix, not to the processor`() {
+        val shop = partner("Exampleshop Kft")
+        partner("Example Payments Zrt", alias = "Barion")
+        val before = partners()
+
+        import(
+            """
+            Type,Product,Started Date,Completed Date,Description,Amount,Fee,Currency,State,Balance
+            CARD_PAYMENT,Current,2026-11-05 11:00:00,2026-11-05 12:00:00,BARION *EXAMPLESHOP,-8900.00,0.00,HUF,COMPLETED,91100.00
+            """.trimIndent(),
+        )
+
+        val row = rows().getValue("BARION *EXAMPLESHOP")
+        linkedPartner(row) shouldBe shop
+        row["partnerLink"]["basis"].asString() shouldBe "NAME"
+        partners() shouldBe before
+    }
+
+    @Test
     fun `card payments imported without their merchant get it, and their partner, from the linking job`() {
         val host = partner("Examplehost GmbH")
         val electronics = partner("Példa Elektronika Kft", alias = "Exampletronic")
