@@ -723,7 +723,7 @@ describe('InvoiceReviewView confirming despite a blocking check', () => {
   const blocked = () =>
     invoiceDetailFixture({
       checks: [{ field: 'invoiceNumber', code: 'EXAMPLE_BLOCKER', level: 'BLOCKING', blocking: true, key: 'k', params: {}, message: 'Example blocker.' }],
-    } as Partial<InvoiceDetail>)
+    })
 
   async function openOverride() {
     await open(blocked())
