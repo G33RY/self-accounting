@@ -182,6 +182,7 @@ A tulajdonos szavai: „make it only work after i specifically tell it to submit
 | naponta 04:45 | a 30 napnál régebben kézbesített modulközi események törlése |
 | naponta 05:30 | tárolás-ellenőrzés: legfeljebb 500 dokumentum tárolt fájlja megvan-e |
 | naponta 06:00 | NAV Online Számla szinkron (35 napos ablakok, OUTBOUND + INBOUND) |
+| naponta 06:15 | MNB-alapkamat az önellenőrzési pótlékhoz (a szabálykönyv megerősített története az alap; ellentmondó vagy hézagos válasz nem kerül használatba, jelzést ad) |
 | munkanapokon 12:30 | MNB árfolyamok |
 | naponta 07:00 | bevallás-tervezetek frissítése (ÁFA, járulék, HIPA); változásnál új verzió; utána árnyék-összevetés |
 | naponta 07:15 | adófizetések párosítása a bevallásokhoz; utána árnyék-összevetés |
