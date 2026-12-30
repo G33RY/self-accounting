@@ -50,6 +50,7 @@ It is self-hosted and single-owner: one person, one server, their own data.
 - PDFs you **email** to your intake address, **upload**, or **share** from your phone
 - **Bank statements** (Revolut and BinX CSV), matched to invoices and tax payments
 - **MNB exchange rates** for every foreign-currency date it needs
+- The **MNB base rate**, checked every morning, for the self-revision surcharge
 
 ### 🧾 Reads and checks invoices
 

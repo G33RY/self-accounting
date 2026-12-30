@@ -6,6 +6,7 @@ import hu.gergoimre.selfaccounting.app.filing.api.NavDocument
 import hu.gergoimre.selfaccounting.app.filing.api.VatResultSnapshot
 import hu.gergoimre.selfaccounting.app.filing.internal.FilingRepository
 import hu.gergoimre.selfaccounting.app.filing.internal.existing
+import hu.gergoimre.selfaccounting.app.fx.api.BaseRateService
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceDirection
 import hu.gergoimre.selfaccounting.app.invoice.api.Invoices
 import hu.gergoimre.selfaccounting.app.platform.common.Json
@@ -13,7 +14,6 @@ import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
 import hu.gergoimre.selfaccounting.app.platform.i18n.issue
 import hu.gergoimre.selfaccounting.app.profile.api.ProfileService
 import hu.gergoimre.selfaccounting.core.Issue
-import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import hu.gergoimre.selfaccounting.nav.eafa.DeclarationSchema
 import hu.gergoimre.selfaccounting.nav.eafa.DeclarationSummaryFigures
 import hu.gergoimre.selfaccounting.nav.eafa.VersionQuery
@@ -48,7 +48,7 @@ class EafaDrafts(
     private val inputs: FilingInputs,
     private val invoices: Invoices,
     private val profiles: ProfileService,
-    private val ruleBook: RuleBook,
+    private val baseRates: BaseRateService,
     private val props: AppProperties,
     private val json: Json,
 ) {
@@ -135,7 +135,7 @@ class EafaDrafts(
                 selfCheckDate = today,
                 originalSubmitted = earlier.submittedAt?.atZoneSameInstant(ZoneOffset.UTC)?.toLocalDate(),
             )
-        return when (val sheet = SelfCheckSheets.sheet(change, ruleBook.selfCheckSurcharge)) {
+        return when (val sheet = SelfCheckSheets.sheet(change, baseRates.selfCheckSurcharge())) {
             is SelfCheckSheets.Outcome.Blocked -> {
                 EafaUpload.Blocked(listOf(sheet.issue))
             }

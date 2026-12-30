@@ -1507,6 +1507,13 @@ export interface components {
             /** @enum {string|null} */
             taxType?: "VAT" | "SZJA" | "TB" | "SZOCHO" | "HIPA" | null;
         };
+        BaseRateStatus: {
+            /** Format: date-time */
+            checkedAt?: string | null;
+            rate: number;
+            /** Format: date */
+            since: string;
+        };
         ByHandDraft: {
             /** Format: uuid */
             documentId: string;
@@ -2707,6 +2714,7 @@ export interface components {
             reason?: string | null;
         };
         OperationsHealth: {
+            baseRate?: components["schemas"]["BaseRateStatus"] | null;
             database: boolean;
             jobs: components["schemas"]["JobsHealth"];
             /** Format: date-time */

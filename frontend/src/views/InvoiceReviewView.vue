@@ -1105,7 +1105,22 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
                 <component :is="secondary.icon" :size="18" aria-hidden="true" />
                 {{ secondary.label }}
               </button>
+              <!--
+                Save is the form's submit button, so it is the form's default button: Enter in a field
+                submits through it (HTML implicit submission), and not while it is disabled.
+              -->
               <button
+                v-if="primary === saveAction"
+                type="submit"
+                form="invoice-form"
+                class="btn btn-primary"
+                :disabled="primary.disabled"
+              >
+                <component :is="primary.icon" :size="18" aria-hidden="true" />
+                {{ primary.label }}
+              </button>
+              <button
+                v-else
                 type="button"
                 class="btn btn-primary"
                 :disabled="primary.disabled"

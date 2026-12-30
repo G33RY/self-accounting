@@ -170,6 +170,7 @@ data class AppProperties(
 
     data class Mnb(
         val url: String = "http://www.mnb.hu/arfolyamok.asmx",
+        val baseRateUrl: String = "http://www.mnb.hu/alapkamat.asmx",
         val currencies: List<String> = listOf("EUR", "USD", "GBP", "CHF"),
         val timeout: Duration = DEFAULT_TIMEOUT,
     ) {

@@ -9563,6 +9563,29 @@
           "unconverted"
         ]
       },
+      "BaseRateStatus": {
+        "type": "object",
+        "properties": {
+          "rate": {
+            "type": "number"
+          },
+          "since": {
+            "type": "string",
+            "format": "date"
+          },
+          "checkedAt": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "rate",
+          "since"
+        ]
+      },
       "JobsHealth": {
         "type": "object",
         "properties": {
@@ -9614,6 +9637,16 @@
               "null"
             ],
             "format": "date-time"
+          },
+          "baseRate": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/BaseRateStatus"
+              },
+              {
+                "type": "null"
+              }
+            ]
           },
           "telegram": {
             "$ref": "#/components/schemas/TelegramHealth"

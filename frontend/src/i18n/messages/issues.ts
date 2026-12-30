@@ -30,7 +30,10 @@ export const en = {
   EAFA_ROW_MISMATCH: { title: 'The invoices for NAV add up to other figures than the approved return.', action: 'Recalculate the returns and approve the new version, or file this return by hand with the guide.' },
   EAFA_SELF_CHECK_MANUAL: { title: 'This self-revision cannot go to NAV from the app.', action: 'File this return by hand with the guide.' },
   EAFA_SOURCE_DOCUMENT_INCOMPLETE: { title: 'An invoice lacks a detail NAV needs (number, date, partner or tax number).', action: 'Complete it on the invoice page, or file this return by hand with the guide.' },
-  EAFA_SURCHARGE_RATE_UNKNOWN: { title: 'The central bank base rate for a day of the self-revision surcharge is missing.', action: 'File this return by hand with the guide.' },
+  EAFA_SURCHARGE_RATE_UNKNOWN: {
+    title: 'The central bank base rate for a day of the self-revision surcharge is missing.',
+    action: 'Check the MNB base rate now in Settings, or file this return by hand with the guide.',
+  },
   EAFA_VAT_NOT_PREPARED: { title: 'The A60 waits for the VAT return, which did not go to NAV.', action: 'Fix the VAT return, then press Check with NAV again.' },
   EAFA_ABORTED: { title: 'NAV\'s check of a return failed; nothing was filed.', action: 'Correct what NAV names; the app then makes a new version of the return for you to approve and sends it to NAV for checking. Or file this return by hand with the guide.' },
   EAFA_BLOCKED: { title: 'A return cannot be sent to NAV; nothing was sent.', action: 'See why on the return\'s page, or file this return by hand with the guide.' },
@@ -198,7 +201,10 @@ export const hu: Catalog<typeof en> = {
   EAFA_ROW_MISMATCH: { title: 'A NAV-nak szánt számlák más összegeket adnak, mint a jóváhagyott bevallás.', action: 'Számold újra a bevallásokat, és hagyd jóvá az új verziót, vagy küldd be kézzel az útmutatóval.' },
   EAFA_SELF_CHECK_MANUAL: { title: 'Ez az önellenőrzés nem az appból megy a NAV-nak.', action: 'Küldd be kézzel az útmutatóval.' },
   EAFA_SOURCE_DOCUMENT_INCOMPLETE: { title: 'Egy számláról hiányzik, ami a NAV-nak kell (szám, dátum, partner vagy adószám).', action: 'Pótold a számla oldalán, vagy küldd be kézzel az útmutatóval.' },
-  EAFA_SURCHARGE_RATE_UNKNOWN: { title: 'Az önellenőrzési pótlék egy napjára hiányzik a jegybanki alapkamat.', action: 'Küldd be kézzel az útmutatóval.' },
+  EAFA_SURCHARGE_RATE_UNKNOWN: {
+    title: 'Az önellenőrzési pótlék egy napjára hiányzik a jegybanki alapkamat.',
+    action: 'Ellenőrizd most az MNB-alapkamatot a Beállításokban, vagy küldd be kézzel az útmutatóval.',
+  },
   EAFA_VAT_NOT_PREPARED: { title: 'Az A60 az ÁFA-bevallásra vár, ami nem ment el a NAV-nak.', action: 'Javítsd az ÁFA-bevallást, majd nyomd meg az Ellenőriztetés újra a NAV-val gombot.' },
   EAFA_ABORTED: { title: 'A NAV ellenőrzése sikertelen; semmi nincs beküldve.', action: 'Javítsd, amit a NAV megnevez; az app ezután új verziót készít a bevallásból, amelyet jóváhagysz, és elküldi a NAV-nak ellenőrzésre. Vagy küldd be kézzel az útmutatóval.' },
   EAFA_BLOCKED: { title: 'Egy bevallás nem küldhető a NAV-nak; semmi nem ment el.', action: 'Az okát a bevallás oldalán látod, vagy küldd be kézzel az útmutatóval.' },
