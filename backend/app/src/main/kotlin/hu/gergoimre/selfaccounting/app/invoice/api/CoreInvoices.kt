@@ -113,6 +113,7 @@ class CoreInvoices(
             ownerDate = header.ownerDate,
             dueOnIssue = dueOnIssue,
             linePeriods = invoice.linePeriods.map(::linePeriod),
+            customsDecision = invoice.lines.isNotEmpty() && invoice.lines.all { it.vatTreatment == VatTreatment.IMPORT_VAT },
         )
     }
 

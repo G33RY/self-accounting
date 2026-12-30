@@ -266,6 +266,8 @@ const showPeriod = computed(
 )
 /** What the supply date waits for: the panel asks the owner for it, beside its field. */
 const supplyQuestion = computed(() => supply.value?.missing ?? null)
+/** A customs decision bills no supply: its date is the decision's or the payment day's, so "what it bills" is not asked. */
+const customsDecision = computed(() => supply.value?.rule === 'CUSTOMS_DECISION' || supplyQuestion.value === 'IMPORT_VAT_PAID')
 /** The basics date the supply date waits for, asked in the supply panel rather than among the basics. */
 const askedDate = computed(() => {
   if (supplyQuestion.value === 'DUE_DATE') return 'paymentDueDate' as const
@@ -785,7 +787,7 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
                 <ReviewField v-if="askedDate" :id="headerId(askedDate)" v-slot="f" size="short" :label="t(`invoice.fields.${askedDate}`)" :review="headerReview(askedDate)" :usual-source="usualSource" @take-nav="takeNav(askedDate)">
                   <DateInput :id="f.id" v-model="form.header[askedDate]" :describedby="f.describedby" :invalid="f.invalid" />
                 </ReviewField>
-                <ReviewField :id="headerId('billingKind')" v-slot="f" :label="t('invoice.fields.billingKind')" :review="headerReview('billingKind')" :usual-source="usualSource" @take-nav="takeNav('billingKind')">
+                <ReviewField v-if="!customsDecision" :id="headerId('billingKind')" v-slot="f" :label="t('invoice.fields.billingKind')" :review="headerReview('billingKind')" :usual-source="usualSource" @take-nav="takeNav('billingKind')">
                   <FormSelect :id="f.id" v-model="form.header.billingKind" :options="billingOptions" :describedby="f.describedby" :invalid="f.invalid" />
                 </ReviewField>
                 <template v-if="showPeriod">

@@ -187,6 +187,10 @@ export const en = {
         question: 'On which day was the supply completed?',
         help: 'Set the day the service was completed or the goods were delivered.',
       },
+      IMPORT_VAT_PAID: {
+        question: 'On which day did you pay the import VAT?',
+        help: 'Set the payment day. The import VAT is deducted once you hold the customs decision and have paid it: in the month of the decision, or the later month you paid in.',
+      },
     },
     onSave: 'The supply date is worked out again when you save.',
     checkPointer: 'The supply date waits for this: what is missing and why is explained at the top of “Supply date”.',
@@ -566,6 +570,10 @@ export const hu: Catalog<typeof en> = {
       SUPPLY_DATE: {
         question: 'Melyik napon teljesült a szállítás?',
         help: 'Add meg, melyik napon fejeződött be a szolgáltatás, vagy melyik napon szállították le az árut.',
+      },
+      IMPORT_VAT_PAID: {
+        question: 'Melyik napon fizetted meg az import ÁFÁ-t?',
+        help: 'Add meg a fizetés napját. Az import ÁFA akkor vonható le, ha megvan a vámhatározat és megfizetted: a határozat hónapjában, vagy a fizetés későbbi hónapjában.',
       },
     },
     onSave: 'A teljesítés napját mentéskor újra kiszámolja az alkalmazás.',

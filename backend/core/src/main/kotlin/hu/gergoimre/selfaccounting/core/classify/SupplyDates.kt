@@ -51,6 +51,11 @@ data class SupplyTerms(
      * whose lines bill different periods. They decide only while [billingPeriod] is unknown.
      */
     val linePeriods: List<BillingPeriod?> = emptyList(),
+    /**
+     * Every line is import VAT a customs authority set in this decision (Áfa tv. 155. §): it bills no
+     * supply, and its date is the one its deduction may be claimed on ([SupplyDateRule.CUSTOMS_DECISION]).
+     */
+    val customsDecision: Boolean = false,
 )
 
 /** Which rule decided an invoice's supply date. */
@@ -93,6 +98,9 @@ enum class SupplyDateRule {
 
     /** The owner set the date by hand. */
     OWNER,
+
+    /** Import VAT of a customs decision: the decision's day, or the later day the tax was paid (127. § (1) c)). */
+    CUSTOMS_DECISION,
 }
 
 /** An invoice's supply date, or why it cannot be determined. */
@@ -159,6 +167,9 @@ enum class SupplyDateGap(
 
     /** A non-EU one-off supply's completion day (55. § (1)). */
     SUPPLY_DATE("supplyDate", readable = true),
+
+    /** The day the import VAT a customs decision set was paid (127. § (1) c)); the decision does not print it. */
+    IMPORT_VAT_PAID("importVatPaid", readable = false),
 }
 
 /**
@@ -182,6 +193,7 @@ object SupplyDates {
     private const val MAX_PERIOD_MONTHS = 12L
 
     fun determine(terms: SupplyTerms): SupplyDate {
+        if (terms.customsDecision) return customsDecision(terms)
         val issuerDetermined = terms.direction == InvoiceDirection.OUTBOUND || terms.partnerCountry?.uppercase() == "HU"
         if (issuerDetermined) return issuerDate(terms)
         val period = terms.billingPeriod
@@ -222,6 +234,16 @@ object SupplyDates {
             printed != null -> determined(printed, SupplyDateRule.ISSUER_PRINTED)
             else -> determined(terms.issueDate, SupplyDateRule.ISSUER_ISSUE_DATE)
         }
+    }
+
+    /**
+     * Import VAT is deducted with the customs decision and the proof that it was paid (Áfa tv. 120. § c),
+     * 127. § (1) c) ca)): on the decision's day, or the payment day when that is later.
+     */
+    private fun customsDecision(terms: SupplyTerms): SupplyDate {
+        terms.ownerDate?.let { return ownerSet(it, periodic = false, prepayment = false) }
+        val paid = terms.paidDate ?: return unknown(terms, SupplyDateGap.IMPORT_VAT_PAID)
+        return determined(maxOf(terms.issueDate, paid), SupplyDateRule.CUSTOMS_DECISION)
     }
 
     private fun prepayment(terms: SupplyTerms): SupplyDate {
@@ -386,6 +408,12 @@ object SupplyDates {
                 ),
             SupplyDateRule.PREPAYMENT to
                 Template("supplyDate.rule.PREPAYMENT", "{date}: a prepayment, taxed on the day it was paid (VAT Act § 59 (1), (3))"),
+            SupplyDateRule.CUSTOMS_DECISION to
+                Template(
+                    "supplyDate.rule.CUSTOMS_DECISION",
+                    "{date}: import VAT set by a customs decision, deductible once the decision is held and the tax paid " +
+                        "(VAT Act § 120 c), § 127 (1) c))",
+                ),
             SupplyDateRule.OWNER to Template("supplyDate.rule.OWNER", "{date}: set by hand"),
         )
 
@@ -433,6 +461,11 @@ object SupplyDates {
                     "issue.SUPPLY_DATE_UNKNOWN.supplyDate",
                     "Invoice {number} from a supplier outside the EU bills a one-off supply without a supply date (VAT Act § 55 (1)); " +
                         "set the day the supply was completed",
+                ),
+            "importVatPaid" to
+                Template(
+                    "issue.SUPPLY_DATE_UNKNOWN.importVatPaid",
+                    "Customs decision {number}: its import VAT is deducted once paid (VAT Act § 127 (1) c)); set the day you paid it",
                 ),
         )
 }

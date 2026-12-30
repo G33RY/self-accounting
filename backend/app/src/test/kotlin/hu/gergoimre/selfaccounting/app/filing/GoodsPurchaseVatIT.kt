@@ -92,7 +92,7 @@ class GoodsPurchaseVatIT : IntegrationTest() {
     }
 
     @Test
-    fun `a customs decision's VAT marked as import VAT is a deductible import VAT line of the decision's day`() {
+    fun `a customs decision's VAT marked as import VAT and paid that day is a deductible import VAT line of the decision's day`() {
         val decision =
             TestInvoices.source(
                 direction = InvoiceDirection.INBOUND,
@@ -107,6 +107,7 @@ class GoodsPurchaseVatIT : IntegrationTest() {
             stored(
                 decision,
                 """{"vatRate":0.27,"netAmount":"200000","vatAmount":"54000","grossAmount":"254000","vatTreatment":"IMPORT_VAT"}""",
+                header = "\"paidDate\":\"2026-11-12\",",
             )
 
         val inNovember = vat(november)

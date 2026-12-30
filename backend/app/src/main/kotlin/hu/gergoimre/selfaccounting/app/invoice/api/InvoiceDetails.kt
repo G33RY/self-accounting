@@ -293,6 +293,7 @@ class InvoiceDetails(
                 "periodReversed" to PERIOD_DAYS,
                 "periodTooLong" to PERIOD_DAYS,
                 "supplyDate" to listOf("deliveryDate"),
+                "importVatPaid" to listOf("paidDate"),
             )
     }
 }

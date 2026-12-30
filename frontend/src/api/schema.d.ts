@@ -3297,12 +3297,12 @@ export interface components {
              * @description What it waits for, while it cannot be determined; the page asks the owner for it
              * @enum {string|null}
              */
-            missing?: "KIND" | "PERIOD" | "PERIOD_REVERSED" | "PERIOD_TOO_LONG" | "DUE_DATE" | "PAID_DATE" | "SUPPLY_DATE" | null;
+            missing?: "KIND" | "PERIOD" | "PERIOD_REVERSED" | "PERIOD_TOO_LONG" | "DUE_DATE" | "PAID_DATE" | "SUPPLY_DATE" | "IMPORT_VAT_PAID" | null;
             /**
              * @description The rule that decided; null while it cannot be determined
              * @enum {string|null}
              */
-            rule?: "ISSUER_PRINTED" | "ISSUER_ISSUE_DATE" | "ONE_OFF_PRINTED" | "ONE_OFF_ISSUE_DATE" | "PERIOD_END" | "PERIOD_ISSUE_DATE" | "PERIOD_DUE_DATE" | "PERIOD_DUE_DATE_CAPPED" | "PREPAYMENT" | "PAID_BEFORE_SUPPLY" | "LINE_PERIODS_PRINTED" | "LINE_PERIODS_ISSUE_DATE" | "OWNER" | null;
+            rule?: "ISSUER_PRINTED" | "ISSUER_ISSUE_DATE" | "ONE_OFF_PRINTED" | "ONE_OFF_ISSUE_DATE" | "PERIOD_END" | "PERIOD_ISSUE_DATE" | "PERIOD_DUE_DATE" | "PERIOD_DUE_DATE_CAPPED" | "PREPAYMENT" | "PAID_BEFORE_SUPPLY" | "LINE_PERIODS_PRINTED" | "LINE_PERIODS_ISSUE_DATE" | "OWNER" | "CUSTOMS_DECISION" | null;
         };
         TaxpayerProfile: {
             activities: components["schemas"]["PeriodListActivity"][];
