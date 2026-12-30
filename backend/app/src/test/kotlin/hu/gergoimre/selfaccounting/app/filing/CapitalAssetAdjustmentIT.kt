@@ -109,9 +109,9 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
         saveProfile(leavingOnFirstDecember)
         laptopBoughtInOctober()
 
-        answer("2026-12-01", """{"adjustmentDue":false}""").andExpect {
+        answer("2026-12-01", """{"adjustment":"NONE"}""").andExpect {
             status { isOk() }
-            jsonPath("$.answer.adjustmentDue") { value(false) }
+            jsonPath("$.answer.adjustment") { value("NONE") }
             jsonPath("$.version") { value(1) }
         }
         settle()
@@ -130,7 +130,7 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
 
         answer(
             "2026-12-01",
-            """{"adjustmentDue":true,"baseHuf":{"amount":"80000","currency":"HUF"},"taxHuf":{"amount":"21600","currency":"HUF"}}""",
+            """{"adjustment":"PAYABLE","baseHuf":{"amount":"80000","currency":"HUF"},"taxHuf":{"amount":"21600","currency":"HUF"}}""",
         ).andExpect { status { isOk() } }
         settle()
 
@@ -150,27 +150,52 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
         fun amounts(
             base: String,
             tax: String,
-        ) = """{"adjustmentDue":true,"baseHuf":{"amount":"$base","currency":"HUF"},"taxHuf":{"amount":"$tax","currency":"HUF"}}"""
+        ) = """{"adjustment":"PAYABLE","baseHuf":{"amount":"$base","currency":"HUF"},"taxHuf":{"amount":"$tax","currency":"HUF"}}"""
         answer("2026-12-01", amounts("80000", "-21600")).andExpect { status { isBadRequest() } }
         answer("2026-12-01", amounts("80000", "0")).andExpect { status { isBadRequest() } }
         answer("2026-12-01", amounts("-80000", "21600")).andExpect { status { isBadRequest() } }
-        answer("2026-12-01", """{"adjustmentDue":true}""").andExpect { status { isBadRequest() } }
-        answer("2026-12-01", """{"adjustmentDue":false,"taxHuf":{"amount":"21600","currency":"HUF"}}""")
+        answer("2026-12-01", """{"adjustment":"PAYABLE"}""").andExpect { status { isBadRequest() } }
+        answer("2026-12-01", """{"adjustment":"NONE","taxHuf":{"amount":"21600","currency":"HUF"}}""")
             .andExpect { status { isBadRequest() } }
-        answer("2026-11-01", """{"adjustmentDue":false}""").andExpect { status { isNotFound() } }
-        answer("2026-12-01", """{"adjustmentDue":false}""", version = 3).andExpect { status { isConflict() } }
+        answer("2026-11-01", """{"adjustment":"NONE"}""").andExpect { status { isNotFound() } }
+        answer("2026-12-01", """{"adjustment":"NONE"}""", version = 3).andExpect { status { isConflict() } }
+        answer("2026-12-01", """{"adjustment":"EXTRA_DEDUCTION"}""").andExpect { status { isBadRequest() } }
+        answer(
+            "2026-12-01",
+            """{"adjustment":"EXTRA_DEDUCTION","baseHuf":{"amount":"80000","currency":"HUF"},"taxHuf":{"amount":"12000","currency":"HUF"}}""",
+        ).andExpect { status { isBadRequest() } }
         count("capital_asset_adjustment_answer", "true") shouldBe 0
+    }
+
+    // 2665 kitöltési útmutató, 75. sor (p. 73): an asset's extra deductible VAT, "A korrekciós adóösszeghez adóalapot
+    // nem kell szerepeltetni"; 76. sor sums rows 63–75.
+    @Test
+    fun `an extra deduction the owner gives goes on row 75 without a base and adds to the deductible total`() {
+        saveProfile(leavingOnFirstDecember)
+        laptopBoughtInOctober()
+
+        answer("2026-12-01", """{"adjustment":"EXTRA_DEDUCTION","taxHuf":{"amount":"12000","currency":"HUF"}}""")
+            .andExpect { status { isOk() } }
+        settle()
+
+        mockMvc.get("/api/v1/filings/${vatFilingId("2026-11-01")}").andExpect {
+            jsonPath("$.result.vat.rows.75.base") { value(0) }
+            jsonPath("$.result.vat.rows.75.tax") { value(12) }
+            jsonPath("$.result.vat.rows.76.tax") { value(12) }
+            jsonPath("$.result.vat.rows.35") { doesNotExist() }
+        }
+        storedVat("2026-11-01") shouldNotContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
     }
 
     @Test
     fun `changing the answer needs the version it was shown at`() {
         saveProfile(leavingOnFirstDecember)
-        answer("2026-12-01", """{"adjustmentDue":false}""").andExpect { status { isOk() } }
+        answer("2026-12-01", """{"adjustment":"NONE"}""").andExpect { status { isOk() } }
 
-        answer("2026-12-01", """{"adjustmentDue":false}""", version = 0).andExpect { status { isConflict() } }
+        answer("2026-12-01", """{"adjustment":"NONE"}""", version = 0).andExpect { status { isConflict() } }
         answer(
             "2026-12-01",
-            """{"adjustmentDue":true,"baseHuf":{"amount":"80000","currency":"HUF"},"taxHuf":{"amount":"21600","currency":"HUF"}}""",
+            """{"adjustment":"PAYABLE","baseHuf":{"amount":"80000","currency":"HUF"},"taxHuf":{"amount":"21600","currency":"HUF"}}""",
             version = 1,
         ).andExpect {
             status { isOk() }
@@ -210,20 +235,25 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
         content = """{"billingKind":"ONE_OFF","lines":[$line],"reason":"the owner sets the line as the paper document shows"}"""
     }
 
-    private fun laptopLine(mark: String?) =
-        """{"description":"Laptop","vatRate":0.27,"netAmount":"400000","vatAmount":"108000","grossAmount":"508000",""" +
-            """"vatTreatment":"DOMESTIC_PURCHASE"${mark?.let { ",\"capitalAsset\":\"$it\"" } ?: ""}}"""
+    private fun laptopLine(
+        mark: String?,
+        inUseFrom: String? = null,
+    ) = """{"description":"Laptop","vatRate":0.27,"netAmount":"400000","vatAmount":"108000","grossAmount":"508000",""" +
+        """"vatTreatment":"DOMESTIC_PURCHASE"${mark?.let { ",\"capitalAsset\":\"$it\"" } ?: ""}""" +
+        """${inUseFrom?.let { ",\"capitalAssetInUseFrom\":\"$it\"" } ?: ""}}"""
 
     private fun saleLine(purchaseId: String?) =
         """{"description":"Used laptop","vatRate":0.27,"netAmount":"150000","vatAmount":"40500","grossAmount":"190500",""" +
             """"vatTreatment":"DOMESTIC_SALE"${purchaseId?.let { ",\"soldAssetInvoiceId\":\"$it\"" } ?: ""}}"""
 
+    /** A laptop delivered on [delivery], marked [mark] and in use from [inUseFrom] (the delivery's month by default). */
     private fun laptop(
         delivery: String,
         mark: String?,
+        inUseFrom: String? = mark?.let { delivery.take(7) },
     ) = stored(
         TestInvoices.purchase("LAP-0077", delivery, 400_000, 108_000, supplier = "Example Computers Kft"),
-        laptopLine(mark),
+        laptopLine(mark, inUseFrom),
     )
 
     private fun sale(purchaseId: String?) = stored(TestInvoices.sale("SALE-0042", "2026-11-12", 150_000, 40_500), saleLine(purchaseId))
@@ -253,13 +283,14 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
             jsonPath("$[0].purchases.length()") { value(1) }
             jsonPath("$[0].purchases[0].invoiceNumber") { value("LAP-0077") }
             jsonPath("$[0].purchases[0].capitalAsset") { value("ASSET") }
+            jsonPath("$[0].purchases[0].inUseFrom") { value("2026-07") }
             jsonPath("$[0].purchases[0].deductedVatHuf.amount") { value("108000") }
             jsonPath("$[0].answer") { value(null) }
         }
 
-        answerSale(saleId, """{"adjustmentDue":false}""").andExpect {
+        answerSale(saleId, """{"adjustment":"NONE"}""").andExpect {
             status { isOk() }
-            jsonPath("$.answer.adjustmentDue") { value(false) }
+            jsonPath("$.answer.adjustment") { value("NONE") }
             jsonPath("$.version") { value(1) }
         }
         settle()
@@ -275,9 +306,36 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
         storedVat("2026-11-01") shouldNotContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
         questions("2026-11-01").andExpect { jsonPath("$.length()") { value(0) } }
 
-        setLine(laptopId, laptopLine("PROPERTY")).andExpect { status { isOk() } }
+        setLine(laptopId, laptopLine("PROPERTY", "2021-05")).andExpect { status { isOk() } }
         settle()
         storedVat("2026-11-01") shouldContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
+    }
+
+    @Test
+    fun `the 60 months count from the month the asset was first put to use, not from its purchase`() {
+        saveProfile(standardSince2021)
+        val laptopId = laptop("2021-05-10", "ASSET", inUseFrom = "2022-01")
+        sale(laptopId)
+
+        storedVat("2026-11-01") shouldContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
+
+        setLine(laptopId, laptopLine("ASSET", "2021-11")).andExpect { status { isOk() } }
+        settle()
+        storedVat("2026-11-01") shouldNotContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
+    }
+
+    // 2665 kitöltési útmutató, 77. sor (p. 73): the VAT in row 76 on tárgyi eszköz purchases, with its base, shown separately.
+    @Test
+    fun `the VAT deducted on a purchase marked as an asset is shown on row 77 with its base, in the purchase's return`() {
+        saveProfile(TestProfiles.json())
+        laptop("2026-07-10", "ASSET")
+
+        mockMvc.get("/api/v1/filings/${vatFilingId("2026-07-01")}").andExpect {
+            jsonPath("$.result.vat.rows.66.tax") { value(108) }
+            jsonPath("$.result.vat.rows.77.base") { value(400) }
+            jsonPath("$.result.vat.rows.77.tax") { value(108) }
+            jsonPath("$.result.vat.rows.76.tax") { value(108) }
+        }
     }
 
     @Test
@@ -307,5 +365,7 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
         setLine(saleId, saleLine(saleId)).andExpect { status { isBadRequest() } }
         setLine(saleId, saleLine(UUID.randomUUID().toString())).andExpect { status { isBadRequest() } }
         setLine(saleId, saleLine(laptopId)).andExpect { status { isOk() } }
+        setLine(laptopId, laptopLine("ASSET", null)).andExpect { status { isBadRequest() } }
+        setLine(laptopId, laptopLine(null, "2026-07")).andExpect { status { isBadRequest() } }
     }
 }

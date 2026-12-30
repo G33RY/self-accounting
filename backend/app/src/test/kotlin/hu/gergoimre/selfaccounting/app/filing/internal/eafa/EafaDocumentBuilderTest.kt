@@ -294,6 +294,18 @@ class EafaDocumentBuilderTest {
     }
 
     @Test
+    fun `an extra deduction on row 75 or an asset purchase on row 77 also blocks the NAV submission with its own reason`() {
+        val stored = approved().vat.rows.mapValues { (_, r) -> r.base.toLong() to r.tax.toLong() }
+        for (extra in listOf("75" to (0L to 12L), "77" to (100L to 27L))) {
+            val draft = build(approved(rows = stored + extra))
+
+            draft.vat.shouldBeNull()
+            draft.issues.map { it.code } shouldContain "EAFA_CAPITAL_ASSET_ADJUSTMENT"
+            draft.issues.map { it.code } shouldNotContain "EAFA_ROW_MISMATCH"
+        }
+    }
+
+    @Test
     fun `a small business exempt return has no row in the table`() {
         build(approved(status = VatStatus.SMALL_BUSINESS_EXEMPT)).issues.map { it.code } shouldContain "EAFA_EXEMPT_STATUS"
     }
