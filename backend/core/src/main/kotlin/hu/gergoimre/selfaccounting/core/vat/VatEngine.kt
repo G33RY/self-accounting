@@ -85,7 +85,30 @@ data class VatLine(
     /** Where the line comes from and why it is treated so, shown to the owner. */
     val note: Text? = null,
     val kind: VatLineKind = VatLineKind.SUPPLY,
-)
+) {
+    /**
+     * The input VAT this purchase deducts under the VAT scheme: the invoice's VAT, or the tax the buyer
+     * self-assesses, times [deductibleShare]; null for a line that deducts nothing.
+     */
+    fun deductibleTax(): Money? =
+        if (kind != VatLineKind.SUPPLY) {
+            null
+        } else {
+            when (treatment) {
+                VatTreatment.DOMESTIC_PURCHASE, VatTreatment.IMPORT_VAT -> {
+                    vatHuf * deductibleShare
+                }
+
+                VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.NON_EU_SERVICE_PURCHASE, VatTreatment.EU_GOODS_PURCHASE -> {
+                    netHuf * rate * deductibleShare
+                }
+
+                else -> {
+                    null
+                }
+            }
+        }
+}
 
 /** What a [VatLine] puts in the return. */
 enum class VatLineKind {
@@ -165,8 +188,12 @@ class VatEngine(
         lines: List<VatLine>,
         /** Row 82: previous period's row 86, whole thousand forints (in forints). */
         carriedForwardClaim: Money = Forint.ZERO,
+        /** Row 35, as the owner gave it; null when the period has none. */
+        capitalAssetAdjustment: CapitalAssetAdjustment? = null,
     ): VatPeriodResult {
         carriedForwardClaim.requireCurrency(Forint.HUF)
+        capitalAssetAdjustment?.base?.requireCurrency(Forint.HUF)
+        capitalAssetAdjustment?.tax?.requireCurrency(Forint.HUF)
         lines.forEach {
             it.netHuf.requireCurrency(Forint.HUF)
             it.vatHuf.requireCurrency(Forint.HUF)
@@ -189,7 +216,7 @@ class VatEngine(
                 Template("issue.RULES_MISSING.vatPeriod", "No rule book for {year}: the VAT rate rows of {from}..{to} cannot be filled")
                     .issue(blocking = true, range + ("year" to year))
         }
-        val rows = rowsOf(inPeriod, exempt, rates, issues).toMutableMap()
+        val rows = rowsOf(inPeriod, capitalAssetAdjustment, exempt, rates, issues).toMutableMap()
         val balance = addTotalRows(rows, carriedForwardClaim)
         val payable = if (balance.isPositive) balance else Forint.ZERO
         val carryForward = if (balance.isNegative) -balance else Forint.ZERO
@@ -274,11 +301,13 @@ class VatEngine(
     /** The rows the lines fill, each summed at full precision and rounded once. */
     private fun rowsOf(
         inPeriod: List<VatLine>,
+        capitalAssetAdjustment: CapitalAssetAdjustment?,
         exempt: Boolean,
         rates: VatRates?,
         issues: MutableList<Issue>,
     ): Map<String, VatReturnRow> {
         val acc = RowAccumulator()
+        capitalAssetAdjustment?.let { acc.add(CAPITAL_ASSET_ADJUSTMENT_ROW, it.base, it.tax) }
         for (line in inPeriod) {
             if (line.kind == VatLineKind.DEDUCTION_REVERSAL) {
                 acc.add(DEDUCTION_REVERSAL_ROW, Forint.ZERO, line.vatHuf)
@@ -326,14 +355,14 @@ class VatEngine(
         when (line.treatment) {
             VatTreatment.DOMESTIC_PURCHASE -> {
                 if (!exempt) {
-                    acc.add(rateRow(line, rates, VatRate::purchaseRow, issues), line.netHuf, line.vatHuf * line.deductibleShare)
+                    acc.add(rateRow(line, rates, VatRate::purchaseRow, issues), line.netHuf, deducted(line))
                 }
             }
 
             VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.NON_EU_SERVICE_PURCHASE -> {
                 val tax = line.netHuf * line.rate
                 acc.add(if (line.treatment == VatTreatment.EU_SERVICE_PURCHASE) "18" else "27", line.netHuf, tax)
-                if (!exempt) acc.add("67", line.netHuf, tax * line.deductibleShare)
+                if (!exempt) acc.add("67", line.netHuf, deducted(line))
             }
 
             VatTreatment.EU_GOODS_PURCHASE -> {
@@ -342,7 +371,7 @@ class VatEngine(
 
             VatTreatment.IMPORT_VAT -> {
                 // Customs already collected the tax; only its deduction is in the return.
-                if (!exempt) acc.add(IMPORT_VAT_ROW, line.netHuf, line.vatHuf * line.deductibleShare)
+                if (!exempt) acc.add(IMPORT_VAT_ROW, line.netHuf, deducted(line))
             }
 
             else -> {
@@ -350,6 +379,8 @@ class VatEngine(
             }
         }
     }
+
+    private fun deducted(line: VatLine): Money = checkNotNull(line.deductibleTax()) { "${line.treatment} deducts nothing" }
 
     private fun domesticSale(
         line: VatLine,
@@ -390,7 +421,7 @@ class VatEngine(
         }
         val tax = line.netHuf * line.rate
         acc.add(rateRow(line, rates, VatRate::acquisitionRow, issues), line.netHuf, tax)
-        acc.add(GOODS_ACQUISITION_DEDUCTION_ROW, line.netHuf, tax * line.deductibleShare)
+        acc.add(GOODS_ACQUISITION_DEDUCTION_ROW, line.netHuf, deducted(line))
     }
 
     /** Adds rows 36, 76 and 82–86 and returns the balance of row 83. */
@@ -552,7 +583,11 @@ class VatEngine(
 
         /** Input VAT deducted earlier and added back (Áfa tv. 153/C. § (1) a); research_notes/storno-modositas.md). */
         private const val DEDUCTION_REVERSAL_ROW = "31"
-        private val PAYABLE_ROWS = listOf("05", "06", "07", "12", "13", "14", "18", "27", DEDUCTION_REVERSAL_ROW, "35")
+
+        /** The owner's Áfa tv. 135–136. § adjustment (2665 kitöltési útmutató, 35. sor: payable, with its base). */
+        private const val CAPITAL_ASSET_ADJUSTMENT_ROW = "35"
+        private val PAYABLE_ROWS =
+            listOf("05", "06", "07", "12", "13", "14", "18", "27", DEDUCTION_REVERSAL_ROW, CAPITAL_ASSET_ADJUSTMENT_ROW)
         private val DEDUCTIBLE_ROWS = listOf("64", "65", "66", "67", GOODS_ACQUISITION_DEDUCTION_ROW, IMPORT_VAT_ROW)
         private val ALWAYS_SHOWN = setOf("36", "76", "83", "84", "86")
     }

@@ -299,6 +299,34 @@ class VatEngineTest {
         result.issues.first { it.code == "AAM_INVOICE_WITH_VAT" }.hu() shouldContain "pedig alanyi adómentes vagy"
     }
 
+    // 2665 kitöltési útmutató (2026), 35. sor, p. 60: the Áfa tv. 135–136. § correction is a payable item with its base.
+    @Test
+    fun `the owner's capital asset adjustment fills row 35 with its base and tax and adds to the payable total of row 36`() {
+        val result =
+            engine.computePeriod(
+                standard,
+                november,
+                listOf(line("sale", VatTreatment.DOMESTIC_SALE, 100_000, 27_000)),
+                capitalAssetAdjustment = CapitalAssetAdjustment(huf(400_400), huf(108_108)),
+            )
+
+        result.row("35") shouldBe VatReturnRow("35", huf(400_000), huf(108_000))
+        result.row("36") shouldBe VatReturnRow("36", huf(500_000), huf(135_000))
+        result.payable shouldBe huf(135_000)
+        result.isBlocked shouldBe false
+    }
+
+    @Test
+    fun `without an adjustment row 35 stays off the return`() {
+        engine
+            .computePeriod(
+                standard,
+                november,
+                listOf(line("sale", VatTreatment.DOMESTIC_SALE, 100_000, 27_000)),
+            ).rows.keys shouldNotContain
+            "35"
+    }
+
     @Test
     fun `an unsupported VAT case or a missing EU VAT number blocks instead of guessing`() {
         val result =
