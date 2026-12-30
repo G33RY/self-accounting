@@ -344,8 +344,11 @@ the file.
   recorded (`PUT /api/v1/filings/hipa-advance/{year}`), except in the first year; until then the
   return is blocked.
 - **Self-revision.** When a submitted VAT or contributions return recomputes differently, core's
-  `SelfRevision` diff decides; the alert shows the difference. The self-revision surcharge is not
-  computed (the central bank base rate is not in the rule book).
+  `SelfRevision` diff decides; the alert shows the difference. For an eÁFA self-check the surcharge
+  is computed at upload, for the day of submission, by the rule book's rule
+  (`SelfCheckSurchargeRules`). Its day count comes from NAV's guides, not the statute, so the rule
+  marks it provisional; a day after the last known central bank base rate blocks the self-check
+  (`EAFA_SURCHARGE_RATE_UNKNOWN`).
 - **Approval.** A filing built on provisional rule values needs the typed confirmation on the web;
   in Telegram the "Jóváhagyom" button sends a second button, "Előzetes adatokkal is jóváhagyom",
   valid for 10 minutes and once. The audit log records the path (`NONE`, `TYPED`,
@@ -867,7 +870,6 @@ Invoice edits still recompute the returns in the request, so the answer shows th
 - Core's `statementContinuity` reconciliation check: a Revolut CSV does not say which period the
   owner exported, and guessing it from the first and last row would report quiet days as gaps. (A
   BinX export does name its period, stored on the import.)
-- The self-revision surcharge (needs the central bank base rate in the rule book).
 - NAV M2M filing (phase 2; it must be off by default). Returns are filed by hand with the guide.
 - A forced exit from the VAT exemption (AAM) before the app was used is unknown to the year-change
   checklist; only exits the app saw (its own `VAT_EXEMPTION_LIMIT_EXCEEDED` alert) count.
