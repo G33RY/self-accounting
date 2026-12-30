@@ -1,0 +1,658 @@
+import { testId } from '@/test/ids'
+import { flushPromises, mount, RouterLinkStub, type VueWrapper } from '@vue/test-utils'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import type { InvoiceDetail, ReferenceLists } from '@/api/types'
+import { invoiceDetailFixture, lineFixture } from '@/test/invoice'
+import { setLocale } from '@/i18n'
+import { formatMoney } from '@/lib/format'
+
+const get = vi.fn()
+const patch = vi.fn()
+const put = vi.fn()
+vi.mock('vue-router', () => ({ onBeforeRouteLeave: vi.fn(), useRouter: () => ({ push: vi.fn() }) }))
+vi.mock('@/lib/inbox', () => ({ refreshInbox: vi.fn() }))
+vi.mock('@/api/client', () => {
+  class ApiError extends Error {
+    constructor(
+      message: string,
+      readonly code: string | null,
+    ) {
+      super(message)
+    }
+  }
+  return {
+    ApiError,
+    api: { GET: (...args: unknown[]) => get(...args), PATCH: (...args: unknown[]) => patch(...args), PUT: (...args: unknown[]) => put(...args), POST: vi.fn() },
+    unwrap: async (p: Promise<{ data?: unknown; error?: { detail?: string; code?: string } }>) => {
+      const r = await p
+      if (r.error) throw new ApiError(r.error.detail ?? 'The server returned an error.', r.error.code ?? null)
+      return r.data
+    },
+    errorMessage: (e: unknown) => (e instanceof Error ? e.message : String(e)),
+  }
+})
+
+const { default: InvoiceReviewView } = await import('./InvoiceReviewView.vue')
+
+/** Lists unlike the app's own, so the page visibly shows what the server sends. */
+const reference = {
+  currencies: [
+    { code: 'HUF', decimals: 0, mnbQuoted: true, group: 'COMMON' },
+    { code: 'EUR', decimals: 2, mnbQuoted: true, group: 'COMMON' },
+    { code: 'GBP', decimals: 2, mnbQuoted: true, group: 'MNB' },
+    { code: 'BRL', decimals: 2, mnbQuoted: false, group: 'OTHER' },
+  ],
+  countries: [
+    { code: 'HU', eu: true, group: 'HOME' },
+    { code: 'DE', eu: true, group: 'EU' },
+    { code: 'CH', eu: false, group: 'OTHER' },
+  ],
+  vatRates: { options: [{ kind: 'RATE', value: '0.27' }, { kind: 'RATE', value: '0.18' }, { kind: 'RATE', value: '0.05' }, { kind: 'NO_RATE' }, { kind: 'OTHER' }], source: 'Áfa tv. 82. §', certainty: 'CONFIRMED' },
+  costRatios: [],
+  vatTreatments: { INBOUND: ['DOMESTIC_PURCHASE', 'NO_VAT_PURCHASE', 'UNSUPPORTED'], OUTBOUND: ['DOMESTIC_SALE', 'UNSUPPORTED'] },
+  fxRateSources: ['MNB', 'INVOICE'],
+  activityCodes: { url: '/api/v1/reference/activity-codes', edition: "TEÁOR'25", asOf: '2025-01-01', source: 'KSH' },
+  settlements: { url: '/api/v1/reference/settlements', edition: 'KSH Helységnévtár', asOf: '2026-01-01', source: 'KSH' },
+} as unknown as ReferenceLists
+
+function serve(invoice: InvoiceDetail) {
+  get.mockImplementation((url: string) => {
+    if (url === '/api/v1/invoices/{id}') return Promise.resolve({ data: invoice })
+    if (url === '/api/v1/reference') return Promise.resolve({ data: reference })
+    if (url === '/api/v1/partners') return Promise.resolve({ data: { items: partners, nextCursor: null } })
+    if (url === '/api/v1/partners/{id}') return Promise.resolve({ data: { id: invoice.partner?.id, version: 7, displayName: invoice.partner?.displayName, decisions: [] } })
+    return Promise.resolve({ data: { items: [], nextCursor: null } })
+  })
+  patch.mockResolvedValue({ data: invoice })
+  put.mockResolvedValue({ data: {} })
+}
+
+/** Partners the pick finds; invented names and numbers. */
+const partners = [
+  { id: '0190a4b2-7c00-7000-8000-000000000101', displayName: 'Felhő Kft', kind: 'BUSINESS', country: 'HU', taxNumber: '11111111', roles: ['PURCHASE'], invoiceCount: 3, yearToDate: {}, provisional: false, mergeSuggestions: 0 },
+  { id: '0190a4b2-7c00-7000-8000-000000000102', displayName: 'Nyomda Kft', kind: 'BUSINESS', country: 'HU', taxNumber: '33333333', roles: ['PURCHASE'], invoiceCount: 1, yearToDate: {}, provisional: false, mergeSuggestions: 0 },
+]
+
+// jsdom lays nothing out, so it has no scrolling.
+Element.prototype.scrollIntoView = () => {}
+
+let w: VueWrapper | undefined
+
+async function open(invoice: InvoiceDetail) {
+  serve(invoice)
+  w = mount(InvoiceReviewView, {
+    props: { id: invoice.id },
+    attachTo: document.body,
+    global: { stubs: { RouterLink: RouterLinkStub, DocumentPreview: true, InvoiceHistory: true, ReExtractPanel: true } },
+  })
+  await flushPromises()
+  return w
+}
+
+async function choose(id: string, typed: string) {
+  const input = w!.find(`#${id}`)
+  await input.setValue(typed)
+  await input.trigger('keydown', { key: 'Enter' })
+}
+
+async function save() {
+  const button = w!.findAll('button').find((b) => b.text() === 'Save')!
+  await button.trigger('click')
+  await flushPromises()
+  return patch.mock.calls.at(-1)?.[1]?.body
+}
+
+const options = (listboxOf: string) => w!.findAll(`#${w!.find(`#${listboxOf}`).attributes('aria-controls')} [role="option"]`).map((o) => o.find('.opt-label').text())
+
+beforeEach(() => {
+  get.mockReset()
+  patch.mockReset()
+  put.mockReset()
+  vi.stubGlobal('matchMedia', (query: string) => ({ matches: query.includes('64rem') === false, media: query, addEventListener: vi.fn(), removeEventListener: vi.fn() }))
+})
+afterEach(() => {
+  w?.unmount()
+  w = undefined
+  vi.unstubAllGlobals()
+})
+
+describe('InvoiceReviewView choice lists', () => {
+  it('chooses the supplier country from the list, found by its name without accents', async () => {
+    await open(invoiceDetailFixture({ supplierCountry: 'HU' }))
+    const country = w!.find('#f-supplierCountry')
+    expect(country.attributes('role')).toBe('combobox')
+    expect((country.element as HTMLInputElement).value).toBe('Hungary (HU)')
+
+    await choose('f-supplierCountry', 'switzer')
+    expect(await save()).toEqual({ supplierCountry: 'CH' })
+  })
+
+  it('chooses the currency from the server’s list, and says when MNB has no rate for it', async () => {
+    await open(invoiceDetailFixture())
+    const currency = w!.find('#f-currency')
+    expect((currency.element as HTMLInputElement).value).toBe('HUF — Hungarian Forint')
+    await currency.setValue('brl')
+    expect(w!.text()).toContain('MNB publishes no rate: you will enter the rate')
+    await currency.trigger('keydown', { key: 'Enter' })
+    expect((await save()).currency).toBe('BRL')
+  })
+
+  // "HUF — Hungarian Forint" is cut off in half or a third of a row, on a phone and next to the document alike.
+  it('gives the currency a whole row of the form, so its name shows in full at any width', async () => {
+    await open(invoiceDetailFixture())
+
+    expect(w!.find('#f-currency').element.closest('.ffield')!.classList.contains('f-full')).toBe(true)
+  })
+
+  it('offers MNB or the invoice’s own rate as the exchange-rate source', async () => {
+    await open(invoiceDetailFixture({ currency: 'EUR', fxRate: 400, fxRateSource: 'MNB' }))
+    const source = w!.find('#f-fxRateSource')
+    expect(source.element.tagName).toBe('BUTTON')
+    expect(source.text()).toBe('MNB rate')
+    await source.trigger('click')
+    const items = w!.findAll(`#${source.attributes('aria-controls')} [role="option"]`)
+    expect(items.map((o) => o.text())).toEqual(['MNB rate', 'Rate printed on the invoice'])
+    await items[1]!.trigger('click')
+    expect(await save()).toEqual({ fxRateSource: 'INVOICE' })
+  })
+
+  it('offers the Hungarian VAT rates and "no rate" for a line, and accepts a typed foreign rate', async () => {
+    await open(invoiceDetailFixture())
+    const rateId = w!.find('[id$="-vatRate"]').attributes('id')!
+    expect((w!.find(`#${rateId}`).element as HTMLInputElement).value).toBe('27 %')
+    await w!.find(`#${rateId}`).trigger('keydown', { key: 'ArrowDown' })
+    expect(options(rateId)).toEqual(['27 %', '18 %', '5 %', 'No rate on the line'])
+
+    await choose(rateId, '18')
+    expect((await save()).lines[0]).toMatchObject({ vatRate: 0.18 })
+
+    await choose(rateId, '23')
+    expect((await save()).lines[0]).toMatchObject({ vatRate: 0.23 })
+
+    await choose(rateId, 'no rate')
+    expect((await save()).lines[0]).toMatchObject({ vatRate: null })
+  })
+
+  it('offers the VAT treatments the server lists for the invoice’s direction', async () => {
+    await open(invoiceDetailFixture({ lines: [lineFixture({ vatTreatment: 'DOMESTIC_PURCHASE' })] }))
+    const treatment = w!.find('[id$="-vatTreatment"]')
+    await treatment.trigger('click')
+    const items = w!.findAll(`#${treatment.attributes('aria-controls')} [role="option"]`).map((o) => o.find('span > span').text())
+    expect(items).toEqual(['Domestic purchase', 'Purchase without VAT effect', 'Unsupported case'])
+  })
+})
+
+describe('InvoiceReviewView supply date', () => {
+  /** An invented Irish supplier's invoice whose billing kind nobody has set, so its supply date is not known. */
+  const blocked = () =>
+    invoiceDetailFixture({
+      supplierCountry: 'IE',
+      currency: 'EUR',
+      supplyDate: {
+        date: null,
+        rule: null,
+        blocking: true,
+        dueOnIssue: false,
+        message: 'Invoice INV-0042: it is not known whether it bills a one-off supply, a period or a prepayment, which decides its supply date (Áfa tv. 55–59. §); set what it bills',
+      },
+    })
+
+  async function setDate(id: string, typed: string) {
+    const input = w!.find(`#${id}`)
+    await input.setValue(typed)
+    await input.trigger('blur')
+  }
+
+  it('says why the supply date is unknown and saves what the invoice bills with "Save"', async () => {
+    await open(blocked())
+    expect(w!.text()).toContain('Supply date for VAT: Not known yet')
+    expect(w!.text()).toContain('set what it bills')
+
+    const kind = w!.find('#f-billingKind')
+    await kind.trigger('click')
+    const items = w!.findAll(`#${kind.attributes('aria-controls')} [role="option"]`)
+    expect(items.map((o) => o.find('span > span').text())).toEqual(['Not set', 'One supply', 'A period', 'A prepayment'])
+    expect(items[2]!.text()).toContain('A subscription, rental or usage for a stated period')
+    await items[2]!.trigger('click')
+    await setDate('f-billingPeriodStart', '2026-10-01')
+    await setDate('f-billingPeriodEnd', '2026-10-31')
+
+    expect(await save()).toEqual({ billingKind: 'PERIODIC', billingPeriodStart: '2026-10-01', billingPeriodEnd: '2026-10-31' })
+  })
+
+  it('says the supply date is worked out again on save once what decides it changes, instead of the old reason', async () => {
+    await open(blocked())
+    const kind = w!.find('#f-billingKind')
+    await kind.trigger('click')
+    await w!.findAll(`#${kind.attributes('aria-controls')} [role="option"]`)[1]!.trigger('click')
+
+    expect(w!.text()).not.toContain('set what it bills')
+    expect(w!.text()).toContain('The supply date is worked out again when you save.')
+  })
+
+  it('hides the period once the invoice is switched to "One supply", and does not save it', async () => {
+    await open(blocked())
+    const kind = w!.find('#f-billingKind')
+    await kind.trigger('click')
+    await w!.findAll(`#${kind.attributes('aria-controls')} [role="option"]`)[2]!.trigger('click')
+    await setDate('f-billingPeriodStart', '2026-10-31')
+    await setDate('f-billingPeriodEnd', '2026-10-01')
+
+    await kind.trigger('click')
+    await w!.findAll(`#${kind.attributes('aria-controls')} [role="option"]`)[1]!.trigger('click')
+
+    expect(w!.find('#f-billingPeriodStart').exists()).toBe(false)
+    expect(w!.find('#f-billingPeriodEnd').exists()).toBe(false)
+    expect(await save()).toEqual({ billingKind: 'ONE_OFF' })
+  })
+
+  it('refuses a period that ends before it starts, on the "Period to" field', async () => {
+    await open(blocked())
+    const kind = w!.find('#f-billingKind')
+    await kind.trigger('click')
+    await w!.findAll(`#${kind.attributes('aria-controls')} [role="option"]`)[2]!.trigger('click')
+    await setDate('f-billingPeriodStart', '2026-10-31')
+    await setDate('f-billingPeriodEnd', '2026-10-01')
+
+    await save()
+    expect(patch).not.toHaveBeenCalled()
+    expect(w!.text()).toContain('The period cannot end before it starts: check both days.')
+  })
+
+  it('asks the one question the supply date waits for, beside its field', async () => {
+    await open({ ...blocked(), supplyDate: { ...blocked().supplyDate!, missing: 'KIND' } })
+
+    const panel = w!.find('section[aria-labelledby="supply-title"]')
+    expect(panel.find('#supply-question').text()).toBe('What does this invoice bill?')
+    expect(panel.find('#f-billingKind').exists()).toBe(true)
+  })
+
+  it('asks for a period’s missing due date in the supply panel, says the payment day does not count, and saves it', async () => {
+    await open(
+      invoiceDetailFixture({
+        supplierCountry: 'IE',
+        currency: 'EUR',
+        billingKind: 'PERIODIC',
+        billingPeriodStart: '2026-11-01',
+        billingPeriodEnd: '2026-11-30',
+        paymentDueDate: null,
+        supplyDate: {
+          date: null,
+          rule: null,
+          blocking: true,
+          dueOnIssue: false,
+          missing: 'DUE_DATE',
+          message: 'Invoice INV-0042 bills the period 2026-11-01 – 2026-11-30 without a payment due date.',
+        },
+      }),
+    )
+
+    const panel = w!.find('section[aria-labelledby="supply-title"]')
+    expect(panel.find('#supply-question').text()).toBe('When did payment fall due under the supplier’s terms?')
+    expect(panel.text()).toContain('The day you paid does not count')
+    expect(w!.findAll('#f-paymentDueDate')).toHaveLength(1)
+    expect(panel.find('#f-paymentDueDate').exists()).toBe(true)
+
+    await setDate('f-paymentDueDate', '2026-12-15')
+    expect(await save()).toEqual({ paymentDueDate: '2026-12-15' })
+  })
+
+  describe('a period’s missing due date, when the supplier’s invoices are always due on issue', () => {
+    const hosting = { id: '0190a4b2-7c00-7000-8000-000000000601', displayName: 'Example Hosting GmbH', link: 'IDENTIFIER' as const, linkedBy: null, linkedAt: null }
+    const waitingForDueDate = (partner: typeof hosting | null) =>
+      invoiceDetailFixture({
+        supplierCountry: 'DE',
+        currency: 'EUR',
+        billingKind: 'PERIODIC',
+        billingPeriodStart: '2026-11-01',
+        billingPeriodEnd: '2026-11-30',
+        paymentDueDate: null,
+        partner,
+        supplyDate: {
+          date: null,
+          rule: null,
+          blocking: true,
+          dueOnIssue: false,
+          missing: 'DUE_DATE',
+          message: 'Invoice EH-2026-0401 bills the period 2026-11-01 – 2026-11-30 without a payment due date.',
+        },
+      })
+    const oneClick = () => w!.findAll('section[aria-labelledby="supply-title"] button').find((b) => b.text() === 'This supplier’s invoices are always due on their issue date')
+    const invoiceLoads = () => get.mock.calls.filter(([url]) => url === '/api/v1/invoices/{id}').length
+
+    it('asks first, saying it is for every invoice from the supplier, and records it for the supplier once confirmed', async () => {
+      await open(waitingForDueDate(hosting))
+
+      await oneClick()!.trigger('click')
+      const confirmation = w!.find('[data-due-on-issue-confirm]')
+      expect(confirmation.text()).toContain(
+        'This applies to every invoice from Example Hosting GmbH: any that prints no due date takes its issue date as its due date, ' +
+          'which decides its supply date for VAT. A due date printed on an invoice still wins. You can undo it on the supplier’s page.',
+      )
+      expect(put).not.toHaveBeenCalled()
+
+      await confirmation.findAll('button').find((b) => b.text() === 'Yes, for every invoice from this supplier')!.trigger('click')
+      await flushPromises()
+
+      expect(put).toHaveBeenCalledTimes(1)
+      expect(put.mock.calls[0]![0]).toBe('/api/v1/partners/{id}/decisions')
+      expect(put.mock.calls[0]![1]).toEqual({ params: { path: { id: hosting.id }, header: { 'If-Match': '"7"' } }, body: { decisions: { DUE_ON_ISSUE: 'true' } } })
+      // The page shows the supply date worked out again.
+      expect(invoiceLoads()).toBe(2)
+      expect(w!.find('[data-due-on-issue-confirm]').exists()).toBe(false)
+    })
+
+    it('records nothing when the owner cancels', async () => {
+      await open(waitingForDueDate(hosting))
+
+      await oneClick()!.trigger('click')
+      await w!.find('[data-due-on-issue-confirm]').findAll('button').find((b) => b.text() === 'Cancel')!.trigger('click')
+
+      expect(w!.find('[data-due-on-issue-confirm]').exists()).toBe(false)
+      expect(put).not.toHaveBeenCalled()
+    })
+
+    it('is not offered for an invoice without a partner', async () => {
+      await open(waitingForDueDate(null))
+
+      expect(w!.find('#supply-question').exists()).toBe(true)
+      expect(oneClick()).toBeUndefined()
+    })
+  })
+
+  it('asks nothing once the supply date is known', async () => {
+    await open(invoiceDetailFixture({ supplierCountry: 'IE', supplyDate: { date: '2026-11-30', rule: 'PERIOD_END', blocking: false, dueOnIssue: false, message: '2026-11-30' } }))
+
+    expect(w!.find('#supply-question').exists()).toBe(false)
+  })
+
+  it('says when the due date that decided is the issue date by the owner’s setting for the supplier, with a link to change it', async () => {
+    const hosting = { id: '0190a4b2-7c00-7000-8000-000000000601', displayName: 'Example Hosting GmbH', link: 'IDENTIFIER' as const, linkedBy: null, linkedAt: null }
+    await open(
+      invoiceDetailFixture({
+        supplierCountry: 'DE',
+        billingKind: 'PERIODIC',
+        billingPeriodStart: '2026-11-01',
+        billingPeriodEnd: '2026-11-30',
+        paymentDueDate: null,
+        partner: hosting,
+        supplyDate: {
+          date: '2026-11-01',
+          rule: 'PERIOD_ISSUE_DATE',
+          blocking: false,
+          dueOnIssue: true,
+          message: '2026-11-01: the issue date, as payment falls due by the end of the period billed (Áfa tv. 58. § (1a) a))',
+        },
+      }),
+    )
+
+    const line = w!.find('section[aria-labelledby="supply-title"] [data-due-on-issue]')
+    expect(line.text()).toContain('Due on its issue date: your setting for this supplier.')
+    const link = line.findComponent(RouterLinkStub)
+    expect(link.props('to')).toBe(`/partners/${hosting.id}`)
+    expect(link.text()).toBe('Change it on Example Hosting GmbH’s page')
+  })
+
+  it('says nothing of the supplier setting when the invoice’s own due date decided', async () => {
+    await open(invoiceDetailFixture({ supplierCountry: 'IE', supplyDate: { date: '2026-11-30', rule: 'PERIOD_END', blocking: false, dueOnIssue: false, message: '2026-11-30' } }))
+
+    expect(w!.find('[data-due-on-issue]').exists()).toBe(false)
+  })
+
+  it('writes the dates of the rule that decided the way the language writes a day', async () => {
+    await open(
+      invoiceDetailFixture({
+        supplierCountry: 'IE',
+        billingKind: 'PERIODIC',
+        billingPeriodStart: '2026-10-01',
+        billingPeriodEnd: '2026-10-31',
+        supplyDate: {
+          date: '2026-12-05',
+          rule: 'PERIOD_DUE_DATE',
+          blocking: false,
+          dueOnIssue: false,
+          message: '2026-12-05: the due date, as payment falls due after the period billed (2026-10-01 – 2026-10-31) (Áfa tv. 58. § (1a) b))',
+        },
+      }),
+    )
+    // Each date is held together with no-break spaces; compare with plain ones.
+    expect(w!.text().replace(/\u00A0/g, ' ')).toContain(
+      '5 December 2026: the due date, as payment falls due after the period billed (1 October 2026 – 31 October 2026) (Áfa tv. 58. § (1a) b))',
+    )
+  })
+
+  /** An invented plan upgrade whose two lines bill different periods, so the whole invoice takes its issue date (the owner's decision). */
+  const upgrade = {
+    documentId: testId(70),
+    supplierCountry: 'IE',
+    currency: 'EUR',
+    billingKind: 'PERIODIC' as const,
+    billingPeriodStart: null,
+    billingPeriodEnd: null,
+    paidDate: null,
+    linePeriods: [
+      { description: 'Example Pro plan', amount: '30.00', periodStart: '2026-11-20', periodEnd: '2026-12-20' },
+      { description: 'Setup fee', amount: '5.00', periodStart: null, periodEnd: null },
+    ],
+    supplyDate: {
+      date: '2026-11-20',
+      rule: 'LINE_PERIODS_ISSUE_DATE' as const,
+      blocking: false,
+      dueOnIssue: false,
+      message: "2026-11-20: its lines bill different periods, so the whole invoice takes its issue date (owner's decision)",
+    },
+  }
+
+  it('lists the lines as the invoice prints them, each with its description, amount and the period it bills', async () => {
+    await open(invoiceDetailFixture(upgrade))
+
+    const printed = w!.find('[data-printed-lines]')
+    const rows = printed.findAll('li').map((li) => li.text().replace(/\u00A0/g, ' '))
+    expect(rows).toHaveLength(2)
+    expect(rows[0]).toContain('Example Pro plan')
+    expect(rows[0]).toContain('EUR 30.00')
+    expect(rows[0]).toContain('20 November 2026 – 20 December 2026')
+    expect(rows[1]).toContain('Setup fee')
+    expect(rows[1]).toContain('No period on this line')
+    expect(printed.text()).not.toContain('Line 1')
+  })
+
+  it('shows no printed lines for an invoice whose lines were not read one by one', async () => {
+    await open(invoiceDetailFixture({ ...upgrade, linePeriods: [] }))
+
+    expect(w!.find('[data-printed-lines]').exists()).toBe(false)
+  })
+
+  it('says a period or payment day the invoice does not print is not on it, rather than leaving the field looking unfinished', async () => {
+    await open(invoiceDetailFixture(upgrade))
+
+    for (const field of ['billingPeriodStart', 'billingPeriodEnd', 'paidDate']) {
+      expect(w!.find(`[data-field="f-${field}"]`).text()).toContain('Not on the invoice')
+    }
+  })
+
+  it('says, beside "I checked it, it is correct", that confirming leaves the supply date open while it is unknown', async () => {
+    await open(
+      invoiceDetailFixture({
+        ...upgrade,
+        supplyDate: { date: null, rule: null, blocking: true, missing: 'PERIOD', dueOnIssue: false, message: 'Invoice EP-1120 bills a period, but not which one' },
+      }),
+    )
+
+    const note = w!.find('#confirm-supply-open')
+    expect(note.text()).toBe(
+      'Confirming does not settle the supply date: the invoice’s VAT return waits until you answer the question under “Supply date”.',
+    )
+    expect(w!.find('[aria-describedby~="confirm-supply-open"]').exists()).toBe(true)
+  })
+
+  it('says nothing of the supply date beside confirming once it is known', async () => {
+    await open(invoiceDetailFixture(upgrade))
+
+    expect(w!.find('#confirm-supply-open').exists()).toBe(false)
+  })
+
+  it('lists the supply date’s question once among the problems, as a pointer to the full text under “Supply date”', async () => {
+    const question = 'Invoice EP-1120 bills a period, but not which one, and its supply date depends on it (Áfa tv. 58. §); set the period’s first and last day'
+    await open(
+      invoiceDetailFixture({
+        ...upgrade,
+        supplyDate: { date: null, rule: null, blocking: true, missing: 'PERIOD', dueOnIssue: false, message: question },
+        checks: ['billingPeriodStart', 'billingPeriodEnd'].map((field) => ({
+          field,
+          code: 'SUPPLY_DATE_UNKNOWN',
+          level: 'WARNING' as const,
+          blocking: false,
+          key: 'k',
+          params: {},
+          message: question,
+        })),
+      }),
+    )
+    const pointer = 'The supply date waits for this: what is missing and why is explained at the top of “Supply date”.'
+
+    const problems = w!.findAll('section[aria-labelledby="checks-title"] li')
+    expect(problems).toHaveLength(1)
+    expect(problems[0]!.text()).toContain(pointer)
+    for (const field of ['billingPeriodStart', 'billingPeriodEnd']) {
+      expect(w!.find(`[data-field="f-${field}"] .msgs`).text()).toContain(pointer)
+    }
+    expect(w!.text().split('its supply date depends on it')).toHaveLength(2)
+  })
+
+  it('writes the date of the supply date’s explanation the way the language writes a day, and no ISO date shows on the page', async () => {
+    await open(invoiceDetailFixture({ ...upgrade, supplyDate: { ...upgrade.supplyDate, date: '2026-11-22', message: upgrade.supplyDate.message.replace('2026-11-20', '2026-11-22') } }))
+
+    const panel = w!.find('section[aria-labelledby="supply-title"]').text().replace(/\u00A0/g, ' ')
+    expect(panel).toContain("22 November 2026: its lines bill different periods, so the whole invoice takes its issue date (owner's decision)")
+    expect(w!.text().replace(/\u00A0/g, ' ')).not.toMatch(/\d{4}-\d{2}-\d{2}/)
+  })
+})
+
+describe('InvoiceReviewView partner', () => {
+  const linked = () =>
+    invoiceDetailFixture({
+      partner: { id: partners[0]!.id, displayName: 'Felhő Kft', link: 'IDENTIFIER', linkedBy: null, linkedAt: null },
+    })
+
+  async function pickPartner(typed: string, name: string) {
+    const input = w!.find('#invoice-partner')
+    await input.setValue(typed)
+    // The pick searches on the server 200 ms after the last keystroke.
+    await new Promise((resolve) => setTimeout(resolve, 250))
+    await flushPromises()
+    const listbox = `#${input.attributes('aria-controls')}`
+    await w!.findAll(`${listbox} [role="option"]`).find((o) => o.find('.opt-label').text() === name)!.trigger('click')
+  }
+
+  it('shows the linked partner and how it was matched, with a link to its page', async () => {
+    await open(linked())
+    expect((w!.find('#invoice-partner').element as HTMLInputElement).value).toBe('Felhő Kft')
+    expect(w!.text()).toContain('Matched by tax number')
+    expect(w!.text()).toContain('As printed on the invoice')
+    expect(w!.findAllComponents(RouterLinkStub).some((l) => l.props('to') === `/partners/${partners[0]!.id}`)).toBe(true)
+  })
+
+  it('saves the partner chosen in the Partner field with "Save"', async () => {
+    await open(linked())
+    await pickPartner('nyomda', 'Nyomda Kft')
+    expect(w!.text()).toContain('Unsaved changes')
+
+    expect(await save()).toEqual({ partner: { partnerId: partners[1]!.id, reason: null } })
+  })
+
+  it('warns as soon as the chosen partner is not the one holding the printed tax number, before any save', async () => {
+    await open({ ...linked(), supplierTaxNumber: '11111111-2-42' })
+    await pickPartner('nyomda', 'Nyomda Kft')
+    await new Promise((resolve) => setTimeout(resolve, 0))
+    await flushPromises()
+
+    expect(patch).not.toHaveBeenCalled()
+    expect(w!.find('#partner-reason').exists()).toBe(true)
+    expect(w!.text()).toContain('The tax number printed on the invoice (11111111-2-42) is Felhő Kft’s.')
+  })
+
+  it('asks why when the tax number on the invoice is another partner’s, and saves the reason given', async () => {
+    await open(linked())
+    await pickPartner('nyomda', 'Nyomda Kft')
+    patch.mockResolvedValueOnce({ error: { detail: 'Give a reason.', code: 'error.invoice.partnerNeedsReason' } })
+    await save()
+
+    const reason = w!.find('#partner-reason')
+    expect(reason.exists()).toBe(true)
+    expect(w!.text()).toContain('Say why this invoice belongs to the partner you chose.')
+    await reason.setValue('Billed on behalf of the print shop')
+
+    expect(await save()).toEqual({ partner: { partnerId: partners[1]!.id, reason: 'Billed on behalf of the print shop' } })
+  })
+})
+
+
+describe('InvoiceReviewView payment', () => {
+  afterEach(() => setLocale('en'))
+
+  const huf = (amount: string) => ({ amount, currency: 'HUF' })
+
+  it('says at the top whether the invoice is paid, and what is left when part paid', async () => {
+    await open(invoiceDetailFixture({ status: 'CONFIRMED', payment: { status: 'PART_PAID', unpaid: huf('2700'), byBank: huf('10000'), inCash: huf('0') } }))
+
+    expect(w!.find('.payment-state').text()).toBe(`Part paid, ${formatMoney('2700', 'HUF')} unpaid`)
+  })
+
+  it('says a paid invoice is paid, in Hungarian too', async () => {
+    setLocale('hu', { remember: false })
+    await open(invoiceDetailFixture({ status: 'CONFIRMED', payment: { status: 'PAID', unpaid: huf('0'), byBank: huf('12700'), inCash: huf('0') } }))
+
+    expect(w!.find('.payment-state').text()).toBe('Kifizetve')
+  })
+})
+
+describe('InvoiceReviewView correcting what NAV holds', () => {
+  it('asks why when a change touches values NAV holds, says what the server said, and saves the reason given', async () => {
+    await open(invoiceDetailFixture())
+    await w!.find('#f-invoiceNumber').setValue('ES-2026/416')
+    patch.mockResolvedValueOnce({
+      error: {
+        detail: 'These fields come from NAV: invoice number. To change them anyway, write the reason in the Reason field and save again.',
+        code: 'error.invoice.navCorrectionNeedsReason',
+      },
+    })
+    await save()
+
+    const reason = w!.find('#nav-reason')
+    expect(reason.exists()).toBe(true)
+    expect(w!.text()).toContain('These fields come from NAV: invoice number.')
+    expect(w!.find('label[for="nav-reason"]').text()).toBe('Reason')
+    await reason.setValue('The issuer sent a corrected copy')
+
+    expect(await save()).toEqual({ invoiceNumber: 'ES-2026/416', reason: 'The issuer sent a corrected copy' })
+  })
+})
+
+describe('InvoiceReviewView classification', () => {
+  it('says plainly that the owner classified the invoice and when, not as a question waiting for them', async () => {
+    await open(
+      invoiceDetailFixture({
+        status: 'CONFIRMED',
+        classificationStatus: 'CONFIRMED',
+        verification: 'OWNER_VERIFIED',
+        classificationReasons: [{ key: 'classification.manualOn', params: { date: '2026-12-27' }, message: 'You classified it by hand on 2026-12-27.' }],
+      }),
+    )
+
+    const text = w!.text().replace(/\u00A0/g, ' ')
+    expect(text).toContain('You classified it by hand on 27 December 2026.')
+    expect(text).not.toContain('Needs your decision')
+  })
+
+  it('still lists why an invoice waits for the owner under "Needs your decision"', async () => {
+    await open(
+      invoiceDetailFixture({
+        classificationReasons: [{ key: 'classify.unknownSupplier', params: {}, message: 'The supplier is new: is it a business expense?' }],
+      }),
+    )
+
+    const box = w!.findAll('.notice').find((n) => n.text().includes('Needs your decision'))
+    expect(box?.text()).toContain('The supplier is new: is it a business expense?')
+  })
+})

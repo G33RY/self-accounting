@@ -1,0 +1,77 @@
+import { mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
+import { setLocale } from '@/i18n'
+import VatReturnResult from './VatReturnResult.vue'
+
+const result = {
+  form: '3165',
+  vat: {
+    rows: {
+      '05': { code: '05', base: 812, tax: 219 },
+      '84': { code: '84', base: 0, tax: 219 },
+    },
+  },
+}
+
+function lines() {
+  const w = mount(VatReturnResult, { props: { result } })
+  return w.findAll('tbody tr').map((tr) => tr.findAll('td').map((td) => td.text()))
+}
+
+// On a phone the table stacks each line (no column headers on screen), so every figure must say
+// what it is inside its own line rather than rely on a header the reader can no longer see.
+describe('VatReturnResult', () => {
+  it('names the tax base and the tax next to their figures in each line, for the stacked phone layout', () => {
+    const [ordinary] = lines()
+
+    expect(ordinary).toHaveLength(3)
+    const [, base, tax] = ordinary!
+    expect(base).toMatch(/^Tax base\s*812/)
+    expect(tax).toMatch(/^Tax\s*219/)
+  })
+
+  it('leaves a total line without a base empty, with no label left over', () => {
+    const total = lines()[1]!
+
+    expect(total[1]).toBe('')
+    expect(total[2]).toMatch(/^Tax\s*219/)
+  })
+})
+
+describe('VatReturnResult names the unit once', () => {
+  afterEach(() => setLocale('en'))
+
+  for (const [language, unit] of [
+    ['en', 'HUF thousand'],
+    ['hu', 'ezer forintban'],
+  ] as const) {
+    it(`in the table's caption, and in no figure of it (${language})`, () => {
+      setLocale(language, { remember: false })
+      const w = mount(VatReturnResult, { props: { result } })
+
+      const caption = w.find('caption')
+      expect(caption.text()).toContain(unit)
+      expect(caption.classes()).not.toContain('sr-only')
+      const figures = w.findAll('tbody td.n').map((td) => td.text())
+      expect(figures.filter((f) => /HUF|thousand|e Ft|ezer/.test(f))).toEqual([])
+    })
+  }
+})
+
+// Line 31 is the deducted VAT added back for a cancelled purchase invoice (Áfa tv. 153/C. § (1) a));
+// its words are the filing guide's own (guide.vat.row.31).
+describe('VatReturnResult, line 31', () => {
+  afterEach(() => setLocale('en'))
+
+  for (const [language, description] of [
+    ['en', 'Payable-increasing items (deducted VAT added back for a cancelled purchase invoice)'],
+    ['hu', 'Fizetendő adót növelő tétel összesen (érvénytelenített beszerzési számla levont adója)'],
+  ] as const) {
+    it(`has its description, not a dash (${language})`, () => {
+      setLocale(language, { remember: false })
+      const w = mount(VatReturnResult, { props: { result: { form: '2665', vat: { rows: { '31': { code: '31', base: 0, tax: 27 } } } } } })
+
+      expect(w.find('tbody tr td.wide').text()).toBe(description)
+    })
+  }
+})

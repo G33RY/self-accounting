@@ -1,0 +1,196 @@
+{
+  "claimCarried": {
+    "a60": [],
+    "a60Required": false,
+    "carryForward": 39000,
+    "exemptStatusBox": false,
+    "isBlocked": false,
+    "issues": [],
+    "payable": 0,
+    "period": {
+      "end": "2026-11-30",
+      "start": "2026-11-01"
+    },
+    "returnRequired": true,
+    "rows": {
+      "36": {
+        "base": 0,
+        "code": "36",
+        "tax": 0
+      },
+      "66": {
+        "base": 100000,
+        "code": "66",
+        "tax": 27000
+      },
+      "76": {
+        "base": 100000,
+        "code": "76",
+        "tax": 27000
+      },
+      "82": {
+        "base": 0,
+        "code": "82",
+        "tax": 12000
+      },
+      "83": {
+        "base": 0,
+        "code": "83",
+        "tax": -39000
+      },
+      "84": {
+        "base": 0,
+        "code": "84",
+        "tax": 0
+      },
+      "86": {
+        "base": 0,
+        "code": "86",
+        "tax": 39000
+      }
+    },
+    "vatStatus": "STANDARD"
+  },
+  "creditNote": {
+    "a60": [],
+    "a60Required": false,
+    "carryForward": 32000,
+    "exemptStatusBox": false,
+    "isBlocked": false,
+    "issues": [],
+    "payable": 0,
+    "period": {
+      "end": "2026-11-30",
+      "start": "2026-11-01"
+    },
+    "returnRequired": true,
+    "rows": {
+      "07": {
+        "base": -120000,
+        "code": "07",
+        "tax": -32000
+      },
+      "36": {
+        "base": -120000,
+        "code": "36",
+        "tax": -32000
+      },
+      "76": {
+        "base": 0,
+        "code": "76",
+        "tax": 0
+      },
+      "83": {
+        "base": 0,
+        "code": "83",
+        "tax": -32000
+      },
+      "84": {
+        "base": 0,
+        "code": "84",
+        "tax": 0
+      },
+      "86": {
+        "base": 0,
+        "code": "86",
+        "tax": 32000
+      }
+    },
+    "vatStatus": "STANDARD"
+  },
+  "exemptWithEuPurchase": {
+    "a60": [
+      {
+        "euVatNumber": "IE1234567X",
+        "netHuf": 52000,
+        "sheet": "SERVICES_RECEIVED"
+      }
+    ],
+    "a60Required": true,
+    "carryForward": 0,
+    "exemptStatusBox": true,
+    "isBlocked": false,
+    "issues": [],
+    "payable": 14000,
+    "period": {
+      "end": "2026-11-30",
+      "start": "2026-11-01"
+    },
+    "returnRequired": true,
+    "rows": {
+      "18": {
+        "base": 52000,
+        "code": "18",
+        "tax": 14000
+      },
+      "36": {
+        "base": 52000,
+        "code": "36",
+        "tax": 14000
+      },
+      "76": {
+        "base": 0,
+        "code": "76",
+        "tax": 0
+      },
+      "83": {
+        "base": 0,
+        "code": "83",
+        "tax": 14000
+      },
+      "84": {
+        "base": 0,
+        "code": "84",
+        "tax": 14000
+      },
+      "86": {
+        "base": 0,
+        "code": "86",
+        "tax": 0
+      }
+    },
+    "vatStatus": "SMALL_BUSINESS_EXEMPT"
+  },
+  "nil": {
+    "a60": [],
+    "a60Required": false,
+    "carryForward": 0,
+    "exemptStatusBox": false,
+    "isBlocked": false,
+    "issues": [],
+    "payable": 0,
+    "period": {
+      "end": "2026-11-30",
+      "start": "2026-11-01"
+    },
+    "returnRequired": true,
+    "rows": {
+      "36": {
+        "base": 0,
+        "code": "36",
+        "tax": 0
+      },
+      "76": {
+        "base": 0,
+        "code": "76",
+        "tax": 0
+      },
+      "83": {
+        "base": 0,
+        "code": "83",
+        "tax": 0
+      },
+      "84": {
+        "base": 0,
+        "code": "84",
+        "tax": 0
+      },
+      "86": {
+        "base": 0,
+        "code": "86",
+        "tax": 0
+      }
+    },
+    "vatStatus": "STANDARD"
+  }
+}

@@ -1,0 +1,1206 @@
+{
+  "mainJob": {
+    "isBlocked": false,
+    "issues": [],
+    "provisionalInputs": [],
+    "quarters": [
+      {
+        "incomeCumulative": 825000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-01",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-02",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-03",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-01-01",
+          "firstMonth": "2026-01",
+          "lastDay": "2026-03-31",
+          "months": [
+            "2026-01",
+            "2026-02",
+            "2026-03"
+          ],
+          "number": 1,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 1500000.5,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 1650000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-04",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-05",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-06",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-04-01",
+          "firstMonth": "2026-04",
+          "lastDay": "2026-06-30",
+          "months": [
+            "2026-04",
+            "2026-05",
+            "2026-06"
+          ],
+          "number": 2,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 3000000.0,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 2475000,
+        "months": [
+          {
+            "actualBase": 179400,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-07",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 179400,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-08",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 179400,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-09",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 80730,
+        "quarter": {
+          "firstDay": "2026-07-01",
+          "firstMonth": "2026-07",
+          "lastDay": "2026-09-30",
+          "months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "number": 3,
+          "year": 2026
+        },
+        "quarterTaxable": 538200,
+        "revenueCumulative": 4500000.0,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 538200
+      },
+      {
+        "incomeCumulative": 3850001,
+        "months": [
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 373200,
+            "month": "2026-10",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 373200,
+            "month": "2026-11",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458335,
+            "base": 458335,
+            "minimumBase": 373200,
+            "month": "2026-12",
+            "socialContributionTax": 59584,
+            "socialSecurity": 84792
+          }
+        ],
+        "personalIncomeTaxAdvance": 206250,
+        "quarter": {
+          "firstDay": "2026-10-01",
+          "firstMonth": "2026-10",
+          "lastDay": "2026-12-31",
+          "months": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "number": 4,
+          "year": 2026
+        },
+        "quarterTaxable": 1375001,
+        "revenueCumulative": 7000001.0,
+        "socialContributionTax": 178750,
+        "socialSecurity": 254376,
+        "taxableCumulative": 1913201
+      }
+    ],
+    "revenueCap": 38736000,
+    "revenueLeftTaxFree": 0,
+    "revenueTotal": 7000001.0,
+    "year": 2026
+  },
+  "mainJobNoRevenue": {
+    "isBlocked": false,
+    "issues": [],
+    "provisionalInputs": [],
+    "quarters": [
+      {
+        "incomeCumulative": 0,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-01",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-02",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-03",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-01-01",
+          "firstMonth": "2026-01",
+          "lastDay": "2026-03-31",
+          "months": [
+            "2026-01",
+            "2026-02",
+            "2026-03"
+          ],
+          "number": 1,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 0,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 0,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-04",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-05",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-06",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-04-01",
+          "firstMonth": "2026-04",
+          "lastDay": "2026-06-30",
+          "months": [
+            "2026-04",
+            "2026-05",
+            "2026-06"
+          ],
+          "number": 2,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 0,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 0,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-07",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-08",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-09",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-07-01",
+          "firstMonth": "2026-07",
+          "lastDay": "2026-09-30",
+          "months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "number": 3,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 0,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 0,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-10",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-11",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-12",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-10-01",
+          "firstMonth": "2026-10",
+          "lastDay": "2026-12-31",
+          "months": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "number": 4,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 0,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 0
+      }
+    ],
+    "revenueCap": 38736000,
+    "revenueLeftTaxFree": 3521454,
+    "revenueTotal": 0,
+    "year": 2026
+  },
+  "ownBenefit": {
+    "isBlocked": false,
+    "issues": [],
+    "provisionalInputs": [],
+    "quarters": [
+      {
+        "incomeCumulative": 825000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-01",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-02",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-03",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-01-01",
+          "firstMonth": "2026-01",
+          "lastDay": "2026-03-31",
+          "months": [
+            "2026-01",
+            "2026-02",
+            "2026-03"
+          ],
+          "number": 1,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 1500000.5,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 1650000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-04",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-05",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 211480,
+            "minimumBase": 211480,
+            "month": "2026-06",
+            "socialContributionTax": 27492,
+            "socialSecurity": 39124
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-04-01",
+          "firstMonth": "2026-04",
+          "lastDay": "2026-06-30",
+          "months": [
+            "2026-04",
+            "2026-05",
+            "2026-06"
+          ],
+          "number": 2,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 3000000.0,
+        "socialContributionTax": 124524,
+        "socialSecurity": 177208,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 2475000,
+        "months": [
+          {
+            "actualBase": 179400,
+            "base": 179400,
+            "minimumBase": 0,
+            "month": "2026-07",
+            "socialContributionTax": 23322,
+            "socialSecurity": 33189
+          },
+          {
+            "actualBase": 179400,
+            "base": 179400,
+            "minimumBase": 0,
+            "month": "2026-08",
+            "socialContributionTax": 23322,
+            "socialSecurity": 33189
+          },
+          {
+            "actualBase": 179400,
+            "base": 179400,
+            "minimumBase": 0,
+            "month": "2026-09",
+            "socialContributionTax": 23322,
+            "socialSecurity": 33189
+          }
+        ],
+        "personalIncomeTaxAdvance": 80730,
+        "quarter": {
+          "firstDay": "2026-07-01",
+          "firstMonth": "2026-07",
+          "lastDay": "2026-09-30",
+          "months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "number": 3,
+          "year": 2026
+        },
+        "quarterTaxable": 538200,
+        "revenueCumulative": 4500000.0,
+        "socialContributionTax": 69966,
+        "socialSecurity": 99567,
+        "taxableCumulative": 538200
+      },
+      {
+        "incomeCumulative": 3850001,
+        "months": [
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 0,
+            "month": "2026-10",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 0,
+            "month": "2026-11",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458335,
+            "base": 458335,
+            "minimumBase": 0,
+            "month": "2026-12",
+            "socialContributionTax": 59584,
+            "socialSecurity": 84792
+          }
+        ],
+        "personalIncomeTaxAdvance": 206250,
+        "quarter": {
+          "firstDay": "2026-10-01",
+          "firstMonth": "2026-10",
+          "lastDay": "2026-12-31",
+          "months": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "number": 4,
+          "year": 2026
+        },
+        "quarterTaxable": 1375001,
+        "revenueCumulative": 7000001.0,
+        "socialContributionTax": 178750,
+        "socialSecurity": 254376,
+        "taxableCumulative": 1913201
+      }
+    ],
+    "revenueCap": 38736000,
+    "revenueLeftTaxFree": 0,
+    "revenueTotal": 7000001.0,
+    "year": 2026
+  },
+  "partlySuspended": {
+    "isBlocked": false,
+    "issues": [
+      {
+        "blocking": false,
+        "code": "PARTIAL_SUSPENSION",
+        "key": "PARTIAL_SUSPENSION",
+        "message": "2026-03 is partly suspended: the full monthly minimum is assumed for the suspended days; confirm",
+        "params": {
+          "month": "2026-03"
+        }
+      }
+    ],
+    "provisionalInputs": [],
+    "quarters": [
+      {
+        "incomeCumulative": 825000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-01",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-02",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-03",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-01-01",
+          "firstMonth": "2026-01",
+          "lastDay": "2026-03-31",
+          "months": [
+            "2026-01",
+            "2026-02",
+            "2026-03"
+          ],
+          "number": 1,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 1500000.5,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 1650000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-04",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-05",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-06",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-04-01",
+          "firstMonth": "2026-04",
+          "lastDay": "2026-06-30",
+          "months": [
+            "2026-04",
+            "2026-05",
+            "2026-06"
+          ],
+          "number": 2,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 3000000.0,
+        "socialContributionTax": 48516,
+        "socialSecurity": 69042,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 2475000,
+        "months": [
+          {
+            "actualBase": 179400,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-07",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 179400,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-08",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          },
+          {
+            "actualBase": 179400,
+            "base": 373200,
+            "minimumBase": 373200,
+            "month": "2026-09",
+            "socialContributionTax": 48516,
+            "socialSecurity": 69042
+          }
+        ],
+        "personalIncomeTaxAdvance": 80730,
+        "quarter": {
+          "firstDay": "2026-07-01",
+          "firstMonth": "2026-07",
+          "lastDay": "2026-09-30",
+          "months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "number": 3,
+          "year": 2026
+        },
+        "quarterTaxable": 538200,
+        "revenueCumulative": 4500000.0,
+        "socialContributionTax": 145548,
+        "socialSecurity": 207126,
+        "taxableCumulative": 538200
+      },
+      {
+        "incomeCumulative": 3850001,
+        "months": [
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 373200,
+            "month": "2026-10",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 373200,
+            "month": "2026-11",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458335,
+            "base": 458335,
+            "minimumBase": 373200,
+            "month": "2026-12",
+            "socialContributionTax": 59584,
+            "socialSecurity": 84792
+          }
+        ],
+        "personalIncomeTaxAdvance": 206250,
+        "quarter": {
+          "firstDay": "2026-10-01",
+          "firstMonth": "2026-10",
+          "lastDay": "2026-12-31",
+          "months": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "number": 4,
+          "year": 2026
+        },
+        "quarterTaxable": 1375001,
+        "revenueCumulative": 7000001.0,
+        "socialContributionTax": 178750,
+        "socialSecurity": 254376,
+        "taxableCumulative": 1913201
+      }
+    ],
+    "revenueCap": 38736000,
+    "revenueLeftTaxFree": 0,
+    "revenueTotal": 7000001.0,
+    "year": 2026
+  },
+  "secondJob": {
+    "isBlocked": false,
+    "issues": [],
+    "provisionalInputs": [],
+    "quarters": [
+      {
+        "incomeCumulative": 825000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-01",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-02",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-03",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-01-01",
+          "firstMonth": "2026-01",
+          "lastDay": "2026-03-31",
+          "months": [
+            "2026-01",
+            "2026-02",
+            "2026-03"
+          ],
+          "number": 1,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 1500000.5,
+        "socialContributionTax": 0,
+        "socialSecurity": 0,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 1650000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-04",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-05",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-06",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-04-01",
+          "firstMonth": "2026-04",
+          "lastDay": "2026-06-30",
+          "months": [
+            "2026-04",
+            "2026-05",
+            "2026-06"
+          ],
+          "number": 2,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 3000000.0,
+        "socialContributionTax": 0,
+        "socialSecurity": 0,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 2475000,
+        "months": [
+          {
+            "actualBase": 179400,
+            "base": 179400,
+            "minimumBase": 0,
+            "month": "2026-07",
+            "socialContributionTax": 23322,
+            "socialSecurity": 33189
+          },
+          {
+            "actualBase": 179400,
+            "base": 179400,
+            "minimumBase": 0,
+            "month": "2026-08",
+            "socialContributionTax": 23322,
+            "socialSecurity": 33189
+          },
+          {
+            "actualBase": 179400,
+            "base": 179400,
+            "minimumBase": 0,
+            "month": "2026-09",
+            "socialContributionTax": 23322,
+            "socialSecurity": 33189
+          }
+        ],
+        "personalIncomeTaxAdvance": 80730,
+        "quarter": {
+          "firstDay": "2026-07-01",
+          "firstMonth": "2026-07",
+          "lastDay": "2026-09-30",
+          "months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "number": 3,
+          "year": 2026
+        },
+        "quarterTaxable": 538200,
+        "revenueCumulative": 4500000.0,
+        "socialContributionTax": 69966,
+        "socialSecurity": 99567,
+        "taxableCumulative": 538200
+      },
+      {
+        "incomeCumulative": 3850001,
+        "months": [
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 0,
+            "month": "2026-10",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 0,
+            "month": "2026-11",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458335,
+            "base": 458335,
+            "minimumBase": 0,
+            "month": "2026-12",
+            "socialContributionTax": 59584,
+            "socialSecurity": 84792
+          }
+        ],
+        "personalIncomeTaxAdvance": 206250,
+        "quarter": {
+          "firstDay": "2026-10-01",
+          "firstMonth": "2026-10",
+          "lastDay": "2026-12-31",
+          "months": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "number": 4,
+          "year": 2026
+        },
+        "quarterTaxable": 1375001,
+        "revenueCumulative": 7000001.0,
+        "socialContributionTax": 178750,
+        "socialSecurity": 254376,
+        "taxableCumulative": 1913201
+      }
+    ],
+    "revenueCap": 38736000,
+    "revenueLeftTaxFree": 0,
+    "revenueTotal": 7000001.0,
+    "year": 2026
+  },
+  "switchMidMonth": {
+    "isBlocked": false,
+    "issues": [],
+    "provisionalInputs": [],
+    "quarters": [
+      {
+        "incomeCumulative": 825000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-01",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-02",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-03",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-01-01",
+          "firstMonth": "2026-01",
+          "lastDay": "2026-03-31",
+          "months": [
+            "2026-01",
+            "2026-02",
+            "2026-03"
+          ],
+          "number": 1,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 1500000.5,
+        "socialContributionTax": 0,
+        "socialSecurity": 0,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 1650000,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-04",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-05",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-06",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-04-01",
+          "firstMonth": "2026-04",
+          "lastDay": "2026-06-30",
+          "months": [
+            "2026-04",
+            "2026-05",
+            "2026-06"
+          ],
+          "number": 2,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 3000000.0,
+        "socialContributionTax": 0,
+        "socialSecurity": 0,
+        "taxableCumulative": 0
+      },
+      {
+        "incomeCumulative": 2475000,
+        "months": [
+          {
+            "actualBase": 179400,
+            "base": 179400,
+            "minimumBase": 0,
+            "month": "2026-07",
+            "socialContributionTax": 23322,
+            "socialSecurity": 33189
+          },
+          {
+            "actualBase": 179400,
+            "base": 179400,
+            "minimumBase": 0,
+            "month": "2026-08",
+            "socialContributionTax": 23322,
+            "socialSecurity": 33189
+          },
+          {
+            "actualBase": 179400,
+            "base": 179400,
+            "minimumBase": 0,
+            "month": "2026-09",
+            "socialContributionTax": 23322,
+            "socialSecurity": 33189
+          }
+        ],
+        "personalIncomeTaxAdvance": 80730,
+        "quarter": {
+          "firstDay": "2026-07-01",
+          "firstMonth": "2026-07",
+          "lastDay": "2026-09-30",
+          "months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "number": 3,
+          "year": 2026
+        },
+        "quarterTaxable": 538200,
+        "revenueCumulative": 4500000.0,
+        "socialContributionTax": 69966,
+        "socialSecurity": 99567,
+        "taxableCumulative": 538200
+      },
+      {
+        "incomeCumulative": 3850001,
+        "months": [
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 0,
+            "month": "2026-10",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458333,
+            "base": 458333,
+            "minimumBase": 248800,
+            "month": "2026-11",
+            "socialContributionTax": 59583,
+            "socialSecurity": 84792
+          },
+          {
+            "actualBase": 458335,
+            "base": 458335,
+            "minimumBase": 373200,
+            "month": "2026-12",
+            "socialContributionTax": 59584,
+            "socialSecurity": 84792
+          }
+        ],
+        "personalIncomeTaxAdvance": 206250,
+        "quarter": {
+          "firstDay": "2026-10-01",
+          "firstMonth": "2026-10",
+          "lastDay": "2026-12-31",
+          "months": [
+            "2026-10",
+            "2026-11",
+            "2026-12"
+          ],
+          "number": 4,
+          "year": 2026
+        },
+        "quarterTaxable": 1375001,
+        "revenueCumulative": 7000001.0,
+        "socialContributionTax": 178750,
+        "socialSecurity": 254376,
+        "taxableCumulative": 1913201
+      }
+    ],
+    "revenueCap": 38736000,
+    "revenueLeftTaxFree": 0,
+    "revenueTotal": 7000001.0,
+    "year": 2026
+  }
+}

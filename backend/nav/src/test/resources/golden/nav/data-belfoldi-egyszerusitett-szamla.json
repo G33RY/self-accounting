@@ -1,0 +1,380 @@
+{
+  "INBOUND": [
+    {
+      "accountingDeliveryDate": null,
+      "appearance": "PAPER",
+      "audit": null,
+      "batchIndex": null,
+      "cashAccounting": true,
+      "category": "SIMPLIFIED",
+      "completeInvoice": false,
+      "currency": "HUF",
+      "customer": {
+        "address": {
+          "city": "Pécs",
+          "countryCode": "HU",
+          "postalCode": "7600",
+          "region": null,
+          "street": "Északi sugárút 123"
+        },
+        "bankAccountNumber": null,
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "name": "Beszerző Kft",
+        "taxNumber": {
+          "countyCode": "02",
+          "taxpayerId": "99887764",
+          "vatCode": "2"
+        },
+        "thirdStateTaxId": null,
+        "vatStatus": "DOMESTIC"
+      },
+      "deliveryDate": "2021-05-15",
+      "deliveryPeriod": null,
+      "direction": "INBOUND",
+      "exchangeRate": 1,
+      "invoiceNumber": "EGY0001",
+      "issueDate": "2021-05-15",
+      "lines": [
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 10000,
+            "grossAmountHuf": 10000,
+            "vatRate": {
+              "rate": 0.2126
+            }
+          },
+          "description": "A termék",
+          "intermediatedService": null,
+          "lineNumber": 1,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 10,
+          "unitOfMeasure": "PIECE",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 1000,
+          "unitPriceHuf": 1000
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 4000,
+            "grossAmountHuf": 4000,
+            "vatRate": {
+              "rate": 0.0476
+            }
+          },
+          "description": "B termék",
+          "intermediatedService": null,
+          "lineNumber": 2,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 20,
+          "unitOfMeasure": "KILOGRAM",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 200,
+          "unitPriceHuf": 200
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 14000,
+            "grossAmountHuf": 14000,
+            "vatRate": {
+              "rate": 0.2126
+            }
+          },
+          "description": "C termék",
+          "intermediatedService": null,
+          "lineNumber": 3,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 7,
+          "unitOfMeasure": "METER",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 2000,
+          "unitPriceHuf": 2000
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 5000,
+            "grossAmountHuf": 5000,
+            "vatRate": {
+              "case": "TAM",
+              "reason": "Adómentes ÁFA tv. 86.§ (1)"
+            }
+          },
+          "description": "Ingatlan bérbeadás (Adómentes ÁFA tv. 86.§ (1) l))",
+          "intermediatedService": null,
+          "lineNumber": 4,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": 1,
+          "unitOfMeasure": "HOUR",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 5000,
+          "unitPriceHuf": 5000
+        }
+      ],
+      "modification": null,
+      "operation": null,
+      "paymentDate": null,
+      "paymentMethod": "CARD",
+      "periodicalSettlement": null,
+      "selfBilling": null,
+      "smallBusinessIndicator": null,
+      "summary": {
+        "byVatRate": [],
+        "grossAmount": 33000,
+        "grossAmountHuf": 33000,
+        "netAmount": null,
+        "netAmountHuf": null,
+        "simplified": [
+          {
+            "vatContentGrossAmount": 24000,
+            "vatContentGrossAmountHuf": 24000,
+            "vatRate": {
+              "rate": 0.2126
+            }
+          },
+          {
+            "vatContentGrossAmount": 4000,
+            "vatContentGrossAmountHuf": 4000,
+            "vatRate": {
+              "rate": 0.0476
+            }
+          },
+          {
+            "vatContentGrossAmount": 5000,
+            "vatContentGrossAmountHuf": 5000,
+            "vatRate": {
+              "case": "TAM",
+              "reason": "Adómentes ÁFA tv. 86.§ (1)"
+            }
+          }
+        ],
+        "vatAmount": null,
+        "vatAmountHuf": null
+      },
+      "supplier": {
+        "address": {
+          "city": "Budapest",
+          "countryCode": "HU",
+          "postalCode": "1234",
+          "region": null,
+          "street": "Hármas utca 1"
+        },
+        "bankAccountNumber": "12345678-12345678-12345678",
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "individualExemption": null,
+        "name": "Értékesítő Kft",
+        "taxNumber": {
+          "countyCode": "41",
+          "taxpayerId": "99999999",
+          "vatCode": "2"
+        }
+      },
+      "utilitySettlement": null
+    }
+  ],
+  "OUTBOUND": [
+    {
+      "accountingDeliveryDate": null,
+      "appearance": "PAPER",
+      "audit": null,
+      "batchIndex": null,
+      "cashAccounting": true,
+      "category": "SIMPLIFIED",
+      "completeInvoice": false,
+      "currency": "HUF",
+      "customer": {
+        "address": {
+          "city": "Pécs",
+          "countryCode": "HU",
+          "postalCode": "7600",
+          "region": null,
+          "street": "Északi sugárút 123"
+        },
+        "bankAccountNumber": null,
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "name": "Beszerző Kft",
+        "taxNumber": {
+          "countyCode": "02",
+          "taxpayerId": "99887764",
+          "vatCode": "2"
+        },
+        "thirdStateTaxId": null,
+        "vatStatus": "DOMESTIC"
+      },
+      "deliveryDate": "2021-05-15",
+      "deliveryPeriod": null,
+      "direction": "OUTBOUND",
+      "exchangeRate": 1,
+      "invoiceNumber": "EGY0001",
+      "issueDate": "2021-05-15",
+      "lines": [
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 10000,
+            "grossAmountHuf": 10000,
+            "vatRate": {
+              "rate": 0.2126
+            }
+          },
+          "description": "A termék",
+          "intermediatedService": null,
+          "lineNumber": 1,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 10,
+          "unitOfMeasure": "PIECE",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 1000,
+          "unitPriceHuf": 1000
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 4000,
+            "grossAmountHuf": 4000,
+            "vatRate": {
+              "rate": 0.0476
+            }
+          },
+          "description": "B termék",
+          "intermediatedService": null,
+          "lineNumber": 2,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 20,
+          "unitOfMeasure": "KILOGRAM",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 200,
+          "unitPriceHuf": 200
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 14000,
+            "grossAmountHuf": 14000,
+            "vatRate": {
+              "rate": 0.2126
+            }
+          },
+          "description": "C termék",
+          "intermediatedService": null,
+          "lineNumber": 3,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 7,
+          "unitOfMeasure": "METER",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 2000,
+          "unitPriceHuf": 2000
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 5000,
+            "grossAmountHuf": 5000,
+            "vatRate": {
+              "case": "TAM",
+              "reason": "Adómentes ÁFA tv. 86.§ (1)"
+            }
+          },
+          "description": "Ingatlan bérbeadás (Adómentes ÁFA tv. 86.§ (1) l))",
+          "intermediatedService": null,
+          "lineNumber": 4,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": 1,
+          "unitOfMeasure": "HOUR",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 5000,
+          "unitPriceHuf": 5000
+        }
+      ],
+      "modification": null,
+      "operation": null,
+      "paymentDate": null,
+      "paymentMethod": "CARD",
+      "periodicalSettlement": null,
+      "selfBilling": null,
+      "smallBusinessIndicator": null,
+      "summary": {
+        "byVatRate": [],
+        "grossAmount": 33000,
+        "grossAmountHuf": 33000,
+        "netAmount": null,
+        "netAmountHuf": null,
+        "simplified": [
+          {
+            "vatContentGrossAmount": 24000,
+            "vatContentGrossAmountHuf": 24000,
+            "vatRate": {
+              "rate": 0.2126
+            }
+          },
+          {
+            "vatContentGrossAmount": 4000,
+            "vatContentGrossAmountHuf": 4000,
+            "vatRate": {
+              "rate": 0.0476
+            }
+          },
+          {
+            "vatContentGrossAmount": 5000,
+            "vatContentGrossAmountHuf": 5000,
+            "vatRate": {
+              "case": "TAM",
+              "reason": "Adómentes ÁFA tv. 86.§ (1)"
+            }
+          }
+        ],
+        "vatAmount": null,
+        "vatAmountHuf": null
+      },
+      "supplier": {
+        "address": {
+          "city": "Budapest",
+          "countryCode": "HU",
+          "postalCode": "1234",
+          "region": null,
+          "street": "Hármas utca 1"
+        },
+        "bankAccountNumber": "12345678-12345678-12345678",
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "individualExemption": null,
+        "name": "Értékesítő Kft",
+        "taxNumber": {
+          "countyCode": "41",
+          "taxpayerId": "99999999",
+          "vatCode": "2"
+        }
+      },
+      "utilitySettlement": null
+    }
+  ]
+}

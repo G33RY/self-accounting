@@ -1,0 +1,66 @@
+[
+  {
+    "amount": 97000.00,
+    "bank_transaction_id": "<id:1>",
+    "difference": 0.00,
+    "filing_id": "<id:2>",
+    "id": "<id:3>",
+    "late": false,
+    "reason": {
+      "english": "same tax type and amount, due 2026-07-20",
+      "key": "navPayment.reason.exact",
+      "params": {
+        "due": "2026-07-20"
+      }
+    },
+    "tax_type": "VAT"
+  },
+  {
+    "amount": 107000.00,
+    "bank_transaction_id": "<id:4>",
+    "difference": 0.00,
+    "filing_id": "<id:5>",
+    "id": "<id:6>",
+    "late": false,
+    "reason": {
+      "english": "same tax type and amount, due 2026-08-24",
+      "key": "navPayment.reason.exact",
+      "params": {
+        "due": "2026-08-24"
+      }
+    },
+    "tax_type": "VAT"
+  },
+  {
+    "amount": 117000.00,
+    "bank_transaction_id": "<id:7>",
+    "difference": 0.00,
+    "filing_id": "<id:8>",
+    "id": "<id:9>",
+    "late": false,
+    "reason": {
+      "english": "same tax type and amount, due 2026-09-21",
+      "key": "navPayment.reason.exact",
+      "params": {
+        "due": "2026-09-21"
+      }
+    },
+    "tax_type": "VAT"
+  },
+  {
+    "amount": 137000.00,
+    "bank_transaction_id": "<id:10>",
+    "difference": 0.00,
+    "filing_id": "<id:11>",
+    "id": "<id:12>",
+    "late": true,
+    "reason": {
+      "english": "same tax type and amount, due 2026-11-20",
+      "key": "navPayment.reason.exact",
+      "params": {
+        "due": "2026-11-20"
+      }
+    },
+    "tax_type": "VAT"
+  }
+]

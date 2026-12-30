@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Maps each NAV XML namespace to its own Java package for the generated JAXB classes. -->
+<jaxb:bindings xmlns:jaxb="https://jakarta.ee/xml/ns/jaxb"
+               xmlns:xs="http://www.w3.org/2001/XMLSchema"
+               version="3.0">
+    <jaxb:bindings schemaLocation="../resources/xsd/ntca/common.xsd" node="/xs:schema">
+        <jaxb:schemaBindings><jaxb:package name="hu.gergoimre.selfaccounting.nav.xml.ntca"/></jaxb:schemaBindings>
+    </jaxb:bindings>
+    <jaxb:bindings schemaLocation="../resources/xsd/osa/invoiceBase.xsd" node="/xs:schema">
+        <jaxb:schemaBindings><jaxb:package name="hu.gergoimre.selfaccounting.nav.xml.osa.base"/></jaxb:schemaBindings>
+    </jaxb:bindings>
+    <jaxb:bindings schemaLocation="../resources/xsd/osa/invoiceData.xsd" node="/xs:schema">
+        <jaxb:schemaBindings><jaxb:package name="hu.gergoimre.selfaccounting.nav.xml.osa.data"/></jaxb:schemaBindings>
+    </jaxb:bindings>
+    <jaxb:bindings schemaLocation="../resources/xsd/osa/invoiceApi.xsd" node="/xs:schema">
+        <jaxb:schemaBindings><jaxb:package name="hu.gergoimre.selfaccounting.nav.xml.osa.api"/></jaxb:schemaBindings>
+    </jaxb:bindings>
+    <jaxb:bindings schemaLocation="../resources/xsd/ear/earBase.xsd" node="/xs:schema">
+        <jaxb:schemaBindings><jaxb:package name="hu.gergoimre.selfaccounting.nav.xml.ear.base"/></jaxb:schemaBindings>
+    </jaxb:bindings>
+    <jaxb:bindings schemaLocation="../resources/xsd/ear/earData.xsd" node="/xs:schema">
+        <jaxb:schemaBindings><jaxb:package name="hu.gergoimre.selfaccounting.nav.xml.ear.data"/></jaxb:schemaBindings>
+    </jaxb:bindings>
+    <jaxb:bindings schemaLocation="../resources/xsd/ear/earAPI.xsd" node="/xs:schema">
+        <jaxb:schemaBindings><jaxb:package name="hu.gergoimre.selfaccounting.nav.xml.ear.api"/></jaxb:schemaBindings>
+    </jaxb:bindings>
+    <jaxb:bindings schemaLocation="../resources/xsd/ear/statementData.xsd" node="/xs:schema">
+        <jaxb:schemaBindings><jaxb:package name="hu.gergoimre.selfaccounting.nav.xml.ear.statement"/></jaxb:schemaBindings>
+    </jaxb:bindings>
+</jaxb:bindings>

@@ -1,0 +1,203 @@
+{
+  "isBlocked": false,
+  "issues": [],
+  "provisionalInputs": [
+    "minimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+    "guaranteedMinimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+    "forms (elnevezési konvenció alapján)"
+  ],
+  "quarters": [
+    {
+      "incomeCumulative": 732838,
+      "months": [
+        {
+          "actualBase": 0,
+          "base": 0,
+          "minimumBase": 0,
+          "month": "2027-01",
+          "socialContributionTax": 0,
+          "socialSecurity": 0
+        },
+        {
+          "actualBase": 0,
+          "base": 0,
+          "minimumBase": 0,
+          "month": "2027-02",
+          "socialContributionTax": 0,
+          "socialSecurity": 0
+        },
+        {
+          "actualBase": 0,
+          "base": 0,
+          "minimumBase": 0,
+          "month": "2027-03",
+          "socialContributionTax": 0,
+          "socialSecurity": 0
+        }
+      ],
+      "personalIncomeTaxAdvance": 0,
+      "quarter": {
+        "firstDay": "2027-01-01",
+        "firstMonth": "2027-01",
+        "lastDay": "2027-03-31",
+        "months": [
+          "2027-01",
+          "2027-02",
+          "2027-03"
+        ],
+        "number": 1,
+        "year": 2027
+      },
+      "quarterTaxable": 0,
+      "revenueCumulative": 1332433.3566,
+      "socialContributionTax": 0,
+      "socialSecurity": 0,
+      "taxableCumulative": 0
+    },
+    {
+      "incomeCumulative": 1566449,
+      "months": [
+        {
+          "actualBase": 0,
+          "base": 0,
+          "minimumBase": 0,
+          "month": "2027-04",
+          "socialContributionTax": 0,
+          "socialSecurity": 0
+        },
+        {
+          "actualBase": 0,
+          "base": 0,
+          "minimumBase": 0,
+          "month": "2027-05",
+          "socialContributionTax": 0,
+          "socialSecurity": 0
+        },
+        {
+          "actualBase": 0,
+          "base": 0,
+          "minimumBase": 0,
+          "month": "2027-06",
+          "socialContributionTax": 0,
+          "socialSecurity": 0
+        }
+      ],
+      "personalIncomeTaxAdvance": 0,
+      "quarter": {
+        "firstDay": "2027-04-01",
+        "firstMonth": "2027-04",
+        "lastDay": "2027-06-30",
+        "months": [
+          "2027-04",
+          "2027-05",
+          "2027-06"
+        ],
+        "number": 2,
+        "year": 2027
+      },
+      "quarterTaxable": 0,
+      "revenueCumulative": 2848089.5339,
+      "socialContributionTax": 0,
+      "socialSecurity": 0,
+      "taxableCumulative": 0
+    },
+    {
+      "incomeCumulative": 2253808,
+      "months": [
+        {
+          "actualBase": 57269,
+          "base": 57269,
+          "minimumBase": 0,
+          "month": "2027-07",
+          "socialContributionTax": 7445,
+          "socialSecurity": 10595
+        },
+        {
+          "actualBase": 57269,
+          "base": 57269,
+          "minimumBase": 0,
+          "month": "2027-08",
+          "socialContributionTax": 7445,
+          "socialSecurity": 10595
+        },
+        {
+          "actualBase": 57270,
+          "base": 57270,
+          "minimumBase": 0,
+          "month": "2027-09",
+          "socialContributionTax": 7445,
+          "socialSecurity": 10595
+        }
+      ],
+      "personalIncomeTaxAdvance": 25771,
+      "quarter": {
+        "firstDay": "2027-07-01",
+        "firstMonth": "2027-07",
+        "lastDay": "2027-09-30",
+        "months": [
+          "2027-07",
+          "2027-08",
+          "2027-09"
+        ],
+        "number": 3,
+        "year": 2027
+      },
+      "quarterTaxable": 171808,
+      "revenueCumulative": 4097832.9917,
+      "socialContributionTax": 22335,
+      "socialSecurity": 31785,
+      "taxableCumulative": 171808
+    },
+    {
+      "incomeCumulative": 3204844,
+      "months": [
+        {
+          "actualBase": 317012,
+          "base": 317012,
+          "minimumBase": 0,
+          "month": "2027-10",
+          "socialContributionTax": 41212,
+          "socialSecurity": 58647
+        },
+        {
+          "actualBase": 317012,
+          "base": 317012,
+          "minimumBase": 0,
+          "month": "2027-11",
+          "socialContributionTax": 41212,
+          "socialSecurity": 58647
+        },
+        {
+          "actualBase": 317012,
+          "base": 317012,
+          "minimumBase": 0,
+          "month": "2027-12",
+          "socialContributionTax": 41212,
+          "socialSecurity": 58647
+        }
+      ],
+      "personalIncomeTaxAdvance": 142655,
+      "quarter": {
+        "firstDay": "2027-10-01",
+        "firstMonth": "2027-10",
+        "lastDay": "2027-12-31",
+        "months": [
+          "2027-10",
+          "2027-11",
+          "2027-12"
+        ],
+        "number": 4,
+        "year": 2027
+      },
+      "quarterTaxable": 951036,
+      "revenueCumulative": 5826988.1981,
+      "socialContributionTax": 123636,
+      "socialSecurity": 175941,
+      "taxableCumulative": 1122844
+    }
+  ],
+  "revenueCap": 41640000,
+  "revenueLeftTaxFree": 0,
+  "revenueTotal": 5826988.1981,
+  "year": 2027
+}

@@ -1,0 +1,336 @@
+{
+  "INBOUND": [
+    {
+      "accountingDeliveryDate": null,
+      "appearance": "PAPER",
+      "audit": null,
+      "batchIndex": null,
+      "cashAccounting": null,
+      "category": "NORMAL",
+      "completeInvoice": false,
+      "currency": "EUR",
+      "customer": {
+        "address": {
+          "city": "München",
+          "countryCode": "DE",
+          "postalCode": "81543",
+          "region": null,
+          "street": "North Avenue 123"
+        },
+        "bankAccountNumber": null,
+        "communityVatNumber": "DE888888888",
+        "groupMemberTaxNumber": null,
+        "name": "Käufer Gmbh",
+        "taxNumber": null,
+        "thirdStateTaxId": null,
+        "vatStatus": "OTHER"
+      },
+      "deliveryDate": "2021-05-10",
+      "deliveryPeriod": null,
+      "direction": "INBOUND",
+      "exchangeRate": 310,
+      "invoiceNumber": "2021/00345",
+      "issueDate": "2021-05-15",
+      "lines": [
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 3000,
+            "grossAmountHuf": 930000,
+            "netAmount": 3000,
+            "netAmountHuf": 930000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "KBAET",
+              "reason": "Áfa tv. 89. §"
+            }
+          },
+          "description": "Hűtött házi sertés (fél)",
+          "intermediatedService": null,
+          "lineNumber": 1,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 1500,
+          "unitOfMeasure": "KILOGRAM",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 2,
+          "unitPriceHuf": 620
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 16000,
+            "grossAmountHuf": 4960000,
+            "netAmount": 16000,
+            "netAmountHuf": 4960000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "KBAET",
+              "reason": "Áfa tv. 89. §"
+            }
+          },
+          "description": "Érlelt szalámi",
+          "intermediatedService": null,
+          "lineNumber": 2,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 1600,
+          "unitOfMeasure": "KILOGRAM",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 10,
+          "unitPriceHuf": 3100
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 120.4,
+            "grossAmountHuf": 37200,
+            "netAmount": 120,
+            "netAmountHuf": 37200,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "KBAET",
+              "reason": "Áfa tv. 89. §"
+            }
+          },
+          "description": "Kenőmájas",
+          "intermediatedService": null,
+          "lineNumber": 3,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 4000,
+          "unitOfMeasure": "OWN",
+          "unitOfMeasureOwn": "dkg",
+          "unitPrice": 0.03,
+          "unitPriceHuf": 9.3
+        }
+      ],
+      "modification": null,
+      "operation": null,
+      "paymentDate": "2021-05-30",
+      "paymentMethod": "TRANSFER",
+      "periodicalSettlement": null,
+      "selfBilling": null,
+      "smallBusinessIndicator": null,
+      "summary": {
+        "byVatRate": [
+          {
+            "grossAmount": 19120,
+            "grossAmountHuf": 5927200,
+            "netAmount": 19120,
+            "netAmountHuf": 5927200,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "KBAET",
+              "reason": "Áfa tv. 89. §"
+            }
+          }
+        ],
+        "grossAmount": 19120.4,
+        "grossAmountHuf": 5927200,
+        "netAmount": 19120,
+        "netAmountHuf": 5927200,
+        "simplified": [],
+        "vatAmount": 0,
+        "vatAmountHuf": 0
+      },
+      "supplier": {
+        "address": {
+          "city": "Budapest",
+          "countryCode": "HU",
+          "postalCode": "1234",
+          "region": null,
+          "street": "Hármas utca 1"
+        },
+        "bankAccountNumber": "HU12123456781234567812345678",
+        "communityVatNumber": "HU99999999",
+        "groupMemberTaxNumber": null,
+        "individualExemption": null,
+        "name": "Értékesítő Kft",
+        "taxNumber": {
+          "countyCode": "41",
+          "taxpayerId": "99999999",
+          "vatCode": "2"
+        }
+      },
+      "utilitySettlement": null
+    }
+  ],
+  "OUTBOUND": [
+    {
+      "accountingDeliveryDate": null,
+      "appearance": "PAPER",
+      "audit": null,
+      "batchIndex": null,
+      "cashAccounting": null,
+      "category": "NORMAL",
+      "completeInvoice": false,
+      "currency": "EUR",
+      "customer": {
+        "address": {
+          "city": "München",
+          "countryCode": "DE",
+          "postalCode": "81543",
+          "region": null,
+          "street": "North Avenue 123"
+        },
+        "bankAccountNumber": null,
+        "communityVatNumber": "DE888888888",
+        "groupMemberTaxNumber": null,
+        "name": "Käufer Gmbh",
+        "taxNumber": null,
+        "thirdStateTaxId": null,
+        "vatStatus": "OTHER"
+      },
+      "deliveryDate": "2021-05-10",
+      "deliveryPeriod": null,
+      "direction": "OUTBOUND",
+      "exchangeRate": 310,
+      "invoiceNumber": "2021/00345",
+      "issueDate": "2021-05-15",
+      "lines": [
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 3000,
+            "grossAmountHuf": 930000,
+            "netAmount": 3000,
+            "netAmountHuf": 930000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "KBAET",
+              "reason": "Áfa tv. 89. §"
+            }
+          },
+          "description": "Hűtött házi sertés (fél)",
+          "intermediatedService": null,
+          "lineNumber": 1,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 1500,
+          "unitOfMeasure": "KILOGRAM",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 2,
+          "unitPriceHuf": 620
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 16000,
+            "grossAmountHuf": 4960000,
+            "netAmount": 16000,
+            "netAmountHuf": 4960000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "KBAET",
+              "reason": "Áfa tv. 89. §"
+            }
+          },
+          "description": "Érlelt szalámi",
+          "intermediatedService": null,
+          "lineNumber": 2,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 1600,
+          "unitOfMeasure": "KILOGRAM",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 10,
+          "unitPriceHuf": 3100
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 120.4,
+            "grossAmountHuf": 37200,
+            "netAmount": 120,
+            "netAmountHuf": 37200,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "KBAET",
+              "reason": "Áfa tv. 89. §"
+            }
+          },
+          "description": "Kenőmájas",
+          "intermediatedService": null,
+          "lineNumber": 3,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 4000,
+          "unitOfMeasure": "OWN",
+          "unitOfMeasureOwn": "dkg",
+          "unitPrice": 0.03,
+          "unitPriceHuf": 9.3
+        }
+      ],
+      "modification": null,
+      "operation": null,
+      "paymentDate": "2021-05-30",
+      "paymentMethod": "TRANSFER",
+      "periodicalSettlement": null,
+      "selfBilling": null,
+      "smallBusinessIndicator": null,
+      "summary": {
+        "byVatRate": [
+          {
+            "grossAmount": 19120,
+            "grossAmountHuf": 5927200,
+            "netAmount": 19120,
+            "netAmountHuf": 5927200,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "KBAET",
+              "reason": "Áfa tv. 89. §"
+            }
+          }
+        ],
+        "grossAmount": 19120.4,
+        "grossAmountHuf": 5927200,
+        "netAmount": 19120,
+        "netAmountHuf": 5927200,
+        "simplified": [],
+        "vatAmount": 0,
+        "vatAmountHuf": 0
+      },
+      "supplier": {
+        "address": {
+          "city": "Budapest",
+          "countryCode": "HU",
+          "postalCode": "1234",
+          "region": null,
+          "street": "Hármas utca 1"
+        },
+        "bankAccountNumber": "HU12123456781234567812345678",
+        "communityVatNumber": "HU99999999",
+        "groupMemberTaxNumber": null,
+        "individualExemption": null,
+        "name": "Értékesítő Kft",
+        "taxNumber": {
+          "countyCode": "41",
+          "taxpayerId": "99999999",
+          "vatCode": "2"
+        }
+      },
+      "utilitySettlement": null
+    }
+  ]
+}

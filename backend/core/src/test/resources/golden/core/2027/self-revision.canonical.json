@@ -1,0 +1,154 @@
+{
+  "quarter": {
+    "changes": [
+      {
+        "delta": 1000000.0000,
+        "filed": 1332433.3566,
+        "name": "revenueCumulative",
+        "recomputed": 2332433.3566
+      },
+      {
+        "delta": 550000,
+        "filed": 732838,
+        "name": "incomeCumulative",
+        "recomputed": 1282838
+      }
+    ],
+    "deltaPersonalIncomeTax": 0,
+    "deltaSocialContributionTax": 0,
+    "deltaSocialSecurity": 0,
+    "issues": [
+      {
+        "blocking": true,
+        "code": "SELF_REVISION_NEEDED",
+        "key": "SELF_REVISION_NEEDED.quarter",
+        "message": "The filed 2027-01-01..2027-03-31 figures differ from the recomputation (revenueCumulative: 1332433.3566 → 2332433.3566, incomeCumulative: 732838 → 1282838); personal income tax (SZJA) HUF 0, social security (TB) HUF 0, social contribution tax (szocho) HUF 0: self-revision needed",
+        "params": {
+          "changes": "revenueCumulative: 1332433.3566 → 2332433.3566, incomeCumulative: 732838 → 1282838",
+          "deltaSzja": "0",
+          "deltaSzocho": "0",
+          "deltaTb": "0",
+          "quarter": "2027-01-01..2027-03-31"
+        }
+      }
+    ],
+    "needsSelfRevision": true,
+    "quarter": {
+      "firstDay": "2027-01-01",
+      "firstMonth": "2027-01",
+      "lastDay": "2027-03-31",
+      "months": [
+        "2027-01",
+        "2027-02",
+        "2027-03"
+      ],
+      "number": 1,
+      "year": 2027
+    }
+  },
+  "vat": {
+    "a60Changes": [],
+    "deltaCarryForward": 0,
+    "deltaPayable": 22000,
+    "issues": [
+      {
+        "blocking": true,
+        "code": "SELF_REVISION_NEEDED",
+        "key": "SELF_REVISION_NEEDED.vat",
+        "message": "The filed VAT return for 2027-03-01..2027-03-31 differs from the recomputation (rows: 07: 144/39 → 244/66, 36: 159/43 → 259/70, 66: 7/2 → 27/7, 76: 22/6 → 42/11, 83: 0/37 → 0/59, 84: 0/37 → 0/59; A60 lines: 0); payable changes by 22 HUF thousand, carried-forward claim by 0 HUF thousand: self-revision needed",
+        "params": {
+          "a60Lines": "0",
+          "deltaCarryForward": "0",
+          "deltaPayable": "22",
+          "period": "2027-03-01..2027-03-31",
+          "rows": "07: 144/39 → 244/66, 36: 159/43 → 259/70, 66: 7/2 → 27/7, 76: 22/6 → 42/11, 83: 0/37 → 0/59, 84: 0/37 → 0/59"
+        }
+      }
+    ],
+    "needsSelfRevision": true,
+    "period": {
+      "end": "2027-03-31",
+      "start": "2027-03-01"
+    },
+    "rowChanges": [
+      {
+        "code": "07",
+        "filed": {
+          "base": 144000,
+          "code": "07",
+          "tax": 39000
+        },
+        "recomputed": {
+          "base": 244000,
+          "code": "07",
+          "tax": 66000
+        }
+      },
+      {
+        "code": "36",
+        "filed": {
+          "base": 159000,
+          "code": "36",
+          "tax": 43000
+        },
+        "recomputed": {
+          "base": 259000,
+          "code": "36",
+          "tax": 70000
+        }
+      },
+      {
+        "code": "66",
+        "filed": {
+          "base": 7000,
+          "code": "66",
+          "tax": 2000
+        },
+        "recomputed": {
+          "base": 27000,
+          "code": "66",
+          "tax": 7000
+        }
+      },
+      {
+        "code": "76",
+        "filed": {
+          "base": 22000,
+          "code": "76",
+          "tax": 6000
+        },
+        "recomputed": {
+          "base": 42000,
+          "code": "76",
+          "tax": 11000
+        }
+      },
+      {
+        "code": "83",
+        "filed": {
+          "base": 0,
+          "code": "83",
+          "tax": 37000
+        },
+        "recomputed": {
+          "base": 0,
+          "code": "83",
+          "tax": 59000
+        }
+      },
+      {
+        "code": "84",
+        "filed": {
+          "base": 0,
+          "code": "84",
+          "tax": 37000
+        },
+        "recomputed": {
+          "base": 0,
+          "code": "84",
+          "tax": 59000
+        }
+      }
+    ]
+  }
+}

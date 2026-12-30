@@ -1,0 +1,92 @@
+[
+  {
+    "currency": "EUR",
+    "date": "2026-12-23",
+    "rate": 366.98000,
+    "unit": 1
+  },
+  {
+    "currency": "JPY",
+    "date": "2026-12-23",
+    "rate": 212.28000,
+    "unit": 100
+  },
+  {
+    "currency": "USD",
+    "date": "2026-12-23",
+    "rate": 343.45000,
+    "unit": 1
+  },
+  {
+    "currency": "EUR",
+    "date": "2026-12-22",
+    "rate": 365.55000,
+    "unit": 1
+  },
+  {
+    "currency": "JPY",
+    "date": "2026-12-22",
+    "rate": 211.19000,
+    "unit": 100
+  },
+  {
+    "currency": "USD",
+    "date": "2026-12-22",
+    "rate": 341.13000,
+    "unit": 1
+  },
+  {
+    "currency": "EUR",
+    "date": "2026-12-21",
+    "rate": 366.06,
+    "unit": 1
+  },
+  {
+    "currency": "JPY",
+    "date": "2026-12-21",
+    "rate": 211.86,
+    "unit": 100
+  },
+  {
+    "currency": "USD",
+    "date": "2026-12-21",
+    "rate": 342.34,
+    "unit": 1
+  },
+  {
+    "currency": "EUR",
+    "date": "2026-12-18",
+    "rate": 365.98,
+    "unit": 1
+  },
+  {
+    "currency": "JPY",
+    "date": "2026-12-18",
+    "rate": 211.27,
+    "unit": 100
+  },
+  {
+    "currency": "USD",
+    "date": "2026-12-18",
+    "rate": 341.18,
+    "unit": 1
+  },
+  {
+    "currency": "EUR",
+    "date": "2026-12-17",
+    "rate": 366.20,
+    "unit": 1
+  },
+  {
+    "currency": "JPY",
+    "date": "2026-12-17",
+    "rate": 211.26,
+    "unit": 100
+  },
+  {
+    "currency": "USD",
+    "date": "2026-12-17",
+    "rate": 342.18,
+    "unit": 1
+  }
+]

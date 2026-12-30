@@ -1,0 +1,11 @@
+{
+	"name": "accounting-edge-shared",
+	"private": true,
+	"type": "module",
+	"description": "Code and test helpers shared by the edge Workers, imported by relative path and bundled into each Worker.",
+	"devDependencies": {
+		"@msw/cloudflare": "0.2.0",
+		"msw": "3.0.13",
+		"vite-plus": "1.12.0"
+	}
+}

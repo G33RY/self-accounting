@@ -1,0 +1,3075 @@
+{
+  "ANNUAL_INCOME_TAX/2026": [
+    200,
+    {
+      "filingId": null,
+      "form": "26SZJA",
+      "invoicesNotInOnlineSzamla": [],
+      "issues": [],
+      "notes": [
+        {
+          "key": "guide.szja.note.rows",
+          "message": "Row numbers are not given: NAV has not yet published the 26SZJA form for this year, and the rows change every year.",
+          "params": {
+            "form": "26SZJA"
+          }
+        }
+      ],
+      "sections": [
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.szja.revenue",
+                "message": "Revenue counted toward the flat-rate income",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": null,
+              "unit": "HUF",
+              "value": "2752500.00"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.szja.income",
+                "message": "Income set at the flat rate",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": null,
+              "unit": "HUF",
+              "value": "1513875"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.szja.taxable",
+                "message": "Taxable income (above the tax-free part)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": null,
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.szja.advances",
+                "message": "Advances computed for the year",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": null,
+              "unit": "HUF",
+              "value": "0"
+            }
+          ],
+          "title": {
+            "key": "guide.szja.section",
+            "message": "Flat-rate business, 2026",
+            "params": {
+              "year": "2026"
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "key": "guide.szja.step.open",
+          "message": "Open e-SZJA (eszja.nav.gov.hu) and NAV's draft for 2026.",
+          "params": {
+            "year": "2026"
+          }
+        },
+        {
+          "key": "guide.szja.step.compare",
+          "message": "Fill in the flat-rate (átalányadó) sheet with the values below and compare the advances with what you paid.",
+          "params": {}
+        },
+        {
+          "key": "guide.step.markDone",
+          "message": "After sending, mark the obligation done on the calendar.",
+          "params": {}
+        }
+      ],
+      "surface": {
+        "key": "guide.surface.eSzja",
+        "message": "e-SZJA (eszja.nav.gov.hu)",
+        "params": {}
+      },
+      "xml": {
+        "available": false,
+        "reason": {
+          "key": "guide.xml.noFieldIds",
+          "message": "NAV publishes no field-id table for 26SZJA; its ids exist only in the template, so no importable file is offered. Use the guide.",
+          "params": {
+            "form": "26SZJA"
+          }
+        },
+        "template": null,
+        "url": null
+      }
+    }
+  ],
+  "CONTRIBUTIONS_2658/2026-04-01": [
+    200,
+    {
+      "filingId": "<id:1>",
+      "form": "2658",
+      "invoicesNotInOnlineSzamla": [],
+      "issues": [],
+      "notes": [
+        {
+          "key": "guide.2658.note.rows",
+          "message": "Row numbers are from NAV's 2658 template (row texts); a value without a row is listed by name because its row is not identified in the template.",
+          "params": {
+            "form": "2658"
+          }
+        }
+      ],
+      "sections": [
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.2658.row.22",
+                "message": "Taxable flat-rate income of the quarter",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "22",
+              "sheet": "NY",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.2658.advance",
+                "message": "Personal income tax advance for the quarter",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": null,
+              "unit": "HUF",
+              "value": "0"
+            }
+          ],
+          "title": {
+            "key": "guide.2658.quarter",
+            "message": "Quarter",
+            "params": {}
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.1",
+                "message": "Social contribution tax base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "1",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.2",
+                "message": "Social contribution tax (13%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "2",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.5",
+                "message": "Social contribution tax payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "5",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.35",
+                "message": "Social security contribution base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "35",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.36",
+                "message": "Social security contribution (18.5%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "36",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.38",
+                "message": "Social security contribution payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "38",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            }
+          ],
+          "title": {
+            "key": "guide.2658.month",
+            "message": "EV-01 (2026-04)",
+            "params": {
+              "month": "2026-04",
+              "sheet": "EV-01"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.1",
+                "message": "Social contribution tax base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "1",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.2",
+                "message": "Social contribution tax (13%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "2",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.5",
+                "message": "Social contribution tax payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "5",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.35",
+                "message": "Social security contribution base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "35",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.36",
+                "message": "Social security contribution (18.5%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "36",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.38",
+                "message": "Social security contribution payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "38",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            }
+          ],
+          "title": {
+            "key": "guide.2658.month",
+            "message": "EV-02 (2026-05)",
+            "params": {
+              "month": "2026-05",
+              "sheet": "EV-02"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.1",
+                "message": "Social contribution tax base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "1",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.2",
+                "message": "Social contribution tax (13%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "2",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.5",
+                "message": "Social contribution tax payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "5",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.35",
+                "message": "Social security contribution base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "35",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.36",
+                "message": "Social security contribution (18.5%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "36",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.38",
+                "message": "Social security contribution payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "38",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            }
+          ],
+          "title": {
+            "key": "guide.2658.month",
+            "message": "EV-03 (2026-06)",
+            "params": {
+              "month": "2026-06",
+              "sheet": "EV-03"
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "key": "guide.onya.step.open",
+          "message": "Open ONYA, start a new 2658 for 2026-04-01 – 2026-06-30.",
+          "params": {
+            "form": "2658",
+            "kind": "Contributions return (form 2658)",
+            "kind.form": "2658",
+            "kind.key": "filing.named",
+            "kind.kind": "CONTRIBUTIONS_2658",
+            "periodEnd": "2026-06-30",
+            "periodStart": "2026-04-01"
+          }
+        },
+        {
+          "key": "guide.onya.step.enter",
+          "message": "Enter the values below on the sheets named; then run the check and send.",
+          "params": {}
+        },
+        {
+          "key": "guide.step.markSubmitted",
+          "message": "After sending, mark the return submitted here with the receipt number (érkeztetési szám), and attach the receipt PDF from your Ügyfélkapu storage (tárhely).",
+          "params": {}
+        }
+      ],
+      "surface": {
+        "key": "guide.surface.onya",
+        "message": "ONYA, NAV's online form filler",
+        "params": {}
+      },
+      "xml": {
+        "available": false,
+        "reason": {
+          "key": "guide.xml.noFieldIds",
+          "message": "NAV publishes no field-id table for 2658; its ids exist only in the template, so no importable file is offered. Use the guide.",
+          "params": {
+            "form": "2658"
+          }
+        },
+        "template": null,
+        "url": null
+      }
+    }
+  ],
+  "CONTRIBUTIONS_2658/2026-07-01": [
+    200,
+    {
+      "filingId": "<id:2>",
+      "form": "2658",
+      "invoicesNotInOnlineSzamla": [],
+      "issues": [],
+      "notes": [
+        {
+          "key": "guide.2658.note.rows",
+          "message": "Row numbers are from NAV's 2658 template (row texts); a value without a row is listed by name because its row is not identified in the template.",
+          "params": {
+            "form": "2658"
+          }
+        }
+      ],
+      "sections": [
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.2658.row.22",
+                "message": "Taxable flat-rate income of the quarter",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "22",
+              "sheet": "NY",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.2658.advance",
+                "message": "Personal income tax advance for the quarter",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": null,
+              "unit": "HUF",
+              "value": "0"
+            }
+          ],
+          "title": {
+            "key": "guide.2658.quarter",
+            "message": "Quarter",
+            "params": {}
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.1",
+                "message": "Social contribution tax base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "1",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.2",
+                "message": "Social contribution tax (13%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "2",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.5",
+                "message": "Social contribution tax payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "5",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.35",
+                "message": "Social security contribution base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "35",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.36",
+                "message": "Social security contribution (18.5%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "36",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.38",
+                "message": "Social security contribution payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "38",
+              "sheet": "EV-01",
+              "unit": "HUF",
+              "value": "0"
+            }
+          ],
+          "title": {
+            "key": "guide.2658.month",
+            "message": "EV-01 (2026-07)",
+            "params": {
+              "month": "2026-07",
+              "sheet": "EV-01"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.1",
+                "message": "Social contribution tax base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "1",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.2",
+                "message": "Social contribution tax (13%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "2",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.5",
+                "message": "Social contribution tax payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "5",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.35",
+                "message": "Social security contribution base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "35",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.36",
+                "message": "Social security contribution (18.5%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "36",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.38",
+                "message": "Social security contribution payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "38",
+              "sheet": "EV-02",
+              "unit": "HUF",
+              "value": "0"
+            }
+          ],
+          "title": {
+            "key": "guide.2658.month",
+            "message": "EV-02 (2026-08)",
+            "params": {
+              "month": "2026-08",
+              "sheet": "EV-02"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.1",
+                "message": "Social contribution tax base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "1",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.2",
+                "message": "Social contribution tax (13%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "2",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.5",
+                "message": "Social contribution tax payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "5",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.35",
+                "message": "Social security contribution base",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "35",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.36",
+                "message": "Social security contribution (18.5%)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "36",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.2658.row.38",
+                "message": "Social security contribution payable",
+                "params": {}
+              },
+              "prefill": null,
+              "row": "38",
+              "sheet": "EV-03",
+              "unit": "HUF",
+              "value": "0"
+            }
+          ],
+          "title": {
+            "key": "guide.2658.month",
+            "message": "EV-03 (2026-09)",
+            "params": {
+              "month": "2026-09",
+              "sheet": "EV-03"
+            }
+          }
+        }
+      ],
+      "steps": [
+        {
+          "key": "guide.onya.step.open",
+          "message": "Open ONYA, start a new 2658 for 2026-07-01 – 2026-09-30.",
+          "params": {
+            "form": "2658",
+            "kind": "Contributions return (form 2658)",
+            "kind.form": "2658",
+            "kind.key": "filing.named",
+            "kind.kind": "CONTRIBUTIONS_2658",
+            "periodEnd": "2026-09-30",
+            "periodStart": "2026-07-01"
+          }
+        },
+        {
+          "key": "guide.onya.step.enter",
+          "message": "Enter the values below on the sheets named; then run the check and send.",
+          "params": {}
+        },
+        {
+          "key": "guide.step.markSubmitted",
+          "message": "After sending, mark the return submitted here with the receipt number (érkeztetési szám), and attach the receipt PDF from your Ügyfélkapu storage (tárhely).",
+          "params": {}
+        }
+      ],
+      "surface": {
+        "key": "guide.surface.onya",
+        "message": "ONYA, NAV's online form filler",
+        "params": {}
+      },
+      "xml": {
+        "available": false,
+        "reason": {
+          "key": "guide.xml.noFieldIds",
+          "message": "NAV publishes no field-id table for 2658; its ids exist only in the template, so no importable file is offered. Use the guide.",
+          "params": {
+            "form": "2658"
+          }
+        },
+        "template": null,
+        "url": null
+      }
+    }
+  ],
+  "VAT_RETURN/2026-06-01": [
+    200,
+    {
+      "filingId": "<id:3>",
+      "form": "2665",
+      "invoicesNotInOnlineSzamla": [],
+      "issues": [],
+      "notes": [
+        {
+          "key": "guide.vat.note.prefill",
+          "message": "NAV publishes no list of which rows eÁFA pre-fills; \"pre-filled\" here means the row comes from invoices reported to Online Számla. Check every row.",
+          "params": {}
+        },
+        {
+          "key": "guide.a60.note.noXml",
+          "message": "The A60's field ids exist only in NAV's template, not in a published table, so the app offers no XML for it.",
+          "params": {}
+        }
+      ],
+      "sections": [
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.vat.main.frequency",
+                "message": "Return frequency (H monthly, N quarterly, E yearly)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "2665A",
+              "unit": "TEXT",
+              "value": "H"
+            }
+          ],
+          "title": {
+            "key": "guide.section.main",
+            "message": "Main sheet",
+            "params": {}
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "365"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "99"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "10"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "375"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "102"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "7"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "2"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "10"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "17"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "5"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.83",
+                "message": "Payable tax minus deductible tax minus row 82 (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "83",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "97"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.84",
+                "message": "Tax to pay",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "84",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "97"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.86",
+                "message": "Claim carried to the next period",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "86",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "0"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.91",
+                "message": "Services supplied outside Hungary's VAT scope, net",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "91",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "390"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.92",
+                "message": "Of row 91: services to EU taxable persons under VAT Act § 37 (1)",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "92",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "390"
+            }
+          ],
+          "title": {
+            "key": "guide.section.rows",
+            "message": "2665 rows (thousand forints)",
+            "params": {
+              "form": "2665"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.supplied",
+                "message": "Services supplied to DE123456789",
+                "params": {
+                  "euVatNumber": "DE123456789"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-03",
+              "unit": "THOUSAND_HUF",
+              "value": "390"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.received",
+                "message": "Services received from IE1234567X",
+                "params": {
+                  "euVatNumber": "IE1234567X"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-04",
+              "unit": "THOUSAND_HUF",
+              "value": "10"
+            }
+          ],
+          "title": {
+            "key": "guide.section.a60",
+            "message": "A60 recapitulative statement (thousand forints)",
+            "params": {}
+          }
+        }
+      ],
+      "steps": [
+        {
+          "key": "guide.vat.step.open",
+          "message": "Open eÁFA (eafa.nav.gov.hu), go to \"Kimutatások és bevallások\" and open the 2026-06-01 – 2026-06-30 period.",
+          "params": {
+            "kind": "VAT return (form 2665)",
+            "kind.form": "2665",
+            "kind.key": "filing.named",
+            "kind.kind": "VAT_RETURN",
+            "periodEnd": "2026-06-30",
+            "periodStart": "2026-06-01"
+          }
+        },
+        {
+          "key": "guide.vat.step.compare",
+          "message": "eÁFA pre-fills the draft from Online Számla. Compare every row with the values below; rows marked \"by hand\" are not pre-filled.",
+          "params": {}
+        },
+        {
+          "key": "guide.vat.step.anyk",
+          "message": "Or download the ÁNYK XML (2665, template v2.0), load it into ÁNYK, run its check, and send it from there.",
+          "params": {
+            "form": "2665",
+            "version": "2.0"
+          }
+        },
+        {
+          "key": "guide.vat.step.a60",
+          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "params": {}
+        },
+        {
+          "key": "guide.step.markSubmitted",
+          "message": "After sending, mark the return submitted here with the receipt number (érkeztetési szám), and attach the receipt PDF from your Ügyfélkapu storage (tárhely).",
+          "params": {}
+        }
+      ],
+      "surface": {
+        "key": "guide.surface.eAfa",
+        "message": "eÁFA (eafa.nav.gov.hu), or ÁNYK with the XML",
+        "params": {}
+      },
+      "xml": {
+        "available": true,
+        "reason": null,
+        "template": {
+          "fieldIds": "<id:4>",
+          "form": "2665",
+          "published": "2026-08-26",
+          "template": "NAV_2665_2_0.tem.enyk",
+          "version": "2.0"
+        },
+        "url": "<id:5>"
+      }
+    }
+  ],
+  "VAT_RETURN/2026-07-01": [
+    200,
+    {
+      "filingId": "<id:6>",
+      "form": "2665",
+      "invoicesNotInOnlineSzamla": [],
+      "issues": [],
+      "notes": [
+        {
+          "key": "guide.vat.note.prefill",
+          "message": "NAV publishes no list of which rows eÁFA pre-fills; \"pre-filled\" here means the row comes from invoices reported to Online Számla. Check every row.",
+          "params": {}
+        },
+        {
+          "key": "guide.a60.note.noXml",
+          "message": "The A60's field ids exist only in NAV's template, not in a published table, so the app offers no XML for it.",
+          "params": {}
+        }
+      ],
+      "sections": [
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.vat.main.frequency",
+                "message": "Return frequency (H monthly, N quarterly, E yearly)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "2665A",
+              "unit": "TEXT",
+              "value": "H"
+            }
+          ],
+          "title": {
+            "key": "guide.section.main",
+            "message": "Main sheet",
+            "params": {}
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "403"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "109"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "11"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "414"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "112"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "7"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "2"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "11"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "18"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "5"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.83",
+                "message": "Payable tax minus deductible tax minus row 82 (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "83",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "107"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.84",
+                "message": "Tax to pay",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "84",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "107"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.86",
+                "message": "Claim carried to the next period",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "86",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "0"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.91",
+                "message": "Services supplied outside Hungary's VAT scope, net",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "91",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "399"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.92",
+                "message": "Of row 91: services to EU taxable persons under VAT Act § 37 (1)",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "92",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "399"
+            }
+          ],
+          "title": {
+            "key": "guide.section.rows",
+            "message": "2665 rows (thousand forints)",
+            "params": {
+              "form": "2665"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.supplied",
+                "message": "Services supplied to DE123456789",
+                "params": {
+                  "euVatNumber": "DE123456789"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-03",
+              "unit": "THOUSAND_HUF",
+              "value": "399"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.received",
+                "message": "Services received from IE1234567X",
+                "params": {
+                  "euVatNumber": "IE1234567X"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-04",
+              "unit": "THOUSAND_HUF",
+              "value": "11"
+            }
+          ],
+          "title": {
+            "key": "guide.section.a60",
+            "message": "A60 recapitulative statement (thousand forints)",
+            "params": {}
+          }
+        }
+      ],
+      "steps": [
+        {
+          "key": "guide.vat.step.open",
+          "message": "Open eÁFA (eafa.nav.gov.hu), go to \"Kimutatások és bevallások\" and open the 2026-07-01 – 2026-07-31 period.",
+          "params": {
+            "kind": "VAT return (form 2665)",
+            "kind.form": "2665",
+            "kind.key": "filing.named",
+            "kind.kind": "VAT_RETURN",
+            "periodEnd": "2026-07-31",
+            "periodStart": "2026-07-01"
+          }
+        },
+        {
+          "key": "guide.vat.step.compare",
+          "message": "eÁFA pre-fills the draft from Online Számla. Compare every row with the values below; rows marked \"by hand\" are not pre-filled.",
+          "params": {}
+        },
+        {
+          "key": "guide.vat.step.anyk",
+          "message": "Or download the ÁNYK XML (2665, template v2.0), load it into ÁNYK, run its check, and send it from there.",
+          "params": {
+            "form": "2665",
+            "version": "2.0"
+          }
+        },
+        {
+          "key": "guide.vat.step.a60",
+          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "params": {}
+        },
+        {
+          "key": "guide.step.markSubmitted",
+          "message": "After sending, mark the return submitted here with the receipt number (érkeztetési szám), and attach the receipt PDF from your Ügyfélkapu storage (tárhely).",
+          "params": {}
+        }
+      ],
+      "surface": {
+        "key": "guide.surface.eAfa",
+        "message": "eÁFA (eafa.nav.gov.hu), or ÁNYK with the XML",
+        "params": {}
+      },
+      "xml": {
+        "available": true,
+        "reason": null,
+        "template": {
+          "fieldIds": "<id:4>",
+          "form": "2665",
+          "published": "2026-08-26",
+          "template": "NAV_2665_2_0.tem.enyk",
+          "version": "2.0"
+        },
+        "url": "<id:7>"
+      }
+    }
+  ],
+  "VAT_RETURN/2026-08-01": [
+    200,
+    {
+      "filingId": "<id:8>",
+      "form": "2665",
+      "invoicesNotInOnlineSzamla": [],
+      "issues": [],
+      "notes": [
+        {
+          "key": "guide.vat.note.prefill",
+          "message": "NAV publishes no list of which rows eÁFA pre-fills; \"pre-filled\" here means the row comes from invoices reported to Online Számla. Check every row.",
+          "params": {}
+        },
+        {
+          "key": "guide.a60.note.noXml",
+          "message": "The A60's field ids exist only in NAV's template, not in a published table, so the app offers no XML for it.",
+          "params": {}
+        }
+      ],
+      "sections": [
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.vat.main.frequency",
+                "message": "Return frequency (H monthly, N quarterly, E yearly)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "2665A",
+              "unit": "TEXT",
+              "value": "H"
+            }
+          ],
+          "title": {
+            "key": "guide.section.main",
+            "message": "Main sheet",
+            "params": {}
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "440"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "119"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "11"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "451"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "122"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "7"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "2"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "11"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "18"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "5"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.83",
+                "message": "Payable tax minus deductible tax minus row 82 (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "83",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "117"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.84",
+                "message": "Tax to pay",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "84",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "117"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.86",
+                "message": "Claim carried to the next period",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "86",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "0"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.91",
+                "message": "Services supplied outside Hungary's VAT scope, net",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "91",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "401"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.92",
+                "message": "Of row 91: services to EU taxable persons under VAT Act § 37 (1)",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "92",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "401"
+            }
+          ],
+          "title": {
+            "key": "guide.section.rows",
+            "message": "2665 rows (thousand forints)",
+            "params": {
+              "form": "2665"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.supplied",
+                "message": "Services supplied to DE123456789",
+                "params": {
+                  "euVatNumber": "DE123456789"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-03",
+              "unit": "THOUSAND_HUF",
+              "value": "401"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.received",
+                "message": "Services received from IE1234567X",
+                "params": {
+                  "euVatNumber": "IE1234567X"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-04",
+              "unit": "THOUSAND_HUF",
+              "value": "11"
+            }
+          ],
+          "title": {
+            "key": "guide.section.a60",
+            "message": "A60 recapitulative statement (thousand forints)",
+            "params": {}
+          }
+        }
+      ],
+      "steps": [
+        {
+          "key": "guide.vat.step.open",
+          "message": "Open eÁFA (eafa.nav.gov.hu), go to \"Kimutatások és bevallások\" and open the 2026-08-01 – 2026-08-31 period.",
+          "params": {
+            "kind": "VAT return (form 2665)",
+            "kind.form": "2665",
+            "kind.key": "filing.named",
+            "kind.kind": "VAT_RETURN",
+            "periodEnd": "2026-08-31",
+            "periodStart": "2026-08-01"
+          }
+        },
+        {
+          "key": "guide.vat.step.compare",
+          "message": "eÁFA pre-fills the draft from Online Számla. Compare every row with the values below; rows marked \"by hand\" are not pre-filled.",
+          "params": {}
+        },
+        {
+          "key": "guide.vat.step.anyk",
+          "message": "Or download the ÁNYK XML (2665, template v2.0), load it into ÁNYK, run its check, and send it from there.",
+          "params": {
+            "form": "2665",
+            "version": "2.0"
+          }
+        },
+        {
+          "key": "guide.vat.step.a60",
+          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "params": {}
+        },
+        {
+          "key": "guide.step.markSubmitted",
+          "message": "After sending, mark the return submitted here with the receipt number (érkeztetési szám), and attach the receipt PDF from your Ügyfélkapu storage (tárhely).",
+          "params": {}
+        }
+      ],
+      "surface": {
+        "key": "guide.surface.eAfa",
+        "message": "eÁFA (eafa.nav.gov.hu), or ÁNYK with the XML",
+        "params": {}
+      },
+      "xml": {
+        "available": true,
+        "reason": null,
+        "template": {
+          "fieldIds": "<id:4>",
+          "form": "2665",
+          "published": "2026-08-26",
+          "template": "NAV_2665_2_0.tem.enyk",
+          "version": "2.0"
+        },
+        "url": "<id:9>"
+      }
+    }
+  ],
+  "VAT_RETURN/2026-09-01": [
+    200,
+    {
+      "filingId": "<id:10>",
+      "form": "2665",
+      "invoicesNotInOnlineSzamla": [],
+      "issues": [],
+      "notes": [
+        {
+          "key": "guide.vat.note.prefill",
+          "message": "NAV publishes no list of which rows eÁFA pre-fills; \"pre-filled\" here means the row comes from invoices reported to Online Számla. Check every row.",
+          "params": {}
+        },
+        {
+          "key": "guide.a60.note.noXml",
+          "message": "The A60's field ids exist only in NAV's template, not in a published table, so the app offers no XML for it.",
+          "params": {}
+        }
+      ],
+      "sections": [
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.vat.main.frequency",
+                "message": "Return frequency (H monthly, N quarterly, E yearly)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "2665A",
+              "unit": "TEXT",
+              "value": "H"
+            }
+          ],
+          "title": {
+            "key": "guide.section.main",
+            "message": "Main sheet",
+            "params": {}
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "478"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "129"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "11"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "489"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "132"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "7"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "2"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "11"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "18"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "5"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.83",
+                "message": "Payable tax minus deductible tax minus row 82 (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "83",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "127"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.84",
+                "message": "Tax to pay",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "84",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "127"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.86",
+                "message": "Claim carried to the next period",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "86",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "0"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.91",
+                "message": "Services supplied outside Hungary's VAT scope, net",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "91",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "410"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.92",
+                "message": "Of row 91: services to EU taxable persons under VAT Act § 37 (1)",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "92",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "410"
+            }
+          ],
+          "title": {
+            "key": "guide.section.rows",
+            "message": "2665 rows (thousand forints)",
+            "params": {
+              "form": "2665"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.supplied",
+                "message": "Services supplied to DE123456789",
+                "params": {
+                  "euVatNumber": "DE123456789"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-03",
+              "unit": "THOUSAND_HUF",
+              "value": "410"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.received",
+                "message": "Services received from IE1234567X",
+                "params": {
+                  "euVatNumber": "IE1234567X"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-04",
+              "unit": "THOUSAND_HUF",
+              "value": "11"
+            }
+          ],
+          "title": {
+            "key": "guide.section.a60",
+            "message": "A60 recapitulative statement (thousand forints)",
+            "params": {}
+          }
+        }
+      ],
+      "steps": [
+        {
+          "key": "guide.vat.step.open",
+          "message": "Open eÁFA (eafa.nav.gov.hu), go to \"Kimutatások és bevallások\" and open the 2026-09-01 – 2026-09-30 period.",
+          "params": {
+            "kind": "VAT return (form 2665)",
+            "kind.form": "2665",
+            "kind.key": "filing.named",
+            "kind.kind": "VAT_RETURN",
+            "periodEnd": "2026-09-30",
+            "periodStart": "2026-09-01"
+          }
+        },
+        {
+          "key": "guide.vat.step.compare",
+          "message": "eÁFA pre-fills the draft from Online Számla. Compare every row with the values below; rows marked \"by hand\" are not pre-filled.",
+          "params": {}
+        },
+        {
+          "key": "guide.vat.step.anyk",
+          "message": "Or download the ÁNYK XML (2665, template v2.0), load it into ÁNYK, run its check, and send it from there.",
+          "params": {
+            "form": "2665",
+            "version": "2.0"
+          }
+        },
+        {
+          "key": "guide.vat.step.a60",
+          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "params": {}
+        },
+        {
+          "key": "guide.step.markSubmitted",
+          "message": "After sending, mark the return submitted here with the receipt number (érkeztetési szám), and attach the receipt PDF from your Ügyfélkapu storage (tárhely).",
+          "params": {}
+        }
+      ],
+      "surface": {
+        "key": "guide.surface.eAfa",
+        "message": "eÁFA (eafa.nav.gov.hu), or ÁNYK with the XML",
+        "params": {}
+      },
+      "xml": {
+        "available": true,
+        "reason": null,
+        "template": {
+          "fieldIds": "<id:4>",
+          "form": "2665",
+          "published": "2026-08-26",
+          "template": "NAV_2665_2_0.tem.enyk",
+          "version": "2.0"
+        },
+        "url": "<id:11>"
+      }
+    }
+  ],
+  "VAT_RETURN/2026-10-01": [
+    200,
+    {
+      "filingId": "<id:12>",
+      "form": "2665",
+      "invoicesNotInOnlineSzamla": [],
+      "issues": [],
+      "notes": [
+        {
+          "key": "guide.vat.note.prefill",
+          "message": "NAV publishes no list of which rows eÁFA pre-fills; \"pre-filled\" here means the row comes from invoices reported to Online Számla. Check every row.",
+          "params": {}
+        },
+        {
+          "key": "guide.a60.note.noXml",
+          "message": "The A60's field ids exist only in NAV's template, not in a published table, so the app offers no XML for it.",
+          "params": {}
+        }
+      ],
+      "sections": [
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.vat.main.frequency",
+                "message": "Return frequency (H monthly, N quarterly, E yearly)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "2665A",
+              "unit": "TEXT",
+              "value": "H"
+            }
+          ],
+          "title": {
+            "key": "guide.section.main",
+            "message": "Main sheet",
+            "params": {}
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "515"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "139"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "12"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "527"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "142"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "8"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "2"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "12"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "20"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "5"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.83",
+                "message": "Payable tax minus deductible tax minus row 82 (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "83",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "137"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.84",
+                "message": "Tax to pay",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "84",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "137"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.86",
+                "message": "Claim carried to the next period",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "86",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "0"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.91",
+                "message": "Services supplied outside Hungary's VAT scope, net",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "91",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "419"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.92",
+                "message": "Of row 91: services to EU taxable persons under VAT Act § 37 (1)",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "92",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "419"
+            }
+          ],
+          "title": {
+            "key": "guide.section.rows",
+            "message": "2665 rows (thousand forints)",
+            "params": {
+              "form": "2665"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.supplied",
+                "message": "Services supplied to DE123456789",
+                "params": {
+                  "euVatNumber": "DE123456789"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-03",
+              "unit": "THOUSAND_HUF",
+              "value": "419"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.received",
+                "message": "Services received from IE1234567X",
+                "params": {
+                  "euVatNumber": "IE1234567X"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-04",
+              "unit": "THOUSAND_HUF",
+              "value": "12"
+            }
+          ],
+          "title": {
+            "key": "guide.section.a60",
+            "message": "A60 recapitulative statement (thousand forints)",
+            "params": {}
+          }
+        }
+      ],
+      "steps": [
+        {
+          "key": "guide.vat.step.open",
+          "message": "Open eÁFA (eafa.nav.gov.hu), go to \"Kimutatások és bevallások\" and open the 2026-10-01 – 2026-10-31 period.",
+          "params": {
+            "kind": "VAT return (form 2665)",
+            "kind.form": "2665",
+            "kind.key": "filing.named",
+            "kind.kind": "VAT_RETURN",
+            "periodEnd": "2026-10-31",
+            "periodStart": "2026-10-01"
+          }
+        },
+        {
+          "key": "guide.vat.step.compare",
+          "message": "eÁFA pre-fills the draft from Online Számla. Compare every row with the values below; rows marked \"by hand\" are not pre-filled.",
+          "params": {}
+        },
+        {
+          "key": "guide.vat.step.anyk",
+          "message": "Or download the ÁNYK XML (2665, template v2.0), load it into ÁNYK, run its check, and send it from there.",
+          "params": {
+            "form": "2665",
+            "version": "2.0"
+          }
+        },
+        {
+          "key": "guide.vat.step.a60",
+          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "params": {}
+        },
+        {
+          "key": "guide.step.markSubmitted",
+          "message": "After sending, mark the return submitted here with the receipt number (érkeztetési szám), and attach the receipt PDF from your Ügyfélkapu storage (tárhely).",
+          "params": {}
+        }
+      ],
+      "surface": {
+        "key": "guide.surface.eAfa",
+        "message": "eÁFA (eafa.nav.gov.hu), or ÁNYK with the XML",
+        "params": {}
+      },
+      "xml": {
+        "available": true,
+        "reason": null,
+        "template": {
+          "fieldIds": "<id:4>",
+          "form": "2665",
+          "published": "2026-08-26",
+          "template": "NAV_2665_2_0.tem.enyk",
+          "version": "2.0"
+        },
+        "url": "<id:13>"
+      }
+    }
+  ],
+  "VAT_RETURN/2026-11-01": [
+    200,
+    {
+      "filingId": "<id:14>",
+      "form": "2665",
+      "invoicesNotInOnlineSzamla": [],
+      "issues": [],
+      "notes": [
+        {
+          "key": "guide.vat.note.prefill",
+          "message": "NAV publishes no list of which rows eÁFA pre-fills; \"pre-filled\" here means the row comes from invoices reported to Online Számla. Check every row.",
+          "params": {}
+        },
+        {
+          "key": "guide.a60.note.noXml",
+          "message": "The A60's field ids exist only in NAV's template, not in a published table, so the app offers no XML for it.",
+          "params": {}
+        }
+      ],
+      "sections": [
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.vat.main.frequency",
+                "message": "Return frequency (H monthly, N quarterly, E yearly)",
+                "params": {}
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "2665A",
+              "unit": "TEXT",
+              "value": "H"
+            }
+          ],
+          "title": {
+            "key": "guide.section.main",
+            "message": "Main sheet",
+            "params": {}
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "553"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.07",
+                "message": "Supplies at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "07",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "149"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "12"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.18",
+                "message": "Tax on services received from an EU taxable person (VAT Act § 37 (1))",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "18",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "565"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.36",
+                "message": "Total payable tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "36",
+              "sheet": "2665A-01-01",
+              "unit": "THOUSAND_HUF",
+              "value": "152"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "8"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.66",
+                "message": "Deductible tax on domestic purchases at 27%",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "66",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "2"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "12"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.67",
+                "message": "Deductible part of the tax paid on services received from abroad",
+                "params": {}
+              },
+              "prefill": "BY_HAND",
+              "row": "67",
+              "sheet": "2665A-01-02",
+              "unit": "THOUSAND_HUF",
+              "value": "3"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "20"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.76",
+                "message": "Total deductible tax (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "76",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "5"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.83",
+                "message": "Payable tax minus deductible tax minus row 82 (computed)",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "83",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "147"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.84",
+                "message": "Tax to pay",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "84",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "147"
+            },
+            {
+              "column": "c",
+              "label": {
+                "key": "guide.vat.row.86",
+                "message": "Claim carried to the next period",
+                "params": {}
+              },
+              "prefill": "COMPUTED",
+              "row": "86",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "0"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.91",
+                "message": "Services supplied outside Hungary's VAT scope, net",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "91",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "420"
+            },
+            {
+              "column": "b",
+              "label": {
+                "key": "guide.vat.row.92",
+                "message": "Of row 91: services to EU taxable persons under VAT Act § 37 (1)",
+                "params": {}
+              },
+              "prefill": "FROM_ONLINE_SZAMLA",
+              "row": "92",
+              "sheet": "2665A-01-03",
+              "unit": "THOUSAND_HUF",
+              "value": "420"
+            }
+          ],
+          "title": {
+            "key": "guide.section.rows",
+            "message": "2665 rows (thousand forints)",
+            "params": {
+              "form": "2665"
+            }
+          }
+        },
+        {
+          "rows": [
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.supplied",
+                "message": "Services supplied to DE123456789",
+                "params": {
+                  "euVatNumber": "DE123456789"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-03",
+              "unit": "THOUSAND_HUF",
+              "value": "420"
+            },
+            {
+              "column": null,
+              "label": {
+                "key": "guide.a60.received",
+                "message": "Services received from IE1234567X",
+                "params": {
+                  "euVatNumber": "IE1234567X"
+                }
+              },
+              "prefill": null,
+              "row": null,
+              "sheet": "26A60-04",
+              "unit": "THOUSAND_HUF",
+              "value": "12"
+            }
+          ],
+          "title": {
+            "key": "guide.section.a60",
+            "message": "A60 recapitulative statement (thousand forints)",
+            "params": {}
+          }
+        }
+      ],
+      "steps": [
+        {
+          "key": "guide.vat.step.open",
+          "message": "Open eÁFA (eafa.nav.gov.hu), go to \"Kimutatások és bevallások\" and open the 2026-11-01 – 2026-11-30 period.",
+          "params": {
+            "kind": "VAT return (form 2665)",
+            "kind.form": "2665",
+            "kind.key": "filing.named",
+            "kind.kind": "VAT_RETURN",
+            "periodEnd": "2026-11-30",
+            "periodStart": "2026-11-01"
+          }
+        },
+        {
+          "key": "guide.vat.step.compare",
+          "message": "eÁFA pre-fills the draft from Online Számla. Compare every row with the values below; rows marked \"by hand\" are not pre-filled.",
+          "params": {}
+        },
+        {
+          "key": "guide.vat.step.anyk",
+          "message": "Or download the ÁNYK XML (2665, template v2.0), load it into ÁNYK, run its check, and send it from there.",
+          "params": {
+            "form": "2665",
+            "version": "2.0"
+          }
+        },
+        {
+          "key": "guide.vat.step.a60",
+          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "params": {}
+        },
+        {
+          "key": "guide.step.markSubmitted",
+          "message": "After sending, mark the return submitted here with the receipt number (érkeztetési szám), and attach the receipt PDF from your Ügyfélkapu storage (tárhely).",
+          "params": {}
+        }
+      ],
+      "surface": {
+        "key": "guide.surface.eAfa",
+        "message": "eÁFA (eafa.nav.gov.hu), or ÁNYK with the XML",
+        "params": {}
+      },
+      "xml": {
+        "available": true,
+        "reason": null,
+        "template": {
+          "fieldIds": "<id:4>",
+          "form": "2665",
+          "published": "2026-08-26",
+          "template": "NAV_2665_2_0.tem.enyk",
+          "version": "2.0"
+        },
+        "url": "<id:15>"
+      }
+    }
+  ]
+}

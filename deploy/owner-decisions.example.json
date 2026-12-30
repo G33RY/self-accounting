@@ -1,0 +1,48 @@
+{
+  "version": 1,
+  "source": "Example only: fictional suppliers. Copy it outside the repository, write your own decisions, raise version on every change and point OWNER_DECISIONS_FILE at it.",
+  "suppliers": [
+    {
+      "huTaxNumber": "24681353-2-42",
+      "name": "Példa Tárhely Kft.",
+      "vatTreatment": "DOMESTIC_PURCHASE",
+      "supplyKind": "SERVICE",
+      "deductibleShare": 1,
+      "note": "Web hosting; domestic 27%, deductible"
+    },
+    {
+      "euVatNumber": "DE123456789",
+      "name": "Example Cloud GmbH",
+      "vatTreatment": "EU_SERVICE_PURCHASE",
+      "supplyKind": "SERVICE",
+      "dueOnIssue": true,
+      "note": "Cloud server; EU service, reverse charge, A60; charged to the card on the invoice, so its invoices fall due on their issue date"
+    },
+    {
+      "name": "Example Software Inc.",
+      "vatTreatment": "NON_EU_SERVICE_PURCHASE",
+      "supplyKind": "SERVICE",
+      "note": "Software subscription; non-EU service, reverse charge, no A60"
+    },
+    {
+      "huTaxNumber": "31415929-1-13",
+      "name": "Minta Könyvelő Bt.",
+      "vatTreatment": "NO_VAT_PURCHASE",
+      "supplyKind": "SERVICE",
+      "note": "Accounting; the supplier is VAT-exempt (alanyi adómentes)"
+    }
+  ],
+  "bank": [
+    {
+      "name": "To HUF Pro",
+      "category": "OWN_TRANSFER",
+      "note": "Revolut: moving own money between the owner's accounts, not revenue"
+    },
+    {
+      "name": "Pro Cashback",
+      "category": "REVENUE",
+      "revenueInFull": true,
+      "note": "Revolut cashback: business revenue on the day it is credited, no VAT effect"
+    }
+  ]
+}

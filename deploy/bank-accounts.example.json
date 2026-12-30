@@ -1,0 +1,6 @@
+{
+  "accounts": [
+    { "code": "revolut-pro-huf", "bank": "Revolut", "name": "Revolut Pro (HUF)", "currency": "HUF", "statements": "MONTHLY" },
+    { "code": "binx-huf", "bank": "BinX", "name": "BinX e-pénz", "currency": "HUF", "statements": "QUARTERLY" }
+  ]
+}

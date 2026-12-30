@@ -1,0 +1,582 @@
+{
+  "atalanyRevenueMatchesCredits": {
+    "details": [],
+    "id": "<id:1>",
+    "passed": true,
+    "title": "Flat-rate revenue = matched credits"
+  },
+  "navPayments": {
+    "issues": [
+      {
+        "blocking": false,
+        "code": "NAV_PAYMENT_AMBIGUOUS",
+        "key": "NAV_PAYMENT_AMBIGUOUS.notExact",
+        "message": "VAT payment HUF 36,000 on 2027-04-18: no payable of exactly this amount, several candidates (ÁFA 2027-3; ÁFA 2027-4)",
+        "params": {
+          "amount": "36000",
+          "currency": "HUF",
+          "date": "2027-04-18",
+          "filings": "ÁFA 2027-3; ÁFA 2027-4",
+          "filings.0": "ÁFA 2027-3",
+          "filings.0.key": "",
+          "filings.1": "ÁFA 2027-4",
+          "filings.1.key": "",
+          "taxType": "VAT",
+          "taxType.key": "taxType.VAT"
+        }
+      },
+      {
+        "blocking": false,
+        "code": "NAV_PAYMENT_AMBIGUOUS",
+        "key": "NAV_PAYMENT_AMBIGUOUS.exact",
+        "message": "VAT payment HUF 38,000 on 2027-05-18 fits ÁFA 2027-4; ÁFA 2027-5: which filing does it pay?",
+        "params": {
+          "amount": "38000",
+          "currency": "HUF",
+          "date": "2027-05-18",
+          "filings": "ÁFA 2027-4; ÁFA 2027-5",
+          "filings.0": "ÁFA 2027-4",
+          "filings.0.key": "",
+          "filings.1": "ÁFA 2027-5",
+          "filings.1.key": "",
+          "taxType": "VAT",
+          "taxType.key": "taxType.VAT"
+        }
+      },
+      {
+        "blocking": false,
+        "code": "NAV_PAYMENT_AMBIGUOUS",
+        "key": "NAV_PAYMENT_AMBIGUOUS.exact",
+        "message": "VAT payment HUF 38,000 on 2027-06-23 fits ÁFA 2027-4; ÁFA 2027-5; ÁFA 2027-6; ÁFA 2027-7: which filing does it pay?",
+        "params": {
+          "amount": "38000",
+          "currency": "HUF",
+          "date": "2027-06-23",
+          "filings": "ÁFA 2027-4; ÁFA 2027-5; ÁFA 2027-6; ÁFA 2027-7",
+          "filings.0": "ÁFA 2027-4",
+          "filings.0.key": "",
+          "filings.1": "ÁFA 2027-5",
+          "filings.1.key": "",
+          "filings.2": "ÁFA 2027-6",
+          "filings.2.key": "",
+          "filings.3": "ÁFA 2027-7",
+          "filings.3.key": "",
+          "taxType": "VAT",
+          "taxType.key": "taxType.VAT"
+        }
+      },
+      {
+        "blocking": false,
+        "code": "NAV_PAYMENT_AMBIGUOUS",
+        "key": "NAV_PAYMENT_AMBIGUOUS.exact",
+        "message": "VAT payment HUF 38,000 on 2027-07-18 fits ÁFA 2027-4; ÁFA 2027-5; ÁFA 2027-6; ÁFA 2027-7: which filing does it pay?",
+        "params": {
+          "amount": "38000",
+          "currency": "HUF",
+          "date": "2027-07-18",
+          "filings": "ÁFA 2027-4; ÁFA 2027-5; ÁFA 2027-6; ÁFA 2027-7",
+          "filings.0": "ÁFA 2027-4",
+          "filings.0.key": "",
+          "filings.1": "ÁFA 2027-5",
+          "filings.1.key": "",
+          "filings.2": "ÁFA 2027-6",
+          "filings.2.key": "",
+          "filings.3": "ÁFA 2027-7",
+          "filings.3.key": "",
+          "taxType": "VAT",
+          "taxType.key": "taxType.VAT"
+        }
+      }
+    ],
+    "matches": [
+      {
+        "difference": 0,
+        "late": false,
+        "obligation": {
+          "amount": 29000,
+          "description": {
+            "english": "ÁFA 2027-1",
+            "key": "",
+            "params": {}
+          },
+          "dueDate": "2027-02-20",
+          "id": "<id:2>",
+          "taxType": "VAT"
+        },
+        "payment": {
+          "basis": {
+            "english": "VAT payment (tax account name in the description)",
+            "key": "bank.basis.taxPayment.name",
+            "params": {
+              "taxType": "VAT",
+              "taxType.key": "taxType.VAT"
+            }
+          },
+          "category": "TAX_PAYMENT",
+          "isCredit": false,
+          "issues": [],
+          "needsReview": false,
+          "taxType": "VAT",
+          "transaction": {
+            "account": "Pro",
+            "amount": -29000,
+            "balance": null,
+            "bank": "Revolut",
+            "bankReference": null,
+            "bookedAt": "2027-02-18T12:00",
+            "counterparty": "NAV Általános forgalmi adó bevételi számla",
+            "counterpartyAccount": null,
+            "currency": "HUF",
+            "dedupeKey": "Revolut|Pro|2027-02-18T12:00|2027-02-18T12:00|To NAV Általános forgalmi adó bevételi számla|-29000|HUF|null",
+            "description": "To NAV Általános forgalmi adó bevételi számla",
+            "fee": 0,
+            "startedAt": "2027-02-18T12:00",
+            "type": "Transfer"
+          }
+        },
+        "reason": {
+          "english": "same tax type and amount, due 2027-02-20",
+          "key": "navPayment.reason.exact",
+          "params": {
+            "due": "2027-02-20"
+          }
+        }
+      },
+      {
+        "difference": 0,
+        "late": false,
+        "obligation": {
+          "amount": 35000,
+          "description": {
+            "english": "ÁFA 2027-2",
+            "key": "",
+            "params": {}
+          },
+          "dueDate": "2027-03-20",
+          "id": "<id:3>",
+          "taxType": "VAT"
+        },
+        "payment": {
+          "basis": {
+            "english": "VAT payment (tax account name in the description)",
+            "key": "bank.basis.taxPayment.name",
+            "params": {
+              "taxType": "VAT",
+              "taxType.key": "taxType.VAT"
+            }
+          },
+          "category": "TAX_PAYMENT",
+          "isCredit": false,
+          "issues": [],
+          "needsReview": false,
+          "taxType": "VAT",
+          "transaction": {
+            "account": "Pro",
+            "amount": -35000,
+            "balance": null,
+            "bank": "Revolut",
+            "bankReference": null,
+            "bookedAt": "2027-03-18T12:00",
+            "counterparty": "NAV Általános forgalmi adó bevételi számla",
+            "counterpartyAccount": null,
+            "currency": "HUF",
+            "dedupeKey": "Revolut|Pro|2027-03-18T12:00|2027-03-18T12:00|To NAV Általános forgalmi adó bevételi számla|-35000|HUF|null",
+            "description": "To NAV Általános forgalmi adó bevételi számla",
+            "fee": 0,
+            "startedAt": "2027-03-18T12:00",
+            "type": "Transfer"
+          }
+        },
+        "reason": {
+          "english": "same tax type and amount, due 2027-03-20",
+          "key": "navPayment.reason.exact",
+          "params": {
+            "due": "2027-03-20"
+          }
+        }
+      }
+    ],
+    "unmatchedPayments": [
+      {
+        "basis": {
+          "english": "VAT payment (tax account name in the description)",
+          "key": "bank.basis.taxPayment.name",
+          "params": {
+            "taxType": "VAT",
+            "taxType.key": "taxType.VAT"
+          }
+        },
+        "category": "TAX_PAYMENT",
+        "isCredit": false,
+        "issues": [],
+        "needsReview": false,
+        "taxType": "VAT",
+        "transaction": {
+          "account": "Pro",
+          "amount": -36000,
+          "balance": null,
+          "bank": "Revolut",
+          "bankReference": null,
+          "bookedAt": "2027-04-18T12:00",
+          "counterparty": "NAV Általános forgalmi adó bevételi számla",
+          "counterpartyAccount": null,
+          "currency": "HUF",
+          "dedupeKey": "Revolut|Pro|2027-04-18T12:00|2027-04-18T12:00|To NAV Általános forgalmi adó bevételi számla|-36000|HUF|null",
+          "description": "To NAV Általános forgalmi adó bevételi számla",
+          "fee": 0,
+          "startedAt": "2027-04-18T12:00",
+          "type": "Transfer"
+        }
+      },
+      {
+        "basis": {
+          "english": "VAT payment (tax account name in the description)",
+          "key": "bank.basis.taxPayment.name",
+          "params": {
+            "taxType": "VAT",
+            "taxType.key": "taxType.VAT"
+          }
+        },
+        "category": "TAX_PAYMENT",
+        "isCredit": false,
+        "issues": [],
+        "needsReview": false,
+        "taxType": "VAT",
+        "transaction": {
+          "account": "Pro",
+          "amount": -38000,
+          "balance": null,
+          "bank": "Revolut",
+          "bankReference": null,
+          "bookedAt": "2027-05-18T12:00",
+          "counterparty": "NAV Általános forgalmi adó bevételi számla",
+          "counterpartyAccount": null,
+          "currency": "HUF",
+          "dedupeKey": "Revolut|Pro|2027-05-18T12:00|2027-05-18T12:00|To NAV Általános forgalmi adó bevételi számla|-38000|HUF|null",
+          "description": "To NAV Általános forgalmi adó bevételi számla",
+          "fee": 0,
+          "startedAt": "2027-05-18T12:00",
+          "type": "Transfer"
+        }
+      },
+      {
+        "basis": {
+          "english": "VAT payment (tax account name in the description)",
+          "key": "bank.basis.taxPayment.name",
+          "params": {
+            "taxType": "VAT",
+            "taxType.key": "taxType.VAT"
+          }
+        },
+        "category": "TAX_PAYMENT",
+        "isCredit": false,
+        "issues": [],
+        "needsReview": false,
+        "taxType": "VAT",
+        "transaction": {
+          "account": "Pro",
+          "amount": -38000,
+          "balance": null,
+          "bank": "Revolut",
+          "bankReference": null,
+          "bookedAt": "2027-06-23T12:00",
+          "counterparty": "NAV Általános forgalmi adó bevételi számla",
+          "counterpartyAccount": null,
+          "currency": "HUF",
+          "dedupeKey": "Revolut|Pro|2027-06-23T12:00|2027-06-23T12:00|To NAV Általános forgalmi adó bevételi számla|-38000|HUF|null",
+          "description": "To NAV Általános forgalmi adó bevételi számla",
+          "fee": 0,
+          "startedAt": "2027-06-23T12:00",
+          "type": "Transfer"
+        }
+      },
+      {
+        "basis": {
+          "english": "VAT payment (tax account name in the description)",
+          "key": "bank.basis.taxPayment.name",
+          "params": {
+            "taxType": "VAT",
+            "taxType.key": "taxType.VAT"
+          }
+        },
+        "category": "TAX_PAYMENT",
+        "isCredit": false,
+        "issues": [],
+        "needsReview": false,
+        "taxType": "VAT",
+        "transaction": {
+          "account": "Pro",
+          "amount": -38000,
+          "balance": null,
+          "bank": "Revolut",
+          "bankReference": null,
+          "bookedAt": "2027-07-18T12:00",
+          "counterparty": "NAV Általános forgalmi adó bevételi számla",
+          "counterpartyAccount": null,
+          "currency": "HUF",
+          "dedupeKey": "Revolut|Pro|2027-07-18T12:00|2027-07-18T12:00|To NAV Általános forgalmi adó bevételi számla|-38000|HUF|null",
+          "description": "To NAV Általános forgalmi adó bevételi számla",
+          "fee": 0,
+          "startedAt": "2027-07-18T12:00",
+          "type": "Transfer"
+        }
+      }
+    ],
+    "unpaidObligations": [
+      {
+        "amount": 37000,
+        "description": {
+          "english": "ÁFA 2027-3",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2027-04-20",
+        "id": "<id:4>",
+        "taxType": "VAT"
+      },
+      {
+        "amount": 38000,
+        "description": {
+          "english": "ÁFA 2027-4",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2027-05-20",
+        "id": "<id:5>",
+        "taxType": "VAT"
+      },
+      {
+        "amount": 38000,
+        "description": {
+          "english": "ÁFA 2027-5",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2027-06-20",
+        "id": "<id:6>",
+        "taxType": "VAT"
+      },
+      {
+        "amount": 38000,
+        "description": {
+          "english": "ÁFA 2027-6",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2027-07-20",
+        "id": "<id:7>",
+        "taxType": "VAT"
+      },
+      {
+        "amount": 38000,
+        "description": {
+          "english": "ÁFA 2027-7",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2027-08-20",
+        "id": "<id:8>",
+        "taxType": "VAT"
+      },
+      {
+        "amount": 39000,
+        "description": {
+          "english": "ÁFA 2027-8",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2027-09-20",
+        "id": "<id:9>",
+        "taxType": "VAT"
+      },
+      {
+        "amount": 39000,
+        "description": {
+          "english": "ÁFA 2027-9",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2027-10-20",
+        "id": "<id:10>",
+        "taxType": "VAT"
+      },
+      {
+        "amount": 39000,
+        "description": {
+          "english": "ÁFA 2027-10",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2027-11-20",
+        "id": "<id:11>",
+        "taxType": "VAT"
+      },
+      {
+        "amount": 40000,
+        "description": {
+          "english": "ÁFA 2027-11",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2027-12-20",
+        "id": "<id:12>",
+        "taxType": "VAT"
+      },
+      {
+        "amount": 39000,
+        "description": {
+          "english": "ÁFA 2027-12",
+          "key": "",
+          "params": {}
+        },
+        "dueDate": "2028-01-20",
+        "id": "<id:13>",
+        "taxType": "VAT"
+      }
+    ]
+  },
+  "navPaymentsMatchPayables": {
+    "details": [
+      {
+        "english": "ÁFA 2027-3: HUF 37,000 due 2027-04-20 not found in the bank",
+        "key": "check.NAV_PAYMENTS_VS_PAYABLES.unpaid",
+        "params": {
+          "amount": "37000",
+          "due": "2027-04-20",
+          "filing": "ÁFA 2027-3",
+          "filing.key": ""
+        }
+      },
+      {
+        "english": "ÁFA 2027-4: HUF 38,000 due 2027-05-20 not found in the bank",
+        "key": "check.NAV_PAYMENTS_VS_PAYABLES.unpaid",
+        "params": {
+          "amount": "38000",
+          "due": "2027-05-20",
+          "filing": "ÁFA 2027-4",
+          "filing.key": ""
+        }
+      },
+      {
+        "english": "ÁFA 2027-5: HUF 38,000 due 2027-06-20 not found in the bank",
+        "key": "check.NAV_PAYMENTS_VS_PAYABLES.unpaid",
+        "params": {
+          "amount": "38000",
+          "due": "2027-06-20",
+          "filing": "ÁFA 2027-5",
+          "filing.key": ""
+        }
+      },
+      {
+        "english": "ÁFA 2027-6: HUF 38,000 due 2027-07-20 not found in the bank",
+        "key": "check.NAV_PAYMENTS_VS_PAYABLES.unpaid",
+        "params": {
+          "amount": "38000",
+          "due": "2027-07-20",
+          "filing": "ÁFA 2027-6",
+          "filing.key": ""
+        }
+      },
+      {
+        "english": "ÁFA 2027-7: HUF 38,000 due 2027-08-20 not found in the bank",
+        "key": "check.NAV_PAYMENTS_VS_PAYABLES.unpaid",
+        "params": {
+          "amount": "38000",
+          "due": "2027-08-20",
+          "filing": "ÁFA 2027-7",
+          "filing.key": ""
+        }
+      },
+      {
+        "english": "VAT payment HUF 36,000 on 2027-04-18 pays no known filing",
+        "key": "check.NAV_PAYMENTS_VS_PAYABLES.unmatched",
+        "params": {
+          "amount": "36000",
+          "currency": "HUF",
+          "date": "2027-04-18",
+          "taxType": "VAT",
+          "taxType.key": "taxType.VAT"
+        }
+      },
+      {
+        "english": "VAT payment HUF 38,000 on 2027-05-18 pays no known filing",
+        "key": "check.NAV_PAYMENTS_VS_PAYABLES.unmatched",
+        "params": {
+          "amount": "38000",
+          "currency": "HUF",
+          "date": "2027-05-18",
+          "taxType": "VAT",
+          "taxType.key": "taxType.VAT"
+        }
+      },
+      {
+        "english": "VAT payment HUF 38,000 on 2027-06-23 pays no known filing",
+        "key": "check.NAV_PAYMENTS_VS_PAYABLES.unmatched",
+        "params": {
+          "amount": "38000",
+          "currency": "HUF",
+          "date": "2027-06-23",
+          "taxType": "VAT",
+          "taxType.key": "taxType.VAT"
+        }
+      },
+      {
+        "english": "VAT payment HUF 38,000 on 2027-07-18 pays no known filing",
+        "key": "check.NAV_PAYMENTS_VS_PAYABLES.unmatched",
+        "params": {
+          "amount": "38000",
+          "currency": "HUF",
+          "date": "2027-07-18",
+          "taxType": "VAT",
+          "taxType.key": "taxType.VAT"
+        }
+      }
+    ],
+    "id": "<id:14>",
+    "passed": false,
+    "title": "NAV payments = payable amounts of the returns"
+  },
+  "outboundPaidOrOpen": {
+    "details": [
+      {
+        "english": "EV-2027022 (Example GmbH): EUR 467.07 unpaid and no due date to judge it by",
+        "key": "check.OUTBOUND_INVOICES_PAID.noDueDate",
+        "params": {
+          "currency": "EUR",
+          "invoice": "EV-2027022",
+          "partner": "Example GmbH",
+          "remaining": "467.07"
+        }
+      },
+      {
+        "english": "EV-2027061 (Example Client Kft.): HUF 93,662.5 unpaid and no due date to judge it by",
+        "key": "check.OUTBOUND_INVOICES_PAID.noDueDate",
+        "params": {
+          "currency": "HUF",
+          "invoice": "EV-2027061",
+          "partner": "Example Client Kft.",
+          "remaining": "93662.5"
+        }
+      },
+      {
+        "english": "EV-2027092 (Example GmbH): EUR 1,053.63 unpaid and no due date to judge it by",
+        "key": "check.OUTBOUND_INVOICES_PAID.noDueDate",
+        "params": {
+          "currency": "EUR",
+          "invoice": "EV-2027092",
+          "partner": "Example GmbH",
+          "remaining": "1053.63"
+        }
+      }
+    ],
+    "id": "<id:15>",
+    "passed": false,
+    "title": "Every outbound invoice is paid or an open receivable"
+  },
+  "vatReturnMatchesNav": {
+    "details": [],
+    "id": "<id:16>",
+    "passed": true,
+    "title": "VAT return rows = NAV Online Számla data"
+  }
+}

@@ -1,0 +1,2932 @@
+[
+  {
+    "deadline": null,
+    "input_invoice_ids": [],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "CONTRIBUTIONS_2658",
+    "paid_amount": null,
+    "payable_huf": 0,
+    "payments": [],
+    "period_end": "2026-06-30",
+    "period_start": "2026-04-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "form": "2658",
+      "quarter": {
+        "incomeCumulative": 0,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-04",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-05",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-06",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-04-01",
+          "firstMonth": "2026-04",
+          "lastDay": "2026-06-30",
+          "months": [
+            "2026-04",
+            "2026-05",
+            "2026-06"
+          ],
+          "number": 2,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 0,
+        "socialContributionTax": 0,
+        "socialSecurity": 0,
+        "taxableCumulative": 0
+      },
+      "year": {
+        "revenueCap": 22710970,
+        "revenueLeftTaxFree": 3521454,
+        "revenueTotal": 0
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "APPROVED",
+    "version": 1
+  },
+  {
+    "deadline": "2026-10-12",
+    "input_invoice_ids": [],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "CONTRIBUTIONS_2658",
+    "paid_amount": null,
+    "payable_huf": 0,
+    "payments": [],
+    "period_end": "2026-09-30",
+    "period_start": "2026-07-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "form": "2658",
+      "quarter": {
+        "incomeCumulative": 0,
+        "months": [
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-07",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-08",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          },
+          {
+            "actualBase": 0,
+            "base": 0,
+            "minimumBase": 0,
+            "month": "2026-09",
+            "socialContributionTax": 0,
+            "socialSecurity": 0
+          }
+        ],
+        "personalIncomeTaxAdvance": 0,
+        "quarter": {
+          "firstDay": "2026-07-01",
+          "firstMonth": "2026-07",
+          "lastDay": "2026-09-30",
+          "months": [
+            "2026-07",
+            "2026-08",
+            "2026-09"
+          ],
+          "number": 3,
+          "year": 2026
+        },
+        "quarterTaxable": 0,
+        "revenueCumulative": 0,
+        "socialContributionTax": 0,
+        "socialSecurity": 0,
+        "taxableCumulative": 0
+      },
+      "year": {
+        "revenueCap": 22710970,
+        "revenueLeftTaxFree": 3521454,
+        "revenueTotal": 0
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "APPROVED",
+    "version": 1
+  },
+  {
+    "deadline": "2026-07-20",
+    "input_invoice_ids": [],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 0,
+    "payments": [],
+    "period_end": "2026-06-30",
+    "period_start": "2026-06-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 0,
+        "period": {
+          "end": "2026-06-30",
+          "start": "2026-06-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "36": {
+            "base": 0,
+            "code": "36",
+            "tax": 0
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 0
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 0
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 1
+  },
+  {
+    "deadline": "2026-07-20",
+    "input_invoice_ids": [
+      "<id:1>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 99000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 99000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-06-30",
+    "period_start": "2026-06-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 99,
+        "period": {
+          "end": "2026-06-30",
+          "start": "2026-06-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 365,
+            "code": "07",
+            "tax": 99
+          },
+          "36": {
+            "base": 365,
+            "code": "36",
+            "tax": 99
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 99
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 99
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 2
+  },
+  {
+    "deadline": "2026-07-20",
+    "input_invoice_ids": [
+      "<id:1>",
+      "<id:3>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 97000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 97000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-06-30",
+    "period_start": "2026-06-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 97,
+        "period": {
+          "end": "2026-06-30",
+          "start": "2026-06-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 365,
+            "code": "07",
+            "tax": 99
+          },
+          "36": {
+            "base": 365,
+            "code": "36",
+            "tax": 99
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 7,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 97
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 97
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 3
+  },
+  {
+    "deadline": "2026-07-20",
+    "input_invoice_ids": [
+      "<id:1>",
+      "<id:3>",
+      "<id:4>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 97000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 97000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-06-30",
+    "period_start": "2026-06-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 390071.6946,
+            "sheet": "SERVICES_SUPPLIED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 97,
+        "period": {
+          "end": "2026-06-30",
+          "start": "2026-06-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 365,
+            "code": "07",
+            "tax": 99
+          },
+          "36": {
+            "base": 365,
+            "code": "36",
+            "tax": 99
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 7,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 97
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 97
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 390,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 390,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 4
+  },
+  {
+    "deadline": "2026-07-20",
+    "input_invoice_ids": [
+      "<id:1>",
+      "<id:3>",
+      "<id:4>",
+      "<id:5>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": 97000.00,
+    "payable_huf": 97000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 97000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-06-30",
+    "period_start": "2026-06-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 390071.6946,
+            "sheet": "SERVICES_SUPPLIED"
+          },
+          {
+            "euVatNumber": "IE1234567X",
+            "netHuf": 10434.0236,
+            "sheet": "SERVICES_RECEIVED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 97,
+        "period": {
+          "end": "2026-06-30",
+          "start": "2026-06-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 365,
+            "code": "07",
+            "tax": 99
+          },
+          "18": {
+            "base": 10,
+            "code": "18",
+            "tax": 3
+          },
+          "36": {
+            "base": 375,
+            "code": "36",
+            "tax": 102
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "67": {
+            "base": 10,
+            "code": "67",
+            "tax": 3
+          },
+          "76": {
+            "base": 17,
+            "code": "76",
+            "tax": 5
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 97
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 97
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 390,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 390,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "APPROVED",
+    "version": 5
+  },
+  {
+    "deadline": "2026-08-24",
+    "input_invoice_ids": [],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 0,
+    "payments": [],
+    "period_end": "2026-07-31",
+    "period_start": "2026-07-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 0,
+        "period": {
+          "end": "2026-07-31",
+          "start": "2026-07-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "36": {
+            "base": 0,
+            "code": "36",
+            "tax": 0
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 0
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 0
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 1
+  },
+  {
+    "deadline": "2026-08-24",
+    "input_invoice_ids": [
+      "<id:6>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 109000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 109000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-07-31",
+    "period_start": "2026-07-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 109,
+        "period": {
+          "end": "2026-07-31",
+          "start": "2026-07-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 403,
+            "code": "07",
+            "tax": 109
+          },
+          "36": {
+            "base": 403,
+            "code": "36",
+            "tax": 109
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 109
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 109
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 2
+  },
+  {
+    "deadline": "2026-08-24",
+    "input_invoice_ids": [
+      "<id:6>",
+      "<id:7>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 107000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 107000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-07-31",
+    "period_start": "2026-07-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 107,
+        "period": {
+          "end": "2026-07-31",
+          "start": "2026-07-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 403,
+            "code": "07",
+            "tax": 109
+          },
+          "36": {
+            "base": 403,
+            "code": "36",
+            "tax": 109
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 7,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 107
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 107
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 3
+  },
+  {
+    "deadline": "2026-08-24",
+    "input_invoice_ids": [
+      "<id:6>",
+      "<id:7>",
+      "<id:8>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 107000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 107000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-07-31",
+    "period_start": "2026-07-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 398926.4370,
+            "sheet": "SERVICES_SUPPLIED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 107,
+        "period": {
+          "end": "2026-07-31",
+          "start": "2026-07-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 403,
+            "code": "07",
+            "tax": 109
+          },
+          "36": {
+            "base": 403,
+            "code": "36",
+            "tax": 109
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 7,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 107
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 107
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 399,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 399,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 4
+  },
+  {
+    "deadline": "2026-08-24",
+    "input_invoice_ids": [
+      "<id:6>",
+      "<id:7>",
+      "<id:8>",
+      "<id:9>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": 107000.00,
+    "payable_huf": 107000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 107000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-07-31",
+    "period_start": "2026-07-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 398926.4370,
+            "sheet": "SERVICES_SUPPLIED"
+          },
+          {
+            "euVatNumber": "IE1234567X",
+            "netHuf": 10747.3037,
+            "sheet": "SERVICES_RECEIVED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 107,
+        "period": {
+          "end": "2026-07-31",
+          "start": "2026-07-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 403,
+            "code": "07",
+            "tax": 109
+          },
+          "18": {
+            "base": 11,
+            "code": "18",
+            "tax": 3
+          },
+          "36": {
+            "base": 414,
+            "code": "36",
+            "tax": 112
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "67": {
+            "base": 11,
+            "code": "67",
+            "tax": 3
+          },
+          "76": {
+            "base": 18,
+            "code": "76",
+            "tax": 5
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 107
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 107
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 399,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 399,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "APPROVED",
+    "version": 5
+  },
+  {
+    "deadline": "2026-09-21",
+    "input_invoice_ids": [],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 0,
+    "payments": [],
+    "period_end": "2026-08-31",
+    "period_start": "2026-08-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 0,
+        "period": {
+          "end": "2026-08-31",
+          "start": "2026-08-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "36": {
+            "base": 0,
+            "code": "36",
+            "tax": 0
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 0
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 0
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 1
+  },
+  {
+    "deadline": "2026-09-21",
+    "input_invoice_ids": [
+      "<id:10>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 119000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 119000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-08-31",
+    "period_start": "2026-08-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 119,
+        "period": {
+          "end": "2026-08-31",
+          "start": "2026-08-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 440,
+            "code": "07",
+            "tax": 119
+          },
+          "36": {
+            "base": 440,
+            "code": "36",
+            "tax": 119
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 119
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 119
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 2
+  },
+  {
+    "deadline": "2026-09-21",
+    "input_invoice_ids": [
+      "<id:10>",
+      "<id:11>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 117000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 117000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-08-31",
+    "period_start": "2026-08-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 117,
+        "period": {
+          "end": "2026-08-31",
+          "start": "2026-08-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 440,
+            "code": "07",
+            "tax": 119
+          },
+          "36": {
+            "base": 440,
+            "code": "36",
+            "tax": 119
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 7,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 117
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 117
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 3
+  },
+  {
+    "deadline": "2026-09-21",
+    "input_invoice_ids": [
+      "<id:10>",
+      "<id:11>",
+      "<id:12>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 117000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 117000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-08-31",
+    "period_start": "2026-08-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 400817.0208,
+            "sheet": "SERVICES_SUPPLIED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 117,
+        "period": {
+          "end": "2026-08-31",
+          "start": "2026-08-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 440,
+            "code": "07",
+            "tax": 119
+          },
+          "36": {
+            "base": 440,
+            "code": "36",
+            "tax": 119
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 7,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 117
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 117
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 401,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 401,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 4
+  },
+  {
+    "deadline": "2026-09-21",
+    "input_invoice_ids": [
+      "<id:10>",
+      "<id:11>",
+      "<id:12>",
+      "<id:13>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": 117000.00,
+    "payable_huf": 117000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 117000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-08-31",
+    "period_start": "2026-08-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 400817.0208,
+            "sheet": "SERVICES_SUPPLIED"
+          },
+          {
+            "euVatNumber": "IE1234567X",
+            "netHuf": 10858.2096,
+            "sheet": "SERVICES_RECEIVED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 117,
+        "period": {
+          "end": "2026-08-31",
+          "start": "2026-08-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 440,
+            "code": "07",
+            "tax": 119
+          },
+          "18": {
+            "base": 11,
+            "code": "18",
+            "tax": 3
+          },
+          "36": {
+            "base": 451,
+            "code": "36",
+            "tax": 122
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "67": {
+            "base": 11,
+            "code": "67",
+            "tax": 3
+          },
+          "76": {
+            "base": 18,
+            "code": "76",
+            "tax": 5
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 117
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 117
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 401,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 401,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "APPROVED",
+    "version": 5
+  },
+  {
+    "deadline": "2026-10-20",
+    "input_invoice_ids": [],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 0,
+    "payments": [],
+    "period_end": "2026-09-30",
+    "period_start": "2026-09-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 0,
+        "period": {
+          "end": "2026-09-30",
+          "start": "2026-09-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "36": {
+            "base": 0,
+            "code": "36",
+            "tax": 0
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 0
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 0
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 1
+  },
+  {
+    "deadline": "2026-10-20",
+    "input_invoice_ids": [
+      "<id:14>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 129000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 129000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-09-30",
+    "period_start": "2026-09-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 129,
+        "period": {
+          "end": "2026-09-30",
+          "start": "2026-09-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 478,
+            "code": "07",
+            "tax": 129
+          },
+          "36": {
+            "base": 478,
+            "code": "36",
+            "tax": 129
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 129
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 129
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 2
+  },
+  {
+    "deadline": "2026-10-20",
+    "input_invoice_ids": [
+      "<id:14>",
+      "<id:15>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 127000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 127000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-09-30",
+    "period_start": "2026-09-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 127,
+        "period": {
+          "end": "2026-09-30",
+          "start": "2026-09-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 478,
+            "code": "07",
+            "tax": 129
+          },
+          "36": {
+            "base": 478,
+            "code": "36",
+            "tax": 129
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 7,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 127
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 127
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 3
+  },
+  {
+    "deadline": "2026-10-20",
+    "input_invoice_ids": [
+      "<id:14>",
+      "<id:15>",
+      "<id:16>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 127000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 127000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-09-30",
+    "period_start": "2026-09-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 409556.5173,
+            "sheet": "SERVICES_SUPPLIED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 127,
+        "period": {
+          "end": "2026-09-30",
+          "start": "2026-09-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 478,
+            "code": "07",
+            "tax": 129
+          },
+          "36": {
+            "base": 478,
+            "code": "36",
+            "tax": 129
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 7,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 127
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 127
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 410,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 410,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 4
+  },
+  {
+    "deadline": "2026-10-20",
+    "input_invoice_ids": [
+      "<id:14>",
+      "<id:15>",
+      "<id:16>",
+      "<id:17>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 127000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 127000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-09-30",
+    "period_start": "2026-09-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 409556.5173,
+            "sheet": "SERVICES_SUPPLIED"
+          },
+          {
+            "euVatNumber": "IE1234567X",
+            "netHuf": 11359.0897,
+            "sheet": "SERVICES_RECEIVED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 127,
+        "period": {
+          "end": "2026-09-30",
+          "start": "2026-09-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 478,
+            "code": "07",
+            "tax": 129
+          },
+          "18": {
+            "base": 11,
+            "code": "18",
+            "tax": 3
+          },
+          "36": {
+            "base": 489,
+            "code": "36",
+            "tax": 132
+          },
+          "66": {
+            "base": 7,
+            "code": "66",
+            "tax": 2
+          },
+          "67": {
+            "base": 11,
+            "code": "67",
+            "tax": 3
+          },
+          "76": {
+            "base": 18,
+            "code": "76",
+            "tax": 5
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 127
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 127
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 410,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 410,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "APPROVED",
+    "version": 5
+  },
+  {
+    "deadline": "2026-11-20",
+    "input_invoice_ids": [],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 0,
+    "payments": [],
+    "period_end": "2026-10-31",
+    "period_start": "2026-10-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 0,
+        "period": {
+          "end": "2026-10-31",
+          "start": "2026-10-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "36": {
+            "base": 0,
+            "code": "36",
+            "tax": 0
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 0
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 0
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 1
+  },
+  {
+    "deadline": "2026-11-20",
+    "input_invoice_ids": [
+      "<id:18>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 139000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 139000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-10-31",
+    "period_start": "2026-10-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 139,
+        "period": {
+          "end": "2026-10-31",
+          "start": "2026-10-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 515,
+            "code": "07",
+            "tax": 139
+          },
+          "36": {
+            "base": 515,
+            "code": "36",
+            "tax": 139
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 139
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 139
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 2
+  },
+  {
+    "deadline": "2026-11-20",
+    "input_invoice_ids": [
+      "<id:18>",
+      "<id:19>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 137000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 137000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-10-31",
+    "period_start": "2026-10-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 137,
+        "period": {
+          "end": "2026-10-31",
+          "start": "2026-10-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 515,
+            "code": "07",
+            "tax": 139
+          },
+          "36": {
+            "base": 515,
+            "code": "36",
+            "tax": 139
+          },
+          "66": {
+            "base": 8,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 8,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 137
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 137
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 3
+  },
+  {
+    "deadline": "2026-11-20",
+    "input_invoice_ids": [
+      "<id:18>",
+      "<id:19>",
+      "<id:20>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 137000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 137000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-10-31",
+    "period_start": "2026-10-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 418590.1650,
+            "sheet": "SERVICES_SUPPLIED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 137,
+        "period": {
+          "end": "2026-10-31",
+          "start": "2026-10-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 515,
+            "code": "07",
+            "tax": 139
+          },
+          "36": {
+            "base": 515,
+            "code": "36",
+            "tax": 139
+          },
+          "66": {
+            "base": 8,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 8,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 137
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 137
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 419,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 419,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 4
+  },
+  {
+    "deadline": "2026-11-20",
+    "input_invoice_ids": [
+      "<id:18>",
+      "<id:19>",
+      "<id:20>",
+      "<id:21>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": 137000.00,
+    "payable_huf": 137000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 137000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-10-31",
+    "period_start": "2026-10-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 418590.1650,
+            "sheet": "SERVICES_SUPPLIED"
+          },
+          {
+            "euVatNumber": "IE1234567X",
+            "netHuf": 11862.7530,
+            "sheet": "SERVICES_RECEIVED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 137,
+        "period": {
+          "end": "2026-10-31",
+          "start": "2026-10-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 515,
+            "code": "07",
+            "tax": 139
+          },
+          "18": {
+            "base": 12,
+            "code": "18",
+            "tax": 3
+          },
+          "36": {
+            "base": 527,
+            "code": "36",
+            "tax": 142
+          },
+          "66": {
+            "base": 8,
+            "code": "66",
+            "tax": 2
+          },
+          "67": {
+            "base": 12,
+            "code": "67",
+            "tax": 3
+          },
+          "76": {
+            "base": 20,
+            "code": "76",
+            "tax": 5
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 137
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 137
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 419,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 419,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "APPROVED",
+    "version": 5
+  },
+  {
+    "deadline": "2026-12-21",
+    "input_invoice_ids": [],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 0,
+    "payments": [],
+    "period_end": "2026-11-30",
+    "period_start": "2026-11-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 0,
+        "period": {
+          "end": "2026-11-30",
+          "start": "2026-11-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "36": {
+            "base": 0,
+            "code": "36",
+            "tax": 0
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 0
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 0
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 1
+  },
+  {
+    "deadline": "2026-12-21",
+    "input_invoice_ids": [
+      "<id:22>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 149000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 149000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-11-30",
+    "period_start": "2026-11-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 149,
+        "period": {
+          "end": "2026-11-30",
+          "start": "2026-11-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 553,
+            "code": "07",
+            "tax": 149
+          },
+          "36": {
+            "base": 553,
+            "code": "36",
+            "tax": 149
+          },
+          "76": {
+            "base": 0,
+            "code": "76",
+            "tax": 0
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 149
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 149
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 2
+  },
+  {
+    "deadline": "2026-12-21",
+    "input_invoice_ids": [
+      "<id:22>",
+      "<id:23>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 147000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 147000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-11-30",
+    "period_start": "2026-11-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [],
+        "a60Required": false,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 147,
+        "period": {
+          "end": "2026-11-30",
+          "start": "2026-11-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 553,
+            "code": "07",
+            "tax": 149
+          },
+          "36": {
+            "base": 553,
+            "code": "36",
+            "tax": 149
+          },
+          "66": {
+            "base": 8,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 8,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 147
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 147
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 3
+  },
+  {
+    "deadline": "2026-12-21",
+    "input_invoice_ids": [
+      "<id:22>",
+      "<id:23>",
+      "<id:24>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 147000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 147000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-11-30",
+    "period_start": "2026-11-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 420238.1841,
+            "sheet": "SERVICES_SUPPLIED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 147,
+        "period": {
+          "end": "2026-11-30",
+          "start": "2026-11-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 553,
+            "code": "07",
+            "tax": 149
+          },
+          "36": {
+            "base": 553,
+            "code": "36",
+            "tax": 149
+          },
+          "66": {
+            "base": 8,
+            "code": "66",
+            "tax": 2
+          },
+          "76": {
+            "base": 8,
+            "code": "76",
+            "tax": 2
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 147
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 147
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 420,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 420,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "SUPERSEDED",
+    "version": 4
+  },
+  {
+    "deadline": "2026-12-21",
+    "input_invoice_ids": [
+      "<id:22>",
+      "<id:23>",
+      "<id:24>",
+      "<id:25>"
+    ],
+    "inputs_hash": "<hash>",
+    "issues": [],
+    "kind": "VAT_RETURN",
+    "paid_amount": null,
+    "payable_huf": 147000,
+    "payments": [
+      {
+        "account": "10032000-01076868",
+        "amountHuf": 147000,
+        "label": {
+          "english": "VAT",
+          "key": "payment.label.VAT",
+          "params": {}
+        },
+        "reference": "<id:2>",
+        "taxType": "VAT"
+      }
+    ],
+    "period_end": "2026-11-30",
+    "period_start": "2026-11-01",
+    "provisional_inputs": [],
+    "required": true,
+    "result": {
+      "a60Form": "26A60",
+      "form": "2665",
+      "vat": {
+        "a60": [
+          {
+            "euVatNumber": "DE123456789",
+            "netHuf": 420238.1841,
+            "sheet": "SERVICES_SUPPLIED"
+          },
+          {
+            "euVatNumber": "IE1234567X",
+            "netHuf": 12157.7526,
+            "sheet": "SERVICES_RECEIVED"
+          }
+        ],
+        "a60Required": true,
+        "carryForward": 0,
+        "exemptStatusBox": false,
+        "isBlocked": false,
+        "issues": [],
+        "payable": 147,
+        "period": {
+          "end": "2026-11-30",
+          "start": "2026-11-01"
+        },
+        "returnRequired": true,
+        "rows": {
+          "07": {
+            "base": 553,
+            "code": "07",
+            "tax": 149
+          },
+          "18": {
+            "base": 12,
+            "code": "18",
+            "tax": 3
+          },
+          "36": {
+            "base": 565,
+            "code": "36",
+            "tax": 152
+          },
+          "66": {
+            "base": 8,
+            "code": "66",
+            "tax": 2
+          },
+          "67": {
+            "base": 12,
+            "code": "67",
+            "tax": 3
+          },
+          "76": {
+            "base": 20,
+            "code": "76",
+            "tax": 5
+          },
+          "83": {
+            "base": 0,
+            "code": "83",
+            "tax": 147
+          },
+          "84": {
+            "base": 0,
+            "code": "84",
+            "tax": 147
+          },
+          "86": {
+            "base": 0,
+            "code": "86",
+            "tax": 0
+          },
+          "91": {
+            "base": 420,
+            "code": "91",
+            "tax": 0
+          },
+          "92": {
+            "base": 420,
+            "code": "92",
+            "tax": 0
+          }
+        },
+        "vatStatus": "STANDARD"
+      }
+    },
+    "result_hash": "<hash>",
+    "revises_filing_id": null,
+    "state": "AWAITING_APPROVAL",
+    "version": 5
+  }
+]

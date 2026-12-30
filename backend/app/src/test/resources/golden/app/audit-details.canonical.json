@@ -1,0 +1,970 @@
+[
+  {
+    "action": "PROFILE_SAVE",
+    "actor": "owner@example.test",
+    "details": {
+      "reason": "Kezdő profil"
+    },
+    "subject_type": "profile_version"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:1>",
+      "number": "E-6",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "PARTNER_DECISIONS_CHANGED",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "VAT_TREATMENT_OUTBOUND": {
+          "after": "DOMESTIC_SALE",
+          "before": null
+        }
+      }
+    },
+    "subject_type": "partner"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:2>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:3>",
+      "number": "P-6",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "PARTNER_DECISIONS_CHANGED",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "VAT_TREATMENT_INBOUND": {
+          "after": "DOMESTIC_PURCHASE",
+          "before": null
+        }
+      }
+    },
+    "subject_type": "partner"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:4>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:5>",
+      "number": "EU-6",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "PARTNER_DECISIONS_CHANGED",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "VAT_TREATMENT_OUTBOUND": {
+          "after": "EU_B2B_SERVICE_SALE",
+          "before": null
+        }
+      }
+    },
+    "subject_type": "partner"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:6>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:7>",
+      "number": "AI-6",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "billingKind": {
+          "after": "ONE_OFF",
+          "before": null
+        }
+      },
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "PARTNER_DECISIONS_CHANGED",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "VAT_TREATMENT_INBOUND": {
+          "after": "EU_SERVICE_PURCHASE",
+          "before": null
+        }
+      }
+    },
+    "subject_type": "partner"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:8>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:9>",
+      "number": "E-7",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:10>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:11>",
+      "number": "P-7",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:12>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:13>",
+      "number": "EU-7",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:14>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:15>",
+      "number": "AI-7",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "billingKind": {
+          "after": "ONE_OFF",
+          "before": null
+        }
+      },
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:16>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:17>",
+      "number": "E-8",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:18>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:19>",
+      "number": "P-8",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:20>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:21>",
+      "number": "EU-8",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:22>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:23>",
+      "number": "AI-8",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "billingKind": {
+          "after": "ONE_OFF",
+          "before": null
+        }
+      },
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:24>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:25>",
+      "number": "E-9",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:26>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:27>",
+      "number": "P-9",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:28>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:29>",
+      "number": "EU-9",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:30>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:31>",
+      "number": "AI-9",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "billingKind": {
+          "after": "ONE_OFF",
+          "before": null
+        }
+      },
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:32>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:33>",
+      "number": "E-10",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:34>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:35>",
+      "number": "P-10",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:36>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:37>",
+      "number": "EU-10",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:38>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:39>",
+      "number": "AI-10",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "billingKind": {
+          "after": "ONE_OFF",
+          "before": null
+        }
+      },
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:40>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:41>",
+      "number": "E-11",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:42>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:43>",
+      "number": "P-11",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:44>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:45>",
+      "number": "EU-11",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {},
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:46>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "INVOICE_IMPORTED",
+    "actor": "test",
+    "details": {
+      "navTransactionId": "<id:47>",
+      "number": "AI-11",
+      "operation": "CREATE",
+      "source": "NAV"
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "INVOICE_PATCH",
+    "actor": "owner@example.test",
+    "details": {
+      "changes": {
+        "billingKind": {
+          "after": "ONE_OFF",
+          "before": null
+        }
+      },
+      "reason": null,
+      "statusChange": null
+    },
+    "subject_type": "invoice"
+  },
+  {
+    "action": "FILING_SUPERSEDED",
+    "actor": "system",
+    "details": {
+      "newFilingId": "<id:48>"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_APPROVED",
+    "actor": "owner@example.test",
+    "details": {
+      "confirmationPath": "NONE",
+      "payableHuf": 137000,
+      "provisional": [],
+      "via": "WEB"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_APPROVED",
+    "actor": "owner@example.test",
+    "details": {
+      "confirmationPath": "NONE",
+      "payableHuf": 127000,
+      "provisional": [],
+      "via": "WEB"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_APPROVED",
+    "actor": "owner@example.test",
+    "details": {
+      "confirmationPath": "NONE",
+      "payableHuf": 117000,
+      "provisional": [],
+      "via": "WEB"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_APPROVED",
+    "actor": "owner@example.test",
+    "details": {
+      "confirmationPath": "NONE",
+      "payableHuf": 0,
+      "provisional": [],
+      "via": "WEB"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_APPROVED",
+    "actor": "owner@example.test",
+    "details": {
+      "confirmationPath": "NONE",
+      "payableHuf": 107000,
+      "provisional": [],
+      "via": "WEB"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_APPROVED",
+    "actor": "owner@example.test",
+    "details": {
+      "confirmationPath": "NONE",
+      "payableHuf": 97000,
+      "provisional": [],
+      "via": "WEB"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_APPROVED",
+    "actor": "owner@example.test",
+    "details": {
+      "confirmationPath": "NONE",
+      "payableHuf": 0,
+      "provisional": [],
+      "via": "WEB"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "BANK_IMPORT",
+    "actor": "owner@example.test",
+    "details": {
+      "duplicate": 0,
+      "new": 11,
+      "status": "IMPORTED"
+    },
+    "subject_type": "bank_import"
+  },
+  {
+    "action": "FILING_PAYMENT_MATCHED",
+    "actor": "system",
+    "details": {
+      "bankTransactionId": "<id:49>",
+      "difference": 0.00,
+      "payment": "VAT"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_PAID",
+    "actor": "system",
+    "details": {
+      "bankTransactionIds": [
+        "<id:49>"
+      ],
+      "via": "BANK_MATCH"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_PAYMENT_MATCHED",
+    "actor": "system",
+    "details": {
+      "bankTransactionId": "<id:50>",
+      "difference": 0.00,
+      "payment": "VAT"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_PAID",
+    "actor": "system",
+    "details": {
+      "bankTransactionIds": [
+        "<id:50>"
+      ],
+      "via": "BANK_MATCH"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_PAYMENT_MATCHED",
+    "actor": "system",
+    "details": {
+      "bankTransactionId": "<id:51>",
+      "difference": 0.00,
+      "payment": "VAT"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_PAID",
+    "actor": "system",
+    "details": {
+      "bankTransactionIds": [
+        "<id:51>"
+      ],
+      "via": "BANK_MATCH"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_PAYMENT_MATCHED",
+    "actor": "system",
+    "details": {
+      "bankTransactionId": "<id:52>",
+      "difference": 0.00,
+      "payment": "VAT"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_PAID",
+    "actor": "system",
+    "details": {
+      "bankTransactionIds": [
+        "<id:52>"
+      ],
+      "via": "BANK_MATCH"
+    },
+    "subject_type": "filing"
+  },
+  {
+    "action": "FILING_APPROVED",
+    "actor": "owner@example.test",
+    "details": {
+      "confirmationPath": "NONE",
+      "payableHuf": 147000,
+      "provisional": [],
+      "via": "WEB"
+    },
+    "subject_type": "filing"
+  }
+]

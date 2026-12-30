@@ -1,0 +1,225 @@
+[
+  {
+    "basis": {
+      "english": "Cashback HUF 412.37 ('Pro Cashback'): is it revenue? Not settled in the research; decide once",
+      "key": "issue.CASHBACK_TREATMENT_UNKNOWN",
+      "params": {
+        "amount": "412.37",
+        "currency": "HUF",
+        "description": "Pro Cashback"
+      }
+    },
+    "category": "CASHBACK",
+    "isCredit": true,
+    "issues": [
+      {
+        "blocking": true,
+        "code": "CASHBACK_TREATMENT_UNKNOWN",
+        "key": "CASHBACK_TREATMENT_UNKNOWN",
+        "message": "Cashback HUF 412.37 ('Pro Cashback'): is it revenue? Not settled in the research; decide once",
+        "params": {
+          "amount": "412.37",
+          "currency": "HUF",
+          "description": "Pro Cashback"
+        }
+      }
+    ],
+    "needsReview": true,
+    "taxType": null,
+    "transaction": {
+      "account": "Pro",
+      "amount": 412.37,
+      "balance": 1000.00,
+      "bank": "Revolut",
+      "bankReference": null,
+      "bookedAt": "2026-11-02T03:04:05",
+      "counterparty": null,
+      "counterpartyAccount": null,
+      "currency": "HUF",
+      "dedupeKey": "Revolut|Pro|2026-11-02T03:04:05|2026-11-02T03:04:05|Pro Cashback|412.37|HUF|1000.00",
+      "description": "Pro Cashback",
+      "fee": 0.00,
+      "startedAt": "2026-11-02T03:04:05",
+      "type": "CASHBACK"
+    }
+  },
+  {
+    "basis": {
+      "english": "payment from 'EXAMPLE CLIENT KFT.', a customer on our outbound invoices",
+      "key": "bank.basis.customer",
+      "params": {
+        "counterparty": "EXAMPLE CLIENT KFT."
+      }
+    },
+    "category": "REVENUE",
+    "isCredit": true,
+    "issues": [],
+    "needsReview": false,
+    "taxType": null,
+    "transaction": {
+      "account": "Pro",
+      "amount": 152400.00,
+      "balance": 153400.00,
+      "bank": "Revolut",
+      "bankReference": null,
+      "bookedAt": "2026-11-04T10:11:13",
+      "counterparty": "EXAMPLE CLIENT KFT.",
+      "counterpartyAccount": null,
+      "currency": "HUF",
+      "dedupeKey": "Revolut|Pro|2026-11-04T10:11:12|2026-11-04T10:11:13|Payment from EXAMPLE CLIENT KFT.|152400.00|HUF|153400.00",
+      "description": "Payment from EXAMPLE CLIENT KFT.",
+      "fee": 0.00,
+      "startedAt": "2026-11-04T10:11:12",
+      "type": "Deposit"
+    }
+  },
+  {
+    "basis": {
+      "english": "Outgoing −HUF 12,000 to 'Example Bt' is not categorised; it does not affect the returns",
+      "key": "issue.UNKNOWN_OUTGOING",
+      "params": {
+        "amount": "-12000.00",
+        "currency": "HUF",
+        "partner": "Example Bt"
+      }
+    },
+    "category": "UNKNOWN",
+    "isCredit": false,
+    "issues": [
+      {
+        "blocking": false,
+        "code": "UNKNOWN_OUTGOING",
+        "key": "UNKNOWN_OUTGOING",
+        "message": "Outgoing −HUF 12,000 to 'Example Bt' is not categorised; it does not affect the returns",
+        "params": {
+          "amount": "-12000.00",
+          "currency": "HUF",
+          "partner": "Example Bt"
+        }
+      }
+    ],
+    "needsReview": true,
+    "taxType": null,
+    "transaction": {
+      "account": "Pro",
+      "amount": -12000.00,
+      "balance": 141400.00,
+      "bank": "Revolut",
+      "bankReference": null,
+      "bookedAt": "2026-11-06T14:20:31",
+      "counterparty": "Example Bt",
+      "counterpartyAccount": null,
+      "currency": "HUF",
+      "dedupeKey": "Revolut|Pro|2026-11-06T14:20:30|2026-11-06T14:20:31|To Example Bt|-12000.00|HUF|141400.00",
+      "description": "To Example Bt",
+      "fee": 0.00,
+      "startedAt": "2026-11-06T14:20:30",
+      "type": "Transfer"
+    }
+  },
+  {
+    "basis": {
+      "english": "Outgoing −HUF 6,450 to 'SHOP' is not categorised; it does not affect the returns",
+      "key": "issue.UNKNOWN_OUTGOING",
+      "params": {
+        "amount": "-6450.00",
+        "currency": "HUF",
+        "partner": "SHOP"
+      }
+    },
+    "category": "UNKNOWN",
+    "isCredit": false,
+    "issues": [
+      {
+        "blocking": false,
+        "code": "UNKNOWN_OUTGOING",
+        "key": "UNKNOWN_OUTGOING",
+        "message": "Outgoing −HUF 6,450 to 'SHOP' is not categorised; it does not affect the returns",
+        "params": {
+          "amount": "-6450.00",
+          "currency": "HUF",
+          "partner": "SHOP"
+        }
+      }
+    ],
+    "needsReview": true,
+    "taxType": null,
+    "transaction": {
+      "account": "Pro",
+      "amount": -6450.00,
+      "balance": 134950.00,
+      "bank": "Revolut",
+      "bankReference": null,
+      "bookedAt": "2026-11-10T11:30:45",
+      "counterparty": "SHOP",
+      "counterpartyAccount": null,
+      "currency": "HUF",
+      "dedupeKey": "Revolut|Pro|2026-11-09T09:15|2026-11-10T11:30:45|SHOP|-6450.00|HUF|134950.00",
+      "description": "SHOP",
+      "fee": 0.00,
+      "startedAt": "2026-11-09T09:15",
+      "type": "Card Payment"
+    }
+  },
+  {
+    "basis": {
+      "english": "VAT payment (tax account name in the description)",
+      "key": "bank.basis.taxPayment.name",
+      "params": {
+        "taxType": "VAT",
+        "taxType.key": "taxType.VAT"
+      }
+    },
+    "category": "TAX_PAYMENT",
+    "isCredit": false,
+    "issues": [],
+    "needsReview": false,
+    "taxType": "VAT",
+    "transaction": {
+      "account": "Pro",
+      "amount": -28000.0,
+      "balance": 106950.00,
+      "bank": "Revolut",
+      "bankReference": null,
+      "bookedAt": "2026-11-20T10:00:01",
+      "counterparty": "NAV Általános forgalmi adó bevételi számla",
+      "counterpartyAccount": null,
+      "currency": "HUF",
+      "dedupeKey": "Revolut|Pro|2026-11-20T10:00|2026-11-20T10:00:01|To NAV Általános forgalmi adó bevételi számla|-28000.0|HUF|106950.00",
+      "description": "To NAV Általános forgalmi adó bevételi számla",
+      "fee": 0.00,
+      "startedAt": "2026-11-20T10:00",
+      "type": "Transfer"
+    }
+  },
+  {
+    "basis": {
+      "english": "transfer with the owner's own account 'HUF Pro'",
+      "key": "bank.basis.ownAccount",
+      "params": {
+        "account": "HUF Pro"
+      }
+    },
+    "category": "OWN_TRANSFER",
+    "isCredit": true,
+    "issues": [],
+    "needsReview": false,
+    "taxType": null,
+    "transaction": {
+      "account": "Pro",
+      "amount": 25000,
+      "balance": 131950.00,
+      "bank": "Revolut",
+      "bankReference": null,
+      "bookedAt": "2026-12-14T18:22:33",
+      "counterparty": "HUF Pro",
+      "counterpartyAccount": null,
+      "currency": "HUF",
+      "dedupeKey": "Revolut|Pro|2026-12-14T18:22:33|2026-12-14T18:22:33|To HUF Pro|25000|HUF|131950.00",
+      "description": "To HUF Pro",
+      "fee": 0.00,
+      "startedAt": "2026-12-14T18:22:33",
+      "type": "Transfer"
+    }
+  }
+]

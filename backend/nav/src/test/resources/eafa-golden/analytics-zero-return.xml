@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A return with no VAT line: totalRowCount 0 and no item, summary 0 (spec 2.4, p. 49), with the header of the base
+     samples (e.g. "sample xml 2.0/008 - Fizetendő - 07,08,09,A88/008 - Fizetendo_07_08_09_A88_Analitika.xml"), eVAT commit 7966acdd6104403f635046f486e97ef759ca9dde. -->
+<data:VatDeclarationData xmlns:data="http://schemas.nav.gov.hu/EAR/2.0/data" xmlns:base="http://schemas.nav.gov.hu/EAR/2.0/base">
+  <data:declarationInfo>
+    <base:taxNumber>12345678</base:taxNumber>
+    <base:declarationType>NONE</base:declarationType>
+    <base:declarationKind>NONE</base:declarationKind>
+    <base:declarationFrequency>MONTHLY</base:declarationFrequency>
+    <base:declarationPeriodStart>2027-03-01</base:declarationPeriodStart>
+    <base:declarationPeriodEnd>2027-03-31</base:declarationPeriodEnd>
+    <base:version>1</base:version>
+    <base:declarationMethod>BASE</base:declarationMethod>
+    <base:navCorrection>false</base:navCorrection>
+  </data:declarationInfo>
+  <data:vatAnalytics>
+    <data:totalRowCount>0</data:totalRowCount>
+  </data:vatAnalytics>
+  <data:declarationSummary>
+    <data:sumAccountedTax>0</data:sumAccountedTax>
+    <data:sumPayableTax>0</data:sumPayableTax>
+  </data:declarationSummary>
+</data:VatDeclarationData>

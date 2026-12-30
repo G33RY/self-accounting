@@ -1,0 +1,39 @@
+{
+  "advancePaid": 29315,
+  "annualisedRevenue": 5826988.1981,
+  "band": {
+    "base": 2500000,
+    "revenueUpTo": 12000000
+  },
+  "base": 2500000,
+  "generalMethodForcedNextYear": false,
+  "isBlocked": false,
+  "issues": [],
+  "liableDays": 365,
+  "nextYearAdvance": 50000,
+  "payable": 20685,
+  "provisionalInputs": [
+    "minimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+    "guaranteedMinimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+    "forms (elnevezési konvenció alapján)"
+  ],
+  "refund": 0,
+  "returnReasons": [
+    "TAX_EXCEEDS_ADVANCE"
+  ],
+  "returnRequired": true,
+  "shares": [
+    {
+      "base": 2500000,
+      "liableDays": 365,
+      "municipality": {
+        "hipaRate": 0.02,
+        "kshCode": "13578",
+        "name": "Budapest"
+      },
+      "tax": 50000
+    }
+  ],
+  "tax": 50000,
+  "year": 2027
+}

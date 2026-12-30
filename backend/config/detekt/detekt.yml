@@ -1,0 +1,75 @@
+# detekt on top of its default rule set (buildUponDefaultConfig), as kotlin-backend-foundation §02.
+# No baseline: every finding fails the build, and code is fixed rather than suppressed.
+build:
+  maxIssues: 0
+
+style:
+  ForbiddenMethodCall:
+    active: true
+    # Full signatures on purpose: 'java.time.Instant.now' without the parentheses would also forbid
+    # Instant.now(clock), the legal form. The clock entries must equal ArchitectureTest's
+    # FORBIDDEN_CLOCK_CALLS (GateAlignmentTest).
+    methods:
+      - reason: 'Inject Clock and call Instant.now(clock)'
+        value: 'java.time.Instant.now()'
+      - reason: 'Inject Clock and call LocalDate.now(clock)'
+        value: 'java.time.LocalDate.now()'
+      - reason: 'Inject Clock and call LocalDateTime.now(clock)'
+        value: 'java.time.LocalDateTime.now()'
+      - reason: 'Inject Clock and call LocalTime.now(clock)'
+        value: 'java.time.LocalTime.now()'
+      - reason: 'Inject Clock and call ZonedDateTime.now(clock)'
+        value: 'java.time.ZonedDateTime.now()'
+      - reason: 'Inject Clock and call OffsetDateTime.now(clock)'
+        value: 'java.time.OffsetDateTime.now()'
+      - reason: 'Inject Clock and call Year.now(clock)'
+        value: 'java.time.Year.now()'
+      - reason: 'Inject Clock and call YearMonth.now(clock)'
+        value: 'java.time.YearMonth.now()'
+      - reason: 'Inject Clock and call clock.millis()'
+        value: 'java.lang.System.currentTimeMillis()'
+      - reason: 'Inject Clock; nanoTime is not mockable'
+        value: 'java.lang.System.nanoTime()'
+      - reason: 'Inject Clock; only the platform clock configuration constructs a system clock'
+        value: 'java.time.Clock.systemUTC()'
+      - reason: 'Inject Clock; only the platform clock configuration constructs a system clock'
+        value: 'java.time.Clock.systemDefaultZone()'
+      - reason: 'Inject Clock; only the platform clock configuration constructs a system clock'
+        value: 'java.time.Clock.system(java.time.ZoneId)'
+      - reason: 'Background work waits through the job scheduler and its retry state, never by sleeping'
+        value: 'java.lang.Thread.sleep'
+      - reason: 'Background work waits through the job scheduler and its retry state, never by sleeping'
+        value: 'java.util.concurrent.TimeUnit.sleep'
+    # Tests and test fixtures may read real time (e.g. waiting on a background thread).
+    excludes:
+      - '**/test/**'
+      - '**/testFixtures/**'
+  MaxLineLength:
+    maxLineLength: 140
+  ReturnCount:
+    max: 4
+  MagicNumber:
+    ignorePropertyDeclaration: true
+    ignoreCompanionObjectPropertyDeclaration: true
+    ignoreEnums: true
+
+potential-bugs:
+  UnreachableCode:
+    # detekt 1.23 resolves types with its embedded Kotlin 2.0 compiler, which on this Kotlin 2.5 code
+    # reports every statement after `x ?: return` / `?: continue` and after some `try` expressions as
+    # unreachable (69 findings, all false). The Kotlin compiler's own UNREACHABLE_CODE warning covers
+    # the rule and fails the build through allWarningsAsErrors. Re-enable with a detekt that bundles 2.5.
+    active: false
+
+complexity:
+  LongParameterList:
+    functionThreshold: 8
+    constructorThreshold: 10
+  TooManyFunctions:
+    thresholdInClasses: 20
+
+naming:
+  FunctionNaming:
+    # Backtick test names.
+    excludes:
+      - '**/test/**'

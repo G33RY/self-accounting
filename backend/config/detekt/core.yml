@@ -1,0 +1,48 @@
+# Layered on detekt.yml for the core module only (core/build.gradle.kts). detekt replaces a list
+# instead of merging it, so ForbiddenMethodCall repeats detekt.yml's entries; GateAlignmentTest keeps
+# the two equal apart from the core-only entries at the end.
+style:
+  ForbiddenMethodCall:
+    active: true
+    # Full signatures on purpose: 'java.time.Instant.now' without the parentheses would also forbid
+    # Instant.now(clock), the legal form. The clock entries must equal ArchitectureTest's
+    # FORBIDDEN_CLOCK_CALLS (GateAlignmentTest).
+    methods:
+      - reason: 'Inject Clock and call Instant.now(clock)'
+        value: 'java.time.Instant.now()'
+      - reason: 'Inject Clock and call LocalDate.now(clock)'
+        value: 'java.time.LocalDate.now()'
+      - reason: 'Inject Clock and call LocalDateTime.now(clock)'
+        value: 'java.time.LocalDateTime.now()'
+      - reason: 'Inject Clock and call LocalTime.now(clock)'
+        value: 'java.time.LocalTime.now()'
+      - reason: 'Inject Clock and call ZonedDateTime.now(clock)'
+        value: 'java.time.ZonedDateTime.now()'
+      - reason: 'Inject Clock and call OffsetDateTime.now(clock)'
+        value: 'java.time.OffsetDateTime.now()'
+      - reason: 'Inject Clock and call Year.now(clock)'
+        value: 'java.time.Year.now()'
+      - reason: 'Inject Clock and call YearMonth.now(clock)'
+        value: 'java.time.YearMonth.now()'
+      - reason: 'Inject Clock and call clock.millis()'
+        value: 'java.lang.System.currentTimeMillis()'
+      - reason: 'Inject Clock; nanoTime is not mockable'
+        value: 'java.lang.System.nanoTime()'
+      - reason: 'Inject Clock; only the platform clock configuration constructs a system clock'
+        value: 'java.time.Clock.systemUTC()'
+      - reason: 'Inject Clock; only the platform clock configuration constructs a system clock'
+        value: 'java.time.Clock.systemDefaultZone()'
+      - reason: 'Inject Clock; only the platform clock configuration constructs a system clock'
+        value: 'java.time.Clock.system(java.time.ZoneId)'
+      - reason: 'Background work waits through the job scheduler and its retry state, never by sleeping'
+        value: 'java.lang.Thread.sleep'
+      - reason: 'Background work waits through the job scheduler and its retry state, never by sleeping'
+        value: 'java.util.concurrent.TimeUnit.sleep'
+      - reason: 'Statutory rounding names its scale and mode: Forint.toWholeForint, roundedTo or roundedToStep'
+        value: 'hu.gergoimre.platform.core.money.Money.scaledToCurrency'
+      - reason: 'Statutory rounding names its scale and mode: Forint.toWholeForint, roundedTo or roundedToStep'
+        value: 'hu.gergoimre.platform.core.money.Money.scaledToCurrencyOrSelf'
+    # Tests and test fixtures may read real time (e.g. waiting on a background thread).
+    excludes:
+      - '**/test/**'
+      - '**/testFixtures/**'

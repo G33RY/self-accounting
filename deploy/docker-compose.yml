@@ -1,0 +1,215 @@
+# The accounting stack on the server, in /opt/accounting next to accounting.env. Nothing is built
+# here: deploy/ship.sh builds accounting-app:<git sha> on your machine and loads it into the
+# server's Docker, and update.sh picks the tag:
+#   APP_IMAGE_TAG=<sha> docker compose -f /opt/accounting/docker-compose.yml \
+#     --env-file /opt/accounting/accounting.env up -d
+# Every value comes from accounting.env (mode 600) by interpolation, and each service receives
+# only the variables it needs. update.sh runs the one-off `migrate` service (the same image as the
+# app, as the schema owner) before it starts a release; the app itself only validates the schema.
+# The way in is the host's cloudflared (systemd cloudflared.service, a Cloudflare Tunnel), whose
+# ingress rule sends the app's hostname to localhost:8090. The app publishes that port on the
+# loopback interface only; nothing listens on a public address.
+name: accounting
+
+x-logging: &logging
+  driver: json-file
+  options:
+    max-size: "10m"
+    max-file: "3"
+
+x-hardening: &hardening
+  security_opt:
+    - no-new-privileges:true
+
+# The app's settings, shared by `app` and `migrate`, which differ only in the database login.
+x-app-environment: &app-environment
+  DB_URL: jdbc:postgresql://db:5432/${DB_NAME:-accounting}
+  STORAGE_KIND: ${STORAGE_KIND:-r2}
+  LOCAL_STORAGE_DIR: /data/documents
+  R2_ENDPOINT: ${R2_ENDPOINT:-}
+  R2_BUCKET: ${R2_BUCKET:-accounting}
+  R2_ACCESS_KEY_ID: ${R2_ACCESS_KEY_ID:-}
+  R2_SECRET_ACCESS_KEY: ${R2_SECRET_ACCESS_KEY:-}
+  ACCESS_TEAM_DOMAIN: ${ACCESS_TEAM_DOMAIN:?ACCESS_TEAM_DOMAIN missing from the env file}
+  ACCESS_AUD: ${ACCESS_AUD:?ACCESS_AUD missing from the env file}
+  ACCESS_SERVICE_CLIENT_ID: ${ACCESS_SERVICE_CLIENT_ID:?ACCESS_SERVICE_CLIENT_ID missing from the env file}
+  TELEGRAM_BOT_TOKEN: ${TELEGRAM_BOT_TOKEN:-}
+  TELEGRAM_CHAT_ID: ${TELEGRAM_CHAT_ID:-}
+  ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+  NAV_BASE_URL: ${NAV_BASE_URL:-}
+  NAV_LOGIN: ${NAV_LOGIN:-}
+  NAV_PASSWORD: ${NAV_PASSWORD:-}
+  NAV_SIGN_KEY: ${NAV_SIGN_KEY:-}
+  NAV_EXCHANGE_KEY: ${NAV_EXCHANGE_KEY:-}
+  NAV_TAX_NUMBER: ${NAV_TAX_NUMBER:-}
+  NAV_SOFTWARE_ID: ${NAV_SOFTWARE_ID:-}
+  NAV_SOFTWARE_DEV_TAX_NUMBER: ${NAV_SOFTWARE_DEV_TAX_NUMBER:-}
+  NAV_REQUEST_ID_PREFIX: ${NAV_REQUEST_ID_PREFIX:-}
+  # eÁFA M2M (NAV submission of the VAT return and the A60); empty is off.
+  EAFA_BASE_URL: ${EAFA_BASE_URL:-}
+  OWNER_TAX_ID: ${OWNER_TAX_ID:-}
+  OWN_EU_VAT_NUMBER: ${OWN_EU_VAT_NUMBER:-}
+  OWN_ACCOUNT_NAMES: ${OWN_ACCOUNT_NAMES:-}
+  # An empty variable would replace the app's own default, so these repeat it
+  # (backend/app/src/main/resources/application.yaml; deploy/test/app-env-test.sh checks none is empty).
+  OUT_OF_SCOPE_REVENUE_RATE: ${OUT_OF_SCOPE_REVENUE_RATE:-UNDECIDED}
+  NAV_SENDER_DOMAINS: ${NAV_SENDER_DOMAINS:-nav.gov.hu}
+  GOV_SENDER_DOMAINS: ${GOV_SENDER_DOMAINS:-gov.hu}
+  MANAGED_FROM: ${MANAGED_FROM:-}
+  # A path inside the container, under the /config mount (make-env.sh writes it); empty loads none.
+  OWNER_DECISIONS_FILE: ${OWNER_DECISIONS_FILE:-}
+  # The bank account list, likewise under /config; empty keeps the built-in Revolut account.
+  BANK_ACCOUNTS_FILE: ${BANK_ACCOUNTS_FILE:-}
+  APP_PUBLIC_URL: ${APP_PUBLIC_URL:?APP_PUBLIC_URL missing from the env file}
+  APP_CURSOR_KEY: ${APP_CURSOR_KEY:?APP_CURSOR_KEY missing from the env file}
+  APP_PREVIOUS_CURSOR_KEY: ${APP_PREVIOUS_CURSOR_KEY:-}
+  TZ: Europe/Budapest
+
+services:
+  db:
+    # 18, not 19: the newest major Flyway is verified with (the app's tests run on 17). Moving to a
+    # new major later needs a dump and restore into a fresh volume.
+    image: postgres:18-alpine3.25
+    <<: *hardening
+    restart: unless-stopped
+    logging: *logging
+    environment:
+      POSTGRES_DB: ${DB_NAME:-accounting}
+      # The superuser: only the init script, backups and maintenance log in with it.
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${DB_ADMIN_PASSWORD:?DB_ADMIN_PASSWORD missing from the env file}
+      # Read by db-init/10-roles.sh when the volume is first created: app_owner and app_rw.
+      DB_OWNER_PASSWORD: ${DB_OWNER_PASSWORD:?DB_OWNER_PASSWORD missing from the env file}
+      DB_APP_PASSWORD: ${DB_APP_PASSWORD:?DB_APP_PASSWORD missing from the env file}
+      # The builtin provider's C.UTF-8 never changes between OS or ICU versions, so indexes stay
+      # valid across image upgrades; Hungarian ordering, where needed, is a per-query ICU collation.
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8 --locale-provider=builtin --builtin-locale=C.UTF-8"
+      TZ: Europe/Budapest
+    # Sized for a 384 MB limit and one small app (Hikari pool of 10 plus admin sessions).
+    command:
+      - postgres
+      - -c
+      - shared_buffers=96MB
+      - -c
+      - effective_cache_size=192MB
+      - -c
+      - work_mem=4MB
+      - -c
+      - maintenance_work_mem=32MB
+      - -c
+      - max_connections=25
+      - -c
+      - max_wal_size=512MB
+      - -c
+      - log_min_duration_statement=1000
+    volumes:
+      - pgdata:/var/lib/postgresql
+      # DB_INIT_DIR only for deploy/test/update-test.sh, whose Docker daemon cannot see this directory.
+      - ${DB_INIT_DIR:-./db-init}:/docker-entrypoint-initdb.d:ro
+    networks: [backend]
+    shm_size: 64m
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U \"$${POSTGRES_USER}\" -d \"$${POSTGRES_DB}\""]
+      interval: 10s
+      timeout: 5s
+      retries: 6
+      start_period: 30s
+    deploy:
+      resources:
+        limits:
+          cpus: "1.0"
+          memory: 384M
+
+  app:
+    image: accounting-app:${APP_IMAGE_TAG:?APP_IMAGE_TAG is not set; deploy with update.sh}
+    platform: linux/amd64
+    pull_policy: never
+    <<: *hardening
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=96m,mode=1777
+    restart: unless-stopped
+    logging: *logging
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      <<: *app-environment
+      # The runtime login: rows only, so a bug cannot change or drop the schema.
+      DB_USER: app_rw
+      DB_PASSWORD: ${DB_APP_PASSWORD:?DB_APP_PASSWORD missing from the env file}
+    volumes:
+      # Only used with STORAGE_KIND=local; production stores documents in R2.
+      - appdata:/data
+      # The owner decisions (OWNER_DECISIONS_FILE) and bank accounts (BANK_ACCOUNTS_FILE), read at start. APP_CONFIG_DIR only for
+      # deploy/test/update-test.sh, whose Docker daemon cannot see this directory.
+      - ${APP_CONFIG_DIR:-./config}:/config:ro
+    ports:
+      - "127.0.0.1:8090:8080"
+    networks: [backend, egress]
+    healthcheck:
+      # Actuator's readiness on its loopback-only management port: no token needed, status only.
+      # The owner's details (database, last NAV sync, Telegram, jobs) are GET /api/v1/operations/health.
+      test:
+        - CMD-SHELL
+        - curl --silent --fail --output /dev/null --max-time 5 http://127.0.0.1:8081/actuator/health/readiness
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      # Spring start-up (the schema is only validated) on a shared, CPU-limited host.
+      start_period: 180s
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 768M
+
+  # One-off: `docker compose run --rm migrate` (update.sh) applies the Flyway migrations as the schema
+  # owner, upserts the configured bank accounts, and exits. No web server, scheduler, Telegram poller
+  # or start-up job (such as the owner-decisions seed) starts. The profile keeps `up` from starting it.
+  migrate:
+    image: accounting-app:${APP_IMAGE_TAG:?APP_IMAGE_TAG is not set; deploy with update.sh}
+    platform: linux/amd64
+    pull_policy: never
+    profiles: [migrate]
+    <<: *hardening
+    cap_drop: [ALL]
+    read_only: true
+    tmpfs:
+      - /tmp:size=96m,mode=1777
+    restart: "no"
+    logging: *logging
+    depends_on:
+      db:
+        condition: service_healthy
+    # No web server: spring-platform registers its web and security filters only in a web application.
+    command:
+      - --app.migrate-only=true
+      - --spring.main.web-application-type=none
+    environment:
+      <<: *app-environment
+      DB_USER: app_owner
+      DB_PASSWORD: ${DB_OWNER_PASSWORD:?DB_OWNER_PASSWORD missing from the env file}
+    # The app's volume too, so local storage (STORAGE_KIND=local) finds its directory as the app does,
+    # and the config directory, so a bad bank account list stops the update before the release switches.
+    volumes:
+      - appdata:/data
+      - ${APP_CONFIG_DIR:-./config}:/config:ro
+    networks: [backend]
+    deploy:
+      resources:
+        limits:
+          cpus: "2.0"
+          memory: 768M
+
+networks:
+  # No route to the internet: the database is reachable only from the app.
+  backend:
+    internal: true
+  # The app's way out (NAV, MNB, Anthropic, Telegram, R2) and its published loopback port.
+  egress: {}
+
+volumes:
+  pgdata: {}
+  appdata: {}

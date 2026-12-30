@@ -1,0 +1,193 @@
+{
+  "forYear": [
+    {
+      "citation": "Art. 2. melléklet I. B) 3.1.13",
+      "frequency": "MONTHLY",
+      "legalBasis": {
+        "english": "Tax Procedure Act, Annex 2, I. B) 3.1.13",
+        "key": "vatFrequency.legalBasis",
+        "params": {
+          "point": "3.1.13"
+        }
+      },
+      "point": "3.1.13",
+      "reason": {
+        "english": "Started without a legal predecessor in 2026: a monthly filer in the year of registration and the year after",
+        "key": "vatFrequency.reason.newTaxpayer",
+        "params": {
+          "year": "2026"
+        }
+      }
+    },
+    {
+      "citation": "Art. 2. melléklet I. B) 3.1.1",
+      "frequency": "QUARTERLY",
+      "legalBasis": {
+        "english": "Tax Procedure Act, Annex 2, I. B) 3.1.1",
+        "key": "vatFrequency.legalBasis",
+        "params": {
+          "point": "3.1.1"
+        }
+      },
+      "point": "3.1.1",
+      "reason": {
+        "english": "Quarterly filing is the default",
+        "key": "vatFrequency.reason.quarterlyDefault",
+        "params": {}
+      }
+    },
+    {
+      "citation": "Art. 2. melléklet I. B) 3.1.2",
+      "frequency": "MONTHLY",
+      "legalBasis": {
+        "english": "Tax Procedure Act, Annex 2, I. B) 3.1.2",
+        "key": "vatFrequency.legalBasis",
+        "params": {
+          "point": "3.1.2"
+        }
+      },
+      "point": "3.1.2",
+      "reason": {
+        "english": "The annualised net VAT payable of 2026 (HUF 1,200,000) reaches HUF 1,000,000",
+        "key": "vatFrequency.reason.monthlyThreshold",
+        "params": {
+          "netVat": "1200000",
+          "threshold": "1000000",
+          "year": "2026"
+        }
+      }
+    },
+    {
+      "citation": "Art. 2. melléklet I. B) 3.1.1",
+      "frequency": "QUARTERLY",
+      "legalBasis": {
+        "english": "Tax Procedure Act, Annex 2, I. B) 3.1.1",
+        "key": "vatFrequency.legalBasis",
+        "params": {
+          "point": "3.1.1"
+        }
+      },
+      "point": "3.1.1",
+      "reason": {
+        "english": "Quarterly filing is the default",
+        "key": "vatFrequency.reason.quarterlyDefault",
+        "params": {}
+      }
+    }
+  ],
+  "inYearSwitch": {
+    "ANNUAL": [
+      {
+        "citation": "Art. 2. melléklet I. B) 3.1.4",
+        "frequency": "QUARTERLY",
+        "legalBasis": {
+          "english": "Tax Procedure Act, Annex 2, I. B) 3.1.4",
+          "key": "vatFrequency.legalBasis",
+          "params": {
+            "point": "3.1.4"
+          }
+        },
+        "point": "3.1.4",
+        "reason": {
+          "english": "The conditions of annual filing no longer hold (net VAT payable HUF 0, sales HUF 60,000,000, EU VAT number: no): one return from the start of the year to the end of the quarter, then quarterly",
+          "key": "vatFrequency.switch.annualToQuarterly",
+          "params": {
+            "netVat": "0",
+            "sales": "60000000"
+          }
+        }
+      },
+      {
+        "citation": "Art. 2. melléklet I. B) 3.1.6",
+        "frequency": "MONTHLY",
+        "legalBasis": {
+          "english": "Tax Procedure Act, Annex 2, I. B) 3.1.6",
+          "key": "vatFrequency.legalBasis",
+          "params": {
+            "point": "3.1.6"
+          }
+        },
+        "point": "3.1.6",
+        "reason": {
+          "english": "The net VAT payable since the start of the year (HUF 1,000,000) has reached HUF 1,000,000: one return from the start of the year to the end of the quarter, then monthly",
+          "key": "vatFrequency.switch.annualToMonthly",
+          "params": {
+            "netVat": "1000000",
+            "threshold": "1000000"
+          }
+        }
+      },
+      {
+        "citation": "Art. 2. melléklet I. B) 3.1.4",
+        "frequency": "QUARTERLY",
+        "legalBasis": {
+          "english": "Tax Procedure Act, Annex 2, I. B) 3.1.4",
+          "key": "vatFrequency.legalBasis",
+          "params": {
+            "point": "3.1.4"
+          }
+        },
+        "point": "3.1.4",
+        "reason": {
+          "english": "The conditions of annual filing no longer hold (net VAT payable HUF 250,000, sales HUF 60,000,000, EU VAT number: no): one return from the start of the year to the end of the quarter, then quarterly",
+          "key": "vatFrequency.switch.annualToQuarterly",
+          "params": {
+            "netVat": "250000",
+            "sales": "60000000"
+          }
+        }
+      },
+      {
+        "citation": "Art. 2. melléklet I. B) 3.1.4",
+        "frequency": "QUARTERLY",
+        "legalBasis": {
+          "english": "Tax Procedure Act, Annex 2, I. B) 3.1.4",
+          "key": "vatFrequency.legalBasis",
+          "params": {
+            "point": "3.1.4"
+          }
+        },
+        "point": "3.1.4",
+        "reason": {
+          "english": "The conditions of annual filing no longer hold (net VAT payable −HUF 5, sales HUF 60,000,000, EU VAT number: no): one return from the start of the year to the end of the quarter, then quarterly",
+          "key": "vatFrequency.switch.annualToQuarterly",
+          "params": {
+            "netVat": "-5",
+            "sales": "60000000"
+          }
+        }
+      }
+    ],
+    "MONTHLY": [
+      null,
+      null,
+      null,
+      null
+    ],
+    "QUARTERLY": [
+      null,
+      {
+        "citation": "Art. 2. melléklet I. B) 3.1.5",
+        "frequency": "MONTHLY",
+        "legalBasis": {
+          "english": "Tax Procedure Act, Annex 2, I. B) 3.1.5",
+          "key": "vatFrequency.legalBasis",
+          "params": {
+            "point": "3.1.5"
+          }
+        },
+        "point": "3.1.5",
+        "reason": {
+          "english": "The net VAT payable since the start of the year (HUF 1,000,000) has reached HUF 1,000,000: monthly returns from the next month",
+          "key": "vatFrequency.switch.quarterlyToMonthly",
+          "params": {
+            "netVat": "1000000",
+            "threshold": "1000000"
+          }
+        }
+      },
+      null,
+      null
+    ]
+  }
+}

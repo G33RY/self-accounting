@@ -1,0 +1,655 @@
+# TEÁOR'25 classes (4-digit), Hungarian and English names: code<TAB>Hungarian<TAB>English.
+# Source: KSH, TEÁOR'25 struktúra and structure, https://www.ksh.hu/docs/osztalyozasok/teaor/teaor25_struktura.xlsx
+# and https://www.ksh.hu/docs/osztalyozasok/teaor/teaor25_structure.xlsx (downloaded 2026-12-29). In force from 2025-01-01.
+# The code is the class without its dot (62.10 -> 6210). Regenerate from those files; never edit by hand.
+0111	Gabonaféle (kivéve: rizs), hüvelyes növény, olajos mag termesztése	Growing of cereals, other than rice, leguminous crops and oil seeds
+0112	Rizstermesztés	Growing of rice
+0113	Zöldségféle, dinnye, gyökér-, gumósnövény termesztése	Growing of vegetables and melons, roots and tubers
+0114	Cukornádtermesztés	Growing of sugar cane
+0115	Dohánytermesztés	Growing of tobacco
+0116	Rostnövénytermesztés	Growing of fibre crops
+0119	Egyéb, nem évelő növény termesztése	Growing of other non-perennial crops
+0121	Szőlőtermesztés	Growing of grapes
+0122	Trópusi gyümölcs termesztése	Growing of tropical and subtropical fruits
+0123	Citrusféle termesztése	Growing of citrus fruits
+0124	Almatermésű és csonthéjas gyümölcs termesztése	Growing of pome fruits and stone fruits
+0125	Egyéb fán és bokron termő gyümölcs, héjas termésű gyümölcs termesztése	Growing of other tree and bush fruits and nuts
+0126	Olajtartalmú gyümölcs termesztése	Growing of oleaginous fruits
+0127	Italgyártáshoz szükséges növény termesztése	Growing of beverage crops
+0128	Fűszer-, aroma-, gyógynövény termesztése	Growing of spices, aromatic, drug and pharmaceutical crops
+0129	Egyéb évelő növény termesztése	Growing of other perennial crops
+0130	Növényi szaporítóanyag termesztése	Plant propagation
+0141	Tejhasznú szarvasmarha tenyésztése	Raising of dairy cattle
+0142	Egyéb szarvasmarha tenyésztése	Raising of other cattle and buffaloes
+0143	Ló, lóféle tenyésztése	Raising of horses and other equines
+0144	Teve, teveféle tenyésztése	Raising of camels and camelids
+0145	Juh, kecske tenyésztése	Raising of sheep and goats
+0146	Sertéstenyésztés	Raising of swine and pigs
+0147	Baromfitenyésztés	Raising of poultry
+0148	Egyéb állat tenyésztése	Raising of other animals
+0150	Vegyes gazdálkodás	Mixed farming
+0161	Növénytermesztési szolgáltatás	Support activities for crop production
+0162	Állattenyésztési szolgáltatás	Support activities for animal production
+0163	Betakarítást követő szolgáltatás és vetési célú magfeldolgozás	Post-harvest crop activities and seed processing for propagation
+0170	Vadgazdálkodás, vadgazdálkodási szolgáltatás	Hunting, trapping and related service activities
+0210	Erdészeti, egyéb erdőgazdálkodási tevékenység	Silviculture and other forestry activities
+0220	Fakitermelés	Logging
+0230	Vadon termő erdei termény gyűjtése	Gathering of wild growing non-wood products
+0240	Erdészeti szolgáltatás	Support services to forestry
+0311	Tengeri halászat	Marine fishing
+0312	Édesvízi halászat	Freshwater fishing
+0321	Tengeri akvakultúra	Marine aquaculture
+0322	Édesvízi akvakultúra	Freshwater aquaculture
+0330	Halászati és akvakultúra-szolgáltatás	Support activities for fishing and aquaculture
+0510	Feketeszén-bányászat	Mining of hard coal
+0520	Barnaszén-, lignitbányászat	Mining of lignite
+0610	Kőolaj-kitermelés	Extraction of crude petroleum
+0620	Földgázkitermelés	Extraction of natural gas
+0710	Vasércbányászat	Mining of iron ores
+0721	Urán-, tóriumérc-bányászat	Mining of uranium and thorium ores
+0729	Színesfémérc bányászata	Mining of other non-ferrous metal ores
+0811	Díszkő, mészkő, gipsz, pala és egyéb kő bányászata	Quarrying of ornamental stone, limestone, gypsum, slate and other stone
+0812	Kavics-, homok-, agyag- és kaolinbányászat	Operation of gravel and sand pits and mining of clay and kaolin
+0891	Vegyi ásvány bányászata	Mining of chemical and fertiliser minerals
+0892	Tőzegkitermelés	Extraction of peat
+0893	Sókitermelés	Extraction of salt
+0899	Egyéb m.n.s. bányászat	Other mining and quarrying n.e.c.
+0910	Kőolaj-, földgázkitermelési szolgáltatás	Support activities for petroleum and natural gas extraction
+0990	Egyéb bányászati szolgáltatás	Support activities for other mining and quarrying
+1011	Húsfeldolgozás, -tartósítás, kivéve baromfi	Processing and preserving of meat, except of poultry meat
+1012	Baromfihús feldolgozása, tartósítása	Processing and preserving of poultry meat
+1013	Hús-, baromfihús-készítmény gyártása	Production of meat and poultry meat products
+1020	Hal, rákféle és puhatestű feldolgozása, tartósítása	Processing and preserving of fish, crustaceans and molluscs
+1031	Burgonyafeldolgozás, -tartósítás	Processing and preserving of potatoes
+1032	Gyümölcs-, zöldséglé gyártása	Manufacture of fruit and vegetable juice
+1039	Egyéb gyümölcs-, zöldségfeldolgozás, -tartósítás	Other processing and preserving of fruit and vegetables
+1041	Olaj gyártása	Manufacture of oils and fats
+1042	Margarin gyártása	Manufacture of margarine and similar edible fats
+1051	Tejfeldolgozás	Manufacture of dairy products
+1052	Fagylalt, jégkrém gyártása	Manufacture of ice cream and other edible ice
+1061	Malomipari termék gyártása	Manufacture of grain mill products
+1062	Keményítő, keményítőtermék gyártása	Manufacture of starches and starch products
+1071	Kenyér; friss pékáru gyártása	Manufacture of bread; manufacture of fresh pastry goods and cakes
+1072	Tartósított lisztes áru gyártása	Manufacture of rusks, biscuits, preserved pastries and cakes
+1073	Tésztafélék gyártása	Manufacture of farinaceous products
+1081	Cukorgyártás	Manufacture of sugar
+1082	Édesség gyártása	Manufacture of cocoa, chocolate and sugar confectionery
+1083	Tea, kávé feldolgozása	Processing of tea and coffee
+1084	Fűszer, ételízesítő gyártása	Manufacture of condiments and seasonings
+1085	Készétel gyártása	Manufacture of prepared meals and dishes
+1086	Homogenizált, diétás étel gyártása	Manufacture of homogenised food preparations and dietetic food
+1089	M.n.s. egyéb élelmiszer gyártása	Manufacture of other food products n.e.c.
+1091	Haszonállat-eledel gyártása	Manufacture of prepared feeds for farm animals
+1092	Hobbiállat-eledel gyártása	Manufacture of prepared pet foods
+1101	Desztillált szeszes ital gyártása	Distilling, rectifying and blending of spirits
+1102	Szőlőbor termelése	Manufacture of wine from grape
+1103	Almabor és egyéb erjesztett gyümölcsitalok gyártása	Manufacture of cider and other fruit fermented beverages
+1104	Egyéb nem desztillált, erjesztett ital gyártása	Manufacture of other non-distilled fermented beverages
+1105	Sörgyártás	Manufacture of beer
+1106	Malátagyártás	Manufacture of malt
+1107	Üdítőital, ásványvíz gyártása	Manufacture of soft drinks and bottled waters
+1200	Dohánytermék gyártása	Manufacture of tobacco products
+1310	Textilszálak fonása	Preparation and spinning of textile fibres
+1320	Textilszövés	Weaving of textiles
+1330	Textilkikészítés	Finishing of textiles
+1391	Kötött, hurkolt kelme gyártása	Manufacture of knitted and crocheted fabrics
+1392	Háztartási textília és konfekcionált textiláru gyártása	Manufacture of household textiles and made-up furnishing articles
+1393	Szőnyeggyártás	Manufacture of carpets and rugs
+1394	Kötéláru gyártása	Manufacture of cordage, rope, twine and netting
+1395	Nem szőtt textília és termék gyártása	Manufacture of non-wovens and non-woven articles
+1396	Műszaki textiláru gyártása	Manufacture of other technical and industrial textiles
+1399	M.n.s. egyéb textiláru gyártása	Manufacture of other textiles n.e.c.
+1410	Kötött, hurkolt ruházati termék gyártása	Manufacture of knitted and crocheted apparel
+1421	Felsőruházat gyártása	Manufacture of outerwear
+1422	Alsóruházat gyártása	Manufacture of underwear
+1423	Munkaruházat gyártása	Manufacture of workwear
+1424	Bőrruházat, szőrmecikk gyártása	Manufacture of leather clothes and fur apparel
+1429	M.n.s. egyéb ruházati termék, ruházati kiegészítő gyártása	Manufacture of other wearing apparel and accessories n.e.c.
+1511	Bőr, szőrme kikészítése	Tanning, dressing, dyeing of leather and fur
+1512	Táskafélék, nyerges áru, szíjazat gyártása bármely anyagból	Manufacture of luggage, handbags, saddlery and harness of any material
+1520	Lábbeligyártás	Manufacture of footwear
+1611	Fűrészárugyártás	Sawmilling and planing of wood
+1612	Fa feldolgozása és felületkezelése	Processing and finishing of wood
+1621	Falemezgyártás	Manufacture of veneer sheets and wood-based panels
+1622	Parkettagyártás	Manufacture of assembled parquet floors
+1623	Épületasztalos-ipari termék gyártása	Manufacture of other builders' carpentry and joinery
+1624	Tároló fatermék gyártása	Manufacture of wooden containers
+1625	Fa nyílászáró gyártása	Manufacture of doors and windows of wood
+1626	Szilárd tüzelőanyag gyártása növényi biomasszából	Manufacture of solid fuels from vegetable biomass
+1627	Fatermék felületkezelése	Finishing of wooden products
+1628	Egyéb fa-, parafatermék, fonott áru gyártása	Manufacture of other products of wood and articles of cork, straw and plaiting materials
+1711	Papíripari rostanyag gyártása	Manufacture of pulp
+1712	Papírgyártás	Manufacture of paper and paperboard
+1721	Papír csomagolóeszköz gyártása	Manufacture of corrugated paper, paperboard and containers of paper and paperboard
+1722	Háztartási, egészségügyi papírtermék gyártása	Manufacture of household and sanitary goods and of toilet requisites
+1723	Irodai papíráru gyártása	Manufacture of paper stationery
+1724	Tapétagyártás	Manufacture of wallpaper
+1725	Egyéb papír-, kartontermék gyártása	Manufacture of other articles of paper and paperboard
+1811	Napilapnyomás	Printing of newspapers
+1812	Nyomás (kivéve: napilap)	Other printing
+1813	Nyomdai előkészítő tevékenység	Pre-press and pre-media services
+1814	Könyvkötés, kapcsolódó szolgáltatás	Binding and related services
+1820	Egyéb sokszorosítás	Reproduction of recorded media
+1910	Kokszgyártás	Manufacture of coke oven products
+1920	Kőolaj-feldolgozás, fosszilis tüzelőanyag-termékek gyártása	Manufacture of refined petroleum products and fossil fuel products
+2011	Ipari gáz gyártása	Manufacture of industrial gases
+2012	Színezék, pigment gyártása	Manufacture of dyes and pigments
+2013	Szervetlen vegyi alapanyag gyártása	Manufacture of other inorganic basic chemicals
+2014	Szerves vegyi alapanyag gyártása	Manufacture of other organic basic chemicals
+2015	Műtrágya, nitrogénvegyület gyártása	Manufacture of fertilisers and nitrogen compounds
+2016	Műanyag alapanyag gyártása	Manufacture of plastics in primary forms
+2017	Szintetikus kaucsuk alapanyag gyártása	Manufacture of synthetic rubber in primary forms
+2020	Mezőgazdasági vegyi termék gyártása	Manufacture of pesticides, disinfectants and other agrochemical products
+2030	Festék, bevonóanyag gyártása	Manufacture of paints, varnishes and similar coatings, printing ink and mastics
+2041	Tisztítószer gyártása	Manufacture of soap and detergents, cleaning and polishing preparations
+2042	Testápolási cikk gyártása	Manufacture of perfumes and toilet preparations
+2051	Folyékony bioüzemanyag gyártása	Manufacture of liquid biofuels
+2059	M.n.s. egyéb vegyi termék gyártása	Manufacture of other chemical products n.e.c.
+2060	Vegyi szál gyártása	Manufacture of man-made fibres
+2110	Gyógyszeralapanyag-gyártás	Manufacture of basic pharmaceutical products
+2120	Gyógyszerkészítmény gyártása	Manufacture of pharmaceutical preparations
+2211	Gumiabroncs, gumitömlő gyártása	Manufacture, retreading and rebuilding of rubber tyres and manufacture of tubes
+2212	Egyéb gumitermék gyártása	Manufacture of other rubber products
+2221	Műanyag lap, lemez, fólia, cső, profil gyártása	Manufacture of plastic plates, sheets, tubes and profiles
+2222	Műanyag csomagolóeszköz gyártása	Manufacture of plastic packing goods
+2223	Műanyag nyílászáró gyártása	Manufacture of doors and windows of plastic
+2224	Műanyag építőanyag gyártása	Manufacture of builders’ ware of plastic
+2225	Műanyag termék feldolgozása és felületkezelése	Processing and finishing of plastic products
+2226	Egyéb műanyag termék gyártása	Manufacture of other plastic products
+2311	Síküveggyártás	Manufacture of flat glass
+2312	Síküveg továbbfeldolgozása	Shaping and processing of flat glass
+2313	Öblösüveggyártás	Manufacture of hollow glass
+2314	Üvegszálgyártás	Manufacture of glass fibres
+2315	Műszaki, egyéb üvegtermék gyártása	Manufacture and processing of other glass, including technical glassware
+2320	Tűzálló termék gyártása	Manufacture of refractory products
+2331	Kerámiacsempe, -lap gyártása	Manufacture of ceramic tiles and flags
+2332	Égetett agyag építőanyag gyártása	Manufacture of bricks, tiles and construction products, in baked clay
+2341	Háztartási kerámia gyártása	Manufacture of ceramic household and ornamental articles
+2342	Egészségügyi kerámia gyártása	Manufacture of ceramic sanitary fixtures
+2343	Kerámia szigetelő gyártása	Manufacture of ceramic insulators and insulating fittings
+2344	Műszaki kerámia gyártása	Manufacture of other technical ceramic products
+2345	Egyéb kerámiatermék gyártása	Manufacture of other ceramic products
+2351	Cementgyártás	Manufacture of cement
+2352	Mész-, gipszgyártás	Manufacture of lime and plaster
+2361	Építési betontermék gyártása	Manufacture of concrete products for construction purposes
+2362	Építési gipsztermék gyártása	Manufacture of plaster products for construction purposes
+2363	Előre kevert beton gyártása	Manufacture of ready-mixed concrete
+2364	Habarcsgyártás	Manufacture of mortars
+2365	Szálerősítésű cement gyártása	Manufacture of fibre cement
+2366	Egyéb beton-, gipsz-, cementtermék gyártása	Manufacture of other articles of concrete, cement and plaster
+2370	Kőmegmunkálás	Cutting, shaping and finishing of stone
+2391	Csiszolótermék gyártása	Manufacture of abrasive products
+2399	M.n.s. egyéb nemfém ásványi termék gyártása	Manufacture of other non-metallic mineral products n.e.c.
+2410	Vas, acél, vasötvözet alapanyag gyártása	Manufacture of basic iron and steel and of ferro-alloys
+2420	Acélcsőgyártás	Manufacture of tubes, pipes, hollow profiles and related fittings, of steel
+2431	Hidegen húzott acélrúd gyártása	Cold drawing of bars
+2432	Hidegen hengerelt keskeny acélszalag gyártása	Cold rolling of narrow strip
+2433	Hidegen hajlított acélidom gyártása	Cold forming or folding
+2434	Hidegen húzott acélhuzal gyártása	Cold drawing of wire
+2441	Nemesfémgyártás	Precious metals production
+2442	Alumíniumgyártás	Aluminium production
+2443	Ólom, cink, ón gyártása	Lead, zinc and tin production
+2444	Rézgyártás	Copper production
+2445	Egyéb nemvasfém gyártása	Other non-ferrous metal production
+2446	Nukleáris fűtőanyag gyártása	Processing of nuclear fuel
+2451	Vasöntés	Casting of iron
+2452	Acélöntés	Casting of steel
+2453	Könnyűfémöntés	Casting of light metals
+2454	Egyéb nemvasfém öntése	Casting of other non-ferrous metals
+2511	Fémszerkezet gyártása	Manufacture of metal structures and parts of structures
+2512	Fém épületelem gyártása	Manufacture of doors and windows of metal
+2521	Központi fűtési radiátor, gőzkazán, kazán gyártása	Manufacture of central heating radiators, steam generators and boilers
+2522	Fémtartály gyártása	Manufacture of other tanks, reservoirs and containers of metal
+2530	Fegyver-, lőszergyártás	Manufacture of weapons and ammunition
+2540	Fémalakítás, porkohászat	Forging and shaping metal and powder metallurgy
+2551	Fém felületkezelése	Coating of metals
+2552	Fém hőkezelése	Heat treatment of metals
+2553	Fémmegmunkálás	Machining of metals
+2561	Evőeszköz gyártása	Manufacture of cutlery
+2562	Lakat-, zárgyártás	Manufacture of locks and hinges
+2563	Szerszámgyártás	Manufacture of tools
+2591	Acél tárolóeszköz gyártása	Manufacture of steel drums and similar containers
+2592	Könnyűfém csomagolóeszköz gyártása	Manufacture of light metal packaging
+2593	Huzaltermék gyártása	Manufacture of wire products, chain and springs
+2594	Kötőelem, csavar gyártása	Manufacture of fasteners and screw machine products
+2599	M.n.s. egyéb fémfeldolgozási termék gyártása	Manufacture of other fabricated metal products n.e.c.
+2611	Elektronikai alkatrész gyártása	Manufacture of electronic components
+2612	Elektronikai áramköri kártya gyártása	Manufacture of loaded electronic boards
+2620	Számítógép, perifériás egység gyártása	Manufacture of computers and peripheral equipment
+2630	Híradástechnikai berendezés gyártása	Manufacture of communication equipment
+2640	Elektronikus fogyasztási cikk gyártása	Manufacture of consumer electronics
+2651	Mérőműszergyártás	Manufacture of instruments and appliances for measuring, testing and navigation
+2652	Óragyártás	Manufacture of watches and clocks
+2660	Elektronikus orvosi berendezés gyártása	Manufacture of irradiation, electromedical and electrotherapeutic equipment
+2670	Optikai eszköz, mágneses, optikai adathordozó, fényképészeti berendezés gyártása	Manufacture of optical instruments, magnetic and optical media and photographic equipment
+2711	Villamos motor, áramfejlesztő gyártása	Manufacture of electric motors, generators and transformers
+2712	Áramelosztó, -szabályozó készülék gyártása	Manufacture of electricity distribution and control apparatus
+2720	Akkumulátor, szárazelem gyártása	Manufacture of batteries and accumulators
+2731	Száloptikai kábel gyártása	Manufacture of fibre optic cables
+2732	Egyéb elektronikus, villamos vezeték, kábel gyártása	Manufacture of other electronic and electric wires and cables
+2733	Szerelvény gyártása	Manufacture of wiring devices
+2740	Világítóberendezés gyártása	Manufacture of lighting equipment
+2751	Háztartási villamos készülék gyártása	Manufacture of electric domestic appliances
+2752	Nem villamos háztartási készülék gyártása	Manufacture of non-electric domestic appliances
+2790	Egyéb villamos berendezés gyártása	Manufacture of other electrical equipment
+2811	Motor, turbina gyártása (kivéve légi-, közútijármű-motor)	Manufacture of engines and turbines, except aircraft, vehicle and cycle engines
+2812	Hidraulikus, pneumatikus berendezés gyártása	Manufacture of fluid power equipment
+2813	Egyéb szivattyú, kompresszor gyártása	Manufacture of other pumps and compressors
+2814	Csap, szelep gyártása	Manufacture of other taps and valves
+2815	Csapágy, erőátviteli elem gyártása	Manufacture of bearings, gears, gearing and driving elements
+2821	Kályha, kemence és nem hordozható háztartási fűtőberendezés gyártása	Manufacture of ovens, furnaces and permanent household heating equipment
+2822	Emelő-, anyagmozgató gép gyártása	Manufacture of lifting and handling equipment
+2823	Irodagép gyártása (kivéve: számítógép és perifériái)	Manufacture of office machinery and equipment, except computers and peripheral equipment
+2824	Gépi meghajtású hordozható kézi szerszámgép gyártása	Manufacture of power-driven hand tools
+2825	Nem háztartási légkondicionáló berendezés gyártása	Manufacture of non-domestic air conditioning equipment
+2829	M.n.s. egyéb általános rendeltetésű gép gyártása	Manufacture of other general-purpose machinery n.e.c.
+2830	Mezőgazdasági, erdészeti gép gyártása	Manufacture of agricultural and forestry machinery
+2841	Fémmegmunkáló szerszámgép gyártása	Manufacture of metal forming machinery and machine tools for metal work
+2842	Egyéb szerszámgép gyártása	Manufacture of other machine tools
+2891	Kohászati gép gyártása	Manufacture of machinery for metallurgy
+2892	Bányászati, építőipari gép gyártása	Manufacture of machinery for mining, quarrying and construction
+2893	Élelmiszer-, dohányipari gép gyártása	Manufacture of machinery for food, beverage and tobacco processing
+2894	Textil-, ruházati, bőripari gép gyártása	Manufacture of machinery for textile, apparel and leather production
+2895	Papíripari gép gyártása	Manufacture of machinery for paper and paperboard production
+2896	Műanyag-, gumifeldolgozó gép gyártása	Manufacture of plastics and rubber machinery
+2897	Additív gyártógép gyártása	Manufacture of additive manufacturing machinery
+2899	M.n.s. egyéb speciális gép gyártása	Manufacture of other special-purpose machinery n.e.c.
+2910	Közúti gépjármű gyártása	Manufacture of motor vehicles
+2920	Gépjármű-karosszéria, pótkocsi gyártása	Manufacture of bodies and coachwork for motor vehicles; manufacture of trailers and semi-trailers
+2931	Gépjárművillamossági, -elektronikai készülékek gyártása	Manufacture of electrical and electronic equipment for motor vehicles
+2932	Egyéb gépjárműalkatrész és -tartozék gyártása	Manufacture of other parts and accessories for motor vehicles
+3011	Polgári hajó építése	Building of civilian ships and floating structures
+3012	Szabadidő-, sporthajó építése	Building of pleasure and sporting boats
+3013	Katonai hajó és vízi jármű építése	Building of military ships and vessels
+3020	Vasúti, kötöttpályás jármű gyártása	Manufacture of railway locomotives and rolling stock
+3031	Polgári légi, űrjármű gyártása	Manufacture of civilian air and spacecraft and related machinery
+3032	Katonai légi, űrjármű gyártása	Manufacture of military air and spacecraft and related machinery
+3040	Katonai harci jármű gyártása	Manufacture of military fighting vehicles
+3091	Motorkerékpár gyártása	Manufacture of motorcycles
+3092	Kerékpár, mozgássérültkocsi gyártása	Manufacture of bicycles and invalid carriages
+3099	Egyéb m.n.s jármű gyártása	Manufacture of other transport equipment n.e.c.
+3100	Bútorgyártás	Manufacture of furniture
+3211	Érmegyártás	Striking of coins
+3212	Ékszer és kapcsolódó termék gyártása	Manufacture of jewellery and related articles
+3213	Divatékszer és kapcsolódó termék gyártása	Manufacture of imitation jewellery and related articles
+3220	Hangszergyártás	Manufacture of musical instruments
+3230	Sportszergyártás	Manufacture of sports goods
+3240	Játékgyártás	Manufacture of games and toys
+3250	Orvosi eszköz gyártása	Manufacture of medical and dental instruments and supplies
+3291	Seprű-, kefegyártás	Manufacture of brooms and brushes
+3299	Egyéb m.n.s. feldolgozóipari tevékenység	Other manufacturing n.e.c.
+3311	Fémfeldolgozási termék javítása, karbantartása	Repair and maintenance of fabricated metal products
+3312	Ipari gép, berendezés javítása, karbantartása	Repair and maintenance of machinery
+3313	Elektronikus, optikai eszköz javítása, karbantartása	Repair and maintenance of electronic and optical equipment
+3314	Ipari villamos gép, berendezés javítása, karbantartása	Repair and maintenance of electrical equipment
+3315	Polgári hajó, csónak javítása, karbantartása	Repair and maintenance of civilian ships and boats
+3316	Polgári légi, űrjármű javítása, karbantartása	Repair and maintenance of civilian air and spacecraft
+3317	Egyéb polgári közlekedési eszköz javítása, karbantartása	Repair and maintenance of other civilian transport equipment
+3318	Katonai harci jármű, hajó, csónak, légi és űrjármű javítása és karbantartása	Repair and maintenance of military fighting vehicles, ships, boats, air and spacecraft
+3319	Egyéb ipari eszköz javítása, karbantartása	Repair and maintenance of other equipment
+3320	Ipari gép, berendezés üzembe helyezése	Installation of industrial machinery and equipment
+3511	Villamosenergia-termelés nem megújuló forrásból	Production of electricity from non-renewable sources
+3512	Villamosenergia-termelés megújuló forrásból	Production of electricity from renewable sources
+3513	Villamosenergia-szállítás	Transmission of electricity
+3514	Villamosenergia-elosztás	Distribution of electricity
+3515	Villamosenergia-kereskedelem	Trade of electricity
+3516	Villamosenergia-tárolás	Storage of electricity
+3521	Gázgyártás	Manufacture of gas
+3522	Gázelosztás	Distribution of gaseous fuels through mains
+3523	Gázkereskedelem	Trade of gas through mains
+3524	Gáztárolás hálózati ellátási szolgáltatás részeként	Storage of gas as part of network supply services
+3530	Gőzellátás, légkondicionálás	Steam and air conditioning supply
+3540	Villamos energiával és földgázzal foglalkozó brókerek és ügynökök tevékenysége	Activities of brokers and agents for electric power and natural gas
+3600	Víztermelés, -kezelés, -ellátás	Water collection, treatment and supply
+3700	Szennyvíz gyűjtése, kezelése	Sewerage
+3811	Nem veszélyes hulladék gyűjtése	Collection of non-hazardous waste
+3812	Veszélyes hulladék gyűjtése	Collection of hazardous waste
+3821	Hulladékanyag-hasznosítás	Materials recovery
+3822	Energetikai hasznosítás	Energy recovery
+3823	Egyéb hulladékhasznosítás	Other waste recovery
+3831	Hulladékégetés energetikai hasznosítás nélkül	Incineration without energy recovery
+3832	Hulladéklerakóban való elhelyezés, állandó tárolás	Landfilling or permanent storage
+3833	Egyéb hulladékártalmatlanítás	Other waste disposal
+3900	Szennyezésmentesítés, egyéb hulladékkezelés	Remediation activities and other waste management service activities
+4100	Lakó- és nem lakóépület építése	Construction of residential and non-residential buildings
+4211	Út, autópálya építése	Construction of roads and motorways
+4212	Vasút építése	Construction of railways and underground railways
+4213	Híd, alagút építése	Construction of bridges and tunnels
+4221	Folyadék szállítására szolgáló közmű építése	Construction of utility projects for fluids
+4222	Elektromos, híradástechnikai célú közmű építése	Construction of utility projects for electricity and telecommunications
+4291	Vízi létesítmény építése	Construction of water projects
+4299	M.n.s. egyéb mérnöki létesítmény építése	Construction of other civil engineering projects n.e.c.
+4311	Bontás	Demolition
+4312	Építési terület előkészítése	Site preparation
+4313	Talajmintavétel, próbafúrás	Test drilling and boring
+4321	Villanyszerelés	Electrical installation
+4322	Víz-, gáz-, fűtés-, légkondicionáló-szerelés	Plumbing, heat and air-conditioning installation
+4323	Szigetelés	Installation of insulation
+4324	Egyéb épületgépészeti szerelés	Other construction installation
+4331	Vakolás	Plastering
+4332	Épületasztalos-szerkezet szerelése	Joinery installation
+4333	Padló- és falburkolás	Floor and wall covering
+4334	Festés és üvegezés	Painting and glazing
+4335	Egyéb befejező építés	Other building completion and finishing
+4341	Tetőfedés, tetőszerkezet-építés	Roofing activities
+4342	Egyéb speciális szaképítés épületek építésén	Other specialised construction activities in construction of buildings
+4350	Speciális szaképítés egyéb építmények építésén	Specialised construction activities in civil engineering
+4360	Speciális építőipari szolgáltatás közvetítése	Intermediation service activities for specialised construction services
+4391	Kőművesmunka	Masonry and bricklaying activities
+4399	M.n.s. egyéb speciális szaképítés	Other specialised construction activities n.e.c.
+4611	Mezőgazdasági termék ügynöki nagykereskedelme	Activities of agents involved in the wholesale of agricultural raw materials, live animals, textile raw materials and semi-finished goods
+4612	Tüzelő- és üzemanyag, érc, fém és vegyipari alapanyag ügynöki nagykereskedelme	Activities of agents involved in the wholesale of fuels, ores, metals and industrial chemicals
+4613	Fa-, építési anyag ügynöki nagykereskedelme	Activities of agents involved in the wholesale of timber and building materials
+4614	Gép, ipari berendezés, hajó, repülőgép ügynöki nagykereskedelme	Activities of agents involved in the wholesale of machinery, industrial equipment, ships and aircraft
+4615	Bútor, háztartási cikk, fémáru ügynöki nagykereskedelme	Activities of agents involved in the wholesale of furniture, household goods, hardware and ironmongery
+4616	Textil, ruházat, szőrme, lábbeli, bőráru ügynöki nagykereskedelme	Activities of agents involved in the wholesale of textiles, clothing, fur, footwear and leather goods
+4617	Élelmiszer, ital, dohányáru ügynöki nagykereskedelme	Activities of agents involved in the wholesale of food, beverages and tobacco
+4618	Egyéb termék ügynöki nagykereskedelme	Activities of agents involved in the wholesale of other particular products
+4619	Vegyes termékkörű ügynöki nagykereskedelem	Activities of agents involved in non-specialised wholesale
+4621	Gabona, feldolgozatlan dohány, vetőmag, takarmány nagykereskedelme	Wholesale of grain, unmanufactured tobacco, seeds and animal feeds
+4622	Virág, növény nagykereskedelme	Wholesale of flowers and plants
+4623	Élő állat nagykereskedelme	Wholesale of live animals
+4624	Bőr nagykereskedelme	Wholesale of hides, skins and leather
+4631	Zöldség-, gyümölcs-nagykereskedelem	Wholesale of fruit and vegetables
+4632	Hús, húskészítmény, hal, halkészítmény nagykereskedelme	Wholesale of meat, meat products, fish and fish products
+4633	Tejtermék, tojás, zsiradék nagykereskedelme	Wholesale of dairy products, eggs and edible oils and fats
+4634	Ital nagykereskedelme	Wholesale of beverages
+4635	Dohányáru nagykereskedelme	Wholesale of tobacco products
+4636	Cukor, édesség nagykereskedelme	Wholesale of sugar, chocolate and sugar confectionery
+4637	Kávé-, tea-, kakaó-, fűszer-nagykereskedelem	Wholesale of coffee, tea, cocoa and spices
+4638	Egyéb élelmiszer nagykereskedelme	Wholesale of other food
+4639	Élelmiszer, ital, dohányáru vegyes nagykereskedelme	Non-specialised wholesale of food, beverages and tobacco
+4641	Textil-nagykereskedelem	Wholesale of textiles
+4642	Ruházat, lábbeli nagykereskedelme	Wholesale of clothing and footwear
+4643	Elektromos háztartási cikk nagykereskedelme	Wholesale of electrical household appliances
+4644	Porcelán-, üvegáru-, tisztítószer-nagykereskedelem	Wholesale of china and glassware and cleaning materials
+4645	Illatszer, kozmetikai cikk nagykereskedelme	Wholesale of perfume and cosmetics
+4646	Gyógyszer, gyógyászati termék nagykereskedelme	Wholesale of pharmaceutical and medical goods
+4647	Bútor, szőnyeg, világítóberendezés nagykereskedelme	Wholesale of household, office and shop furniture, carpets and lighting equipment
+4648	Óra-, ékszer-nagykereskedelem	Wholesale of watches and jewellery
+4649	Egyéb háztartási cikk nagykereskedelme	Wholesale of other household goods
+4650	Információtechnológiai, híradástechnikai termék nagykereskedelme	Wholesale of information and communication equipment
+4661	Mezőgazdasági gép, berendezés, tartozék nagykereskedelme	Wholesale of agricultural machinery, equipment and supplies
+4662	Szerszámgép-nagykereskedelem	Wholesale of machine tools
+4663	Bányászati, építőipari gép nagykereskedelme	Wholesale of mining, construction and civil engineering machinery
+4664	Egyéb gép, berendezés nagykereskedelme	Wholesale of other machinery and equipment
+4671	Gépjármű nagykereskedelme	Wholesale of motor vehicles
+4672	Gépjárműalkatrész és -tartozék nagykereskedelme	Wholesale of motor vehicle parts and accessories
+4673	Motorkerékpár, motorkerékpár-alkatrész és -tartozék nagykereskedelme	Wholesale of motorcycles, motorcycle parts and accessories
+4681	Üzem-, tüzelőanyag nagykereskedelme	Wholesale of solid, liquid and gaseous fuels and related products
+4682	Fém-, érc-nagykereskedelem	Wholesale of metals and metal ores
+4683	Fa-, építőanyag-, szaniteráru-nagykereskedelem	Wholesale of wood, construction materials and sanitary equipment
+4684	Fémáru-, szerelvény, fűtési berendezés nagykereskedelme	Wholesale of hardware, plumbing and heating equipment and supplies
+4685	Vegyi áru nagykereskedelme	Wholesale of chemical products
+4686	Egyéb termelési célú termék nagykereskedelme	Wholesale of other intermediate products
+4687	Hulladék-nagykereskedelem	Wholesale of waste and scrap
+4689	M.n.s. egyéb szakosodott nagykereskedelem	Other specialised wholesale n.e.c.
+4690	Vegyes termékkörű nagykereskedelem	Non-specialised wholesale trade
+4711	Élelmiszer jellegű vegyes kiskereskedelem	Non-specialised retail sale of predominately food, beverages or tobacco
+4712	Iparcikk jellegű vegyes kiskereskedelem	Other non-specialised retail sale
+4721	Zöldség, gyümölcs kiskereskedelme	Retail sale of fruit and vegetables
+4722	Hús, húskészítmény kiskereskedelme	Retail sale of meat and meat products
+4723	Hal kiskereskedelme	Retail sale of fish, crustaceans and molluscs
+4724	Kenyér-, pékáru-, édesség-kiskereskedelem	Retail sale of bread, cake and confectionery
+4725	Ital-kiskereskedelem	Retail sale of beverages
+4726	Dohányáru-kiskereskedelem	Retail sale of tobacco products
+4727	Egyéb élelmiszer-kiskereskedelem	Retail sale of other food
+4730	Gépjárműüzemanyag-kiskereskedelem	Retail sale of automotive fuel
+4740	Információs, híradástechnikai termék kiskereskedelme	Retail sale of information and communication equipment
+4751	Textil-kiskereskedelem	Retail sale of textiles
+4752	Vasáru-, építőanyag-, festék-, üveg-kiskereskedelem	Retail sale of hardware, building materials, paints and glass
+4753	Szőnyeg, fal-, padlóburkoló kiskereskedelme	Retail sale of carpets, rugs, wall and floor coverings
+4754	Villamos háztartási készülék kiskereskedelme	Retail sale of electrical household appliances
+4755	Bútor, világítási eszköz, edény, evőeszköz és egyéb háztartási cikk kiskereskedelme	Retail sale of furniture, lighting equipment, tableware and other household goods
+4761	Könyv-kiskereskedelem	Retail sale of books
+4762	Újság-, papíráru-, írószer-kiskereskedelem	Retail sale of newspapers, and other periodical publications and stationery
+4763	Sportszer-kiskereskedelem	Retail sale of sporting equipment
+4764	Játék-kiskereskedelem	Retail sale of games and toys
+4769	M.n.s. kulturális, szabadidős cikk kiskereskedelme	Retail sale of cultural and recreational goods n.e.c.
+4771	Ruházat-kiskereskedelem	Retail sale of clothing
+4772	Lábbeli-, bőráru-kiskereskedelem	Retail sale of footwear and leather goods
+4773	Gyógyszer-kiskereskedelem	Retail sale of pharmaceutical products
+4774	Gyógyászati és ortopédiai termék kiskereskedelme	Retail sale of medical and orthopaedic goods
+4775	Illatszer, kozmetikai cikk, tisztálkodószer kiskereskedelme	Retail sale of cosmetic and toilet articles
+4776	Virág, növény, műtrágya, hobbiállat, hobbiállat-eledel kiskereskedelme	Retail sale of flowers, plants, fertilisers, pets and pet food
+4777	Óra-, ékszer-kiskereskedelem	Retail sale of watches and jewellery
+4778	Egyéb új áru kiskereskedelme	Retail sale of other new goods
+4779	Használt cikk kiskereskedelme	Retail sale of second-hand goods
+4781	Gépjármű-kiskereskedelem	Retail sale of motor vehicles
+4782	Gépjárműalkatrész és -tartozék kiskereskedelme	Retail sale of motor vehicle parts and accessories
+4783	Motorkerékpár, motorkerékpár-alkatrész és -tartozék kiskereskedelme	Retail sale of motorcycles, motorcycle parts and accessories
+4791	Vegyes termékkörű kiskereskedelem közvetítése	Intermediation service activities for non-specialised retail sale
+4792	Szakosodott kiskereskedelem közvetítése	Intermediation service activities for specialised retail sale
+4911	Távolsági vasúti személyszállítás	Passenger heavy rail transport
+4912	Egyéb vasúti személyszállítás	Other passenger rail transport
+4920	Vasúti áruszállítás	Freight rail transport
+4931	Menetrend szerinti közúti személyszállítás	Scheduled passenger transport by road
+4932	Nem menetrend szerinti közúti személyszállítás	Non-scheduled passenger transport by road
+4933	Igény szerinti személyszállítási szolgáltatás gépjárművezetővel	On-demand passenger transport service activities by vehicle with driver
+4934	Személyszállítás kötélpályán, sífelvonóval	Passenger transport by cableways and ski lifts
+4939	M.n.s. egyéb szárazföldi személyszállítás	Other passenger land transport n.e.c.
+4941	Közúti áruszállítás	Freight transport by road
+4942	Költöztetés	Removal services
+4950	Csővezetékes szállítás	Transport via pipeline
+5010	Tengeri személyszállítás	Sea and coastal passenger water transport
+5020	Tengeri és part menti áruszállítás	Sea and coastal freight water transport
+5030	Belvízi személyszállítás	Inland passenger water transport
+5040	Belvízi áruszállítás	Inland freight water transport
+5110	Légi személyszállítás	Passenger air transport
+5121	Légi áruszállítás	Freight air transport
+5122	Űrszállítás	Space transport
+5210	Raktározás, tárolás	Warehousing and storage
+5221	Szárazföldi szállítást kiegészítő szolgáltatás	Service activities incidental to land transportation
+5222	Vízi szállítást kiegészítő szolgáltatás	Service activities incidental to water transportation
+5223	Légi szállítást kiegészítő szolgáltatás	Service activities incidental to air transportation
+5224	Rakománykezelés	Cargo handling
+5225	Logisztikai szolgáltatás	Logistics service activities
+5226	Egyéb, szállítást kiegészítő szolgáltatás	Other support activities for transportation
+5231	Áruszállítási szolgáltatás közvetítése	Intermediation service activities for freight transportation
+5232	Személyszállítási szolgáltatás közvetítése	Intermediation service activities for passenger transportation
+5310	Postai tevékenység (egyetemes kötelezettséggel)	Postal activities under universal service obligation
+5320	Egyéb postai, futárpostai tevékenység	Other postal and courier activities
+5330	Postai, futárpostai tevékenység közvetítése	Intermediation service activities for postal and courier activities
+5510	Szállodai szolgáltatás	Hotels and similar accommodation
+5520	Üdülési célú és egyéb rövid távú szálláshely-szolgáltatás	Holiday and other short-stay accommodation
+5530	Kempingszolgáltatás	Camping grounds and recreational vehicle parks
+5540	Szálláshely-szolgáltatás közvetítése	Intermediation service activities for accommodation
+5590	Egyéb szálláshely-szolgáltatás	Other accommodation
+5611	Éttermi vendéglátás	Restaurant activities
+5612	Mozgó vendéglátás	Mobile food service activities
+5621	Rendezvényi étkeztetés	Event catering activities
+5622	Szerződéses étkeztetés és egyéb vendéglátás	Contract catering service activities and other food service activities
+5630	Italszolgáltatás	Beverage serving activities
+5640	Étel- és italszolgáltatás közvetítése	Intermediation service activities for food and beverage services activities
+5811	Könyvkiadás	Publishing of books
+5812	Napilapkiadás	Publishing of newspapers
+5813	Folyóirat, időszaki kiadvány kiadása	Publishing of journals and periodicals
+5819	Egyéb kiadói tevékenység (kivéve: szoftverkiadás)	Other publishing activities, except software publishing
+5821	Számítógépes játék kiadása	Publishing of video games
+5829	Egyéb szoftverkiadás	Other software publishing
+5911	Film, videó, televízióműsor készítése	Motion picture, video and television programme production activities
+5912	Film, videó, televízióműsor készítésének utómunkálatai	Motion picture, video and television programme post-production activities
+5913	Film-, videóterjesztés	Motion picture and video distribution activities
+5914	Filmvetítés	Motion picture projection activities
+5920	Hangfelvétel-készítés, -kiadás	Sound recording and music publishing activities
+6010	Rádióműsor-szolgáltatás, audiotartalom-terjesztés	Radio broadcasting and audio distribution activities
+6020	Televízióműsor összeállítása, szolgáltatása, videótartalom-terjesztés	Television programming, broadcasting and video distribution activities
+6031	Hírügynökségi tevékenység	News agency activities
+6039	Egyéb tartalomterjesztési tevékenység	Other content distribution activities
+6110	Vezetékes, vezeték nélküli és műholdas távközlés	Wired, wireless, and satellite telecommunication activities
+6120	Távközlés viszonteladása, közvetítése	Telecommunication reselling activities and intermediation service activities for telecommunication
+6190	Egyéb távközlés	Other telecommunication activities
+6210	Számítógépes programozás	Computer programming activities
+6220	Információtechnológiai szaktanácsadás és számítástechnikai eszközök, rendszerek üzemeltetése	Computer consultancy and computer facilities management activities
+6290	Egyéb információtechnológiai szolgáltatás	Other information technology and computer service activities
+6310	Számítástechnikai infrastruktúra, adatfeldolgozás, tárhelyszolgáltatás és kapcsolódó szolgáltatások	Computing infrastructure, data processing, hosting and related activities
+6391	Internetes keresőportállal kapcsolatos tevékenységek	Web search portal activities
+6392	Egyéb információs szolgáltatás	Other information service activities
+6411	Jegybanki tevékenység	Central banking
+6419	Egyéb monetáris közvetítés	Other monetary intermediation
+6421	Vagyonkezelés (holding)	Activities of holding companies
+6422	Csoportfinanszírozás	Activities of financing conduits
+6431	Pénzpiaci, nem pénzpiaci befektetési alapok tevékenysége	Activities of money market and non-money market investments funds
+6432	Egyéb vagyonkezelői, ügynöki számlákkal kapcsolatos tevékenység	Activities of trust, estate and agency accounts
+6491	Pénzügyi lízing	Financial leasing
+6492	Egyéb hitelnyújtás	Other credit granting
+6499	M.n.s. egyéb pénzügyi közvetítés	Other financial service activities, except insurance and pension funding n.e.c.
+6511	Életbiztosítás	Life insurance
+6512	Nem életbiztosítás	Non-life insurance
+6520	Viszontbiztosítás	Reinsurance
+6530	Nyugdíjalapok	Pension funding
+6611	Pénz-, tőkepiac igazgatása	Administration of financial markets
+6612	Értékpapír-, árutőzsdei ügynöki tevékenység	Security and commodity contracts brokerage
+6619	Egyéb pénzügyi kiegészítő tevékenység	Other activities auxiliary to financial services, except insurance and pension funding
+6621	Kockázatértékelés, kárszakértés	Risk and damage evaluation
+6622	Biztosítási ügynöki, brókeri tevékenység	Activities of insurance agents and brokers
+6629	M.n.s. biztosítást, nyugdíjalapot kiegészítő tevékenység	Activities auxiliary to insurance and pension funding n.e.c.
+6630	Alapkezelés	Fund management activities
+6811	Saját tulajdonú ingatlan adásvétele	Buying and selling of own real estate
+6812	Ingatlanfejlesztés	Development of building projects
+6820	Saját tulajdonú, bérelt ingatlan bérbeadása, üzemeltetése	Rental and operating of own or leased real estate
+6831	Ingatlanügyletek közvetítése	Intermediation service activities for real estate activities
+6832	Egyéb ingatlanügynöki, -kezelési szolgáltatás	Other real estate activities on a fee or contract basis
+6910	Jogi tevékenység	Legal activities
+6920	Számviteli, könyvvizsgálói, adószakértői tevékenység	Accounting, bookkeeping and auditing activities; tax consultancy
+7010	Üzletvezetés	Activities of head offices
+7020	Üzletviteli, egyéb üzletvezetési tanácsadás	Business and other management consultancy activities
+7111	Építészmérnöki tevékenység	Architectural activities
+7112	Mérnöki tevékenység, műszaki tanácsadás	Engineering activities and related technical consultancy
+7120	Műszaki vizsgálat, elemzés	Technical testing and analysis
+7210	Természettudományi, műszaki kutatás, kísérleti fejlesztés	Research and experimental development on natural sciences and engineering
+7220	Társadalomtudományi, humán kutatás, kísérleti fejlesztés	Research and experimental development on social sciences and humanities
+7311	Reklámügynöki tevékenység	Activities of advertising agencies
+7312	Médiareklám	Media representation
+7320	Piac-, közvélemény-kutatás	Market research and public opinion polling
+7330	PR-tevékenység	Public relations and communication activities
+7411	Ipari terméktervezés, divattervezés	Industrial product and fashion design activities
+7412	Grafikai tervezés, vizuális kommunikáció	Graphic design and visual communication activities
+7413	Belsőépítészet	Interior design activities
+7414	Egyéb formatervezés	Other specialised design activities
+7420	Fényképészet	Photographic activities
+7430	Fordítás, tolmácsolás	Translation and interpretation activities
+7491	Szabadalmi ügynöki tevékenység, marketingszolgáltatás	Patent brokering and marketing service activities
+7499	M.n.s. egyéb szakmai, tudományos, műszaki tevékenység	All other professional, scientific and technical activities n.e.c.
+7500	Állategészségügyi ellátás	Veterinary activities
+7711	Személygépjármű kölcsönzése	Rental and leasing of cars and light motor vehicles
+7712	Gépjárműkölcsönzés (3,5 tonna fölött)	Rental and leasing of trucks
+7721	Szabadidős, sporteszköz kölcsönzése	Rental and leasing of recreational and sports goods
+7722	Egyéb személyi használatú, háztartási cikk kölcsönzése	Rental and leasing of other personal and household goods
+7731	Mezőgazdasági gép kölcsönzése	Rental and leasing of agricultural machinery and equipment
+7732	Építőipari gép kölcsönzése	Rental and leasing of construction and civil engineering machinery and equipment
+7733	Irodai gép, berendezés, számítógép kölcsönzése	Rental and leasing of office machinery, equipment and computers
+7734	Vízi szállítóeszköz kölcsönzése	Rental and leasing of water transport equipment
+7735	Légi szállítóeszköz kölcsönzése	Rental and leasing of air transport equipment
+7739	M.n.s. egyéb gép, tárgyi eszköz kölcsönzése	Rental and leasing of other machinery, equipment and tangible goods n.e.c.
+7740	Immateriális javak kölcsönzése, kivéve a szerzői jogdíjban részesülő javakat	Leasing of intellectual property and similar products, except copyrighted works
+7751	Személygépjármű, lakóautó, pótkocsi kölcsönzésével kapcsolatos közvetítés	Intermediation service activities for rental and leasing of cars, motorhomes and trailers
+7752	Egyéb tárgyi eszközök, nem pénzügyi immateriális javak kölcsönzésével kapcsolatos közvetítés	Intermediation service activities for rental and leasing of other tangible goods and non-financial intangible assets
+7810	Munkaközvetítés	Activities of employment placement agencies
+7820	Munkaerő-kölcsönzés, egyéb emberierőforrás-ellátás, -gazdálkodás	Temporary employment agency activities and other human resource provisions
+7911	Utazásközvetítés	Travel agency activities
+7912	Utazásszervezés	Tour operator activities
+7990	Egyéb foglalás	Other reservation service and related activities
+8001	Nyomozói, személybiztonsági tevékenység	Investigation and private security activities
+8009	M.n.s. biztonsági tevékenység	Security activities n.e.c.
+8110	Építményüzemeltetés	Combined facilities support activities
+8121	Általános épülettakarítás	General cleaning of buildings
+8122	Egyéb épület-, ipari takarítás	Other building and industrial cleaning activities
+8123	Egyéb takarítás	Other cleaning activities
+8130	Zöldterület-kezelés	Landscape service activities
+8210	Adminisztratív, üzletmenetet támogató szolgáltatás	Office administrative and support activities
+8220	Telefonos ügyfélszolgálat	Activities of call centres
+8230	Konferencia, kereskedelmi bemutató szervezése	Organisation of conventions and trade shows
+8240	Egyéb üzletmenetet támogató szolgáltatás közvetítése	Intermediation service activities for business support service activities n.e.c.
+8291	Követelésbehajtás	Activities of collection agencies and credit bureaus
+8292	Csomagolás	Packaging activities
+8299	M.n.s. egyéb üzletmenetet támogató szolgáltatás	Other business support service activities n.e.c.
+8411	Általános közigazgatás	General public administration activities
+8412	Egészségügy, oktatás, kultúra, egyéb szociális szolgáltatás igazgatása	Regulation of health care, education, cultural services and other social services
+8413	Üzleti élet szabályozása, hatékonyságának ösztönzése	Regulation of and contribution to more efficient operation of businesses
+8421	Külügyek	Foreign affairs
+8422	Honvédelem	Defence activities
+8423	Igazságügy, bíróság	Justice and judicial activities
+8424	Közbiztonság, közrend	Public order and safety activities
+8425	Tűzvédelem	Fire service activities
+8430	Kötelező társadalombiztosítás	Compulsory social security activities
+8510	Iskoláskor előtti nevelés	Pre-primary education
+8520	Alapfokú oktatás	Primary education
+8531	Általános középfokú oktatás	General secondary education
+8532	Szakmai középfokú oktatás	Vocational secondary education
+8533	Középfok utáni, nem felsőfokú oktatás	Post-secondary non-tertiary education
+8540	Felsőoktatás	Tertiary education
+8551	Sport-, szabadidős képzés	Sports and recreation education
+8552	Kulturális képzés	Cultural education
+8553	Járművezető-képzés	Driving school activities
+8559	M.n.s. egyéb oktatás	Other education n.e.c.
+8561	Oktatási szolgáltatás közvetítése	Intermediation service activities for courses and tutors
+8569	M.n.s. oktatást kiegészítő tevékenység	Educational support activities n.e.c.
+8610	Fekvőbeteg-ellátás	Hospital activities
+8621	Háziorvosi ellátás	General medical practice activities
+8622	Szakorvosi járóbeteg-ellátás	Medical specialists activities
+8623	Fogorvosi ellátás	Dental practice care activities
+8691	Képalkotó diagnosztikai szolgáltatás, orvosi laboratóriumi tevékenység	Diagnostic imaging services and medical laboratory activities
+8692	Betegszállítás mentőszolgálattal	Patient transportation by ambulance
+8693	Pszichológusi ellátás, pszichoterápia (kivéve: orvosok)	Activities of psychologists and psychotherapists, except medical doctors
+8694	Ápolói, szülésznői ellátás	Nursing and midwifery activities
+8695	Fizioterápiás ellátás	Physiotherapy activities
+8696	Hagyományos, kiegészítő és alternatív gyógyászati ellátás	Traditional, complementary and alternative medicine activities
+8697	Orvosi, fogorvosi és egyéb humánegészségügyi szolgáltatás közvetítése	Intermediation service activities for medical, dental and other human health services
+8699	M.n.s. egyéb humánegészségügyi ellátás	Other human health activities n.e.c.
+8710	Bentlakásos ellátás, gondozás	Residential nursing care activities
+8720	Mentális, szenvedélybeteg bentlakásos ellátása	Residential care activities for persons living with or having a diagnosis of a mental illness or substance abuse
+8730	Idősek, testi fogyatékossággal élők bentlakásos ellátása	Residential care activities for older persons or persons with physical disabilities
+8791	Bentlakásos ellátás közvetítése	Intermediation service activities for residential care activities
+8799	M.n.s. egyéb bentlakásos ellátás	Other residential care activities n.e.c.
+8810	Idősek, fogyatékossággal élők szociális ellátása, bentlakás nélkül	Social work activities without accommodation for older persons or persons with disabilities
+8891	Gyermekek napközbeni ellátása	Child day-care activities
+8899	M.n.s. egyéb szociális ellátás, bentlakás nélkül	Other social work activities without accommodation n.e.c.
+9011	Irodalmi, zenei alkotótevékenység	Literary creation and musical composition activities
+9012	Képzőművészeti alkotótevékenység	Visual arts creation activities
+9013	Egyéb alkotóművészeti tevékenység	Other arts creation activities
+9020	Előadó-művészet	Activities of performing arts
+9031	Művészeti létesítmények és helyszínek működtetése	Operation of arts facilities and sites
+9039	Egyéb alkotó-, előadó-művészetet kiegészítő tevékenység	Other support activities to arts and performing arts
+9111	Könyvtári tevékenység	Library activities
+9112	Levéltári tevékenység	Archive activities
+9121	Múzeumi, gyűjteményi tevékenység	Museum and collection activities
+9122	Történelmi helyszíni, műemléki tevékenység	Historical site and monument activities
+9130	Kulturális örökség megőrzését, helyreállítását támogató tevékenység	Conservation, restoration and other support activities for cultural heritage
+9141	Növény-, állatkert működtetése	Botanical and zoological garden activities
+9142	Természetvédelmi területtel kapcsolatos tevékenység	Nature reserve activities
+9200	Szerencsejáték, fogadás	Gambling and betting activities
+9311	Sportlétesítmény működtetése	Operation of sports facilities
+9312	Sportegyesületi tevékenység	Activities of sports clubs
+9313	Edzőtermi szolgáltatás	Activities of fitness centres
+9319	M.n.s. sporttevékenység	Sports activities n.e.c.
+9321	Vidámparki, tematikus élményparki tevékenység	Activities of amusement parks and theme parks
+9329	M.n.s. szórakoztatás, szabadidős tevékenység	Amusement and recreation activities n.e.c.
+9411	Vállalkozói, munkaadói érdekképviselet	Activities of business and employers membership organisations
+9412	Szakmai érdekképviselet	Activities of professional membership organisations
+9420	Szakszervezeti tevékenység	Activities of trade unions
+9491	Egyházi tevékenység	Activities of religious organisations
+9492	Politikai tevékenység	Activities of political organisations
+9499	M.n.s. egyéb közösségi, társadalmi tevékenység	Activities of other membership organisations n.e.c.
+9510	Számítógép, kommunikációs eszköz javítása, karbantartása	Repair and maintenance of computers and communication equipment
+9521	Szórakoztatóelektronikai cikk javítása, karbantartása	Repair and maintenance of consumer electronics
+9522	Háztartási gép, háztartási, kerti eszköz javítása, karbantartása	Repair and maintenance of household appliances and home and garden equipment
+9523	Lábbeli, egyéb bőráru javítása, karbantartása	Repair and maintenance of footwear and leather goods
+9524	Bútor, lakberendezési tárgy javítása, karbantartása	Repair and maintenance of furniture and home furnishings
+9525	Óra-, ékszerjavítás, -karbantartás	Repair and maintenance of watches, clocks and jewellery
+9529	M.n.s. személyi, háztartási cikk javítása, karbantartása	Repair and maintenance of personal and household goods n.e.c.
+9531	Gépjármű javítása, karbantartása	Repair and maintenance of motor vehicles
+9532	Motorkerékpár javítása, karbantartása	Repair and maintenance of motorcycles
+9540	Számítógép, személyi, háztartási cikk, gépjármű, motorkerékpár javításának, karbantartásának közvetítése	Intermediation service activities for repair and maintenance of computers, personal and household goods, and motor vehicles and motorcycles
+9610	Textil, szőrme mosása, tisztítása	Washing and cleaning of textile and fur products
+9621	Fodrászat, borbélyszolgáltatás	Hairdressing and barber activities
+9622	Szépségápolás	Beauty care and other beauty treatment activities
+9623	Fürdő-, szauna-, gőzfürdő-szolgáltatás	Day spa, sauna and steam bath activities
+9630	Temetkezés, temetkezést kiegészítő szolgáltatás	Funeral and related activities
+9640	Személyi szolgáltatás közvetítése	Intermediation service activities for personal services
+9691	Háztartásban nyújtott személyi szolgáltatás	Provision of domestic personal service activities
+9699	M.n.s. egyéb személyi szolgáltatás	Other personal service activities n.e.c.
+9700	Háztartási alkalmazottat foglalkoztató magánháztartás	Activities of households as employers of domestic personnel
+9810	Háztartás termék-előállítása saját fogyasztásra	Undifferentiated goods-producing activities of private households for own use
+9820	Háztartás szolgáltatása saját fogyasztásra	Undifferentiated service-producing activities of private households for own use
+9900	Területen kívüli szervezet	Activities of extraterritorial organisations and bodies

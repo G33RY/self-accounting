@@ -1,0 +1,359 @@
+{
+  "fxDifferences": [
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2026-06-10",
+        "perUnit": 389.48,
+        "rate": 389.48,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 350.8470,
+      "foreignAmount": 1002.42,
+      "hufAtCreditDateRate": 390422.5416,
+      "hufAtVatRate": 390071.6946,
+      "reference": "EV-2026062/1@2026-06-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2026-06-05",
+        "perUnit": 389.13,
+        "rate": 389.13,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2026-07-10",
+        "perUnit": 391.58,
+        "rate": 391.58,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 142.72860,
+      "foreignAmount": 509.745,
+      "hufAtCreditDateRate": 199605.94710,
+      "hufAtVatRate": 199463.21850,
+      "reference": "EV-2026072/1@2026-07-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2026-07-06",
+        "perUnit": 391.30,
+        "rate": 391.30,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2026-08-10",
+        "perUnit": 386.96,
+        "rate": 386.96,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 290.2368,
+      "foreignAmount": 1036.56,
+      "hufAtCreditDateRate": 401107.2576,
+      "hufAtVatRate": 400817.0208,
+      "reference": "EV-2026082/1@2026-08-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2026-08-06",
+        "perUnit": 386.68,
+        "rate": 386.68,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2026-09-10",
+        "perUnit": 389.13,
+        "rate": 389.13,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 442.5246,
+      "foreignAmount": 1053.63,
+      "hufAtCreditDateRate": 409999.0419,
+      "hufAtVatRate": 409556.5173,
+      "reference": "EV-2026092/1@2026-09-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2026-09-04",
+        "perUnit": 388.71,
+        "rate": 388.71,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2026-10-09",
+        "perUnit": 391.16,
+        "rate": 391.16,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 224.8470,
+      "foreignAmount": 1070.70,
+      "hufAtCreditDateRate": 418815.0120,
+      "hufAtVatRate": 418590.1650,
+      "reference": "EV-2026102/1@2026-10-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2026-10-06",
+        "perUnit": 390.95,
+        "rate": 390.95,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2026-11-10",
+        "perUnit": 386.61,
+        "rate": 386.61,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 304.5756,
+      "foreignAmount": 1087.77,
+      "hufAtCreditDateRate": 420542.7597,
+      "hufAtVatRate": 420238.1841,
+      "reference": "EV-2026112/1@2026-11-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2026-11-06",
+        "perUnit": 386.33,
+        "rate": 386.33,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2026-12-10",
+        "perUnit": 388.71,
+        "rate": 388.71,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 464.0328,
+      "foreignAmount": 1104.84,
+      "hufAtCreditDateRate": 429462.3564,
+      "hufAtVatRate": 428998.3236,
+      "reference": "EV-2026122/1@2026-12-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2026-12-04",
+        "perUnit": 388.29,
+        "rate": 388.29,
+        "unit": 1
+      }
+    }
+  ],
+  "isBlocked": true,
+  "issues": [
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2026062/1@2026-06-10: EUR 1,002.42 is HUF 390,072 at the tax-point rate and HUF 390,423 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "390423",
+        "hufAtTaxPointRate": "390072",
+        "reference": "EV-2026062/1@2026-06-10",
+        "share": "1002.42"
+      }
+    },
+    {
+      "blocking": true,
+      "code": "REVENUE_FX_RULE_UNDECIDED",
+      "key": "REVENUE_FX_RULE_UNDECIDED",
+      "message": "EV-2026062/1@2026-06-10: foreign-currency revenue without a Hungarian VAT base; whether Personal Income Tax Act § 6 (2a) (tax-point rate) or the general § 6 (1) rule (credit-date MNB rate) applies is an open question: record the decision agreed with the accountant",
+      "params": {
+        "reference": "EV-2026062/1@2026-06-10"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2026072/1@2026-07-10: EUR 509.745 is HUF 199,463 at the tax-point rate and HUF 199,606 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "199606",
+        "hufAtTaxPointRate": "199463",
+        "reference": "EV-2026072/1@2026-07-10",
+        "share": "509.745"
+      }
+    },
+    {
+      "blocking": true,
+      "code": "REVENUE_FX_RULE_UNDECIDED",
+      "key": "REVENUE_FX_RULE_UNDECIDED",
+      "message": "EV-2026072/1@2026-07-10: foreign-currency revenue without a Hungarian VAT base; whether Personal Income Tax Act § 6 (2a) (tax-point rate) or the general § 6 (1) rule (credit-date MNB rate) applies is an open question: record the decision agreed with the accountant",
+      "params": {
+        "reference": "EV-2026072/1@2026-07-10"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2026082/1@2026-08-10: EUR 1,036.56 is HUF 400,817 at the tax-point rate and HUF 401,107 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "401107",
+        "hufAtTaxPointRate": "400817",
+        "reference": "EV-2026082/1@2026-08-10",
+        "share": "1036.56"
+      }
+    },
+    {
+      "blocking": true,
+      "code": "REVENUE_FX_RULE_UNDECIDED",
+      "key": "REVENUE_FX_RULE_UNDECIDED",
+      "message": "EV-2026082/1@2026-08-10: foreign-currency revenue without a Hungarian VAT base; whether Personal Income Tax Act § 6 (2a) (tax-point rate) or the general § 6 (1) rule (credit-date MNB rate) applies is an open question: record the decision agreed with the accountant",
+      "params": {
+        "reference": "EV-2026082/1@2026-08-10"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2026092/1@2026-09-10: EUR 1,053.63 is HUF 409,557 at the tax-point rate and HUF 409,999 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "409999",
+        "hufAtTaxPointRate": "409557",
+        "reference": "EV-2026092/1@2026-09-10",
+        "share": "1053.63"
+      }
+    },
+    {
+      "blocking": true,
+      "code": "REVENUE_FX_RULE_UNDECIDED",
+      "key": "REVENUE_FX_RULE_UNDECIDED",
+      "message": "EV-2026092/1@2026-09-10: foreign-currency revenue without a Hungarian VAT base; whether Personal Income Tax Act § 6 (2a) (tax-point rate) or the general § 6 (1) rule (credit-date MNB rate) applies is an open question: record the decision agreed with the accountant",
+      "params": {
+        "reference": "EV-2026092/1@2026-09-10"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2026102/1@2026-10-10: EUR 1,070.70 is HUF 418,590 at the tax-point rate and HUF 418,815 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "418815",
+        "hufAtTaxPointRate": "418590",
+        "reference": "EV-2026102/1@2026-10-10",
+        "share": "1070.70"
+      }
+    },
+    {
+      "blocking": true,
+      "code": "REVENUE_FX_RULE_UNDECIDED",
+      "key": "REVENUE_FX_RULE_UNDECIDED",
+      "message": "EV-2026102/1@2026-10-10: foreign-currency revenue without a Hungarian VAT base; whether Personal Income Tax Act § 6 (2a) (tax-point rate) or the general § 6 (1) rule (credit-date MNB rate) applies is an open question: record the decision agreed with the accountant",
+      "params": {
+        "reference": "EV-2026102/1@2026-10-10"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2026112/1@2026-11-10: EUR 1,087.77 is HUF 420,238 at the tax-point rate and HUF 420,543 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "420543",
+        "hufAtTaxPointRate": "420238",
+        "reference": "EV-2026112/1@2026-11-10",
+        "share": "1087.77"
+      }
+    },
+    {
+      "blocking": true,
+      "code": "REVENUE_FX_RULE_UNDECIDED",
+      "key": "REVENUE_FX_RULE_UNDECIDED",
+      "message": "EV-2026112/1@2026-11-10: foreign-currency revenue without a Hungarian VAT base; whether Personal Income Tax Act § 6 (2a) (tax-point rate) or the general § 6 (1) rule (credit-date MNB rate) applies is an open question: record the decision agreed with the accountant",
+      "params": {
+        "reference": "EV-2026112/1@2026-11-10"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2026122/1@2026-12-10: EUR 1,104.84 is HUF 428,998 at the tax-point rate and HUF 429,462 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "429462",
+        "hufAtTaxPointRate": "428998",
+        "reference": "EV-2026122/1@2026-12-10",
+        "share": "1104.84"
+      }
+    },
+    {
+      "blocking": true,
+      "code": "REVENUE_FX_RULE_UNDECIDED",
+      "key": "REVENUE_FX_RULE_UNDECIDED",
+      "message": "EV-2026122/1@2026-12-10: foreign-currency revenue without a Hungarian VAT base; whether Personal Income Tax Act § 6 (2a) (tax-point rate) or the general § 6 (1) rule (credit-date MNB rate) applies is an open question: record the decision agreed with the accountant",
+      "params": {
+        "reference": "EV-2026122/1@2026-12-10"
+      }
+    }
+  ],
+  "items": [
+    {
+      "costRatio": 0.45,
+      "creditDate": "2026-06-08",
+      "netAmountHuf": 147500,
+      "reference": "EV-2026061/1@2026-06-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2026-07-08",
+      "netAmountHuf": 148750,
+      "reference": "EV-2026071/1@2026-07-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2026-08-08",
+      "netAmountHuf": 150000,
+      "reference": "EV-2026081/1@2026-08-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2026-09-08",
+      "netAmountHuf": 151250,
+      "reference": "EV-2026091/1@2026-09-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2026-10-08",
+      "netAmountHuf": 152500,
+      "reference": "EV-2026101/1@2026-10-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2026-11-08",
+      "netAmountHuf": 76875,
+      "reference": "EV-2026111/1@2026-11-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2026-12-08",
+      "netAmountHuf": 155000,
+      "reference": "EV-2026121/1@2026-12-08"
+    }
+  ]
+}

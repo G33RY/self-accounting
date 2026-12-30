@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A self-check that raises the payable tax: "sample xml 2.0/005 - 006 - 007 - Ismételt önellenőrzés/006 - Ismételt önellenőrzés - önellenőrzés.xml",
+     eVAT commit 7966acdd6104403f635046f486e97ef759ca9dde: SELF_CHECK starting again at version 1, modificationReference to the base return's processing ID with index 1,
+     originalDeclarationSummary from the base return, and the 04 sheet with allowanceBase = the growth of sumPayableTax,
+     allowanceAmount and liabilityReduction 0. Thousand forints. The surcharge value 1 is an invented input, not a computed one.
+     Invented data. -->
+<data:VatDeclarationData xmlns:data="http://schemas.nav.gov.hu/EAR/2.0/data" xmlns:base="http://schemas.nav.gov.hu/EAR/2.0/base">
+  <data:declarationInfo>
+    <base:modificationReference>
+      <base:declarationReferenceId>EXAMPLEPROC00010</base:declarationReferenceId>
+      <base:declarationReferenceIndex>1</base:declarationReferenceIndex>
+    </base:modificationReference>
+    <base:taxNumber>12345678</base:taxNumber>
+    <base:declarationType>NONE</base:declarationType>
+    <base:declarationKind>NONE</base:declarationKind>
+    <base:declarationFrequency>MONTHLY</base:declarationFrequency>
+    <base:declarationPeriodStart>2027-03-01</base:declarationPeriodStart>
+    <base:declarationPeriodEnd>2027-03-31</base:declarationPeriodEnd>
+    <base:version>1</base:version>
+    <base:declarationMethod>SELF_CHECK</base:declarationMethod>
+    <base:navCorrection>false</base:navCorrection>
+  </data:declarationInfo>
+  <data:vatAnalytics>
+    <data:totalRowCount>1</data:totalRowCount>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>1</data:lineNumber>
+      <data:sourceDocumentId>EX-2027-0001</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-15</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-15</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>DOMESTIC</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:domesticTaxData>
+            <data:taxNumber>87654321</data:taxNumber>
+          </data:domesticTaxData>
+        </data:partnerTaxData>
+        <data:partnerName>Example Kft</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>MP07</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>PAYABLE</data:positionType>
+          <data:taxBase>500000</data:taxBase>
+          <data:taxAmount>135000</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+  </data:vatAnalytics>
+  <data:originalDeclarationSummary>
+    <data:sumAccountedTax>108</data:sumAccountedTax>
+    <data:sumPayableTax>108</data:sumPayableTax>
+  </data:originalDeclarationSummary>
+  <data:declarationSummary>
+    <data:sumAccountedTax>135</data:sumAccountedTax>
+    <data:sumPayableTax>135</data:sumPayableTax>
+  </data:declarationSummary>
+  <data:sheetList>
+    <data:selfCheckAttachment>
+      <data:currentSelfCheck>
+        <data:allowanceBase>27</data:allowanceBase>
+        <data:allowanceAmount>1</data:allowanceAmount>
+        <data:liabilityChange>
+          <data:liabilityGrowth>27</data:liabilityGrowth>
+          <data:liabilityReduction>0</data:liabilityReduction>
+        </data:liabilityChange>
+      </data:currentSelfCheck>
+    </data:selfCheckAttachment>
+  </data:sheetList>
+</data:VatDeclarationData>

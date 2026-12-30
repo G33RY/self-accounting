@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- The six cases of docs/eafa-m2m.md ("Esetek") in one base return, eVAT commit 7966acdd6104403f635046f486e97ef759ca9dde:
+     1 MP07 as "sample xml 2.0/008 - Fizetendő - 07,08,09,A88/008 - Fizetendo_07_08_09_A88_Analitika.xml" line 11;
+     2 DH91 DH92 as "sample xml 2.0/014 - 015 - Helyesbítés/015 - Helyesbítés.xml" line 22;
+     3 MP18 MD67 as "sample xml 2.0/001 - 002 - Javítás + faktorálási szerződés/002 - Javítás - alapbevallás javítása.xml" line 12;
+     4 MP27 MD67 (tax-code catalogue row 112; no NAV sample has it);
+     5 MD66, once in full and once with deductionOptions as the spec's own example (spec 2.4, p. 68);
+     6 KL V00, DEDUCTIBLE with 0 tax (spec p. 67).
+     Summary in thousand forints, each return row summed then rounded (spec p. 71): 07 108, 18 14, 27 5 payable;
+     66 30, 67 19 deductible; 127 - 49 = 78. Invented data. -->
+<data:VatDeclarationData xmlns:data="http://schemas.nav.gov.hu/EAR/2.0/data" xmlns:base="http://schemas.nav.gov.hu/EAR/2.0/base">
+  <data:declarationInfo>
+    <base:taxNumber>12345678</base:taxNumber>
+    <base:declarationType>NONE</base:declarationType>
+    <base:declarationKind>NONE</base:declarationKind>
+    <base:declarationFrequency>MONTHLY</base:declarationFrequency>
+    <base:declarationPeriodStart>2027-03-01</base:declarationPeriodStart>
+    <base:declarationPeriodEnd>2027-03-31</base:declarationPeriodEnd>
+    <base:version>1</base:version>
+    <base:declarationMethod>BASE</base:declarationMethod>
+    <base:navCorrection>false</base:navCorrection>
+  </data:declarationInfo>
+  <data:vatAnalytics>
+    <data:totalRowCount>7</data:totalRowCount>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>1</data:lineNumber>
+      <data:sourceDocumentId>EX-2027-0001</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-15</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-15</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>DOMESTIC</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:domesticTaxData>
+            <data:taxNumber>87654321</data:taxNumber>
+          </data:domesticTaxData>
+        </data:partnerTaxData>
+        <data:partnerName>Example Kft</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>MP07</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>PAYABLE</data:positionType>
+          <data:taxBase>400000</data:taxBase>
+          <data:taxAmount>108000</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>2</data:lineNumber>
+      <data:sourceDocumentId>EX-2027-0002</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-15</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-15</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>OTHER</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:communityVatNumber>DE123456789</data:communityVatNumber>
+        </data:partnerTaxData>
+        <data:partnerName>Example GmbH</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>DH91 DH92</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>OTHER</data:positionType>
+          <data:taxBase>300000</data:taxBase>
+          <data:taxAmount>0</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>3</data:lineNumber>
+      <data:sourceDocumentId>IE-INV-0001</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-15</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-15</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>OTHER</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:communityVatNumber>IE1234567X</data:communityVatNumber>
+        </data:partnerTaxData>
+        <data:partnerName>Example Ireland Ltd</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>MP18 MD67</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>PAYABLE</data:positionType>
+          <data:taxBase>50000</data:taxBase>
+          <data:taxAmount>13500</data:taxAmount>
+        </data:taxPosition>
+        <data:taxPosition>
+          <data:positionType>DEDUCTIBLE</data:positionType>
+          <data:taxBase>50000</data:taxBase>
+          <data:taxAmount>13500</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>4</data:lineNumber>
+      <data:sourceDocumentId>US-INV-0001</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-15</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-15</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>OTHER</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:thirdStateTaxId>98-7654321</data:thirdStateTaxId>
+        </data:partnerTaxData>
+        <data:partnerName>Example Inc</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>MP27 MD67</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>PAYABLE</data:positionType>
+          <data:taxBase>20000</data:taxBase>
+          <data:taxAmount>5400</data:taxAmount>
+        </data:taxPosition>
+        <data:taxPosition>
+          <data:positionType>DEDUCTIBLE</data:positionType>
+          <data:taxBase>20000</data:taxBase>
+          <data:taxAmount>5400</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>5</data:lineNumber>
+      <data:sourceDocumentId>SZ-2027-0100</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-15</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-15</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>DOMESTIC</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:domesticTaxData>
+            <data:taxNumber>11223344</data:taxNumber>
+          </data:domesticTaxData>
+        </data:partnerTaxData>
+        <data:partnerName>Example Bt</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>MD66</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>DEDUCTIBLE</data:positionType>
+          <data:taxBase>100000</data:taxBase>
+          <data:taxAmount>27000</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>6</data:lineNumber>
+      <data:sourceDocumentId>SZ-2027-0101</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-15</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-15</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>DOMESTIC</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:domesticTaxData>
+            <data:taxNumber>11223344</data:taxNumber>
+          </data:domesticTaxData>
+        </data:partnerTaxData>
+        <data:partnerName>Example Bt</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>MD66</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>DEDUCTIBLE</data:positionType>
+          <data:taxBase>20000</data:taxBase>
+          <data:taxAmount>5400</data:taxAmount>
+          <data:deductionOptions>
+            <data:deductionRate>0.5</data:deductionRate>
+            <data:deductionAmount>2700</data:deductionAmount>
+          </data:deductionOptions>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>7</data:lineNumber>
+      <data:sourceDocumentId>AAM-0007</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-15</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-15</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>DOMESTIC</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:domesticTaxData>
+            <data:taxNumber>55667788</data:taxNumber>
+          </data:domesticTaxData>
+        </data:partnerTaxData>
+        <data:partnerName>Example Egyéni Vállalkozó</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>KL V00</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>DEDUCTIBLE</data:positionType>
+          <data:taxBase>15000</data:taxBase>
+          <data:taxAmount>0</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+  </data:vatAnalytics>
+  <data:declarationSummary>
+    <data:sumAccountedTax>78</data:sumAccountedTax>
+    <data:sumPayableTax>78</data:sumPayableTax>
+  </data:declarationSummary>
+</data:VatDeclarationData>

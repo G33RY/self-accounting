@@ -1,0 +1,454 @@
+{
+  "2026": {
+    "generalCostRatio": 0.45,
+    "minimumBase": {
+      "certainty": "CONFIRMED",
+      "isProvisional": false,
+      "source": "NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+      "value": 322800
+    },
+    "minimumBaseQualified": {
+      "certainty": "CONFIRMED",
+      "isProvisional": false,
+      "source": "NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+      "value": 373200
+    },
+    "provisional": [],
+    "revenueCap": {
+      "certainty": "CONFIRMED",
+      "isProvisional": false,
+      "source": "derived from NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+      "value": 38736000
+    },
+    "rules": {
+      "anykTemplates": {
+        "2665": {
+          "certainty": "CONFIRMED",
+          "isProvisional": false,
+          "source": "NAV ÁNYK nyomtatványkitöltő programok: 2665, v2.0 (2026.08.26)",
+          "value": {
+            "fieldIds": "2665_mezoazonositok.xlsx (NAV, 2026.01.01)",
+            "form": "2665",
+            "published": "2026-08-26",
+            "template": "NAV_2665_2_0.tem.enyk",
+            "version": "2.0"
+          }
+        }
+      },
+      "atalanyRevenueCap": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "derived from NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+        "value": 38736000
+      },
+      "chamberFee": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "Billingo tudástár (2026-10-02): 5 000 Ft, március 31., induló vállalkozásnál a regisztrációt követő 5 munkanap (másodlagos forrás)",
+        "value": {
+          "amount": 5000,
+          "dueDate": "2026-03-31",
+          "startUpDueWorkingDays": 5
+        }
+      },
+      "costRatios": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Szja tv. 53. § (1) a), https://njt.hu/jogszabaly/1995-117-00-00",
+        "value": [
+          0.45,
+          0.80,
+          0.90
+        ]
+      },
+      "deadlines": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Art. 2. melléklet I. B) 1.1 és 2.1–2.2; Art. 3. melléklet I. 1.1.3, 1.2.4, 2.1 és 4.1.3; Art. 50. § (1a); Htv. 39/A. § (7) és (9); Jogtár 2026-12-27. A szocho napja: NAV-naptár (Adóvilág 2027. január)",
+        "value": {
+          "annualIncomeTax": "--05-20",
+          "annualVat": "--02-25",
+          "contributionsDayOfMonth": 12,
+          "localBusinessTax": "--05-31",
+          "periodicVatDayOfMonth": 20
+        }
+      },
+      "forms": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV nyomtatványok 2026",
+        "value": {
+          "annualIncomeTax": "26SZJA",
+          "contributionsReturn": "2658",
+          "localBusinessTax": "26HIPAK",
+          "recapitulativeStatement": "26A60",
+          "vatReturn": "2665"
+        }
+      },
+      "generalCostRatio": 0.45,
+      "guaranteedMinimumWage": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+        "value": 373200
+      },
+      "hipaBands": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Htv. 39/A. § (1)–(2), https://njt.hu/jogszabaly/1990-100-00-00 (szöveg a Jogtárban ellenőrizve 2026-12-27)",
+        "value": [
+          {
+            "base": 2500000,
+            "revenueUpTo": 12000000
+          },
+          {
+            "base": 6000000,
+            "revenueUpTo": 18000000
+          },
+          {
+            "base": 8500000,
+            "revenueUpTo": 25000000
+          }
+        ]
+      },
+      "minimumWage": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+        "value": 322800
+      },
+      "navAccounts": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV 03 füzet (2026): SZJA, TB, szocho; ÁFA a könyvelő levele szerint",
+        "value": {
+          "personalIncomeTax": "10032000-06056353",
+          "socialContributionTax": "10032000-06055912",
+          "socialSecurityContribution": "10032000-06055802",
+          "vat": "10032000-01076868"
+        }
+      },
+      "personalIncomeTaxRate": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+        "value": 0.15
+      },
+      "purchaseStornoCorrection": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Áfa tv. 153/C. § (1) a), Jogtár (hatály 2026.XII.1.–XII.31., olvasva 2026-12-26), https://net.jogtar.hu/jogszabaly?docid=a0700127.tv; 2665 kitöltési útmutató (2026), 31. sor, 64–66. sor; research_notes/storno-modositas.md",
+        "value": {
+          "latestDayOfNextMonth": 15,
+          "row": "31"
+        }
+      },
+      "socialContributionTaxRate": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV információs füzet 03 (2026-08-31)",
+        "value": 0.13
+      },
+      "socialSecurityContributionRate": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV információs füzet 03 (2026-08-31)",
+        "value": 0.185
+      },
+      "taxFreeIncome": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "derived from NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+        "value": 1936800
+      },
+      "vatAnnualFilingLimits": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Art. 2. melléklet I. B) 3.1.3, hatályos szöveg a Jogtárban (olvasva 2026-12-27), https://net.jogtar.hu/jogszabaly?docid=a1700150.tv",
+        "value": {
+          "netVatBelow": 250000,
+          "salesAtMost": 50000000
+        }
+      },
+      "vatExemptionExitNoticeDays": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "Áfa tv. 192. § (2) + Art. 44. § (változásbejelentés 15 napon belül), Jogtár 2026-12-27; az Adóig. vhr. szövegét nem olvastuk",
+        "value": 15
+      },
+      "vatMonthlyFilingThreshold": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Art. 2. melléklet I. B) 3.1, https://net.jogtar.hu/jogszabaly?docid=a1700150.tv",
+        "value": 1000000
+      },
+      "vatSmallBusinessExemptionThreshold": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Áfa tv. 188. § (2), https://net.jogtar.hu/jogszabaly?docid=a0700127.tv",
+        "value": 20000000
+      },
+      "workCalendar": {
+        "extraRestDays": {
+          "certainty": "CONFIRMED",
+          "isProvisional": false,
+          "source": "10/2025. (IV. 30.) NGM rendelet (RSM, BDO összefoglalók)",
+          "value": [
+            "2026-01-02",
+            "2026-08-21",
+            "2026-12-24"
+          ]
+        },
+        "fixedHolidays": {
+          "certainty": "CONFIRMED",
+          "isProvisional": false,
+          "source": "Mt. 102. §",
+          "value": [
+            "--01-01",
+            "--03-15",
+            "--05-01",
+            "--08-20",
+            "--10-23",
+            "--11-01",
+            "--12-25",
+            "--12-26"
+          ]
+        },
+        "workingSaturdays": {
+          "certainty": "CONFIRMED",
+          "isProvisional": false,
+          "source": "10/2025. (IV. 30.) NGM rendelet (RSM, BDO összefoglalók)",
+          "value": [
+            "2026-01-10",
+            "2026-08-08",
+            "2026-12-12"
+          ]
+        },
+        "year": 2026
+      },
+      "year": 2026
+    },
+    "taxFreeIncome": {
+      "certainty": "CONFIRMED",
+      "isProvisional": false,
+      "source": "derived from NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+      "value": 1936800
+    }
+  },
+  "2027": {
+    "generalCostRatio": 0.45,
+    "minimumBase": {
+      "certainty": "PROVISIONAL",
+      "isProvisional": true,
+      "source": "Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/",
+      "value": 347000
+    },
+    "minimumBaseQualified": {
+      "certainty": "PROVISIONAL",
+      "isProvisional": true,
+      "source": "Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/",
+      "value": 396000
+    },
+    "provisional": [
+      "minimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "guaranteedMinimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "forms (elnevezési konvenció alapján)"
+    ],
+    "revenueCap": {
+      "certainty": "PROVISIONAL",
+      "isProvisional": true,
+      "source": "derived from Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/",
+      "value": 41640000
+    },
+    "rules": {
+      "anykTemplates": {},
+      "atalanyRevenueCap": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "derived from Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/",
+        "value": 41640000
+      },
+      "chamberFee": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "2026. évi LXXXIII. tv. (hatályos 2027-01-01) a kötelező kamarai hozzájárulást megszünteti; FATÁJ 2026-12, másodlagos források, a törvényszöveget nem olvastuk",
+        "value": null
+      },
+      "costRatios": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Szja tv. 53. § (1) a), https://njt.hu/jogszabaly/1995-117-00-00; 2026. évi LXXX. tv. 126. § indokolása (50% nem lép hatályba), https://njt.jog.gov.hu/jogszabaly/2026-80-00-00",
+        "value": [
+          0.45,
+          0.80,
+          0.90
+        ]
+      },
+      "deadlines": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Art. 2. melléklet I. B) 1.1 és 2.1–2.2; Art. 3. melléklet I. 1.1.3, 1.2.4, 2.1 és 4.1.3; Art. 50. § (1a); Htv. 39/A. § (7) és (9); Jogtár 2026-12-27. A szocho napja: NAV-naptár (Adóvilág 2027. január)",
+        "value": {
+          "annualIncomeTax": "--05-20",
+          "annualVat": "--02-25",
+          "contributionsDayOfMonth": 12,
+          "localBusinessTax": "--05-31",
+          "periodicVatDayOfMonth": 20
+        }
+      },
+      "forms": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "elnevezési konvenció alapján",
+        "value": {
+          "annualIncomeTax": "27SZJA",
+          "contributionsReturn": "2758",
+          "localBusinessTax": "27HIPAK",
+          "recapitulativeStatement": "27A60",
+          "vatReturn": "2765"
+        }
+      },
+      "generalCostRatio": 0.45,
+      "guaranteedMinimumWage": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/",
+        "value": 396000
+      },
+      "hipaBands": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Htv. 39/A. § (1)–(2), https://njt.hu/jogszabaly/1990-100-00-00 (szöveg a Jogtárban ellenőrizve 2026-12-27)",
+        "value": [
+          {
+            "base": 2500000,
+            "revenueUpTo": 12000000
+          },
+          {
+            "base": 6000000,
+            "revenueUpTo": 18000000
+          },
+          {
+            "base": 8500000,
+            "revenueUpTo": 25000000
+          }
+        ]
+      },
+      "minimumWage": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/",
+        "value": 347000
+      },
+      "navAccounts": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV 03 füzet (2026): SZJA, TB, szocho; ÁFA a könyvelő levele szerint",
+        "value": {
+          "personalIncomeTax": "10032000-06056353",
+          "socialContributionTax": "10032000-06055912",
+          "socialSecurityContribution": "10032000-06055802",
+          "vat": "10032000-01076868"
+        }
+      },
+      "personalIncomeTaxRate": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV információs füzet 100 (2026), https://nav.gov.hu/ugyfeliranytu/nezzen-utana/inf_fuz/2026",
+        "value": 0.15
+      },
+      "purchaseStornoCorrection": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "A 2026-os szabály: az Áfa tv. 2027.I.1-jei állapotát és a 2765 nyomtatványt nem olvastuk; research_notes/storno-modositas.md",
+        "value": {
+          "latestDayOfNextMonth": 15,
+          "row": "31"
+        }
+      },
+      "socialContributionTaxRate": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV információs füzet 03 (2026-08-31)",
+        "value": 0.13
+      },
+      "socialSecurityContributionRate": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "NAV információs füzet 03 (2026-08-31)",
+        "value": 0.185
+      },
+      "taxFreeIncome": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "derived from Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/",
+        "value": 2082000
+      },
+      "vatAnnualFilingLimits": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Art. 2. melléklet I. B) 3.1.3, hatályos szöveg a Jogtárban (olvasva 2026-12-27), https://net.jogtar.hu/jogszabaly?docid=a1700150.tv",
+        "value": {
+          "netVatBelow": 250000,
+          "salesAtMost": 50000000
+        }
+      },
+      "vatExemptionExitNoticeDays": {
+        "certainty": "PROVISIONAL",
+        "isProvisional": true,
+        "source": "Áfa tv. 192. § (2) + Art. 44. § (változásbejelentés 15 napon belül), Jogtár 2026-12-27; az Adóig. vhr. szövegét nem olvastuk",
+        "value": 15
+      },
+      "vatMonthlyFilingThreshold": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Art. 2. melléklet I. B) 3.1, https://net.jogtar.hu/jogszabaly?docid=a1700150.tv",
+        "value": 1000000
+      },
+      "vatSmallBusinessExemptionThreshold": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Áfa tv. 188. § (2), https://net.jogtar.hu/jogszabaly?docid=a0700127.tv (2027.I.1-től)",
+        "value": 22000000
+      },
+      "workCalendar": {
+        "extraRestDays": {
+          "certainty": "PROVISIONAL",
+          "isProvisional": true,
+          "source": "2027-es áthelyezési rendelet 2026-12-10-ig nem jelent meg (Portfolio)",
+          "value": []
+        },
+        "fixedHolidays": {
+          "certainty": "CONFIRMED",
+          "isProvisional": false,
+          "source": "Mt. 102. § (Dec 24 munkaszüneti nap 2027-től, Országgyűlés 2026-11-03)",
+          "value": [
+            "--01-01",
+            "--03-15",
+            "--05-01",
+            "--08-20",
+            "--10-23",
+            "--11-01",
+            "--12-24",
+            "--12-25",
+            "--12-26"
+          ]
+        },
+        "workingSaturdays": {
+          "certainty": "PROVISIONAL",
+          "isProvisional": true,
+          "source": "2027-es áthelyezési rendelet 2026-12-10-ig nem jelent meg (Portfolio)",
+          "value": []
+        },
+        "year": 2027
+      },
+      "year": 2027
+    },
+    "taxFreeIncome": {
+      "certainty": "PROVISIONAL",
+      "isProvisional": true,
+      "source": "derived from Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/",
+      "value": 2082000
+    }
+  }
+}

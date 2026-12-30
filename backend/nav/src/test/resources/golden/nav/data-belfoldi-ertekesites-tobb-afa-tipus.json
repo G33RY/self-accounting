@@ -1,0 +1,776 @@
+{
+  "INBOUND": [
+    {
+      "accountingDeliveryDate": null,
+      "appearance": "PAPER",
+      "audit": null,
+      "batchIndex": null,
+      "cashAccounting": null,
+      "category": "NORMAL",
+      "completeInvoice": false,
+      "currency": "HUF",
+      "customer": {
+        "address": {
+          "city": "Pécs",
+          "countryCode": "HU",
+          "postalCode": "7600",
+          "region": null,
+          "street": "Északi sugárút 123"
+        },
+        "bankAccountNumber": null,
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "name": "Beszerző Kft",
+        "taxNumber": {
+          "countyCode": "02",
+          "taxpayerId": "99887764",
+          "vatCode": "2"
+        },
+        "thirdStateTaxId": null,
+        "vatStatus": "DOMESTIC"
+      },
+      "deliveryDate": "2021-05-10",
+      "deliveryPeriod": null,
+      "direction": "INBOUND",
+      "exchangeRate": 1,
+      "invoiceNumber": "2021/000123A",
+      "issueDate": "2021-05-15",
+      "lines": [
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 500000,
+            "grossAmountHuf": 500000,
+            "netAmount": 500000,
+            "netAmountHuf": 500000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": "DomesticReverseCharge"
+          },
+          "description": "Búza vetőmag",
+          "intermediatedService": null,
+          "lineNumber": 1,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 10,
+          "unitOfMeasure": "TON",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 50000,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 100000,
+            "grossAmountHuf": 100000,
+            "netAmount": 100000,
+            "netAmountHuf": 100000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": "DomesticReverseCharge"
+          },
+          "description": "Búza vetőmag szállítása",
+          "intermediatedService": null,
+          "lineNumber": 2,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": null,
+          "unitOfMeasure": null,
+          "unitOfMeasureOwn": null,
+          "unitPrice": null,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 188800,
+            "grossAmountHuf": 188800,
+            "netAmount": 160000,
+            "netAmountHuf": 160000,
+            "vatAmount": 28800,
+            "vatAmountHuf": 28800,
+            "vatRate": {
+              "rate": 0.18
+            }
+          },
+          "description": "Ízesített tej 1/lj",
+          "intermediatedService": null,
+          "lineNumber": 3,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 2000,
+          "unitOfMeasure": "LITER",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 80,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 118000,
+            "grossAmountHuf": 118000,
+            "netAmount": 100000,
+            "netAmountHuf": 100000,
+            "vatAmount": 18000,
+            "vatAmountHuf": 18000,
+            "vatRate": {
+              "rate": 0.18
+            }
+          },
+          "description": "Tehéntej szállítása hűtőkocsiban",
+          "intermediatedService": null,
+          "lineNumber": 4,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": null,
+          "unitOfMeasure": null,
+          "unitOfMeasureOwn": null,
+          "unitPrice": null,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 210000,
+            "grossAmountHuf": 210000,
+            "netAmount": 200000,
+            "netAmountHuf": 200000,
+            "vatAmount": 10000,
+            "vatAmountHuf": 10000,
+            "vatRate": {
+              "rate": 0.05
+            }
+          },
+          "description": "Mezőgazdasági szakkönyv",
+          "intermediatedService": null,
+          "lineNumber": 5,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 100,
+          "unitOfMeasure": "OWN",
+          "unitOfMeasureOwn": "Kötet",
+          "unitPrice": 2000,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 50000,
+            "grossAmountHuf": 50000,
+            "netAmount": 50000,
+            "netAmountHuf": 50000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": {
+              "indicator": "SECOND_HAND"
+            }
+          },
+          "description": "Antikvár könyv",
+          "intermediatedService": null,
+          "lineNumber": 6,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 500,
+          "unitOfMeasure": "OWN",
+          "unitOfMeasureOwn": "Kötet",
+          "unitPrice": 100,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 960000,
+            "grossAmountHuf": 960000,
+            "netAmount": 960000,
+            "netAmountHuf": 960000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": {
+              "case": "TAM",
+              "reason": "Mentes ÁFA tv. 85.§ (1) i)"
+            }
+          },
+          "description": "Egyetemi oktatás",
+          "intermediatedService": null,
+          "lineNumber": 7,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": 120,
+          "unitOfMeasure": "HOUR",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 8000,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 1066800,
+            "grossAmountHuf": 1066800,
+            "netAmount": 840000,
+            "netAmountHuf": 840000,
+            "vatAmount": 226800,
+            "vatAmountHuf": 226800,
+            "vatRate": {
+              "rate": 0.27
+            }
+          },
+          "description": "Helyszíni szaktanácsadás",
+          "intermediatedService": null,
+          "lineNumber": 8,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": 12,
+          "unitOfMeasure": "DAY",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 70000,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 70000,
+            "grossAmountHuf": 70000,
+            "netAmount": 70000,
+            "netAmountHuf": 70000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": {
+              "case": "ATK",
+              "reason": "ÁFA hatályán kívül"
+            }
+          },
+          "description": "Beszedett idegenforgalmi adó",
+          "intermediatedService": null,
+          "lineNumber": 9,
+          "modificationReference": null,
+          "nature": "OTHER",
+          "quantity": null,
+          "unitOfMeasure": null,
+          "unitOfMeasureOwn": null,
+          "unitPrice": null,
+          "unitPriceHuf": null
+        }
+      ],
+      "modification": null,
+      "operation": null,
+      "paymentDate": "2021-05-30",
+      "paymentMethod": "TRANSFER",
+      "periodicalSettlement": null,
+      "selfBilling": null,
+      "smallBusinessIndicator": null,
+      "summary": {
+        "byVatRate": [
+          {
+            "grossAmount": 70000,
+            "grossAmountHuf": 70000,
+            "netAmount": 70000,
+            "netAmountHuf": 70000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "ATK",
+              "reason": "ÁFA hatályán kívül"
+            }
+          },
+          {
+            "grossAmount": 960000,
+            "grossAmountHuf": 960000,
+            "netAmount": 960000,
+            "netAmountHuf": 960000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "TAM",
+              "reason": "Mentes ÁFA tv. 85.§ (1) i)"
+            }
+          },
+          {
+            "grossAmount": 500000,
+            "grossAmountHuf": 500000,
+            "netAmount": 600000,
+            "netAmountHuf": 600000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": "DomesticReverseCharge"
+          },
+          {
+            "grossAmount": 50000,
+            "grossAmountHuf": 50000,
+            "netAmount": 50000,
+            "netAmountHuf": 50000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "indicator": "SECOND_HAND"
+            }
+          },
+          {
+            "grossAmount": 210000,
+            "grossAmountHuf": 210000,
+            "netAmount": 200000,
+            "netAmountHuf": 200000,
+            "vatAmount": 10000,
+            "vatAmountHuf": 10000,
+            "vatRate": {
+              "rate": 0.05
+            }
+          },
+          {
+            "grossAmount": 306800,
+            "grossAmountHuf": 3068000,
+            "netAmount": 260000,
+            "netAmountHuf": 260000,
+            "vatAmount": 46800,
+            "vatAmountHuf": 46800,
+            "vatRate": {
+              "rate": 0.18
+            }
+          },
+          {
+            "grossAmount": 1066800,
+            "grossAmountHuf": 1066800,
+            "netAmount": 840000,
+            "netAmountHuf": 840000,
+            "vatAmount": 226800,
+            "vatAmountHuf": 226800,
+            "vatRate": {
+              "rate": 0.27
+            }
+          }
+        ],
+        "grossAmount": 3263000,
+        "grossAmountHuf": 3263000,
+        "netAmount": 2980000,
+        "netAmountHuf": 2980000,
+        "simplified": [],
+        "vatAmount": 283600,
+        "vatAmountHuf": 283600
+      },
+      "supplier": {
+        "address": {
+          "city": "Budapest",
+          "countryCode": "HU",
+          "postalCode": "1234",
+          "region": null,
+          "street": "Hármas utca 1"
+        },
+        "bankAccountNumber": "12345678-12345678-12345678",
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "individualExemption": null,
+        "name": "Értékesítő Kft",
+        "taxNumber": {
+          "countyCode": "41",
+          "taxpayerId": "99999999",
+          "vatCode": "2"
+        }
+      },
+      "utilitySettlement": null
+    }
+  ],
+  "OUTBOUND": [
+    {
+      "accountingDeliveryDate": null,
+      "appearance": "PAPER",
+      "audit": null,
+      "batchIndex": null,
+      "cashAccounting": null,
+      "category": "NORMAL",
+      "completeInvoice": false,
+      "currency": "HUF",
+      "customer": {
+        "address": {
+          "city": "Pécs",
+          "countryCode": "HU",
+          "postalCode": "7600",
+          "region": null,
+          "street": "Északi sugárút 123"
+        },
+        "bankAccountNumber": null,
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "name": "Beszerző Kft",
+        "taxNumber": {
+          "countyCode": "02",
+          "taxpayerId": "99887764",
+          "vatCode": "2"
+        },
+        "thirdStateTaxId": null,
+        "vatStatus": "DOMESTIC"
+      },
+      "deliveryDate": "2021-05-10",
+      "deliveryPeriod": null,
+      "direction": "OUTBOUND",
+      "exchangeRate": 1,
+      "invoiceNumber": "2021/000123A",
+      "issueDate": "2021-05-15",
+      "lines": [
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 500000,
+            "grossAmountHuf": 500000,
+            "netAmount": 500000,
+            "netAmountHuf": 500000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": "DomesticReverseCharge"
+          },
+          "description": "Búza vetőmag",
+          "intermediatedService": null,
+          "lineNumber": 1,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 10,
+          "unitOfMeasure": "TON",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 50000,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 100000,
+            "grossAmountHuf": 100000,
+            "netAmount": 100000,
+            "netAmountHuf": 100000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": "DomesticReverseCharge"
+          },
+          "description": "Búza vetőmag szállítása",
+          "intermediatedService": null,
+          "lineNumber": 2,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": null,
+          "unitOfMeasure": null,
+          "unitOfMeasureOwn": null,
+          "unitPrice": null,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 188800,
+            "grossAmountHuf": 188800,
+            "netAmount": 160000,
+            "netAmountHuf": 160000,
+            "vatAmount": 28800,
+            "vatAmountHuf": 28800,
+            "vatRate": {
+              "rate": 0.18
+            }
+          },
+          "description": "Ízesített tej 1/lj",
+          "intermediatedService": null,
+          "lineNumber": 3,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 2000,
+          "unitOfMeasure": "LITER",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 80,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 118000,
+            "grossAmountHuf": 118000,
+            "netAmount": 100000,
+            "netAmountHuf": 100000,
+            "vatAmount": 18000,
+            "vatAmountHuf": 18000,
+            "vatRate": {
+              "rate": 0.18
+            }
+          },
+          "description": "Tehéntej szállítása hűtőkocsiban",
+          "intermediatedService": null,
+          "lineNumber": 4,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": null,
+          "unitOfMeasure": null,
+          "unitOfMeasureOwn": null,
+          "unitPrice": null,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 210000,
+            "grossAmountHuf": 210000,
+            "netAmount": 200000,
+            "netAmountHuf": 200000,
+            "vatAmount": 10000,
+            "vatAmountHuf": 10000,
+            "vatRate": {
+              "rate": 0.05
+            }
+          },
+          "description": "Mezőgazdasági szakkönyv",
+          "intermediatedService": null,
+          "lineNumber": 5,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 100,
+          "unitOfMeasure": "OWN",
+          "unitOfMeasureOwn": "Kötet",
+          "unitPrice": 2000,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 50000,
+            "grossAmountHuf": 50000,
+            "netAmount": 50000,
+            "netAmountHuf": 50000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": {
+              "indicator": "SECOND_HAND"
+            }
+          },
+          "description": "Antikvár könyv",
+          "intermediatedService": null,
+          "lineNumber": 6,
+          "modificationReference": null,
+          "nature": "PRODUCT",
+          "quantity": 500,
+          "unitOfMeasure": "OWN",
+          "unitOfMeasureOwn": "Kötet",
+          "unitPrice": 100,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 960000,
+            "grossAmountHuf": 960000,
+            "netAmount": 960000,
+            "netAmountHuf": 960000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": {
+              "case": "TAM",
+              "reason": "Mentes ÁFA tv. 85.§ (1) i)"
+            }
+          },
+          "description": "Egyetemi oktatás",
+          "intermediatedService": null,
+          "lineNumber": 7,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": 120,
+          "unitOfMeasure": "HOUR",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 8000,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 1066800,
+            "grossAmountHuf": 1066800,
+            "netAmount": 840000,
+            "netAmountHuf": 840000,
+            "vatAmount": 226800,
+            "vatAmountHuf": 226800,
+            "vatRate": {
+              "rate": 0.27
+            }
+          },
+          "description": "Helyszíni szaktanácsadás",
+          "intermediatedService": null,
+          "lineNumber": 8,
+          "modificationReference": null,
+          "nature": "SERVICE",
+          "quantity": 12,
+          "unitOfMeasure": "DAY",
+          "unitOfMeasureOwn": null,
+          "unitPrice": 70000,
+          "unitPriceHuf": null
+        },
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": 70000,
+            "grossAmountHuf": 70000,
+            "netAmount": 70000,
+            "netAmountHuf": 70000,
+            "vatAmount": null,
+            "vatAmountHuf": null,
+            "vatRate": {
+              "case": "ATK",
+              "reason": "ÁFA hatályán kívül"
+            }
+          },
+          "description": "Beszedett idegenforgalmi adó",
+          "intermediatedService": null,
+          "lineNumber": 9,
+          "modificationReference": null,
+          "nature": "OTHER",
+          "quantity": null,
+          "unitOfMeasure": null,
+          "unitOfMeasureOwn": null,
+          "unitPrice": null,
+          "unitPriceHuf": null
+        }
+      ],
+      "modification": null,
+      "operation": null,
+      "paymentDate": "2021-05-30",
+      "paymentMethod": "TRANSFER",
+      "periodicalSettlement": null,
+      "selfBilling": null,
+      "smallBusinessIndicator": null,
+      "summary": {
+        "byVatRate": [
+          {
+            "grossAmount": 70000,
+            "grossAmountHuf": 70000,
+            "netAmount": 70000,
+            "netAmountHuf": 70000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "ATK",
+              "reason": "ÁFA hatályán kívül"
+            }
+          },
+          {
+            "grossAmount": 960000,
+            "grossAmountHuf": 960000,
+            "netAmount": 960000,
+            "netAmountHuf": 960000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "case": "TAM",
+              "reason": "Mentes ÁFA tv. 85.§ (1) i)"
+            }
+          },
+          {
+            "grossAmount": 500000,
+            "grossAmountHuf": 500000,
+            "netAmount": 600000,
+            "netAmountHuf": 600000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": "DomesticReverseCharge"
+          },
+          {
+            "grossAmount": 50000,
+            "grossAmountHuf": 50000,
+            "netAmount": 50000,
+            "netAmountHuf": 50000,
+            "vatAmount": 0,
+            "vatAmountHuf": 0,
+            "vatRate": {
+              "indicator": "SECOND_HAND"
+            }
+          },
+          {
+            "grossAmount": 210000,
+            "grossAmountHuf": 210000,
+            "netAmount": 200000,
+            "netAmountHuf": 200000,
+            "vatAmount": 10000,
+            "vatAmountHuf": 10000,
+            "vatRate": {
+              "rate": 0.05
+            }
+          },
+          {
+            "grossAmount": 306800,
+            "grossAmountHuf": 3068000,
+            "netAmount": 260000,
+            "netAmountHuf": 260000,
+            "vatAmount": 46800,
+            "vatAmountHuf": 46800,
+            "vatRate": {
+              "rate": 0.18
+            }
+          },
+          {
+            "grossAmount": 1066800,
+            "grossAmountHuf": 1066800,
+            "netAmount": 840000,
+            "netAmountHuf": 840000,
+            "vatAmount": 226800,
+            "vatAmountHuf": 226800,
+            "vatRate": {
+              "rate": 0.27
+            }
+          }
+        ],
+        "grossAmount": 3263000,
+        "grossAmountHuf": 3263000,
+        "netAmount": 2980000,
+        "netAmountHuf": 2980000,
+        "simplified": [],
+        "vatAmount": 283600,
+        "vatAmountHuf": 283600
+      },
+      "supplier": {
+        "address": {
+          "city": "Budapest",
+          "countryCode": "HU",
+          "postalCode": "1234",
+          "region": null,
+          "street": "Hármas utca 1"
+        },
+        "bankAccountNumber": "12345678-12345678-12345678",
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "individualExemption": null,
+        "name": "Értékesítő Kft",
+        "taxNumber": {
+          "countyCode": "41",
+          "taxpayerId": "99999999",
+          "vatCode": "2"
+        }
+      },
+      "utilitySettlement": null
+    }
+  ]
+}

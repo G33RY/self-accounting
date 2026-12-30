@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A base A60 with its source documents: "A60 sample XML/2. Alapnyilatkozat forrásdokumentumokkal/2_Alapnyilatkozat_forrásdokumentumokkal_Analitika.xml",
+     eVAT commit 7966acdd6104403f635046f486e97ef759ca9dde: each line lists its invoices with the tax code (DH91 DH92 on sheet 03, MP18 on sheet 04) and the tax
+     base in forints, a foreign-currency invoice also in its currency. Invented data. -->
+<st:statementData xmlns:st="http://schemas.nav.gov.hu/EAR/2.0/statement" xmlns:base="http://schemas.nav.gov.hu/EAR/2.0/base">
+  <st:statementInfo>
+    <base:taxIdentificationNumber>8123456789</base:taxIdentificationNumber>
+    <base:surName>Minta</base:surName>
+    <base:firstName>Elek</base:firstName>
+    <base:vatIdentificationNumber>12345678</base:vatIdentificationNumber>
+    <base:statementMethod>BASE</base:statementMethod>
+    <base:statementFrequency>MONTHLY</base:statementFrequency>
+    <base:statementPeriodStart>2027-03-01</base:statementPeriodStart>
+    <base:statementPeriodEnd>2027-03-31</base:statementPeriodEnd>
+    <base:version>1</base:version>
+  </st:statementInfo>
+  <st:intraCommunitySupplyOfServicesList>
+    <st:intraCommunitySupplyOfServicesItem>
+      <st:countryCode>DE</st:countryCode>
+      <st:customerVatIdentificationNumber>123456789</st:customerVatIdentificationNumber>
+      <st:valueOfSupplyOfServicesWithoutVAT>400</st:valueOfSupplyOfServicesWithoutVAT>
+      <st:sourceDocumentList>
+        <st:sourceDocumentItem>
+          <st:sourceDocumentId>EX-2027-0012</st:sourceDocumentId>
+          <st:standardTaxCode>DH91 DH92</st:standardTaxCode>
+          <st:taxBase>250000</st:taxBase>
+        </st:sourceDocumentItem>
+        <st:sourceDocumentItem>
+          <st:sourceDocumentId>EX-2027-0013</st:sourceDocumentId>
+          <st:standardTaxCode>DH91 DH92</st:standardTaxCode>
+          <st:taxBase>150000</st:taxBase>
+          <st:taxBaseInInvoiceCurrency>375.5</st:taxBaseInInvoiceCurrency>
+          <st:currency>EUR</st:currency>
+        </st:sourceDocumentItem>
+      </st:sourceDocumentList>
+    </st:intraCommunitySupplyOfServicesItem>
+  </st:intraCommunitySupplyOfServicesList>
+  <st:intraCommunityAcquisitionsOfServicesList>
+    <st:intraCommunityAcquisitionsOfServicesItem>
+      <st:countryCode>IE</st:countryCode>
+      <st:serviceProviderVatIdentificationNumber>1234567X</st:serviceProviderVatIdentificationNumber>
+      <st:valueOfAcquisitionsOfServicesWithoutVAT>50</st:valueOfAcquisitionsOfServicesWithoutVAT>
+      <st:sourceDocumentList>
+        <st:sourceDocumentItem>
+          <st:sourceDocumentId>IE-INV-0001</st:sourceDocumentId>
+          <st:standardTaxCode>MP18</st:standardTaxCode>
+          <st:taxBase>50000</st:taxBase>
+        </st:sourceDocumentItem>
+      </st:sourceDocumentList>
+    </st:intraCommunityAcquisitionsOfServicesItem>
+  </st:intraCommunityAcquisitionsOfServicesList>
+</st:statementData>

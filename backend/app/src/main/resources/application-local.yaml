@@ -1,0 +1,39 @@
+# Local development: files on disk, the local edge instead of Cloudflare Access (vite's proxy gets a
+# token from /api/v1/dev/token), the local Postgres of backend/compose.yaml
+# (`docker compose up -d db`), with production's two roles. The app runs as app_rw and migrates at
+# start as app_owner.
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/konyveles}
+    username: ${DB_USER:app_rw}
+    password: ${DB_PASSWORD:app_rw}
+  flyway:
+    user: app_owner
+    password: app_owner
+
+platform:
+  environment: local
+  security:
+    edge: local
+    access:
+      team-domain: ""
+      aud-tag: ""
+    api:
+      public-paths: /api/v1/health, /api/v1/dev/token
+
+# Plain text logs for a person at a terminal.
+logging:
+  structured:
+    format:
+      console: ""
+
+app:
+  migrate-at-boot: true
+  # Not a secret: it signs list cursors only on a developer's machine.
+  paging:
+    cursor-key: ${APP_CURSOR_KEY:LFfOLN9kPgBaG2jd19myI/Z40mzLvTdSsHLhTr4W18I=}
+  storage:
+    kind: local
+    local-dir: ${LOCAL_STORAGE_DIR:./local-data/documents}
+  access:
+    service-client-id: local-intake

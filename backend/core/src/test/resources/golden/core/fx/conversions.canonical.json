@@ -1,0 +1,413 @@
+{
+  "EUR": {
+    "2026-11-06": {
+      "amounts": {
+        "-99.99": -38629.1367,
+        "0.01": 3.8633,
+        "1": 386.33,
+        "1000.00": 386330.0000,
+        "1234.567": 476950.26911
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2026-11-06",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2026-11-06"
+          }
+        },
+        "neededFor": "2026-11-06",
+        "rate": {
+          "currency": "EUR",
+          "date": "2026-11-06",
+          "perUnit": 386.33,
+          "rate": 386.33,
+          "unit": 1
+        }
+      },
+      "perUnit": 386.33
+    },
+    "2026-11-07": {
+      "amounts": {
+        "-99.99": -38629.1367,
+        "0.01": 3.8633,
+        "1": 386.33,
+        "1000.00": 386330.0000,
+        "1234.567": 476950.26911
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2026-11-07",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2026-11-07"
+          }
+        },
+        "neededFor": "2026-11-07",
+        "rate": {
+          "currency": "EUR",
+          "date": "2026-11-06",
+          "perUnit": 386.33,
+          "rate": 386.33,
+          "unit": 1
+        }
+      },
+      "perUnit": 386.33
+    },
+    "2026-11-09": {
+      "amounts": {
+        "-99.99": -38650.1346,
+        "0.01": 3.8654,
+        "1": 386.54,
+        "1000.00": 386540.0000,
+        "1234.567": 477209.52818
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2026-11-09",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2026-11-09"
+          }
+        },
+        "neededFor": "2026-11-09",
+        "rate": {
+          "currency": "EUR",
+          "date": "2026-11-09",
+          "perUnit": 386.54,
+          "rate": 386.54,
+          "unit": 1
+        }
+      },
+      "perUnit": 386.54
+    },
+    "2027-01-01": {
+      "amounts": {
+        "-99.99": -38503.1493,
+        "0.01": 3.8507,
+        "1": 385.07,
+        "1000.00": 385070.0000,
+        "1234.567": 475394.71469
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2027-01-01",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2027-01-01"
+          }
+        },
+        "neededFor": "2027-01-01",
+        "rate": {
+          "currency": "EUR",
+          "date": "2027-01-01",
+          "perUnit": 385.07,
+          "rate": 385.07,
+          "unit": 1
+        }
+      },
+      "perUnit": 385.07
+    },
+    "2027-06-30": {
+      "amounts": {
+        "-99.99": -39084.0912,
+        "0.01": 3.9088,
+        "1": 390.88,
+        "1000.00": 390880.0000,
+        "1234.567": 482567.54896
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2027-06-30",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2027-06-30"
+          }
+        },
+        "neededFor": "2027-06-30",
+        "rate": {
+          "currency": "EUR",
+          "date": "2027-06-30",
+          "perUnit": 390.88,
+          "rate": 390.88,
+          "unit": 1
+        }
+      },
+      "perUnit": 390.88
+    }
+  },
+  "JPY": {
+    "2026-11-06": {
+      "amounts": {
+        "-99.99": -231.566841,
+        "0.01": 0.023159,
+        "1": 2.3159,
+        "1000.00": 2315.900000,
+        "1234.567": 2859.1337153
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2026-11-06",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2026-11-06"
+          }
+        },
+        "neededFor": "2026-11-06",
+        "rate": {
+          "currency": "JPY",
+          "date": "2026-11-06",
+          "perUnit": 2.3159,
+          "rate": 231.59,
+          "unit": 100
+        }
+      },
+      "perUnit": 2.3159
+    },
+    "2026-11-07": {
+      "amounts": {
+        "-99.99": -231.566841,
+        "0.01": 0.023159,
+        "1": 2.3159,
+        "1000.00": 2315.900000,
+        "1234.567": 2859.1337153
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2026-11-07",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2026-11-07"
+          }
+        },
+        "neededFor": "2026-11-07",
+        "rate": {
+          "currency": "JPY",
+          "date": "2026-11-06",
+          "perUnit": 2.3159,
+          "rate": 231.59,
+          "unit": 100
+        }
+      },
+      "perUnit": 2.3159
+    },
+    "2026-11-09": {
+      "amounts": {
+        "-99.99": -231.596838,
+        "0.01": 0.023162,
+        "1": 2.3162,
+        "1000.00": 2316.200000,
+        "1234.567": 2859.5040854
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2026-11-09",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2026-11-09"
+          }
+        },
+        "neededFor": "2026-11-09",
+        "rate": {
+          "currency": "JPY",
+          "date": "2026-11-09",
+          "perUnit": 2.3162,
+          "rate": 231.62,
+          "unit": 100
+        }
+      },
+      "perUnit": 2.3162
+    },
+    "2027-01-01": {
+      "amounts": {
+        "-99.99": -231.386859,
+        "0.01": 0.023141,
+        "1": 2.3141,
+        "1000.00": 2314.100000,
+        "1234.567": 2856.9114947
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2027-01-01",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2027-01-01"
+          }
+        },
+        "neededFor": "2027-01-01",
+        "rate": {
+          "currency": "JPY",
+          "date": "2027-01-01",
+          "perUnit": 2.3141,
+          "rate": 231.41,
+          "unit": 100
+        }
+      },
+      "perUnit": 2.3141
+    },
+    "2027-06-30": {
+      "amounts": {
+        "-99.99": -232.216776,
+        "0.01": 0.023224,
+        "1": 2.3224,
+        "1000.00": 2322.400000,
+        "1234.567": 2867.1584008
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2027-06-30",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2027-06-30"
+          }
+        },
+        "neededFor": "2027-06-30",
+        "rate": {
+          "currency": "JPY",
+          "date": "2027-06-30",
+          "perUnit": 2.3224,
+          "rate": 232.24,
+          "unit": 100
+        }
+      },
+      "perUnit": 2.3224
+    }
+  },
+  "USD": {
+    "2026-11-06": {
+      "amounts": {
+        "-99.99": -35263.4733,
+        "0.01": 3.5267,
+        "1": 352.67,
+        "1000.00": 352670.0000,
+        "1234.567": 435394.74389
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2026-11-06",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2026-11-06"
+          }
+        },
+        "neededFor": "2026-11-06",
+        "rate": {
+          "currency": "USD",
+          "date": "2026-11-06",
+          "perUnit": 352.67,
+          "rate": 352.67,
+          "unit": 1
+        }
+      },
+      "perUnit": 352.67
+    },
+    "2026-11-07": {
+      "amounts": {
+        "-99.99": -35263.4733,
+        "0.01": 3.5267,
+        "1": 352.67,
+        "1000.00": 352670.0000,
+        "1234.567": 435394.74389
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2026-11-07",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2026-11-07"
+          }
+        },
+        "neededFor": "2026-11-07",
+        "rate": {
+          "currency": "USD",
+          "date": "2026-11-06",
+          "perUnit": 352.67,
+          "rate": 352.67,
+          "unit": 1
+        }
+      },
+      "perUnit": 352.67
+    },
+    "2026-11-09": {
+      "amounts": {
+        "-99.99": -35272.4724,
+        "0.01": 3.5276,
+        "1": 352.76,
+        "1000.00": 352760.0000,
+        "1234.567": 435505.85492
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2026-11-09",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2026-11-09"
+          }
+        },
+        "neededFor": "2026-11-09",
+        "rate": {
+          "currency": "USD",
+          "date": "2026-11-09",
+          "perUnit": 352.76,
+          "rate": 352.76,
+          "unit": 1
+        }
+      },
+      "perUnit": 352.76
+    },
+    "2027-01-01": {
+      "amounts": {
+        "-99.99": -35209.4787,
+        "0.01": 3.5213,
+        "1": 352.13,
+        "1000.00": 352130.0000,
+        "1234.567": 434728.07771
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2027-01-01",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2027-01-01"
+          }
+        },
+        "neededFor": "2027-01-01",
+        "rate": {
+          "currency": "USD",
+          "date": "2027-01-01",
+          "perUnit": 352.13,
+          "rate": 352.13,
+          "unit": 1
+        }
+      },
+      "perUnit": 352.13
+    },
+    "2027-06-30": {
+      "amounts": {
+        "-99.99": -35458.4538,
+        "0.01": 3.5462,
+        "1": 354.62,
+        "1000.00": 354620.0000,
+        "1234.567": 437802.14954
+      },
+      "lookup": {
+        "basis": {
+          "english": "MNB rate in force on 2027-06-30",
+          "key": "fx.basis.inForce",
+          "params": {
+            "date": "2027-06-30"
+          }
+        },
+        "neededFor": "2027-06-30",
+        "rate": {
+          "currency": "USD",
+          "date": "2027-06-30",
+          "perUnit": 354.62,
+          "rate": 354.62,
+          "unit": 1
+        }
+      },
+      "perUnit": 354.62
+    }
+  }
+}

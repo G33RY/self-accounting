@@ -1,0 +1,77 @@
+{
+  "noAttachments": {
+    "attachments": [],
+    "from": [
+      "owner@example.hu"
+    ],
+    "messageId": "<id:1>",
+    "otherSenders": [
+      "owner@example.hu"
+    ],
+    "subject": "csak szöveg",
+    "textBody": "Szia, csatolva."
+  },
+  "octetStream": {
+    "attachments": [
+      {
+        "bytes": "255044462d312e340a257465737420696e766f6963650a312030206f626a3c3c3e3e656e646f626a0a747261696c65723c3c3e3e0a2525454f460a",
+        "contentType": "application/octet-stream",
+        "fileName": "szamla.pdf",
+        "inline": false
+      }
+    ],
+    "from": [
+      "szamla@szallito.hu"
+    ],
+    "messageId": "<id:2>",
+    "otherSenders": [
+      "szamla@szallito.hu"
+    ],
+    "subject": "Számla",
+    "textBody": "Szia, csatolva."
+  },
+  "pdf": {
+    "attachments": [
+      {
+        "bytes": "255044462d312e340a257465737420696e766f6963650a312030206f626a3c3c3e3e656e646f626a0a747261696c65723c3c3e3e0a2525454f460a",
+        "contentType": "application/pdf",
+        "fileName": "szamla.pdf",
+        "inline": false
+      }
+    ],
+    "from": [
+      "szamla@szallito.hu"
+    ],
+    "messageId": "<id:3>",
+    "otherSenders": [
+      "szamla@szallito.hu"
+    ],
+    "subject": "Számla 2026/11",
+    "textBody": "Szia, csatolva."
+  },
+  "twoAttachmentsAndInlineImage": {
+    "attachments": [
+      {
+        "bytes": "255044462d312e340a257465737420696e766f6963650a312030206f626a3c3c3e3e656e646f626a0a747261696c65723c3c3e3e0a2525454f460a",
+        "contentType": "application/pdf",
+        "fileName": "a.pdf",
+        "inline": false
+      },
+      {
+        "bytes": "3c783e313c2f783e",
+        "contentType": "application/xml",
+        "fileName": "b.xml",
+        "inline": false
+      }
+    ],
+    "from": [
+      "noreply@nav.gov.hu"
+    ],
+    "messageId": "<id:4>",
+    "otherSenders": [
+      "noreply@nav.gov.hu"
+    ],
+    "subject": "Értesítés ÁNYK",
+    "textBody": "Szia, csatolva."
+  }
+}

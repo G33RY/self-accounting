@@ -1,0 +1,52 @@
+{
+  "issues": [],
+  "lines": [
+    {
+      "counterpartyEuVatNumber": "DE123456789",
+      "deductibleShare": 1,
+      "id": "<id:1>",
+      "kind": "SUPPLY",
+      "netHuf": 386330.0000,
+      "note": {
+        "english": "Example GmbH EV-FX: service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+        "key": "vatLine.note",
+        "params": {
+          "basis": "service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+          "basis.country": "DE",
+          "basis.key": "invoice.basis.euServiceSale",
+          "invoice": "EV-FX",
+          "partner": "Example GmbH"
+        }
+      },
+      "rate": 0,
+      "taxPoint": "2026-11-08",
+      "treatment": "EU_B2B_SERVICE_SALE",
+      "vatHuf": 0
+    },
+    {
+      "counterpartyEuVatNumber": null,
+      "deductibleShare": 1,
+      "id": "<id:2>",
+      "kind": "SUPPLY",
+      "netHuf": 128775.3789,
+      "note": {
+        "english": "Example GmbH EV-FX: Invoice EV-FX item 2 (Example GmbH) sells goods to DE (intra-EU supply or export): not supported",
+        "key": "vatLine.note",
+        "params": {
+          "basis": "Invoice EV-FX item 2 (Example GmbH) sells goods to DE (intra-EU supply or export): not supported",
+          "basis.country": "DE",
+          "basis.invoice": "EV-FX",
+          "basis.item": "2",
+          "basis.key": "issue.FOREIGN_GOODS_SALE",
+          "basis.partner": "Example GmbH",
+          "invoice": "EV-FX",
+          "partner": "Example GmbH"
+        }
+      },
+      "rate": 0,
+      "taxPoint": "2026-11-08",
+      "treatment": "UNSUPPORTED",
+      "vatHuf": 0
+    }
+  ]
+}

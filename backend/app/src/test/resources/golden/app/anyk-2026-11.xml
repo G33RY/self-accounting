@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<nyomtatvanyok xmlns="http://www.apeh.hu/abev/nyomtatvanyok/2005/01">
+<nyomtatvany>
+<nyomtatvanyinformacio>
+<nyomtatvanyazonosito>2665A</nyomtatvanyazonosito>
+<adozo><adoszam>12345676142</adoszam><adoazonosito>8123456789</adoazonosito></adozo>
+<idoszak><tol>20261101</tol><ig>20261130</ig></idoszak>
+</nyomtatvanyinformacio>
+<mezok>
+<mezo eazon="0A0001E001A">12345676142</mezo>
+<mezo eazon="0A0001E002A">8123456789</mezo>
+<mezo eazon="0A0001F001A">20261101</mezo>
+<mezo eazon="0A0001F002A">20261130</mezo>
+<mezo eazon="0A0001F006A">H</mezo>
+<mezo eazon="0B0001C0007BA">553</mezo>
+<mezo eazon="0B0001C0007CA">149</mezo>
+<mezo eazon="0B0001C0018BA">12</mezo>
+<mezo eazon="0B0001C0018CA">3</mezo>
+<mezo eazon="0B0001C0036BA">565</mezo>
+<mezo eazon="0B0001C0036CA">152</mezo>
+<mezo eazon="0C0001C0066BA">8</mezo>
+<mezo eazon="0C0001C0066CA">2</mezo>
+<mezo eazon="0C0001C0067BA">12</mezo>
+<mezo eazon="0C0001C0067CA">3</mezo>
+<mezo eazon="0D0001C0076BA">20</mezo>
+<mezo eazon="0D0001C0076CA">5</mezo>
+<mezo eazon="0D0001D0083CA">147</mezo>
+<mezo eazon="0D0001D0084CA">147</mezo>
+<mezo eazon="0D0001D0086CA">0</mezo>
+<mezo eazon="0D0001E0091BA">420</mezo>
+<mezo eazon="0D0001E0092BA">420</mezo>
+</mezok>
+</nyomtatvany>
+</nyomtatvanyok>

@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A fix NAV asked for: the header of "sample xml 2.0/001 - 002 - Javítás + faktorálási szerződés/002 - Javítás - alapbevallás javítása.xml"
+     (BASE with navCorrection=true, modificationReference with the corrected return's processing ID, index 1 and NAV's bar code,
+     version 1) and its line 12 coding for case 3, an EU service bought with reverse charge (MP18 MD67, PAYABLE and DEDUCTIBLE),
+     eVAT commit 7966acdd6104403f635046f486e97ef759ca9dde. Invented data. -->
+<data:VatDeclarationData xmlns:data="http://schemas.nav.gov.hu/EAR/2.0/data" xmlns:base="http://schemas.nav.gov.hu/EAR/2.0/base">
+  <data:declarationInfo>
+    <base:modificationReference>
+      <base:declarationReferenceId>EXAMPLEPROC00001</base:declarationReferenceId>
+      <base:declarationReferenceIndex>1</base:declarationReferenceIndex>
+      <base:barCodeReference>1234567890</base:barCodeReference>
+    </base:modificationReference>
+    <base:taxNumber>12345678</base:taxNumber>
+    <base:declarationType>NONE</base:declarationType>
+    <base:declarationKind>NONE</base:declarationKind>
+    <base:declarationFrequency>MONTHLY</base:declarationFrequency>
+    <base:declarationPeriodStart>2027-03-01</base:declarationPeriodStart>
+    <base:declarationPeriodEnd>2027-03-31</base:declarationPeriodEnd>
+    <base:version>1</base:version>
+    <base:declarationMethod>BASE</base:declarationMethod>
+    <base:navCorrection>true</base:navCorrection>
+  </data:declarationInfo>
+  <data:vatAnalytics>
+    <data:totalRowCount>1</data:totalRowCount>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>1</data:lineNumber>
+      <data:sourceDocumentId>IE-INV-0001</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-31</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-31</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>OTHER</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:communityVatNumber>IE1234567X</data:communityVatNumber>
+        </data:partnerTaxData>
+        <data:partnerName>Example Ireland Ltd</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>MP18 MD67</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>PAYABLE</data:positionType>
+          <data:taxBase>50000</data:taxBase>
+          <data:taxAmount>13500</data:taxAmount>
+        </data:taxPosition>
+        <data:taxPosition>
+          <data:positionType>DEDUCTIBLE</data:positionType>
+          <data:taxBase>50000</data:taxBase>
+          <data:taxAmount>13500</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+  </data:vatAnalytics>
+  <data:declarationSummary>
+    <data:sumAccountedTax>0</data:sumAccountedTax>
+    <data:sumPayableTax>0</data:sumPayableTax>
+  </data:declarationSummary>
+</data:VatDeclarationData>

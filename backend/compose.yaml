@@ -1,0 +1,49 @@
+# Local Postgres for development (kotlin-backend-foundation §11). From backend/:
+#   docker compose up -d db          the database the `local` profile uses (application-local.yaml)
+#   docker compose up -d codegen     the throwaway database jOOQ code generation migrates and reads
+# Both have production's roles (../deploy/db-init/10-roles.sh, with local passwords), created when
+# the volume is first made: a volume from before the roles needs `docker compose down -v`.
+# Integration tests start their own (Testcontainers).
+name: self-accounting
+
+x-roles: &roles
+  DB_OWNER_PASSWORD: app_owner
+  DB_APP_PASSWORD: app_rw
+
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      <<: *roles
+      POSTGRES_DB: konyveles
+      POSTGRES_USER: konyveles
+      POSTGRES_PASSWORD: konyveles
+    ports:
+      - "127.0.0.1:${DB_PORT:-5432}:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+      - ../deploy/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U konyveles -d konyveles"]
+      interval: 5s
+      retries: 10
+
+  # No volume: every codegen run starts from an empty schema.
+  codegen:
+    image: postgres:17-alpine
+    environment:
+      <<: *roles
+      POSTGRES_DB: codegen
+      POSTGRES_USER: codegen
+      POSTGRES_PASSWORD: codegen
+    ports:
+      - "127.0.0.1:${CODEGEN_PG_PORT:-5433}:5432"
+    volumes:
+      - ../deploy/db-init:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U codegen -d codegen"]
+      interval: 5s
+      retries: 10
+
+volumes:
+  db-data:

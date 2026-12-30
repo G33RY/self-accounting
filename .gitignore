@@ -1,0 +1,27 @@
+# Build output
+build/
+.gradle/
+out/
+*.class
+.kotlin/
+
+# Frontend / edge
+node_modules/
+dist/
+.wrangler/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# Secrets and local data: never commit
+.env
+.env.*
+!.env.example
+secrets/
+*.p12
+*.pem
+*.key
+local-data/

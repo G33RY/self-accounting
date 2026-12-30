@@ -1,0 +1,363 @@
+{
+  "advanceOverpaidNoRefund": {
+    "advancePaid": 90000,
+    "annualisedRevenue": 3000000,
+    "band": {
+      "base": 2500000,
+      "revenueUpTo": 12000000
+    },
+    "base": 2500000,
+    "generalMethodForcedNextYear": false,
+    "isBlocked": false,
+    "issues": [],
+    "liableDays": 365,
+    "nextYearAdvance": 50000,
+    "payable": 0,
+    "provisionalInputs": [
+      "minimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "guaranteedMinimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "forms (elnevezési konvenció alapján)"
+    ],
+    "refund": 0,
+    "returnReasons": [],
+    "returnRequired": false,
+    "shares": [
+      {
+        "base": 2500000,
+        "liableDays": 365,
+        "municipality": {
+          "hipaRate": 0.02,
+          "kshCode": "13578",
+          "name": "Budapest"
+        },
+        "tax": 50000
+      }
+    ],
+    "tax": 50000,
+    "year": 2027
+  },
+  "advanceOverpaidRefund": {
+    "advancePaid": 90000,
+    "annualisedRevenue": 3000000,
+    "band": {
+      "base": 2500000,
+      "revenueUpTo": 12000000
+    },
+    "base": 2500000,
+    "generalMethodForcedNextYear": false,
+    "isBlocked": false,
+    "issues": [],
+    "liableDays": 365,
+    "nextYearAdvance": 50000,
+    "payable": 0,
+    "provisionalInputs": [
+      "minimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "guaranteedMinimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "forms (elnevezési konvenció alapján)"
+    ],
+    "refund": 40000,
+    "returnReasons": [
+      "REFUND_REQUESTED"
+    ],
+    "returnRequired": true,
+    "shares": [
+      {
+        "base": 2500000,
+        "liableDays": 365,
+        "municipality": {
+          "hipaRate": 0.02,
+          "kshCode": "13578",
+          "name": "Budapest"
+        },
+        "tax": 50000
+      }
+    ],
+    "tax": 50000,
+    "year": 2027
+  },
+  "band12M": {
+    "advancePaid": 0,
+    "annualisedRevenue": 12000000,
+    "band": {
+      "base": 2500000,
+      "revenueUpTo": 12000000
+    },
+    "base": 2500000,
+    "generalMethodForcedNextYear": false,
+    "isBlocked": false,
+    "issues": [],
+    "liableDays": 365,
+    "nextYearAdvance": 50000,
+    "payable": 50000,
+    "provisionalInputs": [],
+    "refund": 0,
+    "returnReasons": [
+      "FIRST_YEAR_METHOD_CHOICE",
+      "TAX_EXCEEDS_ADVANCE"
+    ],
+    "returnRequired": true,
+    "shares": [
+      {
+        "base": 2500000,
+        "liableDays": 365,
+        "municipality": {
+          "hipaRate": 0.02,
+          "kshCode": "13578",
+          "name": "Budapest"
+        },
+        "tax": 50000
+      }
+    ],
+    "tax": 50000,
+    "year": 2026
+  },
+  "band12Mplus1": {
+    "advancePaid": 0,
+    "annualisedRevenue": 12000001,
+    "band": {
+      "base": 6000000,
+      "revenueUpTo": 18000000
+    },
+    "base": 6000000,
+    "generalMethodForcedNextYear": false,
+    "isBlocked": false,
+    "issues": [],
+    "liableDays": 365,
+    "nextYearAdvance": 120000,
+    "payable": 120000,
+    "provisionalInputs": [],
+    "refund": 0,
+    "returnReasons": [
+      "FIRST_YEAR_METHOD_CHOICE",
+      "TAX_EXCEEDS_ADVANCE"
+    ],
+    "returnRequired": true,
+    "shares": [
+      {
+        "base": 6000000,
+        "liableDays": 365,
+        "municipality": {
+          "hipaRate": 0.02,
+          "kshCode": "13578",
+          "name": "Budapest"
+        },
+        "tax": 120000
+      }
+    ],
+    "tax": 120000,
+    "year": 2026
+  },
+  "band25M": {
+    "advancePaid": 0,
+    "annualisedRevenue": 25000000,
+    "band": {
+      "base": 8500000,
+      "revenueUpTo": 25000000
+    },
+    "base": 8500000,
+    "generalMethodForcedNextYear": false,
+    "isBlocked": false,
+    "issues": [],
+    "liableDays": 365,
+    "nextYearAdvance": 170000,
+    "payable": 170000,
+    "provisionalInputs": [],
+    "refund": 0,
+    "returnReasons": [
+      "FIRST_YEAR_METHOD_CHOICE",
+      "TAX_EXCEEDS_ADVANCE"
+    ],
+    "returnRequired": true,
+    "shares": [
+      {
+        "base": 8500000,
+        "liableDays": 365,
+        "municipality": {
+          "hipaRate": 0.02,
+          "kshCode": "13578",
+          "name": "Budapest"
+        },
+        "tax": 170000
+      }
+    ],
+    "tax": 170000,
+    "year": 2026
+  },
+  "endedMidYear": {
+    "advancePaid": 20000,
+    "annualisedRevenue": 6008230.45,
+    "band": {
+      "base": 2500000,
+      "revenueUpTo": 12000000
+    },
+    "base": 1664384,
+    "generalMethodForcedNextYear": false,
+    "isBlocked": false,
+    "issues": [],
+    "liableDays": 243,
+    "nextYearAdvance": 33288,
+    "payable": 13288,
+    "provisionalInputs": [
+      "minimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "guaranteedMinimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "forms (elnevezési konvenció alapján)"
+    ],
+    "refund": 0,
+    "returnReasons": [
+      "TAX_EXCEEDS_ADVANCE"
+    ],
+    "returnRequired": true,
+    "shares": [
+      {
+        "base": 1664384,
+        "liableDays": 243,
+        "municipality": {
+          "hipaRate": 0.02,
+          "kshCode": "13578",
+          "name": "Budapest"
+        },
+        "tax": 33288
+      }
+    ],
+    "tax": 33288,
+    "year": 2027
+  },
+  "general": {
+    "advancePaid": 0,
+    "annualisedRevenue": 3000000,
+    "band": {
+      "base": 2500000,
+      "revenueUpTo": 12000000
+    },
+    "base": 0,
+    "generalMethodForcedNextYear": false,
+    "isBlocked": true,
+    "issues": [
+      {
+        "blocking": true,
+        "code": "HIPA_GENERAL_METHOD_UNSUPPORTED",
+        "key": "HIPA_GENERAL_METHOD_UNSUPPORTED",
+        "message": "The local business tax (HIPA) must be computed with the general method (Local Tax Act § 39); this app does not compute it, an accountant is needed",
+        "params": {}
+      }
+    ],
+    "liableDays": 365,
+    "nextYearAdvance": null,
+    "payable": 0,
+    "provisionalInputs": [
+      "minimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "guaranteedMinimumWage (Bejelentett megállapodás 2026-11-19, rendelet 2026-12-23-ig nem jelent meg, https://hovege.hu/munkaugyek/2026/12/23/minimalber-es-garantalt-berminimum-2027/)",
+      "forms (elnevezési konvenció alapján)"
+    ],
+    "refund": 0,
+    "returnReasons": [],
+    "returnRequired": false,
+    "shares": [],
+    "tax": 0,
+    "year": 2027
+  },
+  "halfForint": {
+    "advancePaid": 0,
+    "annualisedRevenue": 9789271.68,
+    "band": {
+      "base": 2500000,
+      "revenueUpTo": 12000000
+    },
+    "base": 1986301,
+    "generalMethodForcedNextYear": false,
+    "isBlocked": false,
+    "issues": [],
+    "liableDays": 290,
+    "nextYearAdvance": 39726,
+    "payable": 39726,
+    "provisionalInputs": [],
+    "refund": 0,
+    "returnReasons": [
+      "FIRST_YEAR_METHOD_CHOICE",
+      "TAX_EXCEEDS_ADVANCE"
+    ],
+    "returnRequired": true,
+    "shares": [
+      {
+        "base": 1986301,
+        "liableDays": 290,
+        "municipality": {
+          "hipaRate": 0.02,
+          "kshCode": "13578",
+          "name": "Budapest"
+        },
+        "tax": 39726
+      }
+    ],
+    "tax": 39726,
+    "year": 2026
+  },
+  "juneStart": {
+    "advancePaid": 0,
+    "annualisedRevenue": 8528037.38,
+    "band": {
+      "base": 2500000,
+      "revenueUpTo": 12000000
+    },
+    "base": 1465753,
+    "generalMethodForcedNextYear": false,
+    "isBlocked": false,
+    "issues": [],
+    "liableDays": 214,
+    "nextYearAdvance": 29315,
+    "payable": 29315,
+    "provisionalInputs": [],
+    "refund": 0,
+    "returnReasons": [
+      "FIRST_YEAR_METHOD_CHOICE",
+      "TAX_EXCEEDS_ADVANCE"
+    ],
+    "returnRequired": true,
+    "shares": [
+      {
+        "base": 1465753,
+        "liableDays": 214,
+        "municipality": {
+          "hipaRate": 0.02,
+          "kshCode": "13578",
+          "name": "Budapest"
+        },
+        "tax": 29315
+      }
+    ],
+    "tax": 29315,
+    "year": 2026
+  },
+  "juneStartOverLimit": {
+    "advancePaid": 0,
+    "annualisedRevenue": 25584112.15,
+    "band": null,
+    "base": 0,
+    "generalMethodForcedNextYear": true,
+    "isBlocked": true,
+    "issues": [
+      {
+        "blocking": true,
+        "code": "HIPA_BANDED_LIMIT_EXCEEDED",
+        "key": "HIPA_BANDED_LIMIT_EXCEEDED",
+        "message": "The annualised revenue (HUF 25,584,112.15) exceeds the banded local business tax (HIPA) limit: the general method is mandatory for 2026 and the next year (Local Tax Act § 39/A (5)), which this app does not compute",
+        "params": {
+          "annualised": "25584112.15",
+          "year": "2026"
+        }
+      }
+    ],
+    "liableDays": 214,
+    "nextYearAdvance": null,
+    "payable": 0,
+    "provisionalInputs": [],
+    "refund": 0,
+    "returnReasons": [
+      "FIRST_YEAR_METHOD_CHOICE"
+    ],
+    "returnRequired": true,
+    "shares": [],
+    "tax": 0,
+    "year": 2026
+  }
+}

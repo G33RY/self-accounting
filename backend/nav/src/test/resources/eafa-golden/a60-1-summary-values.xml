@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A base A60 with sheet totals only: "A60 sample XML/1. Alapnyilatkozat összesítő értékekkel/1_Alapnyilatkozat_összesítő_értékekkel_Analitika.xml",
+     eVAT commit 7966acdd6104403f635046f486e97ef759ca9dde: one line per partner on sheet 03 (intraCommunitySupplyOfServicesItem) and 04
+     (intraCommunityAcquisitionsOfServicesItem), the partner's VAT number without its country code, values in thousand
+     forints. The sample's filer is a company; a sole trader adds taxIdentificationNumber, surName and firstName (spec 2.4,
+     pp. 114-117). Invented data. -->
+<st:statementData xmlns:st="http://schemas.nav.gov.hu/EAR/2.0/statement" xmlns:base="http://schemas.nav.gov.hu/EAR/2.0/base">
+  <st:statementInfo>
+    <base:taxIdentificationNumber>8123456789</base:taxIdentificationNumber>
+    <base:surName>Minta</base:surName>
+    <base:firstName>Elek</base:firstName>
+    <base:vatIdentificationNumber>12345678</base:vatIdentificationNumber>
+    <base:statementMethod>BASE</base:statementMethod>
+    <base:statementFrequency>MONTHLY</base:statementFrequency>
+    <base:statementPeriodStart>2027-03-01</base:statementPeriodStart>
+    <base:statementPeriodEnd>2027-03-31</base:statementPeriodEnd>
+    <base:version>1</base:version>
+  </st:statementInfo>
+  <st:intraCommunitySupplyOfServicesList>
+    <st:intraCommunitySupplyOfServicesItem>
+      <st:countryCode>DE</st:countryCode>
+      <st:customerVatIdentificationNumber>123456789</st:customerVatIdentificationNumber>
+      <st:valueOfSupplyOfServicesWithoutVAT>400</st:valueOfSupplyOfServicesWithoutVAT>
+    </st:intraCommunitySupplyOfServicesItem>
+  </st:intraCommunitySupplyOfServicesList>
+  <st:intraCommunityAcquisitionsOfServicesList>
+    <st:intraCommunityAcquisitionsOfServicesItem>
+      <st:countryCode>IE</st:countryCode>
+      <st:serviceProviderVatIdentificationNumber>1234567X</st:serviceProviderVatIdentificationNumber>
+      <st:valueOfAcquisitionsOfServicesWithoutVAT>50</st:valueOfAcquisitionsOfServicesWithoutVAT>
+    </st:intraCommunityAcquisitionsOfServicesItem>
+  </st:intraCommunityAcquisitionsOfServicesList>
+</st:statementData>

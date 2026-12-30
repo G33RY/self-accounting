@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A repeated self-check: "sample xml 2.0/005 - 006 - 007 - Ismételt önellenőrzés/007 - Ismételt önellenőrzés.xml",
+     eVAT commit 7966acdd6104403f635046f486e97ef759ca9dde: version 1 again, modificationReference to the first self-check's processing ID with index 2,
+     originalDeclarationSummary from the first self-check (not the base return), repeatedSelfCheck true.
+     The surcharge value 2 is an invented input. Invented data. -->
+<data:VatDeclarationData xmlns:data="http://schemas.nav.gov.hu/EAR/2.0/data" xmlns:base="http://schemas.nav.gov.hu/EAR/2.0/base">
+  <data:declarationInfo>
+    <base:modificationReference>
+      <base:declarationReferenceId>EXAMPLEPROC00011</base:declarationReferenceId>
+      <base:declarationReferenceIndex>2</base:declarationReferenceIndex>
+    </base:modificationReference>
+    <base:taxNumber>12345678</base:taxNumber>
+    <base:declarationType>NONE</base:declarationType>
+    <base:declarationKind>NONE</base:declarationKind>
+    <base:declarationFrequency>MONTHLY</base:declarationFrequency>
+    <base:declarationPeriodStart>2027-03-01</base:declarationPeriodStart>
+    <base:declarationPeriodEnd>2027-03-31</base:declarationPeriodEnd>
+    <base:version>1</base:version>
+    <base:declarationMethod>SELF_CHECK</base:declarationMethod>
+    <base:navCorrection>false</base:navCorrection>
+  </data:declarationInfo>
+  <data:vatAnalytics>
+    <data:totalRowCount>1</data:totalRowCount>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>1</data:lineNumber>
+      <data:sourceDocumentId>EX-2027-0001</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-15</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-15</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>DOMESTIC</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:domesticTaxData>
+            <data:taxNumber>87654321</data:taxNumber>
+          </data:domesticTaxData>
+        </data:partnerTaxData>
+        <data:partnerName>Example Kft</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>MP07</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>PAYABLE</data:positionType>
+          <data:taxBase>600000</data:taxBase>
+          <data:taxAmount>162000</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+  </data:vatAnalytics>
+  <data:originalDeclarationSummary>
+    <data:sumAccountedTax>135</data:sumAccountedTax>
+    <data:sumPayableTax>135</data:sumPayableTax>
+  </data:originalDeclarationSummary>
+  <data:declarationSummary>
+    <data:sumAccountedTax>162</data:sumAccountedTax>
+    <data:sumPayableTax>162</data:sumPayableTax>
+  </data:declarationSummary>
+  <data:sheetList>
+    <data:selfCheckAttachment>
+      <data:repeatedSelfCheck>true</data:repeatedSelfCheck>
+      <data:currentSelfCheck>
+        <data:allowanceBase>27</data:allowanceBase>
+        <data:allowanceAmount>2</data:allowanceAmount>
+        <data:liabilityChange>
+          <data:liabilityGrowth>27</data:liabilityGrowth>
+          <data:liabilityReduction>0</data:liabilityReduction>
+        </data:liabilityChange>
+      </data:currentSelfCheck>
+    </data:selfCheckAttachment>
+  </data:sheetList>
+</data:VatDeclarationData>

@@ -1,0 +1,191 @@
+package hu.gergoimre.selfaccounting.core.vat
+
+import hu.gergoimre.platform.core.money.CurrencyCode
+import hu.gergoimre.platform.core.money.CurrencyMismatchException
+import hu.gergoimre.platform.core.money.Money
+import hu.gergoimre.selfaccounting.core.Fixtures.always
+import hu.gergoimre.selfaccounting.core.Fixtures.d
+import hu.gergoimre.selfaccounting.core.Fixtures.profile
+import hu.gergoimre.selfaccounting.core.hu
+import hu.gergoimre.selfaccounting.core.money.bd
+import hu.gergoimre.selfaccounting.core.money.huf
+import hu.gergoimre.selfaccounting.core.profile.Period
+import hu.gergoimre.selfaccounting.core.profile.VatStatus
+import hu.gergoimre.selfaccounting.core.time.DateRange
+import io.kotest.assertions.throwables.shouldThrow
+import io.kotest.matchers.collections.shouldContain
+import io.kotest.matchers.shouldBe
+import io.kotest.matchers.string.shouldContain
+import org.junit.jupiter.api.Test
+
+class VatEngineTest {
+    private val engine = VatEngine()
+    private val november = DateRange(d("2026-11-01"), d("2026-11-30"))
+    private val standard = profile(start = d("2026-06-01"))
+    private val exempt = profile(start = d("2026-06-01"), vatStatus = always(d("2026-06-01"), VatStatus.SMALL_BUSINESS_EXEMPT))
+
+    private fun line(
+        id: String,
+        treatment: VatTreatment,
+        net: Long,
+        vat: Long = 0,
+        rate: String = "0.27",
+        euVatNumber: String? = null,
+        date: String = "2026-11-10",
+    ) = VatLine(id, d(date), treatment, huf(net), bd(rate), huf(vat), euVatNumber)
+
+    @Test
+    fun `a domestic 27 percent sale less domestic input VAT gives 40 - 4 = 36 thousand payable`() {
+        val result =
+            engine.computePeriod(
+                standard,
+                november,
+                listOf(
+                    line("sale", VatTreatment.DOMESTIC_SALE, 120_000, 32_400, date = "2026-11-03"),
+                    line("p1", VatTreatment.DOMESTIC_PURCHASE, 6_543, 1_767),
+                    line("p2", VatTreatment.DOMESTIC_PURCHASE, 7_265, 1_961),
+                ),
+            )
+
+        result.row("07").base shouldBe huf(120_000)
+        result.row("07").tax shouldBe huf(32_000)
+        result.row("66").tax shouldBe huf(4_000)
+        result.payable shouldBe huf(28_000)
+        result.returnRequired shouldBe true
+        result.a60Required shouldBe false
+        result.isBlocked shouldBe false
+    }
+
+    @Test
+    fun `a line not converted to forints is refused at the engine's entry`() {
+        val unconverted = line("sale", VatTreatment.DOMESTIC_SALE, 0).copy(netHuf = Money(bd(100), CurrencyCode.EUR))
+
+        shouldThrow<CurrencyMismatchException> { engine.computePeriod(standard, november, listOf(unconverted)) }
+    }
+
+    @Test
+    fun `a standard-VAT month with no transactions still needs a nil return`() {
+        val result = engine.computePeriod(standard, november, emptyList())
+
+        result.returnRequired shouldBe true
+        result.payable shouldBe huf(0)
+        result.row("84").tax shouldBe huf(0)
+    }
+
+    @Test
+    fun `an EU B2B service sale goes to rows 91 and 92 and to A60 sheet 03`() {
+        val result =
+            engine.computePeriod(
+                standard,
+                november,
+                listOf(line("eu", VatTreatment.EU_B2B_SERVICE_SALE, 1_234_567, euVatNumber = "DE 123456789")),
+            )
+
+        result.row("91").base shouldBe huf(1_235_000)
+        result.row("92").base shouldBe huf(1_235_000)
+        result.a60 shouldBe listOf(A60Line(A60Sheet.SERVICES_SUPPLIED, "DE123456789", huf(1_234_567)))
+        result.payable shouldBe huf(0)
+    }
+
+    @Test
+    fun `a reverse-charged EU service purchase is VAT-neutral for a standard taxpayer and goes to A60 sheet 04`() {
+        val result =
+            engine.computePeriod(
+                standard,
+                november,
+                listOf(line("ai", VatTreatment.EU_SERVICE_PURCHASE, 52_000, euVatNumber = "IE1234567X")),
+            )
+
+        result.row("18").tax shouldBe huf(14_000)
+        result.row("67").tax shouldBe huf(14_000)
+        result.payable shouldBe huf(0)
+        result.a60.single().sheet shouldBe A60Sheet.SERVICES_RECEIVED
+    }
+
+    @Test
+    fun `input VAT above output VAT is carried forward, never refunded`() {
+        val result =
+            engine.computePeriod(
+                standard,
+                november,
+                listOf(line("p", VatTreatment.DOMESTIC_PURCHASE, 100_000, 27_000)),
+                carriedForwardClaim = huf(5_000),
+            )
+
+        result.payable shouldBe huf(0)
+        result.carryForward shouldBe huf(32_000)
+        result.row("86").tax shouldBe huf(32_000)
+    }
+
+    @Test
+    fun `an AAM taxpayer with only domestic sales files no return`() {
+        val result = engine.computePeriod(exempt, november, listOf(line("sale", VatTreatment.DOMESTIC_SALE, 200_000)))
+
+        result.returnRequired shouldBe false
+        result.isBlocked shouldBe false
+    }
+
+    @Test
+    fun `an AAM taxpayer with an EU B2B sale only still files the 65 and the A60, with the exempt box ticked`() {
+        val result =
+            engine.computePeriod(
+                exempt,
+                november,
+                listOf(line("eu", VatTreatment.EU_B2B_SERVICE_SALE, 300_000, euVatNumber = "NL123456789B01")),
+            )
+
+        result.returnRequired shouldBe true
+        result.a60Required shouldBe true
+        result.exemptStatusBox shouldBe true
+    }
+
+    @Test
+    fun `an AAM taxpayer pays reverse-charged VAT without deducting it`() {
+        val result =
+            engine.computePeriod(
+                exempt,
+                november,
+                listOf(line("ai", VatTreatment.EU_SERVICE_PURCHASE, 52_000, euVatNumber = "IE1234567X")),
+            )
+
+        result.row("18").tax shouldBe huf(14_000)
+        result.rows.containsKey("67") shouldBe false
+        result.payable shouldBe huf(14_000)
+    }
+
+    @Test
+    fun `an AAM invoice that charges VAT blocks the period`() {
+        val result = engine.computePeriod(exempt, november, listOf(line("sale", VatTreatment.DOMESTIC_SALE, 100_000, 27_000)))
+
+        result.issues.map { it.code } shouldContain "AAM_INVOICE_WITH_VAT"
+        result.issues.first { it.code == "AAM_INVOICE_WITH_VAT" }.hu() shouldContain "pedig alanyi adómentes vagy"
+    }
+
+    @Test
+    fun `an unsupported VAT case or a missing EU VAT number blocks instead of guessing`() {
+        val result =
+            engine.computePeriod(
+                standard,
+                november,
+                listOf(line("goods", VatTreatment.UNSUPPORTED, 10_000), line("eu", VatTreatment.EU_B2B_SERVICE_SALE, 10_000)),
+            )
+
+        result.issues.map { it.code }.toSet() shouldBe setOf("VAT_UNSUPPORTED", "EU_VAT_NUMBER_MISSING", "A60_MISMATCH")
+        result.issues.forEach { it.hu() }
+    }
+
+    @Test
+    fun `a VAT status change inside the month blocks the period`() {
+        val changing =
+            profile(
+                start = d("2026-06-01"),
+                vatStatus =
+                    listOf(
+                        Period(DateRange(d("2026-06-01"), d("2026-11-14")), VatStatus.SMALL_BUSINESS_EXEMPT),
+                        Period(DateRange(d("2026-11-15"), null), VatStatus.STANDARD),
+                    ),
+            )
+
+        engine.computePeriod(changing, november, emptyList()).issues.map { it.code } shouldContain "VAT_STATUS_CHANGED"
+    }
+}

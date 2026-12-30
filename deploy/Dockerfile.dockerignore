@@ -1,0 +1,18 @@
+# Applies to builds that use deploy/Dockerfile with the repository root as context.
+# Only backend/, frontend/ and the codegen database's scripts are needed; everything else stays out.
+**
+!backend/**
+!frontend/**
+!deploy/with-codegen-db.sh
+!deploy/db-init/**
+backend/**/build/
+backend/**/.gradle/
+backend/**/.kotlin/
+backend/**/out/
+frontend/node_modules/
+frontend/dist/
+**/.env
+**/.env.*
+**/*.key
+**/*.pem
+**/*.p12

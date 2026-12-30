@@ -1,0 +1,544 @@
+{
+  "fxDifferences": [
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-01-08",
+        "perUnit": 385.56,
+        "rate": 385.56,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 128.3898,
+      "foreignAmount": 917.07,
+      "hufAtCreditDateRate": 353585.5092,
+      "hufAtVatRate": 353457.1194,
+      "reference": "EV-2027012/1@2027-01-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-01-06",
+        "perUnit": 385.42,
+        "rate": 385.42,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-02-10",
+        "perUnit": 387.87,
+        "rate": 387.87,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 163.4745,
+      "foreignAmount": 467.07,
+      "hufAtCreditDateRate": 181162.4409,
+      "hufAtVatRate": 180998.9664,
+      "reference": "EV-2027022/1@2027-02-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-02-05",
+        "perUnit": 387.52,
+        "rate": 387.52,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-03-10",
+        "perUnit": 389.83,
+        "rate": 389.83,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 332.9235,
+      "foreignAmount": 951.21,
+      "hufAtCreditDateRate": 370810.1943,
+      "hufAtVatRate": 370477.2708,
+      "reference": "EV-2027032/1@2027-03-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-03-05",
+        "perUnit": 389.48,
+        "rate": 389.48,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-04-09",
+        "perUnit": 385.14,
+        "rate": 385.14,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": -6371.2824,
+      "foreignAmount": 968.28,
+      "hufAtCreditDateRate": 372923.3592,
+      "hufAtVatRate": 379294.6416,
+      "reference": "EV-2027042/1@2027-04-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-04-06",
+        "perUnit": 391.72,
+        "rate": 391.72,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-05-10",
+        "perUnit": 387.31,
+        "rate": 387.31,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 275.8980,
+      "foreignAmount": 985.35,
+      "hufAtCreditDateRate": 381635.9085,
+      "hufAtVatRate": 381360.0105,
+      "reference": "EV-2027052/1@2027-05-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-05-06",
+        "perUnit": 387.03,
+        "rate": 387.03,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-06-10",
+        "perUnit": 389.48,
+        "rate": 389.48,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 421.0164,
+      "foreignAmount": 1002.42,
+      "hufAtCreditDateRate": 390422.5416,
+      "hufAtVatRate": 390001.5252,
+      "reference": "EV-2027062/1@2027-06-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-06-04",
+        "perUnit": 389.06,
+        "rate": 389.06,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-07-09",
+        "perUnit": 391.51,
+        "rate": 391.51,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 214.0929,
+      "foreignAmount": 1019.49,
+      "hufAtCreditDateRate": 399140.5299,
+      "hufAtVatRate": 398926.4370,
+      "reference": "EV-2027072/1@2027-07-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-07-06",
+        "perUnit": 391.30,
+        "rate": 391.30,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-08-10",
+        "perUnit": 386.96,
+        "rate": 386.96,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 290.2368,
+      "foreignAmount": 1036.56,
+      "hufAtCreditDateRate": 401107.2576,
+      "hufAtVatRate": 400817.0208,
+      "reference": "EV-2027082/1@2027-08-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-08-06",
+        "perUnit": 386.68,
+        "rate": 386.68,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-10-08",
+        "perUnit": 391.09,
+        "rate": 391.09,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 149.8980,
+      "foreignAmount": 1070.70,
+      "hufAtCreditDateRate": 418740.0630,
+      "hufAtVatRate": 418590.1650,
+      "reference": "EV-2027102/1@2027-10-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-10-06",
+        "perUnit": 390.95,
+        "rate": 390.95,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-11-10",
+        "perUnit": 386.61,
+        "rate": 386.61,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 380.7195,
+      "foreignAmount": 1087.77,
+      "hufAtCreditDateRate": 420542.7597,
+      "hufAtVatRate": 420162.0402,
+      "reference": "EV-2027112/1@2027-11-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-11-05",
+        "perUnit": 386.26,
+        "rate": 386.26,
+        "unit": 1
+      }
+    },
+    {
+      "creditDateRate": {
+        "currency": "EUR",
+        "date": "2027-12-10",
+        "perUnit": 388.71,
+        "rate": 388.71,
+        "unit": 1
+      },
+      "currency": "EUR",
+      "difference": 309.3552,
+      "foreignAmount": 1104.84,
+      "hufAtCreditDateRate": 429462.3564,
+      "hufAtVatRate": 429153.0012,
+      "reference": "EV-2027122/1@2027-12-10",
+      "vatRate": {
+        "currency": "EUR",
+        "date": "2027-12-06",
+        "perUnit": 388.43,
+        "rate": 388.43,
+        "unit": 1
+      }
+    }
+  ],
+  "isBlocked": true,
+  "issues": [
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027012/1@2027-01-10: EUR 917.07 is HUF 353,457 at the tax-point rate and HUF 353,586 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "353586",
+        "hufAtTaxPointRate": "353457",
+        "reference": "EV-2027012/1@2027-01-10",
+        "share": "917.07"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027022/1@2027-02-10: EUR 467.07 is HUF 180,999 at the tax-point rate and HUF 181,162 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "181162",
+        "hufAtTaxPointRate": "180999",
+        "reference": "EV-2027022/1@2027-02-10",
+        "share": "467.07"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027032/1@2027-03-10: EUR 951.21 is HUF 370,477 at the tax-point rate and HUF 370,810 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "370810",
+        "hufAtTaxPointRate": "370477",
+        "reference": "EV-2027032/1@2027-03-10",
+        "share": "951.21"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027042/1@2027-04-10: EUR 968.28 is HUF 379,295 at the tax-point rate and HUF 372,923 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "372923",
+        "hufAtTaxPointRate": "379295",
+        "reference": "EV-2027042/1@2027-04-10",
+        "share": "968.28"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027052/1@2027-05-10: EUR 985.35 is HUF 381,360 at the tax-point rate and HUF 381,636 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "381636",
+        "hufAtTaxPointRate": "381360",
+        "reference": "EV-2027052/1@2027-05-10",
+        "share": "985.35"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027062/1@2027-06-10: EUR 1,002.42 is HUF 390,002 at the tax-point rate and HUF 390,423 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "390423",
+        "hufAtTaxPointRate": "390002",
+        "reference": "EV-2027062/1@2027-06-10",
+        "share": "1002.42"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027072/1@2027-07-10: EUR 1,019.49 is HUF 398,926 at the tax-point rate and HUF 399,141 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "399141",
+        "hufAtTaxPointRate": "398926",
+        "reference": "EV-2027072/1@2027-07-10",
+        "share": "1019.49"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027082/1@2027-08-10: EUR 1,036.56 is HUF 400,817 at the tax-point rate and HUF 401,107 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "401107",
+        "hufAtTaxPointRate": "400817",
+        "reference": "EV-2027082/1@2027-08-10",
+        "share": "1036.56"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027102/1@2027-10-10: EUR 1,070.70 is HUF 418,590 at the tax-point rate and HUF 418,740 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "418740",
+        "hufAtTaxPointRate": "418590",
+        "reference": "EV-2027102/1@2027-10-10",
+        "share": "1070.70"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027112/1@2027-11-10: EUR 1,087.77 is HUF 420,162 at the tax-point rate and HUF 420,543 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "420543",
+        "hufAtTaxPointRate": "420162",
+        "reference": "EV-2027112/1@2027-11-10",
+        "share": "1087.77"
+      }
+    },
+    {
+      "blocking": false,
+      "code": "FX_RATE_DIFFERENCE",
+      "key": "FX_RATE_DIFFERENCE",
+      "message": "EV-2027122/1@2027-12-10: EUR 1,104.84 is HUF 429,153 at the tax-point rate and HUF 429,462 at the credit-date rate (for information)",
+      "params": {
+        "currency": "EUR",
+        "hufAtCreditDateRate": "429462",
+        "hufAtTaxPointRate": "429153",
+        "reference": "EV-2027122/1@2027-12-10",
+        "share": "1104.84"
+      }
+    },
+    {
+      "blocking": true,
+      "code": "REVENUE_WITHOUT_INVOICE",
+      "key": "REVENUE_WITHOUT_INVOICE",
+      "message": "Credit EUR 526.815 on 2027-09-10 'Payment from EXAMPLE GMBH' is revenue but no invoice matches it: link the invoice or explain it. A sale needs an invoice (VAT Act § 159), and a fine for not issuing one ends flat-rate taxation (Personal Income Tax Act § 55)",
+      "params": {
+        "amount": "526.815",
+        "currency": "EUR",
+        "date": "2027-09-10",
+        "description": "Payment from EXAMPLE GMBH"
+      }
+    }
+  ],
+  "items": [
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-01-08",
+      "netAmountHuf": 141250,
+      "reference": "EV-2027011/1@2027-01-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-01-10",
+      "netAmountHuf": 353457.1194,
+      "reference": "EV-2027012/1@2027-01-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-02-08",
+      "netAmountHuf": 142500,
+      "reference": "EV-2027021/1@2027-02-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-02-10",
+      "netAmountHuf": 180998.9664,
+      "reference": "EV-2027022/1@2027-02-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-03-08",
+      "netAmountHuf": 143750,
+      "reference": "EV-2027031/1@2027-03-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-03-10",
+      "netAmountHuf": 370477.2708,
+      "reference": "EV-2027032/1@2027-03-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-04-08",
+      "netAmountHuf": 145000,
+      "reference": "EV-2027041/1@2027-04-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-04-10",
+      "netAmountHuf": 379294.6416,
+      "reference": "EV-2027042/1@2027-04-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-05-08",
+      "netAmountHuf": 146250,
+      "reference": "EV-2027051/1@2027-05-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-05-10",
+      "netAmountHuf": 381360.0105,
+      "reference": "EV-2027052/1@2027-05-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-06-08",
+      "netAmountHuf": 73750.0,
+      "reference": "EV-2027061/1@2027-06-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-06-10",
+      "netAmountHuf": 390001.5252,
+      "reference": "EV-2027062/1@2027-06-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-07-08",
+      "netAmountHuf": 148750,
+      "reference": "EV-2027071/1@2027-07-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-07-10",
+      "netAmountHuf": 398926.4370,
+      "reference": "EV-2027072/1@2027-07-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-08-08",
+      "netAmountHuf": 150000,
+      "reference": "EV-2027081/1@2027-08-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-08-10",
+      "netAmountHuf": 400817.0208,
+      "reference": "EV-2027082/1@2027-08-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-09-08",
+      "netAmountHuf": 151250,
+      "reference": "EV-2027091/1@2027-09-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-10-08",
+      "netAmountHuf": 152500,
+      "reference": "EV-2027101/1@2027-10-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-10-10",
+      "netAmountHuf": 418590.1650,
+      "reference": "EV-2027102/1@2027-10-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-11-08",
+      "netAmountHuf": 153750,
+      "reference": "EV-2027111/1@2027-11-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-11-10",
+      "netAmountHuf": 420162.0402,
+      "reference": "EV-2027112/1@2027-11-10"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-12-08",
+      "netAmountHuf": 155000,
+      "reference": "EV-2027121/1@2027-12-08"
+    },
+    {
+      "costRatio": 0.45,
+      "creditDate": "2027-12-10",
+      "netAmountHuf": 429153.0012,
+      "reference": "EV-2027122/1@2027-12-10"
+    }
+  ]
+}

@@ -1,0 +1,91 @@
+[versions]
+kotlin = "2.5.0"
+spring-boot = "4.2.1"
+# The Spring Modulith line built on Boot 4.2.
+spring-modulith = "2.2.0"
+# The versions the Boot 4.2.1 BOM manages; repeated here for the jOOQ plugin and the codegen classpath,
+# which sit outside the BOM.
+jooq = "3.21.10"
+flyway = "12.11.0"
+postgresql = "42.7.15"
+platform = "1.0.0"
+detekt = "1.23.8"
+spotless = "8.12.0"
+ktlint = "1.8.0"
+archunit = "1.5.1"
+junit = "6.1.3"
+kotest = "6.3.0"
+bouncycastle = "1.87"
+jaxb = "4.0.10"
+jaxb-api = "4.0.6"
+anthropic = "3.27.0"
+springdoc = "3.3.1"
+awssdk = "2.61.7"
+
+[libraries]
+kotlin-bom = { module = "org.jetbrains.kotlin:kotlin-bom", version.ref = "kotlin" }
+spring-boot-dependencies = { module = "org.springframework.boot:spring-boot-dependencies", version.ref = "spring-boot" }
+modulith-bom = { module = "org.springframework.modulith:spring-modulith-bom", version.ref = "spring-modulith" }
+modulith-starter-core = { module = "org.springframework.modulith:spring-modulith-starter-core" }
+modulith-starter-jdbc = { module = "org.springframework.modulith:spring-modulith-starter-jdbc" }
+modulith-events-core = { module = "org.springframework.modulith:spring-modulith-events-core" }
+modulith-starter-test = { module = "org.springframework.modulith:spring-modulith-starter-test" }
+awaitility = { module = "org.awaitility:awaitility" }
+# The owner's spring-platform library: its BOM carries the one version, imported with platform().
+platform-bom = { module = "hu.gergoimre.platform:platform-bom", version.ref = "platform" }
+platform-core = { module = "hu.gergoimre.platform:platform-core" }
+platform-web = { module = "hu.gergoimre.platform:platform-web" }
+platform-security = { module = "hu.gergoimre.platform:platform-security" }
+platform-observability = { module = "hu.gergoimre.platform:platform-observability" }
+jooq = { module = "org.jooq:jooq", version.ref = "jooq" }
+jooq-kotlin = { module = "org.jooq:jooq-kotlin", version.ref = "jooq" }
+# The codegen migration classpath (app/build.gradle.kts), outside the Boot BOM.
+flyway-commandline = { module = "org.flywaydb:flyway-commandline", version.ref = "flyway" }
+flyway-core-codegen = { module = "org.flywaydb:flyway-core", version.ref = "flyway" }
+flyway-command-mcp-codegen = { module = "org.flywaydb:flyway-command-mcp", version.ref = "flyway" }
+flyway-postgresql-codegen = { module = "org.flywaydb:flyway-database-postgresql", version.ref = "flyway" }
+postgresql-codegen = { module = "org.postgresql:postgresql", version.ref = "postgresql" }
+archunit = { module = "com.tngtech.archunit:archunit-junit5", version.ref = "archunit" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+kotest-assertions = { module = "io.kotest:kotest-assertions-core-jvm", version.ref = "kotest" }
+bouncycastle = { module = "org.bouncycastle:bcprov-jdk18on", version.ref = "bouncycastle" }
+jaxb-api = { module = "jakarta.xml.bind:jakarta.xml.bind-api", version.ref = "jaxb-api" }
+jaxb-runtime = { module = "org.glassfish.jaxb:jaxb-runtime", version.ref = "jaxb" }
+jaxb-xjc = { module = "org.glassfish.jaxb:jaxb-xjc", version.ref = "jaxb" }
+anthropic = { module = "com.anthropic:anthropic-java", version.ref = "anthropic" }
+springdoc = { module = "org.springdoc:springdoc-openapi-starter-webmvc-ui", version.ref = "springdoc" }
+awssdk-s3 = { module = "software.amazon.awssdk:s3", version.ref = "awssdk" }
+
+# Spring Boot managed (versions from the Boot BOM, imported with platform() in app.spring-conventions)
+spring-boot-starter-webmvc = { module = "org.springframework.boot:spring-boot-starter-webmvc" }
+spring-boot-starter-jdbc = { module = "org.springframework.boot:spring-boot-starter-jdbc" }
+spring-boot-starter-jooq = { module = "org.springframework.boot:spring-boot-starter-jooq" }
+spring-boot-starter-flyway = { module = "org.springframework.boot:spring-boot-starter-flyway" }
+spring-boot-starter-restclient = { module = "org.springframework.boot:spring-boot-starter-restclient" }
+spring-boot-starter-validation = { module = "org.springframework.boot:spring-boot-starter-validation" }
+spring-boot-starter-actuator = { module = "org.springframework.boot:spring-boot-starter-actuator" }
+# Tracing auto-configuration and the OpenTelemetry bridge, without an exporter: trace and span ids in the logs.
+spring-boot-micrometer-tracing-opentelemetry = { module = "org.springframework.boot:spring-boot-micrometer-tracing-opentelemetry" }
+micrometer-tracing-bridge-otel = { module = "io.micrometer:micrometer-tracing-bridge-otel" }
+spring-boot-starter-security-oauth2-resource-server = { module = "org.springframework.boot:spring-boot-starter-security-oauth2-resource-server" }
+spring-boot-starter-test = { module = "org.springframework.boot:spring-boot-starter-test" }
+spring-boot-starter-webmvc-test = { module = "org.springframework.boot:spring-boot-starter-webmvc-test" }
+spring-boot-starter-security-test = { module = "org.springframework.boot:spring-boot-starter-security-test" }
+spring-boot-testcontainers = { module = "org.springframework.boot:spring-boot-testcontainers" }
+jackson-module-kotlin = { module = "tools.jackson.module:jackson-module-kotlin" }
+kotlin-reflect = { module = "org.jetbrains.kotlin:kotlin-reflect" }
+flyway-postgresql = { module = "org.flywaydb:flyway-database-postgresql" }
+postgresql = { module = "org.postgresql:postgresql" }
+angus-mail = { module = "org.eclipse.angus:angus-mail" }
+testcontainers-postgresql = { module = "org.testcontainers:testcontainers-postgresql" }
+testcontainers-junit = { module = "org.testcontainers:testcontainers-junit-jupiter" }
+
+[plugins]
+kotlin-jvm = { id = "org.jetbrains.kotlin.jvm", version.ref = "kotlin" }
+kotlin-spring = { id = "org.jetbrains.kotlin.plugin.spring", version.ref = "kotlin" }
+spring-boot = { id = "org.springframework.boot", version.ref = "spring-boot" }
+jooq-codegen = { id = "org.jooq.jooq-codegen-gradle", version.ref = "jooq" }
+detekt = { id = "io.gitlab.arturbosch.detekt", version.ref = "detekt" }
+spotless = { id = "com.diffplug.spotless", version.ref = "spotless" }

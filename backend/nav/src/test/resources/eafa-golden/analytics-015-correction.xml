@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A correction (helyesbítés): the header of "sample xml 2.0/014 - 015 - Helyesbítés/015 - Helyesbítés.xml" (CORRECTION,
+     modificationReference index 1, version 2) and its line 22 coding for case 2, a B2B service sold to another member state
+     (DH91 DH92, OTHER, tax 0), eVAT commit 7966acdd6104403f635046f486e97ef759ca9dde. Invented data. -->
+<data:VatDeclarationData xmlns:data="http://schemas.nav.gov.hu/EAR/2.0/data" xmlns:base="http://schemas.nav.gov.hu/EAR/2.0/base">
+  <data:declarationInfo>
+    <base:modificationReference>
+      <base:declarationReferenceId>EXAMPLEPROC00002</base:declarationReferenceId>
+      <base:declarationReferenceIndex>1</base:declarationReferenceIndex>
+    </base:modificationReference>
+    <base:taxNumber>12345678</base:taxNumber>
+    <base:declarationType>NONE</base:declarationType>
+    <base:declarationKind>NONE</base:declarationKind>
+    <base:declarationFrequency>MONTHLY</base:declarationFrequency>
+    <base:declarationPeriodStart>2027-03-01</base:declarationPeriodStart>
+    <base:declarationPeriodEnd>2027-03-31</base:declarationPeriodEnd>
+    <base:version>2</base:version>
+    <base:declarationMethod>CORRECTION</base:declarationMethod>
+    <base:navCorrection>false</base:navCorrection>
+  </data:declarationInfo>
+  <data:vatAnalytics>
+    <data:totalRowCount>1</data:totalRowCount>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>1</data:lineNumber>
+      <data:sourceDocumentId>EX-2027-0012</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-31</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-31</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>OTHER</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:communityVatNumber>DE123456789</data:communityVatNumber>
+        </data:partnerTaxData>
+        <data:partnerName>Example GmbH</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>DH91 DH92</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>OTHER</data:positionType>
+          <data:taxBase>300000</data:taxBase>
+          <data:taxAmount>0</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+  </data:vatAnalytics>
+  <data:declarationSummary>
+    <data:sumAccountedTax>0</data:sumAccountedTax>
+    <data:sumPayableTax>0</data:sumPayableTax>
+  </data:declarationSummary>
+</data:VatDeclarationData>

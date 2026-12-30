@@ -1,0 +1,674 @@
+[
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 463550,
+    "huf_printed": false,
+    "id": "<id:1>",
+    "invoice_id": "<id:2>",
+    "line_no": 1,
+    "net_amount": 365000,
+    "net_huf": 365000,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 98550,
+    "vat_exemption_case": null,
+    "vat_huf": 98550,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 9079,
+    "huf_printed": false,
+    "id": "<id:3>",
+    "invoice_id": "<id:4>",
+    "line_no": 1,
+    "net_amount": 7149,
+    "net_huf": 7149,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 1930,
+    "vat_exemption_case": null,
+    "vat_huf": 1930,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 1002.42,
+    "huf_printed": false,
+    "id": "<id:5>",
+    "invoice_id": "<id:6>",
+    "line_no": 1,
+    "net_amount": 1002.42,
+    "net_huf": 390071.6946,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_B2B_SERVICE_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 26.78,
+    "huf_printed": false,
+    "id": "<id:7>",
+    "invoice_id": "<id:8>",
+    "line_no": 1,
+    "net_amount": 26.78,
+    "net_huf": 10434.0236,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_SERVICE_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 511175,
+    "huf_printed": false,
+    "id": "<id:9>",
+    "invoice_id": "<id:10>",
+    "line_no": 1,
+    "net_amount": 402500,
+    "net_huf": 402500,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 108675,
+    "vat_exemption_case": null,
+    "vat_huf": 108675,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 9207,
+    "huf_printed": false,
+    "id": "<id:11>",
+    "invoice_id": "<id:12>",
+    "line_no": 1,
+    "net_amount": 7250,
+    "net_huf": 7250,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 1957,
+    "vat_exemption_case": null,
+    "vat_huf": 1957,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 1019.49,
+    "huf_printed": false,
+    "id": "<id:13>",
+    "invoice_id": "<id:14>",
+    "line_no": 1,
+    "net_amount": 1019.49,
+    "net_huf": 398926.4370,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_B2B_SERVICE_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 27.91,
+    "huf_printed": false,
+    "id": "<id:15>",
+    "invoice_id": "<id:16>",
+    "line_no": 1,
+    "net_amount": 27.91,
+    "net_huf": 10747.3037,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_SERVICE_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 558800,
+    "huf_printed": false,
+    "id": "<id:17>",
+    "invoice_id": "<id:18>",
+    "line_no": 1,
+    "net_amount": 440000,
+    "net_huf": 440000,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 118800,
+    "vat_exemption_case": null,
+    "vat_huf": 118800,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 9335,
+    "huf_printed": false,
+    "id": "<id:19>",
+    "invoice_id": "<id:20>",
+    "line_no": 1,
+    "net_amount": 7351,
+    "net_huf": 7351,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 1984,
+    "vat_exemption_case": null,
+    "vat_huf": 1984,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 1036.56,
+    "huf_printed": false,
+    "id": "<id:21>",
+    "invoice_id": "<id:22>",
+    "line_no": 1,
+    "net_amount": 1036.56,
+    "net_huf": 400817.0208,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_B2B_SERVICE_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 28.04,
+    "huf_printed": false,
+    "id": "<id:23>",
+    "invoice_id": "<id:24>",
+    "line_no": 1,
+    "net_amount": 28.04,
+    "net_huf": 10858.2096,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_SERVICE_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 606425,
+    "huf_printed": false,
+    "id": "<id:25>",
+    "invoice_id": "<id:26>",
+    "line_no": 1,
+    "net_amount": 477500,
+    "net_huf": 477500,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 128925,
+    "vat_exemption_case": null,
+    "vat_huf": 128925,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 9464,
+    "huf_printed": false,
+    "id": "<id:27>",
+    "invoice_id": "<id:28>",
+    "line_no": 1,
+    "net_amount": 7452,
+    "net_huf": 7452,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 2012,
+    "vat_exemption_case": null,
+    "vat_huf": 2012,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 1053.63,
+    "huf_printed": false,
+    "id": "<id:29>",
+    "invoice_id": "<id:30>",
+    "line_no": 1,
+    "net_amount": 1053.63,
+    "net_huf": 409556.5173,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_B2B_SERVICE_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 29.17,
+    "huf_printed": false,
+    "id": "<id:31>",
+    "invoice_id": "<id:32>",
+    "line_no": 1,
+    "net_amount": 29.17,
+    "net_huf": 11359.0897,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_SERVICE_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 654050,
+    "huf_printed": false,
+    "id": "<id:33>",
+    "invoice_id": "<id:34>",
+    "line_no": 1,
+    "net_amount": 515000,
+    "net_huf": 515000,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 139050,
+    "vat_exemption_case": null,
+    "vat_huf": 139050,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 9592,
+    "huf_printed": false,
+    "id": "<id:35>",
+    "invoice_id": "<id:36>",
+    "line_no": 1,
+    "net_amount": 7553,
+    "net_huf": 7553,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 2039,
+    "vat_exemption_case": null,
+    "vat_huf": 2039,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 1070.70,
+    "huf_printed": false,
+    "id": "<id:37>",
+    "invoice_id": "<id:38>",
+    "line_no": 1,
+    "net_amount": 1070.70,
+    "net_huf": 418590.1650,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_B2B_SERVICE_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 30.30,
+    "huf_printed": false,
+    "id": "<id:39>",
+    "invoice_id": "<id:40>",
+    "line_no": 1,
+    "net_amount": 30.30,
+    "net_huf": 11862.7530,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_SERVICE_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 701675,
+    "huf_printed": false,
+    "id": "<id:41>",
+    "invoice_id": "<id:42>",
+    "line_no": 1,
+    "net_amount": 552500,
+    "net_huf": 552500,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 149175,
+    "vat_exemption_case": null,
+    "vat_huf": 149175,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 9720,
+    "huf_printed": false,
+    "id": "<id:43>",
+    "invoice_id": "<id:44>",
+    "line_no": 1,
+    "net_amount": 7654,
+    "net_huf": 7654,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 2066,
+    "vat_exemption_case": null,
+    "vat_huf": 2066,
+    "vat_out_of_scope_case": null,
+    "vat_rate": 0.27,
+    "vat_treatment": "DOMESTIC_PURCHASE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 1087.77,
+    "huf_printed": false,
+    "id": "<id:45>",
+    "invoice_id": "<id:46>",
+    "line_no": 1,
+    "net_amount": 1087.77,
+    "net_huf": 420238.1841,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_B2B_SERVICE_SALE"
+  },
+  {
+    "advance": false,
+    "deductible_share": 1,
+    "description": null,
+    "domestic_reverse_charge": false,
+    "gross_amount": 31.43,
+    "huf_printed": false,
+    "id": "<id:47>",
+    "invoice_id": "<id:48>",
+    "line_no": 1,
+    "net_amount": 31.43,
+    "net_huf": 12157.7526,
+    "supply_kind": null,
+    "tax_point": null,
+    "treatment_basis": {
+      "english": "You classified it by hand on 2026-12-27.",
+      "key": "classification.manualOn",
+      "params": {
+        "date": "2026-12-27"
+      }
+    },
+    "vat_amount": 0,
+    "vat_exemption_case": null,
+    "vat_huf": 0.00,
+    "vat_out_of_scope_case": null,
+    "vat_rate": null,
+    "vat_treatment": "EU_SERVICE_PURCHASE"
+  }
+]

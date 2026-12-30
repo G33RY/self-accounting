@@ -1,0 +1,64 @@
+import { mount } from '@vue/test-utils'
+import { afterEach, describe, expect, it } from 'vitest'
+import type { Issue } from '@/api/types'
+import { setLocale } from '@/i18n'
+import IssueList from './IssueList.vue'
+
+afterEach(() => setLocale('en'))
+
+/** An invented blocking issue and an invented warning, as the server words them. */
+const issues = [
+  { code: 'SOMETHING_UNKNOWN', key: 'SOMETHING_UNKNOWN', params: {}, message: 'Example blocking problem', blocking: true },
+  { code: 'OTHER_UNKNOWN', key: 'OTHER_UNKNOWN', params: {}, message: 'Example warning', blocking: false },
+] as unknown as Issue[]
+
+const spoken = () => mount(IssueList, { props: { issues } }).findAll('.title').map((title) => title.text())
+
+describe('IssueList', () => {
+  it('tells a screen reader which line blocks, with one colon after the word', () => {
+    expect(spoken()).toEqual(['Blocker: Example blocking problem', 'Warning: Example warning'])
+  })
+
+  it('does the same in Hungarian', () => {
+    setLocale('hu')
+    expect(spoken()).toEqual(['Akadály: Example blocking problem', 'Figyelmeztetés: Example warning'])
+  })
+})
+
+describe('IssueList dates', () => {
+  /** Intl and the formatter keep a date whole with no-break spaces; compare with plain ones. */
+  const plain = (s: string) => s.replace(/\u00A0/g, ' ')
+  /** An invented issue as the server words it, with ISO dates in its message. */
+  const dated = [
+    {
+      code: 'SUPPLY_DATE_UNKNOWN',
+      key: 'REPEATED',
+      params: {},
+      message: 'Invoice EX-2026-0101 bills the period 2026-10-01 – 2026-10-31 without a payment due date (and 2 more like it)',
+      blocking: true,
+    },
+  ] as unknown as Issue[]
+  const texts = () => {
+    const w = mount(IssueList, { props: { issues: dated } })
+    return plain(w.text())
+  }
+
+  it("writes a problem's dates the way the app writes a day, not as ISO dates", () => {
+    expect(texts()).toContain('the period 1 October 2026 – 31 October 2026 without')
+    expect(texts()).not.toMatch(/\d{4}-\d{2}-\d{2}/)
+  })
+
+  it('does the same in Hungarian', () => {
+    setLocale('hu')
+    expect(texts()).toContain('the period 2026. október 1. – 2026. október 31. without')
+    expect(texts()).not.toMatch(/\d{4}-\d{2}-\d{2}/)
+  })
+})
+
+describe('IssueList hyphenated words', () => {
+  it('lets no line end on the hyphen of HIPA-bevallás or of a word starting with one, -különbözet', () => {
+    const hipa = [{ code: 'OTHER_UNKNOWN', key: 'OTHER_UNKNOWN', params: {}, message: 'Hiányzik a HIPA-bevallás és -különbözet adata', blocking: false }] as unknown as Issue[]
+
+    expect(mount(IssueList, { props: { issues: hipa } }).find('.title').text()).toContain('HIPA-\u2060bevallás és -\u2060különbözet')
+  })
+})

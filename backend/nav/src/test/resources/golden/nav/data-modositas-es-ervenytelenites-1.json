@@ -1,0 +1,246 @@
+{
+  "INBOUND": [
+    {
+      "accountingDeliveryDate": null,
+      "appearance": "PAPER",
+      "audit": null,
+      "batchIndex": null,
+      "cashAccounting": null,
+      "category": "NORMAL",
+      "completeInvoice": false,
+      "currency": "HUF",
+      "customer": {
+        "address": {
+          "city": "Pécs",
+          "countryCode": "HU",
+          "postalCode": "7600",
+          "region": null,
+          "street": "Északi sugárút 123"
+        },
+        "bankAccountNumber": null,
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "name": "Beszerző Kft",
+        "taxNumber": {
+          "countyCode": "02",
+          "taxpayerId": "99887764",
+          "vatCode": "2"
+        },
+        "thirdStateTaxId": null,
+        "vatStatus": "DOMESTIC"
+      },
+      "deliveryDate": "2021-05-10",
+      "deliveryPeriod": null,
+      "direction": "INBOUND",
+      "exchangeRate": 1,
+      "invoiceNumber": "ZZZ000009",
+      "issueDate": "2021-05-20",
+      "lines": [
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": -2794000,
+            "grossAmountHuf": -2794000,
+            "netAmount": -2200000,
+            "netAmountHuf": -2200000,
+            "vatAmount": -594000,
+            "vatAmountHuf": -594000,
+            "vatRate": {
+              "rate": 0.27
+            }
+          },
+          "description": "A-E termék 40% kedvezmény minőségi hiba miatt",
+          "intermediatedService": null,
+          "lineNumber": 1,
+          "modificationReference": {
+            "lineNumberReference": 6,
+            "lineOperation": "CREATE"
+          },
+          "nature": "PRODUCT",
+          "quantity": null,
+          "unitOfMeasure": null,
+          "unitOfMeasureOwn": null,
+          "unitPrice": null,
+          "unitPriceHuf": null
+        }
+      ],
+      "modification": {
+        "modificationIndex": 1,
+        "modifyWithoutMaster": false,
+        "originalInvoiceNumber": "ZZZ000001"
+      },
+      "operation": null,
+      "paymentDate": null,
+      "paymentMethod": "TRANSFER",
+      "periodicalSettlement": null,
+      "selfBilling": null,
+      "smallBusinessIndicator": null,
+      "summary": {
+        "byVatRate": [
+          {
+            "grossAmount": null,
+            "grossAmountHuf": null,
+            "netAmount": -2200000,
+            "netAmountHuf": -2200000,
+            "vatAmount": -594000,
+            "vatAmountHuf": -594000,
+            "vatRate": {
+              "rate": 0.27
+            }
+          }
+        ],
+        "grossAmount": -2794000,
+        "grossAmountHuf": -2794000,
+        "netAmount": -2200000,
+        "netAmountHuf": -2200000,
+        "simplified": [],
+        "vatAmount": -594000,
+        "vatAmountHuf": -594000
+      },
+      "supplier": {
+        "address": {
+          "city": "Budapest",
+          "countryCode": "HU",
+          "postalCode": "1234",
+          "region": null,
+          "street": "Hármas utca 1"
+        },
+        "bankAccountNumber": "12345678-12345678-12345678",
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "individualExemption": null,
+        "name": "Értékesítő Kft",
+        "taxNumber": {
+          "countyCode": "41",
+          "taxpayerId": "99999999",
+          "vatCode": "2"
+        }
+      },
+      "utilitySettlement": null
+    }
+  ],
+  "OUTBOUND": [
+    {
+      "accountingDeliveryDate": null,
+      "appearance": "PAPER",
+      "audit": null,
+      "batchIndex": null,
+      "cashAccounting": null,
+      "category": "NORMAL",
+      "completeInvoice": false,
+      "currency": "HUF",
+      "customer": {
+        "address": {
+          "city": "Pécs",
+          "countryCode": "HU",
+          "postalCode": "7600",
+          "region": null,
+          "street": "Északi sugárút 123"
+        },
+        "bankAccountNumber": null,
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "name": "Beszerző Kft",
+        "taxNumber": {
+          "countyCode": "02",
+          "taxpayerId": "99887764",
+          "vatCode": "2"
+        },
+        "thirdStateTaxId": null,
+        "vatStatus": "DOMESTIC"
+      },
+      "deliveryDate": "2021-05-10",
+      "deliveryPeriod": null,
+      "direction": "OUTBOUND",
+      "exchangeRate": 1,
+      "invoiceNumber": "ZZZ000009",
+      "issueDate": "2021-05-20",
+      "lines": [
+        {
+          "advance": false,
+          "aggregateDeliveryDate": null,
+          "aggregateExchangeRate": null,
+          "amounts": {
+            "grossAmount": -2794000,
+            "grossAmountHuf": -2794000,
+            "netAmount": -2200000,
+            "netAmountHuf": -2200000,
+            "vatAmount": -594000,
+            "vatAmountHuf": -594000,
+            "vatRate": {
+              "rate": 0.27
+            }
+          },
+          "description": "A-E termék 40% kedvezmény minőségi hiba miatt",
+          "intermediatedService": null,
+          "lineNumber": 1,
+          "modificationReference": {
+            "lineNumberReference": 6,
+            "lineOperation": "CREATE"
+          },
+          "nature": "PRODUCT",
+          "quantity": null,
+          "unitOfMeasure": null,
+          "unitOfMeasureOwn": null,
+          "unitPrice": null,
+          "unitPriceHuf": null
+        }
+      ],
+      "modification": {
+        "modificationIndex": 1,
+        "modifyWithoutMaster": false,
+        "originalInvoiceNumber": "ZZZ000001"
+      },
+      "operation": null,
+      "paymentDate": null,
+      "paymentMethod": "TRANSFER",
+      "periodicalSettlement": null,
+      "selfBilling": null,
+      "smallBusinessIndicator": null,
+      "summary": {
+        "byVatRate": [
+          {
+            "grossAmount": null,
+            "grossAmountHuf": null,
+            "netAmount": -2200000,
+            "netAmountHuf": -2200000,
+            "vatAmount": -594000,
+            "vatAmountHuf": -594000,
+            "vatRate": {
+              "rate": 0.27
+            }
+          }
+        ],
+        "grossAmount": -2794000,
+        "grossAmountHuf": -2794000,
+        "netAmount": -2200000,
+        "netAmountHuf": -2200000,
+        "simplified": [],
+        "vatAmount": -594000,
+        "vatAmountHuf": -594000
+      },
+      "supplier": {
+        "address": {
+          "city": "Budapest",
+          "countryCode": "HU",
+          "postalCode": "1234",
+          "region": null,
+          "street": "Hármas utca 1"
+        },
+        "bankAccountNumber": "12345678-12345678-12345678",
+        "communityVatNumber": null,
+        "groupMemberTaxNumber": null,
+        "individualExemption": null,
+        "name": "Értékesítő Kft",
+        "taxNumber": {
+          "countyCode": "41",
+          "taxpayerId": "99999999",
+          "vatCode": "2"
+        }
+      },
+      "utilitySettlement": null
+    }
+  ]
+}

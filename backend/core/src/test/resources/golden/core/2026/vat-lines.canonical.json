@@ -1,0 +1,772 @@
+[
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:1>",
+    "kind": "SUPPLY",
+    "netHuf": 147500,
+    "note": {
+      "english": "Example Client Kft. EV-2026061: domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+        "basis.key": "invoice.basis.domesticSale",
+        "basis.rate": "0.27",
+        "invoice": "EV-2026061",
+        "partner": "Example Client Kft."
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-06-03",
+    "treatment": "DOMESTIC_SALE",
+    "vatHuf": 39825
+  },
+  {
+    "counterpartyEuVatNumber": "DE123456789",
+    "deductibleShare": 1,
+    "id": "<id:2>",
+    "kind": "SUPPLY",
+    "netHuf": 390071.6946,
+    "note": {
+      "english": "Example GmbH EV-2026062: service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+        "basis.country": "DE",
+        "basis.key": "invoice.basis.euServiceSale",
+        "invoice": "EV-2026062",
+        "partner": "Example GmbH"
+      }
+    },
+    "rate": 0,
+    "taxPoint": "2026-06-06",
+    "treatment": "EU_B2B_SERVICE_SALE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:3>",
+    "kind": "SUPPLY",
+    "netHuf": 7149,
+    "note": {
+      "english": "Example Bt SZ-2026063: Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+        "basis.key": "invoice.basis.domesticPurchase",
+        "basis.rate": "0.27",
+        "invoice": "SZ-2026063",
+        "partner": "Example Bt"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-06-10",
+    "treatment": "DOMESTIC_PURCHASE",
+    "vatHuf": 1930
+  },
+  {
+    "counterpartyEuVatNumber": "IE1234567X",
+    "deductibleShare": 1,
+    "id": "<id:4>",
+    "kind": "SUPPLY",
+    "netHuf": 10434.0236,
+    "note": {
+      "english": "Example AI Ltd AI-2026064: service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04",
+        "basis.country": "IE",
+        "basis.key": "invoice.basis.euServicePurchase",
+        "invoice": "AI-2026064",
+        "partner": "Example AI Ltd"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-06-14",
+    "treatment": "EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:5>",
+    "kind": "SUPPLY",
+    "netHuf": 6639.3946,
+    "note": {
+      "english": "Example Cloud Inc US-2026065: service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60",
+        "basis.country": "US",
+        "basis.key": "invoice.basis.nonEuServicePurchase",
+        "invoice": "US-2026065",
+        "partner": "Example Cloud Inc"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-06-20",
+    "treatment": "NON_EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:6>",
+    "kind": "SUPPLY",
+    "netHuf": 148750,
+    "note": {
+      "english": "Example Client Kft. EV-2026071: domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+        "basis.key": "invoice.basis.domesticSale",
+        "basis.rate": "0.27",
+        "invoice": "EV-2026071",
+        "partner": "Example Client Kft."
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-07-03",
+    "treatment": "DOMESTIC_SALE",
+    "vatHuf": 40162
+  },
+  {
+    "counterpartyEuVatNumber": "DE123456789",
+    "deductibleShare": 1,
+    "id": "<id:7>",
+    "kind": "SUPPLY",
+    "netHuf": 398926.4370,
+    "note": {
+      "english": "Example GmbH EV-2026072: service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+        "basis.country": "DE",
+        "basis.key": "invoice.basis.euServiceSale",
+        "invoice": "EV-2026072",
+        "partner": "Example GmbH"
+      }
+    },
+    "rate": 0,
+    "taxPoint": "2026-07-06",
+    "treatment": "EU_B2B_SERVICE_SALE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:8>",
+    "kind": "SUPPLY",
+    "netHuf": 7250,
+    "note": {
+      "english": "Example Bt SZ-2026073: Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+        "basis.key": "invoice.basis.domesticPurchase",
+        "basis.rate": "0.27",
+        "invoice": "SZ-2026073",
+        "partner": "Example Bt"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-07-10",
+    "treatment": "DOMESTIC_PURCHASE",
+    "vatHuf": 1957
+  },
+  {
+    "counterpartyEuVatNumber": "IE1234567X",
+    "deductibleShare": 1,
+    "id": "<id:9>",
+    "kind": "SUPPLY",
+    "netHuf": 10747.3037,
+    "note": {
+      "english": "Example AI Ltd AI-2026074: service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04",
+        "basis.country": "IE",
+        "basis.key": "invoice.basis.euServicePurchase",
+        "invoice": "AI-2026074",
+        "partner": "Example AI Ltd"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-07-14",
+    "treatment": "EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:10>",
+    "kind": "SUPPLY",
+    "netHuf": 6704.4593,
+    "note": {
+      "english": "Example Cloud Inc US-2026075: service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60",
+        "basis.country": "US",
+        "basis.key": "invoice.basis.nonEuServicePurchase",
+        "invoice": "US-2026075",
+        "partner": "Example Cloud Inc"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-07-20",
+    "treatment": "NON_EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:11>",
+    "kind": "SUPPLY",
+    "netHuf": 150000,
+    "note": {
+      "english": "Example Client Kft. EV-2026081: domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+        "basis.key": "invoice.basis.domesticSale",
+        "basis.rate": "0.27",
+        "invoice": "EV-2026081",
+        "partner": "Example Client Kft."
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-08-03",
+    "treatment": "DOMESTIC_SALE",
+    "vatHuf": 40500
+  },
+  {
+    "counterpartyEuVatNumber": "DE123456789",
+    "deductibleShare": 1,
+    "id": "<id:12>",
+    "kind": "SUPPLY",
+    "netHuf": 400817.0208,
+    "note": {
+      "english": "Example GmbH EV-2026082: service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+        "basis.country": "DE",
+        "basis.key": "invoice.basis.euServiceSale",
+        "invoice": "EV-2026082",
+        "partner": "Example GmbH"
+      }
+    },
+    "rate": 0,
+    "taxPoint": "2026-08-06",
+    "treatment": "EU_B2B_SERVICE_SALE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:13>",
+    "kind": "SUPPLY",
+    "netHuf": 7351,
+    "note": {
+      "english": "Example Bt SZ-2026083: Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+        "basis.key": "invoice.basis.domesticPurchase",
+        "basis.rate": "0.27",
+        "invoice": "SZ-2026083",
+        "partner": "Example Bt"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-08-10",
+    "treatment": "DOMESTIC_PURCHASE",
+    "vatHuf": 1984
+  },
+  {
+    "counterpartyEuVatNumber": "IE1234567X",
+    "deductibleShare": 1,
+    "id": "<id:14>",
+    "kind": "SUPPLY",
+    "netHuf": 10858.2096,
+    "note": {
+      "english": "Example AI Ltd AI-2026084: service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04",
+        "basis.country": "IE",
+        "basis.key": "invoice.basis.euServicePurchase",
+        "invoice": "AI-2026084",
+        "partner": "Example AI Ltd"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-08-14",
+    "treatment": "EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:15>",
+    "kind": "SUPPLY",
+    "netHuf": 7177.8368,
+    "note": {
+      "english": "Example Cloud Inc US-2026085: service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60",
+        "basis.country": "US",
+        "basis.key": "invoice.basis.nonEuServicePurchase",
+        "invoice": "US-2026085",
+        "partner": "Example Cloud Inc"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-08-20",
+    "treatment": "NON_EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:16>",
+    "kind": "SUPPLY",
+    "netHuf": 151250,
+    "note": {
+      "english": "Example Client Kft. EV-2026091: domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+        "basis.key": "invoice.basis.domesticSale",
+        "basis.rate": "0.27",
+        "invoice": "EV-2026091",
+        "partner": "Example Client Kft."
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-09-03",
+    "treatment": "DOMESTIC_SALE",
+    "vatHuf": 40837
+  },
+  {
+    "counterpartyEuVatNumber": "DE123456789",
+    "deductibleShare": 1,
+    "id": "<id:17>",
+    "kind": "SUPPLY",
+    "netHuf": 409556.5173,
+    "note": {
+      "english": "Example GmbH EV-2026092: service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+        "basis.country": "DE",
+        "basis.key": "invoice.basis.euServiceSale",
+        "invoice": "EV-2026092",
+        "partner": "Example GmbH"
+      }
+    },
+    "rate": 0,
+    "taxPoint": "2026-09-06",
+    "treatment": "EU_B2B_SERVICE_SALE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:18>",
+    "kind": "SUPPLY",
+    "netHuf": 7452,
+    "note": {
+      "english": "Example Bt SZ-2026093: Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+        "basis.key": "invoice.basis.domesticPurchase",
+        "basis.rate": "0.27",
+        "invoice": "SZ-2026093",
+        "partner": "Example Bt"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-09-10",
+    "treatment": "DOMESTIC_PURCHASE",
+    "vatHuf": 2012
+  },
+  {
+    "counterpartyEuVatNumber": "IE1234567X",
+    "deductibleShare": 1,
+    "id": "<id:19>",
+    "kind": "SUPPLY",
+    "netHuf": 11359.0897,
+    "note": {
+      "english": "Example AI Ltd AI-2026094: service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04",
+        "basis.country": "IE",
+        "basis.key": "invoice.basis.euServicePurchase",
+        "invoice": "AI-2026094",
+        "partner": "Example AI Ltd"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-09-14",
+    "treatment": "EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:20>",
+    "kind": "SUPPLY",
+    "netHuf": 7652.3171,
+    "note": {
+      "english": "Example Cloud Inc US-2026095: service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60",
+        "basis.country": "US",
+        "basis.key": "invoice.basis.nonEuServicePurchase",
+        "invoice": "US-2026095",
+        "partner": "Example Cloud Inc"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-09-20",
+    "treatment": "NON_EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:21>",
+    "kind": "SUPPLY",
+    "netHuf": 152500,
+    "note": {
+      "english": "Example Client Kft. EV-2026101: domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+        "basis.key": "invoice.basis.domesticSale",
+        "basis.rate": "0.27",
+        "invoice": "EV-2026101",
+        "partner": "Example Client Kft."
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-10-03",
+    "treatment": "DOMESTIC_SALE",
+    "vatHuf": 41175
+  },
+  {
+    "counterpartyEuVatNumber": "DE123456789",
+    "deductibleShare": 1,
+    "id": "<id:22>",
+    "kind": "SUPPLY",
+    "netHuf": 418590.1650,
+    "note": {
+      "english": "Example GmbH EV-2026102: service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+        "basis.country": "DE",
+        "basis.key": "invoice.basis.euServiceSale",
+        "invoice": "EV-2026102",
+        "partner": "Example GmbH"
+      }
+    },
+    "rate": 0,
+    "taxPoint": "2026-10-06",
+    "treatment": "EU_B2B_SERVICE_SALE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:23>",
+    "kind": "SUPPLY",
+    "netHuf": 7553,
+    "note": {
+      "english": "Example Bt SZ-2026103: Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+        "basis.key": "invoice.basis.domesticPurchase",
+        "basis.rate": "0.27",
+        "invoice": "SZ-2026103",
+        "partner": "Example Bt"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-10-10",
+    "treatment": "DOMESTIC_PURCHASE",
+    "vatHuf": 2039
+  },
+  {
+    "counterpartyEuVatNumber": "IE1234567X",
+    "deductibleShare": 1,
+    "id": "<id:24>",
+    "kind": "SUPPLY",
+    "netHuf": 11862.7530,
+    "note": {
+      "english": "Example AI Ltd AI-2026104: service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04",
+        "basis.country": "IE",
+        "basis.key": "invoice.basis.euServicePurchase",
+        "invoice": "AI-2026104",
+        "partner": "Example AI Ltd"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-10-14",
+    "treatment": "EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:25>",
+    "kind": "SUPPLY",
+    "netHuf": 8064.4640,
+    "note": {
+      "english": "Example Cloud Inc US-2026105: service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60",
+        "basis.country": "US",
+        "basis.key": "invoice.basis.nonEuServicePurchase",
+        "invoice": "US-2026105",
+        "partner": "Example Cloud Inc"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-10-20",
+    "treatment": "NON_EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:26>",
+    "kind": "SUPPLY",
+    "netHuf": 153750,
+    "note": {
+      "english": "Example Client Kft. EV-2026111: domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+        "basis.key": "invoice.basis.domesticSale",
+        "basis.rate": "0.27",
+        "invoice": "EV-2026111",
+        "partner": "Example Client Kft."
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-11-03",
+    "treatment": "DOMESTIC_SALE",
+    "vatHuf": 41512
+  },
+  {
+    "counterpartyEuVatNumber": "DE123456789",
+    "deductibleShare": 1,
+    "id": "<id:27>",
+    "kind": "SUPPLY",
+    "netHuf": 420238.1841,
+    "note": {
+      "english": "Example GmbH EV-2026112: service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+        "basis.country": "DE",
+        "basis.key": "invoice.basis.euServiceSale",
+        "invoice": "EV-2026112",
+        "partner": "Example GmbH"
+      }
+    },
+    "rate": 0,
+    "taxPoint": "2026-11-06",
+    "treatment": "EU_B2B_SERVICE_SALE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:28>",
+    "kind": "SUPPLY",
+    "netHuf": 7654,
+    "note": {
+      "english": "Example Bt SZ-2026113: Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+        "basis.key": "invoice.basis.domesticPurchase",
+        "basis.rate": "0.27",
+        "invoice": "SZ-2026113",
+        "partner": "Example Bt"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-11-10",
+    "treatment": "DOMESTIC_PURCHASE",
+    "vatHuf": 2066
+  },
+  {
+    "counterpartyEuVatNumber": "IE1234567X",
+    "deductibleShare": 1,
+    "id": "<id:29>",
+    "kind": "SUPPLY",
+    "netHuf": 12157.7526,
+    "note": {
+      "english": "Example AI Ltd AI-2026114: service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04",
+        "basis.country": "IE",
+        "basis.key": "invoice.basis.euServicePurchase",
+        "invoice": "AI-2026114",
+        "partner": "Example AI Ltd"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-11-14",
+    "treatment": "EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:30>",
+    "kind": "SUPPLY",
+    "netHuf": 8188.1571,
+    "note": {
+      "english": "Example Cloud Inc US-2026115: service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60",
+        "basis.country": "US",
+        "basis.key": "invoice.basis.nonEuServicePurchase",
+        "invoice": "US-2026115",
+        "partner": "Example Cloud Inc"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-11-20",
+    "treatment": "NON_EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:31>",
+    "kind": "SUPPLY",
+    "netHuf": 155000,
+    "note": {
+      "english": "Example Client Kft. EV-2026121: domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "domestic sale with 0.27 Hungarian VAT (rows 05–07)",
+        "basis.key": "invoice.basis.domesticSale",
+        "basis.rate": "0.27",
+        "invoice": "EV-2026121",
+        "partner": "Example Client Kft."
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-12-03",
+    "treatment": "DOMESTIC_SALE",
+    "vatHuf": 41850
+  },
+  {
+    "counterpartyEuVatNumber": "DE123456789",
+    "deductibleShare": 1,
+    "id": "<id:32>",
+    "kind": "SUPPLY",
+    "netHuf": 428998.3236,
+    "note": {
+      "english": "Example GmbH EV-2026122: service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "service to a business in DE: place of supply is the customer's (VAT Act § 37 (1)), reverse charge, rows 91 + 92, A60 sheet 03",
+        "basis.country": "DE",
+        "basis.key": "invoice.basis.euServiceSale",
+        "invoice": "EV-2026122",
+        "partner": "Example GmbH"
+      }
+    },
+    "rate": 0,
+    "taxPoint": "2026-12-06",
+    "treatment": "EU_B2B_SERVICE_SALE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:33>",
+    "kind": "SUPPLY",
+    "netHuf": 7755,
+    "note": {
+      "english": "Example Bt SZ-2026123: Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+      "key": "vatLine.note",
+      "params": {
+        "basis": "Hungarian supplier charging 0.27 VAT: deductible (VAT Act §§ 119–120), rows 64–66",
+        "basis.key": "invoice.basis.domesticPurchase",
+        "basis.rate": "0.27",
+        "invoice": "SZ-2026123",
+        "partner": "Example Bt"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-12-10",
+    "treatment": "DOMESTIC_PURCHASE",
+    "vatHuf": 2093
+  },
+  {
+    "counterpartyEuVatNumber": "IE1234567X",
+    "deductibleShare": 1,
+    "id": "<id:34>",
+    "kind": "SUPPLY",
+    "netHuf": 12665.5144,
+    "note": {
+      "english": "Example AI Ltd AI-2026124: service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in IE, invoiced to our EU VAT number without VAT: we self-assess (VAT Act § 37 (1), § 140 a)), rows 18 + 67, A60 sheet 04",
+        "basis.country": "IE",
+        "basis.key": "invoice.basis.euServicePurchase",
+        "invoice": "AI-2026124",
+        "partner": "Example AI Ltd"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-12-14",
+    "treatment": "EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  },
+  {
+    "counterpartyEuVatNumber": null,
+    "deductibleShare": 1,
+    "id": "<id:35>",
+    "kind": "SUPPLY",
+    "netHuf": 8664.2064,
+    "note": {
+      "english": "Example Cloud Inc US-2026125: service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60 (self-assessed at the general rate, VAT Act § 82 (1))",
+      "key": "vatLine.note.selfAssessed",
+      "params": {
+        "basis": "service from a supplier in US (outside the EU), general B2B place of supply: we self-assess (VAT Act § 37 (1), § 140 a)), rows 27 + 67, no A60",
+        "basis.country": "US",
+        "basis.key": "invoice.basis.nonEuServicePurchase",
+        "invoice": "US-2026125",
+        "partner": "Example Cloud Inc"
+      }
+    },
+    "rate": 0.27,
+    "taxPoint": "2026-12-20",
+    "treatment": "NON_EU_SERVICE_PURCHASE",
+    "vatHuf": 0
+  }
+]

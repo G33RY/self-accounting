@@ -1,0 +1,36 @@
+{
+  "advancePaid": 0,
+  "annualisedRevenue": 6224802.31,
+  "band": {
+    "base": 2500000,
+    "revenueUpTo": 12000000
+  },
+  "base": 1465753,
+  "generalMethodForcedNextYear": false,
+  "isBlocked": false,
+  "issues": [],
+  "liableDays": 214,
+  "nextYearAdvance": 29315,
+  "payable": 29315,
+  "provisionalInputs": [],
+  "refund": 0,
+  "returnReasons": [
+    "FIRST_YEAR_METHOD_CHOICE",
+    "TAX_EXCEEDS_ADVANCE"
+  ],
+  "returnRequired": true,
+  "shares": [
+    {
+      "base": 1465753,
+      "liableDays": 214,
+      "municipality": {
+        "hipaRate": 0.02,
+        "kshCode": "13578",
+        "name": "Budapest"
+      },
+      "tax": 29315
+    }
+  ],
+  "tax": 29315,
+  "year": 2026
+}

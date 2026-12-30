@@ -1,0 +1,123 @@
+# Hungarian "robot" bookkeeping apps and online accountants for an áfakörös, másodfoglalkozású átalányadózó EV (market survey, excluding Accounto)
+
+Research date: 2026-12-26. Each fact comes from the vendor's own page, fetched on that date, unless marked otherwise. "Search snippet only" means a search engine summary showed it but I could not confirm it on a fetched page. Accounto is out of scope because another researcher covers it.
+
+User profile used for fit: EV, átalányadó with a 45% cost ratio, másodfoglalkozású (≥36 h/week employment), áfakörös with monthly 2665, Billingo for outgoing invoices (HUF/EUR/USD, domestic and EU/non-EU B2B). Incoming: domestic 27%, domestic AAM suppliers, and EU/non-EU SaaS invoices that need reverse-charge self-assessment (2665 rows 65 → 18/27 + 67) and A60 for the EU ones. Returns: monthly 2665 + A60, quarterly 2658, annual SZJA (xx53), HIPA.
+
+## 1. Comparison table: what each candidate covers
+
+### Takeaway
+The products split into two groups. The first is software ("robot") filers: Kulcs Flow, bevallva.hu, Billingo Átalányadó Asszisztens Plusz, the Számlázz.hu Keret- és adófigyelő and Zappla. They are cheap (≈0–3,000 Ft/month), but they all target alanyi adómentes átalányadózók or KATA. The two that really file through NAV M2M, Kulcs Flow and bevallva.hu, both say outright that **áfakörös átalányadózók are not supported yet**. The second group is online accounting firms with human accountants: OkosKönyvelőm, Cogentax, Könyvelve.hu, Hepp, Énkönyvelőm and atalanykonyvelo.hu. They cover áfakörös EVs and file under meghatalmazás for ≈12,900–30,000 Ft + ÁFA/month. None of them documents how foreign SaaS invoices, reverse charge or A60 are handled.
+
+### Comparison table
+
+| Candidate | Type | Áfakörös átalányadó EV? | Másodfoglalkozású? | Prepares | Actually files (and how) | Reverse charge / A60 | Foreign invoice intake | Human / liability | Price for this profile | Export / API |
+|---|---|---|---|---|---|---|---|---|---|---|
+| **OkosKönyvelőm** (okoskonyvelom.hu) | Online accounting firm with an app | Probably. The Átalányadós package lists "ÁFA-bevallás elkészítése és beadása", but the add-on text says "áfakörbe kerültél és kettős könyvvitelre van szükséged" costs 19,990 Ft-tól. **Which tier applies is unconfirmed.** | Not stated | Quarterly SZJA/TB/SZOCHO advances, ÁFA return, annual SZJA (53), HIPA (shown in a homepage mock-up only) | Yes, files under NAV meghatalmazás | Not documented | Billingo / Számlázz.hu integration for outgoing invoices. Incoming invoices "automatikusan lehívva a NAV-ból", which only covers domestic invoices. Foreign intake not documented | Real accountants plus app chat. Accuracy guarantee covers fines and pótlék. ÁSZF caps liability at 12 months of fees | 15,000 Ft + ÁFA/hó (átalányadós) or 19,990 Ft-tól + ÁFA/hó (ÁFA-s) | Not documented |
+| **Billingo Átalányadó Asszisztens Plusz** | Feature inside the invoicing app | Partly. Áfakörös users switch AAM off ("Nem"). VAT is only estimated (search snippet only) | Yes, főállás/mellékállás status setting | '58 (2658) prepared "automatikusan", plus HIPA estimate and kamara reminder | **No**. Export or upload through ÁNYK/ONYA by the user or an accountant | No 2665, no A60 | Billingo Standard+ has "Kiadáskezelés, NAV bejövő számlaszinkron" and "Számlakép feltöltés a kiadásokba". The expenses don't feed any VAT return | Software only. Billingo says it "nem helyettesíti a könyvelői szakértelmet" | Included in Business (3,999 Ft + ÁFA/hó). Add-on price conflicts between 990, 1,990 and 2,490 Ft + ÁFA/hó (unconfirmed) | Excel export, Billingo API (invoice generation) |
+| **Számlázz.hu Keret- és adófigyelő** (+ "Online könyvelő") | Feature inside the invoicing app | Shows an "áfapozíció-becslés" (VAT position estimate) only. No VAT return found | Yes, the kisokos covers mellékállás | "Bevallás-varázsló": átalányadó, KATA and iparűzési adó returns | Not shown. "Te intézed. A rendszer segít." The separate Online könyvelő service (snippet: 8,290–9,990 Ft + ÁFA/hó) files for átalány/KATA (unconfirmed) | Not documented | Költségnyilvántartás feature exists (page 404'd). Foreign intake not documented | Software, or human with the Online könyvelő service | 2,990 Ft + ÁFA/hó (27 Ft promo until 2027-02-28), on top of a Számlázz.hu package from 1,690 Ft + ÁFA/hó | Accounting data connection |
+| **Zappla** (zappla.hu) | Mobile invoicing app | Invoicing yes, with deviza support and an "Áfás" client category in the accountant view. No VAT return | Yes, it flags mellék→főállás changes | "Bevallás-előkészítés (könyvelő módban ONYA-átadó, tervezet-PDF)". The accountant view tracks 2658 | No | No | Not documented (outgoing invoices only) | Software. Accountant partner programme is free for accountants | Pro 990–1,490 Ft + ÁFA/hó. Lifetime 49,990 Ft + ÁFA | Accountant-friendly export |
+| **Kulcs Flow (Kulcs-Soft) bevallás modul** | Invoicing app + robot filer | **No.** "ÁFA körbe tartozó átalányadózó: Még nem alkalmas" | Not stated | '58 (SZJA/TB/SZOCHO), KATA from 2027, HIPA calculation | **Yes, via NAV M2M** (or XML for ÁNYK) after approval by the user or an accountant | No | Outgoing invoices from Flow, or imported from another invoicing app | Software. "A bevallás … helyes megadása az ügyfél felelőssége." No tax advice. A PR article claims Kulcs-Soft "felelősséget vállal" for content and form, based on the data given | 990 Ft + ÁFA/hó (free with Flow Core) | n/a |
+| **bevallva.hu** (LeanLoop Kft.) | Robot filer | **No.** "ÁFA-körös … most nem készítünk bevallást" | Handles T101E fő/mellékállás changes | 2658, 2665A + 26A60 (alanyi mentes with EU services and foreign service purchase), T101E, 2658 self-revision, 26KATA, 26HIPAK | **Yes, via NAV M2M** after user approval, with a SHA-256 fingerprint shown. Annual SZJA is not filed yet | Yes for 2665A + A60, but only in the alanyi adómentes case | Domestic from NAV Online Számla. "Külföldi és papíron kapott számlák" are not in NAV and must come from the user | Software. Gives no tax advice and the user must review | Not found | Chrome extension imports from the Ügyfélportál |
+| **KapuSegéd** (kapuseged.hu) | Tool for accounting firms | n/a | n/a | None. It monitors tárhely messages, adófolyószámla and missing returns (ÜPO) via NAV M2M | No | n/a | n/a | Used by 7,000+ accountants. Not aimed at EVs | Not captured | XLSX/PDF/XML/XKR exports, AI assistant (ChatGPT/Claude) |
+| **Cogentax** (cogen.tax) | Accounting firm with "automatizált rendszer" | Yes, "DIGITAL PRO – Áfások részére" | Átalányadó page covers mellékállás | Periodic tax and contribution returns, payment notices, OSS notice as an extra | Yes. Handles EGYKE, önkormányzati and RNY meghatalmazás | Not documented | Manual receipts entered in DocuStock at 350 Ft/item | Human office. Self-revision caused by the office's own mistake is free | 12,900 Ft + ÁFA/hó | Not documented |
+| **Könyvelve.hu** | "Magasan automatizált" online accounting firm | Yes. "SZJA szerinti EV … áfásan havi 29 900 Ft-tól" | Not stated | Full bookkeeping, returns, year-end close | Yes, under NAV meghatalmazás | It mentions "fordított áfa" and "külföldi ügyfél … az áfát rendben tartjuk" (marketing text) | Document upload, email, integrations with the invoicing app, NAV Online Számla and the bank | Human. Liability is in the contract, plus professional indemnity insurance | 29,900 Ft/hó-tól (VAT treatment of the price not stated) | Read-only MCP/OAuth link for ChatGPT/Claude |
+| **Hepp könyvelő** (heppkonyvelo.hu) | Digital accounting firm | Yes, but it recommends manual-booking packages for ÁFA-körös clients | Not stated | Taxes, contributions and returns | Yes, from its own ügyfélkapu under meghatalmazás | Not documented | Automatic only for Számlázz.hu (Automatikus packages). Billingo hook-up mentioned in help | Human | 12,000 / 13,000 (16,000 after trial) / 22,000 Ft/hó | n/a |
+| **Énkönyvelőm** (enkonyvelom.hu) | Software + accountant | Packages are described for "ÁFA mentes" EVs. Áfakörös not offered on the page | Not stated | Quarterly returns from the software | Yes, an accountant checks and submits | No | NAV Online Számla and bank sync | Human review | Not captured | n/a |
+| **atalanykonyvelo.hu** | Sole-practitioner accountant | Not stated | Not stated | Monthly and annual returns | Yes | Not documented | Online document sending | Human | Bruttó 10,000–20,000 Ft/hó, individual quote | n/a |
+| **Könyvelő24** (konyvelo24.com) | Accounting firm, Kft-focused | Not stated for EV | — | Bookkeeping, ÁFA | Under meghatalmazás | Not documented | — | Human | "Könyvelési csomag kb. 25 000 Ft/hó-tól" (Kft) | — |
+| **mellekallaskalkulator** | Calculator site (.com, the .hu domain was not found) | — | Yes, built for mellékállás | Only a quarterly 2658 estimate | No | No | — | — | Free (Excel offered) | — |
+| **Simplyx** | **Not an accounting product.** simplyx.hu is a graphic design and printing business | — | — | — | — | — | — | — | — | — |
+
+### Cited findings
+
+**OkosKönyvelőm**
+- The Átalányadós package costs 15,000 Ft + ÁFA/hó. It includes "Negyedéves adóelőleg-számítás (SZJA, TB, szociális hozzájárulás)", "ÁFA-bevallás elkészítése és beadása", "Éves SZJA-bevallás (53-as) elkészítése és beadása" and "Bejövő számlák automatikus lehívása a NAV-ból". On the same page: "Tételes költségelszámoláshoz (VSZJA) és ÁFA-s könyveléshez: 19 990 Ft-tól + ÁFA / hó", with the add-on described as for those who "áfakörbe kerültél és kettős könyvvitelre van szükséged". — [OkosKönyvelőm Árak](https://okoskonyvelom.hu/arak)
+- "Elkészítjük, és meghatalmazással beadjuk a bevallásaidat". It integrates with Számlázz.hu and Billingo ("A kiállított számláid automatikusan bekerülnek a könyvelésbe"). "Valódi könyvelők", with a dedicated accountant. The homepage mock-up shows "HIPA-bevallás, 14. sor". — [OkosKönyvelőm](https://okoskonyvelom.hu/)
+- Pontossági garancia: "Ha mégis hibát találsz az adóbevallásodban, kijavítjuk, és megtérítjük az ezzel kapcsolatos esetleges bírságot és pótlékot". — [OkosKönyvelőm](https://okoskonyvelom.hu/)
+- ÁSZF v1.1 (in force from 2026-10-20) §10: liability covers only proven damage the provider caused. It excludes damage from "az Ügyfél hibás, hiányos vagy késedelmes adatszolgáltatásából" and is capped at the fees the client paid in the 12 months before the damage. — [OkosKönyvelőm ÁSZF](https://okoskonyvelom.hu/aszf)
+
+**Billingo Átalányadó Asszisztens Plusz**
+- Plusz handles tax allowances, estimates HIPA, sends kamara reminders, and "automatikusan előkészíti az '58-as bevallást". In the settings you choose a status of "főállás, mellékállás vagy nappali tagozatos hallgató, nyugdíjas" and a 45/80/90% cost ratio. "Amennyiben áfakörös vagy, válaszd a Nem lehetőséget" (for AAM). Calculations count only invoices marked as paid. Monthly lists export to Excel through the Könyvelői fiók. — [Billingo support, 2026.05.06](https://support.billingo.hu/content/2070249487)
+- The product page says Plusz prepares the 58 return. The accountant "csak át kell néznie, majd feltölteni a NAV rendszerébe", so Billingo does not file. "Az Átalányadó Asszisztens használata nem helyettesíti a könyvelői szakértelmet". — [Billingo Átalányadó Asszisztens Plusz](https://www.billingo.hu/funkciok/atalanyado-asszisztens-plusz)
+- Pricing: Business costs 3,999 Ft + ÁFA/hó and includes Átalányadó Asszisztens Plusz. Standard costs 2,490 Ft + ÁFA/hó and includes "Kiadáskezelés, NAV bejövő számlaszinkron". Basic includes "Devizás számlázás", "Adatexport" and the basic Átalányadó Asszisztens. — [Billingo árak](https://www.billingo.hu/arak)
+- Billingo also has "Számlakép feltöltés a kiadásokba" and "Számlagenerálás APIn keresztül". — [Billingo funkciók](https://www.billingo.hu/funkciok/kiadaskezeles)
+- The standalone Plusz add-on price is given as 990, 1,990 or 2,490 Ft + ÁFA/hó on different Billingo pages (search snippet only, **unconfirmed**). The claim that the dashboard estimates the VAT payable for áfakörös users is also search snippet only. — [search summary of Billingo pages](https://www.billingo.hu/szolgaltatasok/atalanyado-asszisztens)
+
+**Számlázz.hu**
+- The Keret- és adófigyelő includes a "Bevallás-varázsló" for "átalányadó- és katabevallás, iparűzésiadó-bevallás", "Áfapozíció-becslés", automatic revenue records and email deadline reminders. Tagline: "Te intézed. A rendszer segít." It costs 2,990 Ft + ÁFA/hó (27 Ft + áfa promo for subscriptions started 2026-12-03 to 2027-02-28) on top of a #start/#digital/#profi package from 1,690 Ft + áfa/hó. — [Számlázz.hu Keret- és adófigyelő](https://www.szamlazz.hu/keret-es-adofigyelo)
+- The átalányadó kisokos covers mellékállás ("Másodfoglalkozásúként nincs minimum adó- és járulékfizetési kötelezettséged") and recommends "Könyvelői segítség … akár Online könyvelőnkkel". — [Számlázz.hu átalányadó kisokos](https://vallalkozz.szamlazz.hu/atalanyado)
+- Online könyvelő pricing of 9,990 Ft + áfa, or 8,290 Ft + áfa/hó with an annual plan after a free period, appeared only in search snippets (**unconfirmed**, sources undated). — [Számlázz.hu megoldások egyéni vállalkozóknak](https://www.szamlazz.hu/megoldasok-egyeni-vallalkozoknak)
+
+**Zappla**
+- It's a mobile invoicing app that does automatic NAV Online Számla reporting and AAM/átalány limit monitoring. The AI assistant drafts invoices, but "Minden kiállítás a te jóváhagyásoddal történik". — [Zappla](https://zappla.hu/)
+- Pro costs 990 (promo) or 1,490 Ft + ÁFA/hó and includes "Deviza-számlázás automatikus árfolyammal". Every plan includes "Bevallás-előkészítés (könyvelő módban ONYA-átadó, tervezet-PDF)". — [Zappla árak](https://zappla.hu/arak)
+- The accountant workspace tracks 2658 readiness, lists "Áfás" clients, flags "devizás számlán nincs árfolyam", and is free for accountants. A Zappla accountant says the app "a könyvelőt azért nem váltja ki" and highlights the risk of a mellékállás→főállás switch. — [Zappla könyvelőknek](https://zappla.hu/konyveloknek)
+
+**Kulcs Flow (Kulcs-Soft)**
+- The bevallás modul prepares the '58 and sends it "M2M (gép-gép) kapcsolaton keresztül", or as XML for ÁNYK. "A bevallás a megadott adatok alapján készül el, ezért a beállítások és bevételek helyes megadása az ügyfél felelőssége." It gives no tax advice. Suitable for "alanyi adómentes (nem áfás) átalányadózó, alkalmazott nélkül" and KATA. "Még nem alkalmas: … áfa körbe tartozó átalányadózó". Price: 990 Ft + ÁFA/hó with Flow Free, 0 Ft with Flow Core. — [Kulcs-Flow bevallás modul GYIK](https://kulcsonline.kulcs-soft.hu/support/solutions/articles/80001198849-kulcs-flow-bevall%C3%A1s-modul-gyakran-ism%C3%A9telt-k%C3%A9rd%C3%A9sek-gyik-)
+- On áfakörös: "Az ÁFA bevallása csak bizonyos keretek között végezhető el egy automatizált rendszer által. A Kulcs-Soft rendelkezik e-ÁFA megoldással, amit korlátok mellett bele fogunk építeni … az egyszerűbb eseteken túlmenően az ÁFA kezelése és számítása számviteli szakember tudását igényli." The flow is: approval by the user or an accountant, then NAV check, then final submission. — [Kulcs Flow product page](https://ks.hu/kulcs-flow/)
+- A PR article (marked "(x)", i.e. paid content) claims the system "felelősséget vállal annak tartalmi és formai helyességéért" based on the data and declarations given. This contradicts the GYIK, which puts responsibility on the client. — [Portfolio PR, 2026-02-23](https://www.portfolio.hu/premium/20260223/430-ezer-vallalkozot-erint-automatizalhato-lesz-a-bevallas-818718); contradicted by [Kulcs GYIK](https://kulcsonline.kulcs-soft.hu/support/solutions/articles/80001198849-kulcs-flow-bevall%C3%A1s-modul-gyakran-ism%C3%A9telt-k%C3%A9rd%C3%A9sek-gyik-)
+
+**bevallva.hu**
+- It prepares and files through the NAV gépi felület (M2M) after user approval: 2658, "2665A + 26A60: havi ÁFA és összesítő, EU-s szolgáltatásnyújtásra és külföldi szolgáltatás igénybevételére", T101E, 2658 önellenőrzés, 26KATA and 26HIPAK. This covers "Átalányadós vagy KATA-s, alanyi adómentes egyéni vállalkozónak". It does not file yet: "Éves SZJA, ÁFA- és KATA-önellenőrzés". "ÁFA-körös és tételes vállalkozónak, alkalmazottal, nyugdíjasként most nem készítünk bevallást." — [bevallva.hu](https://bevallva.hu/)
+- Data sources are NAV Online Számla (query-only technical user), NAV M2M, ONYA, the Ügyfélportál (Chrome extension) and the E-Önkormányzat Portál. "Amit a NAV nem tárol … például a külföldi és a papíron kapott számlákat … a saját irataid közül kell elővenni." No tax advice; the user must review before submission, and the user sees the SHA-256 fingerprint of the submitted document. — [bevallva.hu](https://bevallva.hu/)
+
+**KapuSegéd**
+- It's a tool for accounting firms, "7 000+ könyvelő használja". It downloads tárhely messages, refreshes the NAV adófolyószámla "a NAV hivatalos M2M kapcsolatán", flags missing returns from the ÜPO, and exports PDF/XKR. It has an AI assistant for ChatGPT and Claude. — [KapuSegéd](https://kapuseged.hu/)
+
+**Online accounting firms**
+- Cogentax: DIGITAL PRO "Áfások részére" costs 12,900 Ft/hó + Áfa. Included: "Könyvelő Iroda mulasztásából eredő önellenőrzés elkészítése, benyújtása". Extras: manual receipts entered "a DocuStock felületen" at 350 Ft/db, and an OSS notice at 30,000 Ft/negyedév. — [Cogentax árak](https://cogen.tax/arak/)
+- Könyvelve.hu: "SZJA szerinti egyéni vállalkozó (alanyi mentesen havi 24 900 Ft-tól, áfásan havi 29 900 Ft-tól …)". It represents clients before NAV under meghatalmazás, works "Szakmai felelősségbiztosítással", and offers a read-only MCP link to ChatGPT/Claude. — [Könyvelve.hu llms.txt](https://konyvelve.hu/llms.txt)
+- Könyvelve.hu marketing text: "Külföldi ügyfél, stock-platform: az áfát rendben tartjuk", "fordított áfa". — [Könyvelve.hu](https://konyvelve.hu/)
+- Hepp könyvelő: Alap 12,000, Plusz 13,000 (16,000 after the trial) and Prémium 22,000 Ft/hó. Automatic download only from Számlázz.hu. For KATA, átalányadó and vszja packages "kézzel könyveljük … Ezt ÁFA körös vállalkozásoknak javasoljuk". It files from its own ügyfélkapu. — [Hepp árak](https://heppkonyvelo.hu/araink/); [Hepp főoldal](https://heppkonyvelo.hu/)
+- Énkönyvelőm: NAV online számla and bank sync. "Szakértő könyvelőink ellenőrzik és határidőre beküldik". All package descriptions are for "ÁFA mentes" EVs. — [Énkönyvelőm](https://enkonyvelom.hu/online-konyveles/)
+- atalanykonyvelo.hu: "bruttó 10.000–20.000 Ft". — [atalanykonyvelo.hu](https://atalanykonyvelo.hu/)
+- Könyvelő24: "Könyvelési csomag kb. 25 000 Ft/hó-tól" (Kft focus). — [Könyvelő24](https://konyvelo24.com/hu/)
+
+**Not accounting services**
+- mellekallaskalkulator.com is a free calculator with a quarterly 2658 schedule (2026 rules). — [Mellékállás Kalkulátor](https://mellekallaskalkulator.com/)
+- simplyx.hu is a graphic design and printing company. — [simplyX](https://simplyx.hu/)
+- KATApilot is for KATA only. — [search summary, katapilot.hu](https://katapilot.hu/)
+
+**Related NAV change**
+- From 2026 the NAV eSZJA draft for EVs is pre-filled with online invoice data and 2658 data. Per an adózási blog (search snippet), the draft "nem válik automatikusan bevallássá" for EVs. — [Adózóna](https://adozona.hu/szja_ekho_kulonado/eSZJA_ONYA_szjabevallas_NAV_egyeni_vallalko_YKCNDH); [NAV sajtó](https://nav.gov.hu/print/sajtoszoba/hirek/A_NAV_adatkiajanlassal_segiti_az_egyeni_vallalkozok_szja-bevallasat)
+
+### Inferences
+- **No software-only product covers this profile.** The two M2M robot filers each exclude áfakörös átalányadózók in writing (Kulcs Flow and bevallva.hu). Billingo, Számlázz.hu and Zappla stop at preparing the 2658/'58 or estimating VAT.
+- bevallva.hu already files 2665A + 26A60 through M2M, including "külföldi szolgáltatás igénybevétele", but only for alanyi adómentes taxpayers. That shows the NAV M2M interface can technically file 2665 and A60, a useful precedent for a self-built tool. The áfakörös case adds input-tax deduction and full rows 65/67 handling, which the vendor has chosen not to support yet.
+- Only the human-accountant services cover the full profile. Among them, **OkosKönyvelőm** (15,000 or 19,990 Ft + ÁFA/hó, with a fines/pótlék guarantee and Billingo integration) and **Cogentax** (12,900 + áfa/hó for áfás clients) are the cheapest with explicit VAT coverage. Könyvelve.hu (29,900 Ft/hó-tól) has the strongest automation and AI story (MCP) and mentions reverse charge.
+- None of them documents an intake route for foreign SaaS invoices, which are not in NAV Online Számla. In practice the user would forward or upload each EUR/USD invoice, so "zero involvement" isn't reachable even with a human accountant.
+- Liability: the robot filers put responsibility for the result on the user. The human firms carry professional liability, but ÁSZF caps apply (OkosKönyvelőm caps at 12 months of fees and excludes client data errors). A missing foreign invoice is the client's fault under these terms.
+
+### Gaps
+- OkosKönyvelőm: whether an áfakörös átalányadózó pays 15,000 or 19,990 Ft + ÁFA, plus how it handles mellékállás, A60, reverse charge and foreign invoice intake. Not on public pages; needs a direct question.
+- Price of the Billingo Plusz add-on (conflicting snippets). Whether Billingo kiadáskezelés does OCR or email forwarding of foreign invoices.
+- Számlázz.hu Online könyvelő: current price, whether it covers áfakörös EVs, and whether it files the 2665. I only had snippets.
+- KapuSegéd and bevallva.hu prices were not captured.
+- No Taxify-type product was found. A search for "AI könyvelő" EV apps surfaced only Kulcs Flow, KATApilot and bevallva.hu. There may be other new 2026 entrants I didn't find.
+- No provider says whether its accountant self-assesses reverse charge for non-EU SaaS (row 65 equivalent, no A60) and for EU SaaS (with A60). Each needs to be asked.
+
+## 2. What a self-built tool would still need to cover
+
+### Takeaway
+To get true "drop the invoice and forget" automation for this profile, a self-built tool must handle the parts every robot product skips: foreign invoice intake and conversion, áfakörös 2665 with reverse charge and A60, and M2M submission. It can borrow the patterns bevallva.hu and Kulcs Flow already use: a NAV Online Számla technical user, an M2M user, NAV pre-check, then user approval and submit.
+
+### Cited findings
+- Foreign and paper invoices are not in NAV and must come from the user's own records. — [bevallva.hu](https://bevallva.hu/)
+- M2M filing of 2658, 2665A and 26A60 works for at least one third-party vendor, using an Online Számla technical user plus an M2M user, with NAV's own error check run before final submission. — [bevallva.hu](https://bevallva.hu/); [Kulcs Flow](https://ks.hu/kulcs-flow/)
+- Kulcs-Soft says automated VAT works only "bizonyos keretek között", and that beyond simple cases it "számviteli szakember tudását igényli". — [Kulcs Flow](https://ks.hu/kulcs-flow/)
+- Billingo's átalány calculation depends on invoices being marked paid (Bankszinkron can automate this). The pénzforgalmi revenue basis therefore needs payment data. — [Billingo support](https://support.billingo.hu/content/2070249487)
+
+### Inferences
+Components a self-built tool would need, based on what the market leaves uncovered:
+1. Intake for foreign invoices: an email-forward inbox or Drive folder, OCR/LLM extraction, and supplier classification (EU vs non-EU, supplier VAT number check, reverse charge vs OSS-charged VAT).
+2. HUF conversion at the correct exchange rate and date for each invoice, for both outgoing EUR/USD Billingo invoices and incoming invoices.
+3. Monthly 2665 for an áfakörös EV: output VAT, input-tax deduction for domestic 27% invoices, AAM suppliers excluded, and reverse-charge self-assessment with matching deduction. A60 for EU services bought and sold.
+4. Quarterly 2658 with mellékállás rules (no minimum base), cumulative quarterly calculation, and payment-date revenue from Billingo plus bank data.
+5. Annual SZJA: reuse NAV's pre-filled eSZJA draft. Then annual HIPA (26HIPA/HIPAK).
+6. Submission over NAV M2M, or generated XML for ÁNYK/ONYA, with a user approval step. The other note covers M2M feasibility in detail (`Másodállású EV adózás és automatizálás/automatizalas_apik.md`).
+7. Liability stays with the user. A hybrid option: let the tool prepare everything and hand it to a cheap human accountant (Cogentax or OkosKönyvelőm) for review and filing, which keeps professional liability.
+
+### Gaps
+- Whether NAV's M2M interface accepts 2665 with rows 65/67 and input-tax deduction for an áfakörös taxpayer from a self-registered (non-accountant) M2M user. bevallva.hu shows 2665A works for the alanyi mentes case only. To be confirmed against NAV M2M documentation in the companion notes.

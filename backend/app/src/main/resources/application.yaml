@@ -1,0 +1,180 @@
+# Every setting comes from an environment variable; see backend/app/README.md for the list.
+server:
+  port: ${SERVER_PORT:8080}
+  shutdown: graceful
+  tomcat:
+    # A rejected (413) upload's unread rest is drained up to this size so the client gets the answer
+    # instead of a reset connection.
+    max-swallow-size: 64MB
+
+spring:
+  application:
+    name: self-accounting
+  threads:
+    virtual:
+      enabled: true
+  datasource:
+    url: ${DB_URL:jdbc:postgresql://localhost:5432/konyveles}
+    username: ${DB_USER:konyveles}
+    password: ${DB_PASSWORD:}
+    hikari:
+      maximum-pool-size: 10
+      connection-timeout: 10000
+  # The serving app logs in as app_rw and only validates the schema; the deploy migrates first in a
+  # separate run as app_owner (app.migrate-only, docs/deploy.md). Versions are timestamps, so the
+  # baseline version 1 is below all of them.
+  flyway:
+    enabled: true
+    baseline-on-migrate: true
+    baseline-version: 1
+  servlet:
+    multipart:
+      # Same 20 MiB limit as e-mail intake (app.intake.max-message-bytes); the request may carry the
+      # multipart headers on top. Larger is 413.
+      max-file-size: 20MB
+      max-request-size: 21MB
+  # spring.mvc.problemdetails stays off: platform-web's FrameworkExceptionHandler writes every problem
+  # (code, trace id, the request's language), and Spring's own handler would answer some errors first.
+  lifecycle:
+    timeout-per-shutdown-phase: 30s
+  # The event publication registry (docs/spring-platform-adoption.md §2.3). Its tables come from
+  # Flyway; completed publications move to the archive table, which event-publications-prune empties.
+  # Outstanding publications are resubmitted by StartupJobs at start and by event-publications-resubmit.
+  modulith:
+    events:
+      completion-mode: archive
+      jdbc:
+        schema-initialization:
+          enabled: false
+
+platform:
+  environment: production
+  web:
+    idempotency:
+      # A keyed body this large is read before the handler sees it. E-mail intake posts the raw mail with
+      # an Idempotency-Key and allows 20 MiB (app.intake.max-message-bytes, which decides: this is just
+      # above it); uploads are multipart, bounded above.
+      max-body-size: 21MB
+  # Authentication and authorisation (docs/spring-platform-adoption.md §4.2): Cloudflare Access's JWT
+  # on every request, checked against the team's keys, issuer and the application's audience. Both
+  # values are required; the local and test profiles use the local edge instead.
+  security:
+    edge: cloudflare
+    access:
+      team-domain: ${ACCESS_TEAM_DOMAIN}
+      aud-tag: ${ACCESS_AUD}
+    api:
+      # The platform's API chain covers the API; SpaSecurityConfiguration covers everything else.
+      path-patterns: /api/**
+      # Status only (§4.8): the details are /api/v1/operations/health.
+      public-paths: /api/v1/health
+    # The one origin allowed to send state-changing browser requests (the same-origin check).
+    cors:
+      allowed-origins: ${APP_PUBLIC_URL:http://localhost:8080}
+    management:
+      permitted-endpoints: health
+  clock:
+    # The one Clock bean (spring-platform): every "today", period and deadline is a Budapest date, and
+    # the cron schedules run on Budapest wall-clock time.
+    zone: Europe/Budapest
+
+management:
+  # Actuator on its own port, bound to loopback and never published: reachable only inside the
+  # container (docker exec) or from the host. Health only, with no details.
+  server:
+    port: 8081
+    address: 127.0.0.1
+  endpoints:
+    web:
+      exposure:
+        include: health
+  endpoint:
+    health:
+      show-details: never
+      probes:
+        enabled: true
+  # A tracing bridge without an exporter: trace and span ids reach the logs; no span leaves the
+  # process.
+  tracing:
+    sampling:
+      probability: 1.0
+
+logging:
+  structured:
+    format:
+      console: ecs
+
+springdoc:
+  api-docs:
+    path: /api/openapi.json
+  swagger-ui:
+    path: /api/docs
+  paths-to-match: /api/**
+
+app:
+  public-url: ${APP_PUBLIC_URL:http://localhost:8080}
+  static-dir: ${APP_STATIC_DIR:}
+  owner-tax-id: ${OWNER_TAX_ID:}
+  # The switchover date: periods ending before it are the accountant's (shadow, compared); from it the app files.
+  managed-from: ${MANAGED_FROM:}
+  # The owner's recorded decisions (deploy/owner-decisions.example.json shows the format); blank loads none.
+  owner-decisions-file: ${OWNER_DECISIONS_FILE:}
+  own-eu-vat-number: ${OWN_EU_VAT_NUMBER:}
+  # Names the bank prints on transfers between the owner's own accounts, besides bank-accounts[].name.
+  own-account-names: ${OWN_ACCOUNT_NAMES:}
+  revenue:
+    out-of-scope-rate: ${OUT_OF_SCOPE_REVENUE_RATE:UNDECIDED}
+  storage:
+    kind: ${STORAGE_KIND:r2}
+    local-dir: ${LOCAL_STORAGE_DIR:./local-data/documents}
+    r2:
+      endpoint: ${R2_ENDPOINT:}
+      bucket: ${R2_BUCKET:}
+      access-key-id: ${R2_ACCESS_KEY_ID:}
+      secret-access-key: ${R2_SECRET_ACCESS_KEY:}
+  access:
+    service-client-id: ${ACCESS_SERVICE_CLIENT_ID:}
+  telegram:
+    bot-token: ${TELEGRAM_BOT_TOKEN:}
+    chat-id: ${TELEGRAM_CHAT_ID:}
+  anthropic:
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: claude-sonnet-5-5
+  nav:
+    base-url: ${NAV_BASE_URL:}
+    login: ${NAV_LOGIN:}
+    password: ${NAV_PASSWORD:}
+    sign-key: ${NAV_SIGN_KEY:}
+    exchange-key: ${NAV_EXCHANGE_KEY:}
+    tax-number: ${NAV_TAX_NUMBER:}
+    software-id: ${NAV_SOFTWARE_ID:}
+    software-dev-tax-number: ${NAV_SOFTWARE_DEV_TAX_NUMBER:}
+    request-id-prefix: ${NAV_REQUEST_ID_PREFIX:}
+    # eÁFA M2M (NAV submission of the VAT return and the A60) with the same technical user; blank is off.
+    eafa-base-url: ${EAFA_BASE_URL:}
+  mnb:
+    url: http://www.mnb.hu/arfolyamok.asmx
+    currencies: [EUR, USD, GBP, CHF, CZK, PLN, SEK, DKK, NOK, RON, JPY, CAD, AUD]
+  paging:
+    cursor-key: ${APP_CURSOR_KEY:}
+    previous-cursor-key: ${APP_PREVIOUS_CURSOR_KEY:}
+  intake:
+    nav-sender-domains: ${NAV_SENDER_DOMAINS:nav.gov.hu}
+    gov-sender-domains: ${GOV_SENDER_DOMAINS:gov.hu}
+  # The bank accounts: a JSON file (deploy/bank-accounts.example.json shows the format) that, when set,
+  # replaces the built-in list below.
+  bank-accounts-file: ${BANK_ACCOUNTS_FILE:}
+  bank-accounts:
+    - code: revolut-pro-huf
+      bank: Revolut
+      name: Revolut Pro (HUF)
+      currency: HUF
+      statements: MONTHLY
+  scheduling:
+    enabled: true
+  # The dispatcher tick and when a late cron fire counts as missed (docs/spring-platform-adoption.md §5.2).
+  # Retry policies can be overridden per job or work item as app.retry.<name>.max-attempts / first-delay / max-delay;
+  # the defaults are in the code next to each job (§5.3).
+  jobs:
+    tick: 15s
+    missed-grace: 10m

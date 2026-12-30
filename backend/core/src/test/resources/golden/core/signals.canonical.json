@@ -1,0 +1,388 @@
+{
+  "capUsage": {
+    "12000000": [
+      {
+        "code": "ATALANY_CAP_USAGE",
+        "current": false,
+        "data": {
+          "cap": "22710970",
+          "level": "50",
+          "revenue": "12000000",
+          "year": "2026"
+        },
+        "dedupeKey": "ATALANY_CAP_USAGE:2026:50",
+        "details": [],
+        "key": "ATALANY_CAP_USAGE.info",
+        "message": "You are at 52% of the 2026 flat-rate revenue cap (HUF 12,000,000 / HUF 22,710,970)",
+        "params": {
+          "cap": "22710970",
+          "percent": "52",
+          "revenue": "12000000",
+          "year": "2026"
+        },
+        "severity": "INFO"
+      }
+    ],
+    "18200000": [
+      {
+        "code": "ATALANY_CAP_USAGE",
+        "current": false,
+        "data": {
+          "cap": "22710970",
+          "level": "80",
+          "revenue": "18200000",
+          "year": "2026"
+        },
+        "dedupeKey": "ATALANY_CAP_USAGE:2026:80",
+        "details": [],
+        "key": "ATALANY_CAP_USAGE.reached",
+        "message": "You have reached 80% of the 2026 flat-rate revenue cap (HUF 18,200,000 / HUF 22,710,970)",
+        "params": {
+          "cap": "22710970",
+          "percent": "80",
+          "revenue": "18200000",
+          "year": "2026"
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "21600000": [
+      {
+        "code": "ATALANY_CAP_USAGE",
+        "current": false,
+        "data": {
+          "cap": "22710970",
+          "level": "95",
+          "revenue": "21600000",
+          "year": "2026"
+        },
+        "dedupeKey": "ATALANY_CAP_USAGE:2026:95",
+        "details": [],
+        "key": "ATALANY_CAP_USAGE.reached",
+        "message": "You have reached 95% of the 2026 flat-rate revenue cap (HUF 21,600,000 / HUF 22,710,970)",
+        "params": {
+          "cap": "22710970",
+          "percent": "95",
+          "revenue": "21600000",
+          "year": "2026"
+        },
+        "severity": "CRITICAL"
+      }
+    ],
+    "22710971": [
+      {
+        "code": "ATALANY_CAP_USAGE",
+        "current": false,
+        "data": {
+          "cap": "22710970",
+          "level": "100",
+          "revenue": "22710971",
+          "year": "2026"
+        },
+        "dedupeKey": "ATALANY_CAP_USAGE:2026:100",
+        "details": [],
+        "key": "ATALANY_CAP_USAGE.exceeded",
+        "message": "You have exceeded the 2026 flat-rate revenue cap (HUF 22,710,970): flat-rate taxation is lost for the whole year, an accountant is needed",
+        "params": {
+          "cap": "22710970",
+          "year": "2026"
+        },
+        "severity": "CRITICAL"
+      }
+    ],
+    "9000000": []
+  },
+  "frequencyOutlook": [
+    {
+      "code": "VAT_FREQUENCY_SWITCH_NOW",
+      "current": false,
+      "data": {
+        "from": "QUARTERLY",
+        "to": "MONTHLY",
+        "year": "2027"
+      },
+      "dedupeKey": "VAT_FREQUENCY_SWITCH_NOW:2027:MONTHLY",
+      "details": [],
+      "key": "VAT_FREQUENCY_SWITCH_NOW",
+      "message": "The net VAT payable since the start of the year (HUF 1,050,000) has reached HUF 1,000,000: monthly returns from the next month (Tax Procedure Act, Annex 2, I. B) 3.1.5). Record the new frequency in the profile.",
+      "params": {
+        "legalBasis": "Tax Procedure Act, Annex 2, I. B) 3.1.5",
+        "legalBasis.key": "vatFrequency.legalBasis",
+        "legalBasis.point": "3.1.5",
+        "reason": "The net VAT payable since the start of the year (HUF 1,050,000) has reached HUF 1,000,000: monthly returns from the next month",
+        "reason.key": "vatFrequency.switch.quarterlyToMonthly",
+        "reason.netVat": "1050000",
+        "reason.threshold": "1000000"
+      },
+      "severity": "CRITICAL"
+    },
+    {
+      "code": "VAT_FREQUENCY_OUTLOOK",
+      "current": false,
+      "data": {
+        "frequency": "QUARTERLY",
+        "year": "2028",
+        "yearAfter": "MONTHLY"
+      },
+      "dedupeKey": "VAT_FREQUENCY_OUTLOOK:2028:QUARTERLY:MONTHLY",
+      "details": [],
+      "key": "VAT_FREQUENCY_OUTLOOK.knownThenKnown",
+      "message": "In 2028 you will probably be a quarterly VAT filer (With an EU VAT number the return cannot be annual, so it is quarterly; Tax Procedure Act, Annex 2, I. B) 3.1.1). At the current pace you will be a monthly filer in 2029 (Tax Procedure Act, Annex 2, I. B) 3.1.2).",
+      "params": {
+        "afterBasis": "Tax Procedure Act, Annex 2, I. B) 3.1.2",
+        "afterBasis.key": "vatFrequency.legalBasis",
+        "afterBasis.point": "3.1.2",
+        "afterFrequency": "monthly",
+        "afterFrequency.key": "vatFrequency.MONTHLY",
+        "afterYear": "2029",
+        "frequency": "quarterly",
+        "frequency.key": "vatFrequency.QUARTERLY",
+        "legalBasis": "Tax Procedure Act, Annex 2, I. B) 3.1.1",
+        "legalBasis.key": "vatFrequency.legalBasis",
+        "legalBasis.point": "3.1.1",
+        "reason": "With an EU VAT number the return cannot be annual, so it is quarterly",
+        "reason.key": "vatFrequency.reason.quarterlyEuNumber",
+        "year": "2028"
+      },
+      "severity": "INFO"
+    }
+  ],
+  "provisionalRules": {
+    "2026": [],
+    "2027": [
+      {
+        "code": "PROVISIONAL_RULES_IN_USE",
+        "current": false,
+        "data": {
+          "count": "4",
+          "year": "2027"
+        },
+        "dedupeKey": "PROVISIONAL_RULES_IN_USE:2027:-242978378",
+        "details": [],
+        "key": "PROVISIONAL_RULES_IN_USE",
+        "message": "In 2027 we compute with provisional rules, so the returns need approval: minimum wage; guaranteed minimum wage; form codes; work calendar",
+        "params": {
+          "rules": "minimum wage; guaranteed minimum wage; form codes; work calendar",
+          "rules.0": "minimum wage",
+          "rules.0.key": "provisional.minimumWage",
+          "rules.1": "guaranteed minimum wage",
+          "rules.1.key": "provisional.guaranteedMinimumWage",
+          "rules.2": "form codes",
+          "rules.2.key": "provisional.forms",
+          "rules.3": "work calendar",
+          "rules.3.key": "provisional.workCalendar",
+          "year": "2027"
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "2030": [
+      {
+        "code": "RULES_MISSING",
+        "current": false,
+        "data": {
+          "year": "2030"
+        },
+        "dedupeKey": "RULES_MISSING:2030",
+        "details": [],
+        "key": "RULES_MISSING",
+        "message": "No rule book for 2030: the calculations of 2030 cannot run",
+        "params": {
+          "year": "2030"
+        },
+        "severity": "CRITICAL"
+      }
+    ]
+  },
+  "reserve": {
+    "2027-01-31": [
+      {
+        "code": "RESERVE_RECOMMENDATION",
+        "current": true,
+        "data": {
+          "localBusinessTax": "0",
+          "personalIncomeTax": "0",
+          "quarter": "2027 Q1",
+          "socialContributionTax": "0",
+          "socialSecurity": "0",
+          "total": "290000",
+          "unpaidReturns": "250000",
+          "vat": "40000"
+        },
+        "dedupeKey": "RESERVE_RECOMMENDATION:2027 Q1",
+        "details": [],
+        "key": "RESERVE_RECOMMENDATION.owed.provisional",
+        "message": "Keep HUF 290,000 aside: returns not paid yet HUF 250,000, VAT so far HUF 40,000, personal income tax (SZJA) advance HUF 0, social security (TB) HUF 0, social contribution tax (szocho) HUF 0 (2027-01-01..2027-03-31), local business tax (HIPA) HUF 0. Computed with provisional rules.",
+        "params": {
+          "hipa": "0",
+          "quarter": "2027-01-01..2027-03-31",
+          "szja": "0",
+          "szocho": "0",
+          "tb": "0",
+          "total": "290000",
+          "unpaid": "250000",
+          "vat": "40000"
+        },
+        "severity": "INFO"
+      }
+    ],
+    "2027-03-31": [
+      {
+        "code": "RESERVE_RECOMMENDATION",
+        "current": true,
+        "data": {
+          "localBusinessTax": "29573",
+          "personalIncomeTax": "133200",
+          "quarter": "2027 Q1",
+          "socialContributionTax": "115440",
+          "socialSecurity": "164280",
+          "total": "732493",
+          "unpaidReturns": "250000",
+          "vat": "40000"
+        },
+        "dedupeKey": "RESERVE_RECOMMENDATION:2027 Q1",
+        "details": [],
+        "key": "RESERVE_RECOMMENDATION.owed.provisional",
+        "message": "Keep HUF 732,493 aside: returns not paid yet HUF 250,000, VAT so far HUF 40,000, personal income tax (SZJA) advance HUF 133,200, social security (TB) HUF 164,280, social contribution tax (szocho) HUF 115,440 (2027-01-01..2027-03-31), local business tax (HIPA) HUF 29,573. Computed with provisional rules.",
+        "params": {
+          "hipa": "29573",
+          "quarter": "2027-01-01..2027-03-31",
+          "szja": "133200",
+          "szocho": "115440",
+          "tb": "164280",
+          "total": "732493",
+          "unpaid": "250000",
+          "vat": "40000"
+        },
+        "severity": "INFO"
+      }
+    ],
+    "2027-04-01": [
+      {
+        "code": "RESERVE_RECOMMENDATION",
+        "current": true,
+        "data": {
+          "localBusinessTax": "30039",
+          "personalIncomeTax": "0",
+          "quarter": "2027 Q2",
+          "socialContributionTax": "0",
+          "socialSecurity": "0",
+          "total": "320039",
+          "unpaidReturns": "250000",
+          "vat": "40000"
+        },
+        "dedupeKey": "RESERVE_RECOMMENDATION:2027 Q2",
+        "details": [],
+        "key": "RESERVE_RECOMMENDATION.owed.provisional",
+        "message": "Keep HUF 320,039 aside: returns not paid yet HUF 250,000, VAT so far HUF 40,000, personal income tax (SZJA) advance HUF 0, social security (TB) HUF 0, social contribution tax (szocho) HUF 0 (2027-04-01..2027-06-30), local business tax (HIPA) HUF 30,039. Computed with provisional rules.",
+        "params": {
+          "hipa": "30039",
+          "quarter": "2027-04-01..2027-06-30",
+          "szja": "0",
+          "szocho": "0",
+          "tb": "0",
+          "total": "320039",
+          "unpaid": "250000",
+          "vat": "40000"
+        },
+        "severity": "INFO"
+      }
+    ]
+  },
+  "taxFreePartUsedUp": {
+    "0": [
+      {
+        "code": "TAX_FREE_PART_USED_UP",
+        "current": false,
+        "data": {
+          "taxFreeIncome": "1936800",
+          "year": "2026"
+        },
+        "dedupeKey": "TAX_FREE_PART_USED_UP:2026",
+        "details": [],
+        "key": "TAX_FREE_PART_USED_UP",
+        "message": "The 2026 tax-free income part (HUF 1,936,800) is used up: from now on personal income tax (SZJA) advance, social security contribution (TB) and social contribution tax (szocho) are payable on all revenue",
+        "params": {
+          "taxFree": "1936800",
+          "year": "2026"
+        },
+        "severity": "INFO"
+      }
+    ],
+    "1": []
+  },
+  "vatExemptionLimit": {
+    "crossing": [
+      {
+        "code": "VAT_EXEMPTION_LIMIT_USAGE",
+        "current": false,
+        "data": {
+          "level": "80",
+          "limit": "22000000",
+          "proRated": "false",
+          "supplies": "18500000",
+          "year": "2027"
+        },
+        "dedupeKey": "VAT_EXEMPTION_LIMIT:2027:80",
+        "details": [],
+        "key": "VAT_EXEMPTION_LIMIT_USAGE",
+        "message": "You have reached 84% of the 2027 small business VAT exemption limit (HUF 18,500,000 / HUF 22,000,000); VAT must be charged from the invoice that crosses the limit",
+        "params": {
+          "limit": "22000000",
+          "percent": "84",
+          "supplies": "18500000",
+          "year": "2027"
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "proRated": [
+      {
+        "code": "VAT_EXEMPTION_LIMIT_USAGE",
+        "current": false,
+        "data": {
+          "level": "80",
+          "limit": "11090410",
+          "proRated": "true",
+          "supplies": "9000000",
+          "year": "2027"
+        },
+        "dedupeKey": "VAT_EXEMPTION_LIMIT:2027:80",
+        "details": [],
+        "key": "VAT_EXEMPTION_LIMIT_USAGE.proRated",
+        "message": "You have reached 81% of the 2027 small business VAT exemption limit (HUF 9,000,000 / HUF 11,090,410) (limit pro-rated for the year of registration, VAT Act § 189; pro-rating by days is an interpretation, check it); VAT must be charged from the invoice that crosses the limit",
+        "params": {
+          "limit": "11090410",
+          "percent": "81",
+          "supplies": "9000000",
+          "year": "2027"
+        },
+        "severity": "WARNING"
+      }
+    ],
+    "upTo18m": [
+      {
+        "code": "VAT_EXEMPTION_LIMIT_USAGE",
+        "current": false,
+        "data": {
+          "level": "80",
+          "limit": "22000000",
+          "proRated": "false",
+          "supplies": "17999999",
+          "year": "2027"
+        },
+        "dedupeKey": "VAT_EXEMPTION_LIMIT:2027:80",
+        "details": [],
+        "key": "VAT_EXEMPTION_LIMIT_USAGE",
+        "message": "You have reached 81% of the 2027 small business VAT exemption limit (HUF 17,999,999 / HUF 22,000,000); VAT must be charged from the invoice that crosses the limit",
+        "params": {
+          "limit": "22000000",
+          "percent": "81",
+          "supplies": "17999999",
+          "year": "2027"
+        },
+        "severity": "WARNING"
+      }
+    ]
+  }
+}

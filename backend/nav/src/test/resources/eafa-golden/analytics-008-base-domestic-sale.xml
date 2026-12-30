@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Case 1, a domestic B2B sale at 27%: the coding of "sample xml 2.0/008 - Fizetendő - 07,08,09,A88/008 - Fizetendo_07_08_09_A88_Analitika.xml"
+     line 11 (MP07, PAYABLE), eVAT commit 7966acdd6104403f635046f486e97ef759ca9dde. Base return, version 1. Invented data. -->
+<data:VatDeclarationData xmlns:data="http://schemas.nav.gov.hu/EAR/2.0/data" xmlns:base="http://schemas.nav.gov.hu/EAR/2.0/base">
+  <data:declarationInfo>
+    <base:taxNumber>12345678</base:taxNumber>
+    <base:declarationType>NONE</base:declarationType>
+    <base:declarationKind>NONE</base:declarationKind>
+    <base:declarationFrequency>MONTHLY</base:declarationFrequency>
+    <base:declarationPeriodStart>2027-03-01</base:declarationPeriodStart>
+    <base:declarationPeriodEnd>2027-03-31</base:declarationPeriodEnd>
+    <base:version>1</base:version>
+    <base:declarationMethod>BASE</base:declarationMethod>
+    <base:navCorrection>false</base:navCorrection>
+  </data:declarationInfo>
+  <data:vatAnalytics>
+    <data:totalRowCount>1</data:totalRowCount>
+    <data:vatAnalyticsItem>
+      <data:lineNumber>1</data:lineNumber>
+      <data:sourceDocumentId>EX-2027-0001</data:sourceDocumentId>
+      <data:sourceDocumentIssueDate>2027-03-10</data:sourceDocumentIssueDate>
+      <data:sourceDocumentType>INVOICE</data:sourceDocumentType>
+      <data:taxpointDate>2027-03-10</data:taxpointDate>
+      <data:invoiceModificationOrCancellation>false</data:invoiceModificationOrCancellation>
+      <data:partnerInfo>
+        <data:partnerStatus>DOMESTIC</data:partnerStatus>
+        <data:partnerTaxData>
+          <data:domesticTaxData>
+            <data:taxNumber>87654321</data:taxNumber>
+          </data:domesticTaxData>
+        </data:partnerTaxData>
+        <data:partnerName>Example Kft</data:partnerName>
+      </data:partnerInfo>
+      <data:taxInformation>
+        <data:standardTaxCode>MP07</data:standardTaxCode>
+        <data:taxPosition>
+          <data:positionType>PAYABLE</data:positionType>
+          <data:taxBase>400000</data:taxBase>
+          <data:taxAmount>108000</data:taxAmount>
+        </data:taxPosition>
+      </data:taxInformation>
+    </data:vatAnalyticsItem>
+  </data:vatAnalytics>
+  <data:declarationSummary>
+    <data:sumAccountedTax>108</data:sumAccountedTax>
+    <data:sumPayableTax>108</data:sumPayableTax>
+  </data:declarationSummary>
+</data:VatDeclarationData>

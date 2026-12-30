@@ -1,0 +1,25 @@
+# The environment of every Spring test (IntegrationTest, ModuleTest): local file storage, the local
+# edge's signed tokens instead of Access, no Telegram, no Claude, no schedulers. A test's own inline
+# properties override these.
+platform:
+  security:
+    edge: local
+    access:
+      team-domain: ""
+      aud-tag: ""
+app:
+  scheduling:
+    enabled: false
+  paging:
+    cursor-key: Y2687kACiEqeGyvNigSkPdG3RvS1Ex2xJyU0zRfHhx8=
+  storage:
+    kind: local
+  access:
+    service-client-id: intake.test
+  telegram:
+    bot-token: ""
+  anthropic:
+    api-key: ""
+  owner-tax-id: "8123456789"
+  nav:
+    tax-number: 12345676-1-42
