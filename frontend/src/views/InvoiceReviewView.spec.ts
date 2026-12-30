@@ -268,6 +268,7 @@ describe('InvoiceReviewView supply date', () => {
 
     const panel = w!.find('section[aria-labelledby="supply-title"]')
     expect(panel.text()).toContain('The VAT on goods from another EU country is due on 15 November 2026')
+    expect(panel.text()).not.toContain('the month its supply date falls in')
   })
 
   it('gives a customs decision no word about foreign suppliers and what an invoice bills', async () => {
