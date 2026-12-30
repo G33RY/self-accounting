@@ -258,12 +258,14 @@ object InvoiceChecks {
     /**
      * Where Claude read the document differently from what NAV holds: NAV's value won for the
      * amounts, dates and tax numbers (INFO); for the other fields the difference asks for a look.
+     * A field the owner has since set holds neither value, so neither note applies to it.
      */
     private fun navComparison(i: Invoice): List<InvoiceCheck> =
         buildList {
             val nav = i.navValues ?: return@buildList
             val claude = i.claudeValues ?: return@buildList
             InvoiceFields.NAMES
+                .filter { field -> i.fieldSources[field] != FieldSource.OWNER }
                 .mapNotNull { field -> nav[field]?.let { n -> claude[field]?.let { c -> Triple(field, n, c) } } }
                 .filterNot { (field, n, c) -> sameValue(field, n, c) }
                 .forEach { (field, n, c) ->
