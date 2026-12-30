@@ -44,6 +44,14 @@ class OwnTaxNumber(
             else -> OwnTaxNumberSource.NONE
         }
 
+    /** [raw] as a whole adószám, or the reason it is not one: a wrong check digit is named as such. */
+    private fun wholeTaxNumber(raw: String): String {
+        if (HuTaxNumberFormat.check(raw) == HuTaxNumberFormat.Problem.CHECKSUM) {
+            throw SettingsError.OWN_TAX_NUMBER_CHECK_DIGIT.exception("value" to raw)
+        }
+        return HuTaxNumberFormat.normalisedWhole(raw) ?: throw SettingsError.OWN_TAX_NUMBER_INVALID.exception("value" to raw)
+    }
+
     /**
      * The owner's entry on the Settings page, a whole adószám with a correct check digit; returns
      * whether it changed. While NAV_TAX_NUMBER is set only its own value is accepted (as no change).
@@ -52,7 +60,7 @@ class OwnTaxNumber(
         raw: String,
         actor: String,
     ): Boolean {
-        val taxNumber = HuTaxNumberFormat.normalisedWhole(raw) ?: throw SettingsError.OWN_TAX_NUMBER_INVALID.exception("value" to raw)
+        val taxNumber = wholeTaxNumber(raw)
         if (env != null) {
             if (HuTaxNumberFormat.normalisedWhole(env) == taxNumber) return false
             throw SettingsError.OWN_TAX_NUMBER_FROM_ENV.exception("taxNumber" to env)

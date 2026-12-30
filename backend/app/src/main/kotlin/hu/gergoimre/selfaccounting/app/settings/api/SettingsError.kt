@@ -13,6 +13,7 @@ enum class SettingsError(
     MANAGED_FROM_FROM_ENV("error.settings.managedFromFromEnv", 409),
     MANAGED_FROM_NOT_MONTH_START("error.settings.managedFromNotMonthStart", 400),
     OPENING_VAT_CARRY_FORWARD("error.settings.openingVatCarryForward", 400),
+    OWN_TAX_NUMBER_CHECK_DIGIT("error.settings.ownTaxNumberCheckDigit", 400),
     OWN_TAX_NUMBER_FROM_ENV("error.settings.ownTaxNumberFromEnv", 409),
     OWN_TAX_NUMBER_INVALID("error.settings.ownTaxNumberInvalid", 400),
     UNKNOWN_LANGUAGE("error.settings.unknownLanguage", 400),

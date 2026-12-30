@@ -71,11 +71,20 @@ class OwnTaxNumberIT : IntegrationTest() {
 
     @Test
     fun `a number that is not a whole adószám with a correct check digit is refused and nothing is saved`() {
-        // 12345678: its check digit would be 6. 12345676 alone is only the törzsszám.
-        for (wrong in listOf("12345678-1-42", "12345676", "not a number")) {
+        // 12345676 alone is only the törzsszám.
+        for (wrong in listOf("12345676", "not a number")) {
             saveSettings("""{"language":"en","ownTaxNumber":"$wrong"}""").andExpect {
                 status { isBadRequest() }
                 jsonPath("$.code") { value("error.settings.ownTaxNumberInvalid") }
+            }
+        }
+        // Found in the browser review: all 11 digits entered, but the check digit wrong (12345678: it would
+        // be 6). The message names the check digit instead of asking for all 11 digits.
+        saveSettings("""{"language":"en","ownTaxNumber":"12345678-1-11"}""").andExpect {
+            status { isBadRequest() }
+            jsonPath("$.code") { value("error.settings.ownTaxNumberCheckDigit") }
+            jsonPath("$.detail") {
+                value("In “12345678-1-11” the eighth digit, the check digit, does not match the first seven: check the number for a typo.")
             }
         }
         mockMvc.get("/api/v1/settings").andExpect { jsonPath("$.ownTaxNumberSource") { value("NONE") } }
