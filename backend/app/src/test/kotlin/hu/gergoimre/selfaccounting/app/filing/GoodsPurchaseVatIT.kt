@@ -20,6 +20,7 @@ import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.MediaType
+import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.patch
 import java.time.LocalDate
 import java.util.UUID
@@ -89,6 +90,11 @@ class GoodsPurchaseVatIT : IntegrationTest() {
         line.rate.compareTo(bd("0.27")) shouldBe 0
         line.netHuf shouldBe Forint.of(400_000)
         line.counterpartyEuVatNumber shouldBe "DE123456789"
+        // The invoice page says so: its supply date is in October, its VAT is due on 15 November.
+        mockMvc.get("/api/v1/invoices/$id").andExpect {
+            jsonPath("$.supplyDate.date") { value("2026-10-20") }
+            jsonPath("$.supplyDate.acquisitionTaxPoint") { value("2026-11-15") }
+        }
     }
 
     @Test
