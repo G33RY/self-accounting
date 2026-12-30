@@ -45,9 +45,10 @@ class BankPartnerLinks(
 
     /**
      * Remembers [category] for the row's partner: the one the owner chose, which also learns the
-     * row's name (a card payment's merchant, [CardMerchant.merchant]); else the partner of the invoice it pays; else the one partner known by the row's
-     * name, made when nobody is (an own account for an own transfer). A name several partners share
-     * is not remembered: nobody can tell whose.
+     * row's name (a card payment's merchant, [CardMerchant.merchant]); else the partner of the
+     * invoice it pays; else the one partner known by the row's name, made when nobody is (an own
+     * account for an own transfer). A name several partners share is not remembered: nobody can
+     * tell whose.
      */
     fun remember(
         row: StoredBankTransaction,
