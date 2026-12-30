@@ -218,7 +218,7 @@ const current = computed(() => profile.data.value)
               </dd>
               <dt>{{ t('settings.system.lastMnbFetch') }}</dt>
               <dd>{{ health.data.value.lastMnbFetchAt ? formatDateTime(health.data.value.lastMnbFetchAt) : t('settings.system.neverRan') }}</dd>
-              <dt>{{ shownJobName('mnb-base-rate') }}</dt>
+              <dt class="base-rate-term">{{ shownJobName('mnb-base-rate') }}</dt>
               <dd class="base-rate">
                 <span>{{ baseRateText }}</span>
                 <button type="button" class="btn btn-sm" :disabled="runJob.pending.value" @click="runJob.run('mnb-base-rate')">
@@ -336,10 +336,16 @@ const current = computed(() => profile.data.value)
 
 <style scoped>
 /* The notice's text takes the room and its Run now button wraps below it when the line is narrow. */
+/* The label lines up with the rate's text, not with the taller Run now button beside it. */
+.base-rate-term {
+  align-self: baseline;
+}
+
 .base-rate {
   display: flex;
   flex-wrap: wrap;
-  align-items: center;
+  align-items: baseline;
+  align-self: baseline;
   gap: var(--s-2);
 }
 
