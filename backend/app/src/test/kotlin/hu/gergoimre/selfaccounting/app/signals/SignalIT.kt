@@ -110,4 +110,27 @@ class SignalIT : IntegrationTest() {
 
         signalAlerts(overdue) shouldBe 0
     }
+
+    // Found in the browser review: after "App files from" was set to December, November read "Filed by the accountant"
+    // while its overdue alerts stayed open.
+    @Test
+    fun `setting the month the app files from past an overdue return closes its overdue alerts`() {
+        // As on a new install: the month is not set yet, so no return is made, and the reminders are raised.
+        jdbc.sql("update settings set managed_from = null").update()
+        ownerJdbc.sql("truncate table filing, alert cascade").update()
+        signals.raise()
+        val overdue = "dedupe_key like 'signal:DEADLINE:%:2026-11-01..2026-11-30:OVERDUE' and acked_at is null"
+        signalAlerts("dedupe_key = 'signal:DEADLINE:VAT_RETURN:2026-11-01..2026-11-30:OVERDUE' and acked_at is null") shouldBe 1
+
+        mockMvc
+            .put("/api/v1/settings") {
+                ifMatch(mockMvc.currentETag("/api/v1/settings"))
+                contentType = MediaType.APPLICATION_JSON
+                content = """{"language":"en","managedFrom":"2026-12-01"}"""
+            }.andExpect { status { isOk() } }
+        settle()
+
+        // The accountant filed the returns before December; the app's own chores (the bank statement) stay open.
+        signalAlerts("$overdue and dedupe_key not like 'signal:DEADLINE:BANK_STATEMENT_UPLOAD:%'") shouldBe 0
+    }
 }

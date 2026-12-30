@@ -10,6 +10,8 @@ import hu.gergoimre.selfaccounting.app.partner.events.PartnerDecisionsChanged
 import hu.gergoimre.selfaccounting.app.platform.i18n.Catalog
 import hu.gergoimre.selfaccounting.app.platform.jobs.JobRequests
 import hu.gergoimre.selfaccounting.app.profile.events.ProfileChanged
+import hu.gergoimre.selfaccounting.app.settings.events.SettingsChange
+import hu.gergoimre.selfaccounting.app.settings.events.SettingsChanged
 import org.springframework.modulith.events.ApplicationModuleListener
 import org.springframework.stereotype.Component
 
@@ -63,6 +65,18 @@ class SignalTriggers(
     @ApplicationModuleListener
     fun on(event: ProfileChanged) {
         requests.request(SIGNALS, Catalog.text("signals.cause.profileChanged", "version" to event.profileVersion))
+    }
+
+    /**
+     * The month the app files from moved: the returns before it are the accountant's, so their deadline
+     * reminders close. A return made straight as the accountant's is no new version, so no
+     * FilingFiguresChanged asks for this run.
+     */
+    @ApplicationModuleListener
+    fun on(event: SettingsChanged) {
+        if (event.change != SettingsChange.OPENING_VAT_CARRY_FORWARD) {
+            requests.request(SIGNALS, Catalog.text("signals.cause.managedFrom", "managedFrom" to event.managedFrom))
+        }
     }
 
     private companion object {
