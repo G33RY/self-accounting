@@ -190,16 +190,19 @@
           "general": 0.27,
           "rates": [
             {
+              "acquisitionRow": "12",
               "purchaseRow": "64",
               "rate": 0.05,
               "saleRow": "05"
             },
             {
+              "acquisitionRow": "13",
               "purchaseRow": "65",
               "rate": 0.18,
               "saleRow": "06"
             },
             {
+              "acquisitionRow": "14",
               "purchaseRow": "66",
               "rate": 0.27,
               "saleRow": "07"
@@ -438,16 +441,19 @@
           "general": 0.27,
           "rates": [
             {
+              "acquisitionRow": "12",
               "purchaseRow": "64",
               "rate": 0.05,
               "saleRow": "05"
             },
             {
+              "acquisitionRow": "13",
               "purchaseRow": "65",
               "rate": 0.18,
               "saleRow": "06"
             },
             {
+              "acquisitionRow": "14",
               "purchaseRow": "66",
               "rate": 0.27,
               "saleRow": "07"

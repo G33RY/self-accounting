@@ -26,10 +26,13 @@ internal object EafaCases {
     private val EU_SERVICE_PURCHASE = EafaCoding("MP18 MD67", payableRow = "18", deductibleRow = "67")
     private val NON_EU_SERVICE_PURCHASE = EafaCoding("MP27 MD67", payableRow = "27", deductibleRow = "67")
     private val DOMESTIC_PURCHASE = EafaCoding("MD66", deductibleRow = "66")
+
+    // Spec 2.4 codes a 27% acquisition (of a car) "MP14 MD69"; MPnn and MDnn are rows nn (eVAT Readme).
+    private val EU_GOODS_PURCHASE = EafaCoding("MP14 MD69", payableRow = "14", deductibleRow = "69")
     private val NOT_DEDUCTIBLE = EafaCoding("KL V00", deductiblePosition = true)
 
     /** The return rows a coded analytics line can fill; the totals 36, 76 and 82–86 come from the summary. */
-    val CODED_ROWS = setOf("07", "18", "27", "66", "67", "91", "92")
+    val CODED_ROWS = setOf("07", "14", "18", "27", "66", "67", "69", "91", "92")
     val TOTAL_ROWS = setOf("36", "76", "82", "83", "84", "86")
 
     /**
@@ -54,6 +57,12 @@ internal object EafaCases {
             VatTreatment.DOMESTIC_PURCHASE -> if (line.deductibleShare.signum() == 0) Coded.NoRow else standardRate(line, DOMESTIC_PURCHASE)
 
             VatTreatment.NO_VAT_PURCHASE -> if (hasDomesticTaxNumber) Coded.As(NOT_DEDUCTIBLE) else Coded.Omitted
+
+            VatTreatment.EU_GOODS_PURCHASE -> standardRate(line, EU_GOODS_PURCHASE)
+
+            // MD70 (customs-assessed import VAT) needs the customs decision's partner data, which the spec
+            // does not describe for a decision; it is filed by hand with the guide.
+            VatTreatment.IMPORT_VAT -> Coded.NoRow
 
             VatTreatment.NON_EU_SERVICE_SALE, VatTreatment.UNSUPPORTED -> Coded.NoRow
         }

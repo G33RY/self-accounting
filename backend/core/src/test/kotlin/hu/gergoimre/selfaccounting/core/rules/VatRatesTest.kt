@@ -18,7 +18,7 @@ class VatRatesTest {
     }
 
     @Test
-    fun `each rate names the 2665 rows its sales (05 to 07) and domestic purchases (64 to 66) fill`() {
+    fun `each rate names the 2665 rows its sales (05 to 07), domestic purchases (64 to 66) and EU goods acquisitions (12 to 14) fill`() {
         val rates =
             RuleBook.DEFAULT
                 .forYear(2026)
@@ -30,6 +30,9 @@ class VatRatesTest {
         rates.of(bd("0.05"))?.purchaseRow shouldBe "64"
         rates.of(bd("0.18"))?.purchaseRow shouldBe "65"
         rates.of(bd("0.270"))?.purchaseRow shouldBe "66"
+        rates.of(bd("0.05"))?.acquisitionRow shouldBe "12"
+        rates.of(bd("0.18"))?.acquisitionRow shouldBe "13"
+        rates.of(bd("0.27"))?.acquisitionRow shouldBe "14"
         rates.of(bd("0.23")) shouldBe null
         rates.isKnown(bd("0.180")) shouldBe true
         rates.isKnown(bd("0.20")) shouldBe false

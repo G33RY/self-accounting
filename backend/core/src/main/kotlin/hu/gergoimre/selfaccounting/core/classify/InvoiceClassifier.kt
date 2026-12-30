@@ -104,6 +104,8 @@ class InvoiceClassifier(
                     VatTreatment.EU_SERVICE_PURCHASE,
                     VatTreatment.NON_EU_SERVICE_PURCHASE,
                     VatTreatment.NO_VAT_PURCHASE,
+                    VatTreatment.EU_GOODS_PURCHASE,
+                    VatTreatment.IMPORT_VAT,
                     VatTreatment.UNSUPPORTED,
                 )
             }

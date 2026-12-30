@@ -6,6 +6,7 @@ import hu.gergoimre.selfaccounting.core.Issue
 import hu.gergoimre.selfaccounting.core.Template
 import hu.gergoimre.selfaccounting.core.classify.InvoiceFacts
 import hu.gergoimre.selfaccounting.core.classify.InvoiceItemFacts
+import hu.gergoimre.selfaccounting.core.classify.VatLines
 import hu.gergoimre.selfaccounting.core.money.Forint
 import java.time.LocalDate
 
@@ -26,6 +27,9 @@ enum class VatRateDateBasis {
 
     /** 80. § (1) a): advance, the rate valid when the tax is determined, i.e. when the advance is paid (59. § (1)). */
     ADVANCE_PAYMENT,
+
+    /** 80. § (1) a): intra-Community acquisition of goods, the rate valid when the tax is determined (63. § (1)). */
+    GOODS_ACQUISITION,
 }
 
 data class RateDate(
@@ -73,8 +77,11 @@ object FxRules {
     fun vatRateDate(
         invoice: InvoiceFacts,
         item: InvoiceItemFacts,
+        /** The item is an intra-Community acquisition of goods (its treatment is EU_GOODS_PURCHASE). */
+        goodsAcquisition: Boolean = false,
     ): RateDate =
         when {
+            goodsAcquisition -> RateDate(VatLines.goodsAcquisitionTaxPoint(invoice), VatRateDateBasis.GOODS_ACQUISITION, "$AFA_80 a)")
             item.advance -> RateDate(invoice.taxPointDate, VatRateDateBasis.ADVANCE_PAYMENT, "$AFA_80 a)")
             invoice.periodicSettlement -> RateDate(invoice.issueDate, VatRateDateBasis.PERIODIC_SETTLEMENT_ISSUE_DATE, "$AFA_80 b)")
             else -> RateDate(invoice.taxPointDate, VatRateDateBasis.TAX_POINT, "$AFA_80 c)")
@@ -94,6 +101,7 @@ class FxConverter(
     fun vatRate(
         invoice: InvoiceFacts,
         item: InvoiceItemFacts,
+        goodsAcquisition: Boolean = false,
     ): RateLookup {
         if (invoice.currency == Forint.HUF) {
             return series.rateInForce(Forint.HUF, invoice.taxPointDate)
@@ -107,7 +115,7 @@ class FxConverter(
                 ).issue(blocking = true, "invoice" to invoice.number, "election" to election.name),
             )
         }
-        val day = FxRules.vatRateDate(invoice, item)
+        val day = FxRules.vatRateDate(invoice, item, goodsAcquisition)
         val basis =
             Template("fx.basis.vatRate", "{dateBasis}: {source}; MNB rate (§ 80 (2) b), notified election)")
                 .text("dateBasis" to day.basis, "source" to day.source)
@@ -123,8 +131,9 @@ class FxConverter(
     fun vatForints(
         invoice: InvoiceFacts,
         item: InvoiceItemFacts,
+        goodsAcquisition: Boolean = false,
     ): ItemForints =
-        when (val lookup = vatRate(invoice, item)) {
+        when (val lookup = vatRate(invoice, item, goodsAcquisition)) {
             is RateLookup.Missing -> {
                 ItemForints.Missing(lookup.issue)
             }

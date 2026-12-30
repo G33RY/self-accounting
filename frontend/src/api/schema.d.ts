@@ -2258,7 +2258,7 @@ export interface components {
             vatOutOfScopeCase?: string | null;
             vatRate?: number | null;
             /** @enum {string|null} */
-            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "UNSUPPORTED" | null;
+            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "EU_GOODS_PURCHASE" | "IMPORT_VAT" | "UNSUPPORTED" | null;
         };
         InvoiceLinePeriod: {
             /**
@@ -2471,7 +2471,7 @@ export interface components {
             vatOutOfScopeCase?: string | null;
             vatRate?: number | null;
             /** @enum {string|null} */
-            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "UNSUPPORTED" | null;
+            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "EU_GOODS_PURCHASE" | "IMPORT_VAT" | "UNSUPPORTED" | null;
         };
         /** @description A long list served on its own address, loaded only by the form that needs it */
         ListLink: {
@@ -3030,7 +3030,7 @@ export interface components {
             vatRates: components["schemas"]["VatRates"];
             /** @description The VAT treatments a line of an inbound or outbound invoice may have; UNSUPPORTED (decide later) last */
             vatTreatments: {
-                [key: string]: ("DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "UNSUPPORTED")[];
+                [key: string]: ("DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "EU_GOODS_PURCHASE" | "IMPORT_VAT" | "UNSUPPORTED")[];
             };
         };
         Requirement: {
@@ -3351,7 +3351,7 @@ export interface components {
              * @description Null for lines not classified yet
              * @enum {string|null}
              */
-            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "UNSUPPORTED" | null;
+            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "EU_GOODS_PURCHASE" | "IMPORT_VAT" | "UNSUPPORTED" | null;
         };
         UpcomingObligation: {
             done: boolean;

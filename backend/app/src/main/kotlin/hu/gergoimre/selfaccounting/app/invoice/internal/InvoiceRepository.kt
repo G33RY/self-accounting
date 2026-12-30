@@ -33,6 +33,7 @@ import hu.gergoimre.selfaccounting.core.money.Forint
 import hu.gergoimre.selfaccounting.core.money.forintAmount
 import org.jooq.Condition
 import org.jooq.DSLContext
+import org.jooq.DatePart
 import org.jooq.Field
 import org.jooq.JSONB
 import org.jooq.impl.DSL
@@ -348,6 +349,8 @@ class InvoiceRepository(
                 INVOICE.PAID_DATE,
                 INVOICE.BILLING_PERIOD_END,
                 DSL.localDateAdd(INVOICE.BILLING_PERIOD_END, SupplyDates.DUE_DATE_CAP_DAYS.toInt()),
+                // An EU goods acquisition can be taxed as late as the 15th of the month after its supply (Áfa tv. 63. § (1)).
+                DSL.localDateAdd(INVOICE.DELIVERY_DATE, 1, DatePart.MONTH),
             )
         val NOT_CANCELLED: Condition = INVOICE.STATUS.ne(InvoiceStatus.CANCELLED.name)
         val NEEDS_REVIEW: Condition =

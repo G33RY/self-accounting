@@ -6423,6 +6423,8 @@
               "EU_SERVICE_PURCHASE",
               "NON_EU_SERVICE_PURCHASE",
               "NO_VAT_PURCHASE",
+              "EU_GOODS_PURCHASE",
+              "IMPORT_VAT",
               "UNSUPPORTED",
               null
             ]
@@ -8182,6 +8184,8 @@
               "EU_SERVICE_PURCHASE",
               "NON_EU_SERVICE_PURCHASE",
               "NO_VAT_PURCHASE",
+              "EU_GOODS_PURCHASE",
+              "IMPORT_VAT",
               "UNSUPPORTED",
               null
             ]
@@ -8713,6 +8717,8 @@
                   "EU_SERVICE_PURCHASE",
                   "NON_EU_SERVICE_PURCHASE",
                   "NO_VAT_PURCHASE",
+                  "EU_GOODS_PURCHASE",
+                  "IMPORT_VAT",
                   "UNSUPPORTED"
                 ]
               }
@@ -9416,6 +9422,8 @@
               "EU_SERVICE_PURCHASE",
               "NON_EU_SERVICE_PURCHASE",
               "NO_VAT_PURCHASE",
+              "EU_GOODS_PURCHASE",
+              "IMPORT_VAT",
               "UNSUPPORTED",
               null
             ]

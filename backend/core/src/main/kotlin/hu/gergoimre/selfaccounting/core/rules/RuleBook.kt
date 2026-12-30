@@ -85,16 +85,19 @@ class RuleBook(
                 DEADLINES,
             )
 
-        // Rows 05–07 and 64–66 of the 2665 (and of the 2765 draft, whose core rows keep their numbers).
+        // Rows 05–07, 64–66 and 12–14 of the 2665 (and of the 2765 draft, whose core rows keep their numbers).
+        // 12–14: NAV eÁFA tax codes MP12–MP14 "Közösségen belülről történő 5/18/27%-os kulcs alá tartozó
+        // termékbeszerzés"; an MPnn code is main row nn (NAV eVAT, docs/standard_adokod/Readme.md); spec 2.4
+        // codes a 27% car acquisition "MP14 MD69".
         private val vatRates =
             Sourced.confirmed(
                 VatRates(
                     general = BigDecimal("0.27"),
                     rates =
                         listOf(
-                            VatRate(BigDecimal("0.05"), saleRow = "05", purchaseRow = "64"),
-                            VatRate(BigDecimal("0.18"), saleRow = "06", purchaseRow = "65"),
-                            VatRate(BigDecimal("0.27"), saleRow = "07", purchaseRow = "66"),
+                            VatRate(BigDecimal("0.05"), saleRow = "05", purchaseRow = "64", acquisitionRow = "12"),
+                            VatRate(BigDecimal("0.18"), saleRow = "06", purchaseRow = "65", acquisitionRow = "13"),
+                            VatRate(BigDecimal("0.27"), saleRow = "07", purchaseRow = "66", acquisitionRow = "14"),
                         ),
                 ),
                 "Áfa tv. 82. § (1)–(2), 3. és 3/A. melléklet",

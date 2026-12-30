@@ -27,6 +27,7 @@ import hu.gergoimre.selfaccounting.core.atalany.RevenueItem
 import hu.gergoimre.selfaccounting.core.classify.BankCategory
 import hu.gergoimre.selfaccounting.core.classify.ClassifiedInvoice
 import hu.gergoimre.selfaccounting.core.classify.SupplierMemory
+import hu.gergoimre.selfaccounting.core.classify.VatLines
 import hu.gergoimre.selfaccounting.core.fx.FxConverter
 import hu.gergoimre.selfaccounting.core.matching.CashPayment
 import hu.gergoimre.selfaccounting.core.matching.InvoiceMatchResult
@@ -38,6 +39,7 @@ import hu.gergoimre.selfaccounting.core.matching.RevenueRecognizer
 import hu.gergoimre.selfaccounting.core.money.Forint
 import hu.gergoimre.selfaccounting.core.profile.TaxpayerProfile
 import hu.gergoimre.selfaccounting.core.vat.VatLine
+import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import org.springframework.stereotype.Component
 import java.time.LocalDate
 
@@ -113,8 +115,9 @@ class FilingInputs(
             val chain = chainOf[invoice.id]
             // A purchase storno counts in its correction period, not at its tax point (Áfa tv. 153/C. § (1) a)).
             val correction = stornoVat.correctionDay(invoice, chain)
-            val day = correction?.date ?: ci.facts.taxPointDate
-            if (day.isBefore(from) || day.isAfter(to)) continue
+            val days = correction?.date?.let(::setOf) ?: vatDays(ci)
+            if (days.none { !it.isBefore(from) && !it.isAfter(to) }) continue
+            val day = days.first { !it.isBefore(from) && !it.isAfter(to) }
             used += invoice.id
             val own = invoiceVat(invoice, ci, converter, decisions)
             issues += own.issues
@@ -186,6 +189,23 @@ class FilingInputs(
         val lines = build.lines.map { line -> shareByLine[line.id]?.let { line.copy(deductibleShare = it) } ?: line }
         return InvoiceVat(lines, issues)
     }
+
+    /**
+     * The days an invoice's VAT lines fall on: its tax point, and for EU goods the day the acquisition's
+     * tax is determined (Áfa tv. 63. § (1)), which can be in a later period.
+     */
+    private fun vatDays(ci: ClassifiedInvoice): Set<LocalDate> =
+        ci.items
+            .map {
+                if (it.treatment ==
+                    VatTreatment.EU_GOODS_PURCHASE
+                ) {
+                    VatLines.goodsAcquisitionTaxPoint(ci.facts)
+                } else {
+                    ci.facts.taxPointDate
+                }
+            }.toSet()
+            .ifEmpty { setOf(ci.facts.taxPointDate) }
 
     /**
      * Átalány revenue received in [from]..[to], recognised by core: credits matched to outbound

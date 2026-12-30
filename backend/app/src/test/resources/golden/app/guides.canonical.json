@@ -1194,7 +1194,7 @@
         },
         {
           "key": "guide.vat.step.a60",
-          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "message": "EU services or goods were involved: file the A60 too, with the values below. No importable file is offered for it.",
           "params": {}
         },
         {
@@ -1564,7 +1564,7 @@
         },
         {
           "key": "guide.vat.step.a60",
-          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "message": "EU services or goods were involved: file the A60 too, with the values below. No importable file is offered for it.",
           "params": {}
         },
         {
@@ -1934,7 +1934,7 @@
         },
         {
           "key": "guide.vat.step.a60",
-          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "message": "EU services or goods were involved: file the A60 too, with the values below. No importable file is offered for it.",
           "params": {}
         },
         {
@@ -2304,7 +2304,7 @@
         },
         {
           "key": "guide.vat.step.a60",
-          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "message": "EU services or goods were involved: file the A60 too, with the values below. No importable file is offered for it.",
           "params": {}
         },
         {
@@ -2674,7 +2674,7 @@
         },
         {
           "key": "guide.vat.step.a60",
-          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "message": "EU services or goods were involved: file the A60 too, with the values below. No importable file is offered for it.",
           "params": {}
         },
         {
@@ -3044,7 +3044,7 @@
         },
         {
           "key": "guide.vat.step.a60",
-          "message": "EU services were involved: file the A60 too, with the values below. No importable file is offered for it.",
+          "message": "EU services or goods were involved: file the A60 too, with the values below. No importable file is offered for it.",
           "params": {}
         },
         {

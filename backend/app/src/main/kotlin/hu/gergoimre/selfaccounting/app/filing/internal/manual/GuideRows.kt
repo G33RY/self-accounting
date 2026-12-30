@@ -68,7 +68,11 @@ object GuideRows {
                 null,
                 null,
                 Catalog.text(
-                    if (it.sheet == A60Sheet.SERVICES_SUPPLIED) "guide.a60.supplied" else "guide.a60.received",
+                    when (it.sheet) {
+                        A60Sheet.GOODS_ACQUIRED -> "guide.a60.acquired"
+                        A60Sheet.SERVICES_SUPPLIED -> "guide.a60.supplied"
+                        A60Sheet.SERVICES_RECEIVED -> "guide.a60.received"
+                    },
                     "euVatNumber" to it.euVatNumber,
                 ),
                 thousands(it.netHuf.toWholeThousandForint()),

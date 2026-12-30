@@ -114,7 +114,11 @@ object EafaStatementBuilder {
     }
 
     private fun sheet(treatment: VatTreatment) =
-        if (treatment == VatTreatment.EU_B2B_SERVICE_SALE) A60Sheet.SERVICES_SUPPLIED else A60Sheet.SERVICES_RECEIVED
+        when (treatment) {
+            VatTreatment.EU_B2B_SERVICE_SALE -> A60Sheet.SERVICES_SUPPLIED
+            VatTreatment.EU_GOODS_PURCHASE -> A60Sheet.GOODS_ACQUIRED
+            else -> A60Sheet.SERVICES_RECEIVED
+        }
 
     private fun serviceLine(line: A60LineSnapshot): Pair<A60Sheet, StatementServiceLine> {
         val number = line.euVatNumber.replace(" ", "").uppercase()
@@ -149,6 +153,12 @@ object EafaStatementBuilder {
         if (vatNumber.first() in TAX_ID_FIRST_DIGITS && taxId == null) issues += issue("EAFA_A60_TAX_ID_MISSING", blocking = true)
         if (!company && (filer.surname.isNullOrBlank() || filer.firstName.isNullOrBlank())) {
             issues += issue("EAFA_A60_NAME_MISSING", blocking = true)
+        }
+        // The statement's goods-acquisition list (spec 2.4, IntraCommunityAcquisitionsOfGoodsList) is not built:
+        // such an A60 is filed by hand with the guide.
+        if (approved.vat.a60.any { it.sheet == A60Sheet.GOODS_ACQUIRED }) {
+            issues += issue("EAFA_A60_GOODS_UNSUPPORTED", blocking = true)
+            return null
         }
         val lines = approved.vat.a60.map(::serviceLine)
         return StatementDocument(

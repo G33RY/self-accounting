@@ -32,11 +32,15 @@ data class AnykTemplate(
     val fieldIds: String,
 )
 
-/** One Hungarian VAT rate and the '65 return rows a domestic sale ([saleRow]) and purchase ([purchaseRow]) at it fill. */
+/**
+ * One Hungarian VAT rate and the '65 return rows filled at it: a domestic sale ([saleRow]), a domestic
+ * purchase ([purchaseRow]) and the tax payable on an intra-Community acquisition of goods ([acquisitionRow]).
+ */
 data class VatRate(
     val rate: BigDecimal,
     val saleRow: String,
     val purchaseRow: String,
+    val acquisitionRow: String,
 )
 
 /** The Hungarian VAT rates of one year; [general] is the rate of Áfa tv. 82. § (1) and one of [rates]. */

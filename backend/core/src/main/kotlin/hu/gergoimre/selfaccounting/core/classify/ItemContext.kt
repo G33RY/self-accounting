@@ -58,7 +58,7 @@ internal class ItemContext(
         val answer = decision ?: return null
         val treatment = answer.treatmentFor(invoice.direction) ?: return null
         val issues =
-            if (treatment in setOf(VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.EU_B2B_SERVICE_SALE)) {
+            if (treatment in setOf(VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.EU_B2B_SERVICE_SALE, VatTreatment.EU_GOODS_PURCHASE)) {
                 listOfNotNull(
                     missingPartnerVatNumber(
                         Template(
@@ -129,7 +129,7 @@ internal class ItemContext(
                 "issue.RULES_MISSING.vatRates",
                 "Invoice {invoice} item {item} ({partner}): there is no rule book for {year}, so its VAT rate cannot be checked",
             )
-        private val VAT_RATE_UNSUPPORTED =
+        val VAT_RATE_UNSUPPORTED =
             Template("issue.VAT_RATE_UNSUPPORTED", "Invoice {invoice} item {item} ({partner}) has VAT rate {rate}")
     }
 }

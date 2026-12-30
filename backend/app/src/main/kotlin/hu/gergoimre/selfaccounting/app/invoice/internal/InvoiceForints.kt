@@ -19,6 +19,7 @@ import hu.gergoimre.selfaccounting.core.classify.InvoiceItemFacts
 import hu.gergoimre.selfaccounting.core.fx.FxConverter
 import hu.gergoimre.selfaccounting.core.fx.ItemForints
 import hu.gergoimre.selfaccounting.core.money.Forint
+import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.modulith.events.ApplicationModuleListener
@@ -111,7 +112,9 @@ class InvoiceForints(
         converter: FxConverter,
     ): InvoiceLine {
         val item = facts?.items?.firstOrNull { it.id == "${line.lineNo}" }
-        val forints = if (facts == null || item == null) null else converter.vatForints(facts, item) as? ItemForints.Converted
+        // An EU goods acquisition converts at the rate of its own tax point (Áfa tv. 80. § (1) a)), as its VAT line does.
+        val acquisition = line.vatTreatment == VatTreatment.EU_GOODS_PURCHASE
+        val forints = if (facts == null || item == null) null else converter.vatForints(facts, item, acquisition) as? ItemForints.Converted
         return line.copy(netHuf = forints?.net, vatHuf = forints?.vat)
     }
 
