@@ -11,6 +11,7 @@ import hu.gergoimre.selfaccounting.app.invoice.api.NavOperation
 import hu.gergoimre.selfaccounting.app.invoice.api.NavReport
 import hu.gergoimre.selfaccounting.app.invoice.api.OwnNumbers
 import hu.gergoimre.selfaccounting.core.money.bd
+import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContainExactlyInAnyOrder
 import io.kotest.matchers.shouldBe
@@ -37,6 +38,14 @@ class InvoiceChecksTest {
             listOf("NET_PLUS_VAT_NOT_GROSS", "LINES_DO_NOT_ADD_UP")
         codes(storedPurchase().copy(vatAmount = bd(2_000), grossAmount = bd(12_000), lines = listOf(storedLine("10000", "2000")))) shouldBe
             listOf("LINE_VAT_NOT_RATE_TIMES_NET")
+    }
+
+    @Test
+    fun `an EU goods line holds the Hungarian rate the buyer self-assesses at, with no VAT on the invoice`() {
+        // Áfa tv. 19. § a): the supplier charges no VAT; the rate on the line is the one the owner self-assesses at.
+        val goods = storedLine("10000", "0").copy(vatTreatment = VatTreatment.EU_GOODS_PURCHASE)
+
+        codes(storedPurchase().copy(vatAmount = bd(0), grossAmount = bd(10_000), lines = listOf(goods))).shouldBeEmpty()
     }
 
     @Test
