@@ -1,4 +1,5 @@
-import { expect, test, type Page } from '@playwright/test'
+import { expect, test } from './test'
+import type { Page } from '@playwright/test'
 
 /**
  * The bank page on a 375 px phone, with the API answered here: no backend is needed

@@ -1,4 +1,5 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test } from './test'
+import type { Page, Route } from '@playwright/test'
 
 /**
  * The page of the XML the app sent to NAV, in a real browser with the API answered here: no
