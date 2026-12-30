@@ -715,3 +715,29 @@ describe('InvoiceReviewView source tags on an invoice entered by hand', () => {
     expect(w!.findAll('.src [aria-hidden="true"]').map((s) => s.text())).toEqual(['Manual'])
   })
 })
+
+// The owner's words: a dangling sentence "Fix these before confirming, or" with nothing after it.
+describe('InvoiceReviewView confirming despite a blocking check', () => {
+  afterEach(() => setLocale('en'))
+
+  const blocked = () =>
+    invoiceDetailFixture({
+      checks: [{ field: 'invoiceNumber', code: 'EXAMPLE_BLOCKER', level: 'BLOCKING', blocking: true, key: 'k', params: {}, message: 'Example blocker.' }],
+    } as Partial<InvoiceDetail>)
+
+  async function openOverride() {
+    await open(blocked())
+    await w!.find('#confirm-blocked button').trigger('click')
+    await flushPromises()
+    return w!.find('#confirm-blocked').text()
+  }
+
+  it('finishes the sentence once the reason form is open', async () => {
+    expect(await openOverride()).toBe('Fix this before confirming, or give your reason below to confirm anyway.')
+  })
+
+  it('finishes it in Hungarian too', async () => {
+    setLocale('hu')
+    expect(await openOverride()).toBe('Jóváhagyás előtt javítsd, vagy add meg lent az indoklást, és hagyd jóvá így.')
+  })
+})

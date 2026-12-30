@@ -667,8 +667,11 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
               </li>
             </ul>
             <p v-if="needsConfirm && blocking.length" id="confirm-blocked" class="small blocked">
-              {{ blocking.length === 1 ? t('invoice.actions.blockedReasonOne') : t('invoice.actions.blockedReason') }}
-              <button v-if="!overrideOpen" type="button" class="link-button" :disabled="pending" @click="openOverride">{{ t('invoice.actions.overrideInline') }}</button>
+              <template v-if="overrideOpen">{{ blocking.length === 1 ? t('invoice.actions.blockedReasonOneOverriding') : t('invoice.actions.blockedReasonOverriding') }}</template>
+              <template v-else>
+                {{ blocking.length === 1 ? t('invoice.actions.blockedReasonOne') : t('invoice.actions.blockedReason') }}
+                <button type="button" class="link-button" :disabled="pending" @click="openOverride">{{ t('invoice.actions.overrideInline') }}</button>
+              </template>
             </p>
           </section>
           <p v-else-if="failedChecks && nothingFilledIn" class="small secondary">{{ t('invoice.checks.nothingFilledIn') }}</p>
