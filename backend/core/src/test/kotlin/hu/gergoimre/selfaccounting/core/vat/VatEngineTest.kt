@@ -88,6 +88,31 @@ class VatEngineTest {
     }
 
     @Test
+    fun `a domestic purchase the owner marked 30 percent private deducts only the business 70 percent in row 66`() {
+        // The owner's share, never assumed: 100 000 Ft + 27 000 Ft VAT, 70% business use (Áfa tv. 120. §).
+        val phone = line("phone", VatTreatment.DOMESTIC_PURCHASE, 100_000, 27_000).copy(deductibleShare = bd("0.7"))
+        val sale = line("sale", VatTreatment.DOMESTIC_SALE, 200_000, 54_000, date = "2026-11-03")
+
+        val result = engine.computePeriod(standard, november, listOf(sale, phone))
+
+        result.row("66") shouldBe VatReturnRow("66", huf(100_000), huf(19_000))
+        result.row("76").tax shouldBe huf(19_000)
+        result.payable shouldBe huf(35_000)
+    }
+
+    @Test
+    fun `a reverse-charged service half used privately is payable in full in row 18 and half deductible in row 67`() {
+        val service = line("saas", VatTreatment.EU_SERVICE_PURCHASE, 100_000, euVatNumber = "IE1234567X").copy(deductibleShare = bd("0.5"))
+
+        val result = engine.computePeriod(standard, november, listOf(service))
+
+        result.row("18").tax shouldBe huf(27_000)
+        // 13 500 Ft deductible is 14 thousand in row 67; the balance is row 36 - row 76 on the rounded rows.
+        result.row("67").tax shouldBe huf(14_000)
+        result.payable shouldBe huf(13_000)
+    }
+
+    @Test
     fun `an intra-Community acquisition at 27 percent is payable in row 14, deductible in row 69 and listed on A60 sheet 02`() {
         val result =
             engine.computePeriod(
