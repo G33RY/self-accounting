@@ -1,7 +1,10 @@
 package hu.gergoimre.selfaccounting.app.filing
 
 import com.jayway.jsonpath.JsonPath
+import hu.gergoimre.platform.core.money.Money
+import hu.gergoimre.platform.web.etag.ETagSupport
 import hu.gergoimre.selfaccounting.app.IntegrationTest
+import hu.gergoimre.selfaccounting.app.IntegrationTest.Companion.TEST_OWNER
 import hu.gergoimre.selfaccounting.app.TestInvoices
 import hu.gergoimre.selfaccounting.app.TestProfiles
 import hu.gergoimre.selfaccounting.app.currentETag
@@ -14,6 +17,9 @@ import hu.gergoimre.selfaccounting.app.idempotencyKey
 import hu.gergoimre.selfaccounting.app.ifMatch
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceService
 import hu.gergoimre.selfaccounting.app.platform.jobs.RunOutcome
+import hu.gergoimre.selfaccounting.app.platform.web.IfMatch
+import hu.gergoimre.selfaccounting.app.writeWhileAnotherCommits
+import hu.gergoimre.selfaccounting.core.money.Forint
 import hu.gergoimre.selfaccounting.core.money.bd
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
@@ -24,13 +30,16 @@ import io.kotest.matchers.string.shouldNotContain
 import org.junit.jupiter.api.BeforeEach
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.http.HttpHeaders
 import org.springframework.http.MediaType
+import org.springframework.mock.web.MockHttpServletRequest
 import org.springframework.mock.web.MockMultipartFile
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.multipart
 import org.springframework.test.web.servlet.patch
 import org.springframework.test.web.servlet.post
 import org.springframework.test.web.servlet.put
+import org.springframework.transaction.support.TransactionTemplate
 import java.time.LocalDate
 import java.util.UUID
 
@@ -47,6 +56,13 @@ class FilingPaymentIT : IntegrationTest() {
 
     @Autowired
     lateinit var payments: FilingPaymentService
+
+    @Autowired
+    lateinit var tx: TransactionTemplate
+
+    /** The precondition a page sends when it shows the return at [rowVersion]. */
+    private fun seenAt(rowVersion: Int) =
+        IfMatch(MockHttpServletRequest().apply { addHeader(HttpHeaders.IF_MATCH, ETagSupport.toETag(rowVersion)) })
 
     private val november = LocalDate.parse("2026-11-01")
 
@@ -128,6 +144,26 @@ class FilingPaymentIT : IntegrationTest() {
         // Running again neither matches the debit twice nor raises anything.
         payments.matchPayments().matched shouldBe 0
         count("filing_payment_match") shouldBe 1
+    }
+
+    /**
+     * The matching reads the unpaid returns before it marks one paid. A payment the owner marks by hand
+     * in between stands: the bank's match is recorded, but the owner's amount and day are not replaced,
+     * and the return is recorded paid once.
+     */
+    @Test
+    fun `a payment the owner marks by hand while the bank matching runs is kept, and the return is recorded paid once`() {
+        uploadDebit("32000.00")
+        val filing = vat()
+        val ownersPayment = Money(bd(32_400), Forint.HUF)
+
+        writeWhileAnotherCommits(tx, jdbc, "filing", other = {
+            filings.markPaid(filing.id, ownersPayment, TEST_OWNER, seenAt(filing.rowVersion))
+        }) { payments.matchPayments() }
+
+        vat().paidHuf!!.amount.compareTo(bd(32_400)) shouldBe 0
+        count("filing_payment_match") shouldBe 1
+        count("audit_log", "action = 'FILING_PAID'") shouldBe 1
     }
 
     @Test
