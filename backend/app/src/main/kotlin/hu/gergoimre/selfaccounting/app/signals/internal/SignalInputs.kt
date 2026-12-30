@@ -76,6 +76,15 @@ class SignalInputs(
     ): TrackedCalendar = obligations.between(profile, today.minusDays(OVERDUE_LOOKBACK_DAYS), today.plusDays(DEADLINE_LOOKAHEAD_DAYS))
 
     /**
+     * The keys of every obligation done so far since the business started, also those past the
+     * reminders' window: a reminder raised then stays open until its obligation is done.
+     */
+    fun doneObligations(
+        profile: TaxpayerProfile,
+        today: LocalDate,
+    ): Set<String> = obligations.between(profile, profile.businessStart, today.plusDays(DEADLINE_LOOKAHEAD_DAYS)).doneKeys
+
+    /**
      * What only the owner can categorise and holds its returns back until then: incoming money of
      * unknown kind and invoices whose VAT treatment is undecided. An unconfirmed invoice that is
      * classified, an outgoing row without a category, or an invoice that waits for its supply date

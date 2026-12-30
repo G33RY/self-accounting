@@ -402,7 +402,7 @@ class Signals(private val ruleBook: RuleBook) {
                     ),
                 ),
                 mapOf("obligation" to obligation.key, "deadline" to "${obligation.deadline}", "daysLeft" to "$daysLeft"),
-                "DEADLINE:${obligation.key}:$step",
+                "$DEADLINE_KEY_PREFIX${obligation.key}:$step",
             )
         }
 
@@ -527,6 +527,13 @@ class Signals(private val ruleBook: RuleBook) {
 
         /** The codes of the [Signal.current] signals: states the open alert follows, not events. */
         val CURRENT = setOf(RESERVE_RECOMMENDATION, UNCATEGORISED_ITEMS, SUPPLY_DATE_MISSING)
+
+        /** How the dedupe keys of [deadlines]' reminders start: `DEADLINE:<obligation key>:<step>`. */
+        const val DEADLINE_KEY_PREFIX = "DEADLINE:"
+
+        /** The obligation a [deadlines] reminder's dedupe key is about; null for another signal's key. */
+        fun deadlineObligation(dedupeKey: String): String? =
+            dedupeKey.takeIf { it.startsWith(DEADLINE_KEY_PREFIX) }?.removePrefix(DEADLINE_KEY_PREFIX)?.substringBeforeLast(':')
 
         /** The [CURRENT] codes that count items waiting: fewer of them is no news ([Signal.isNewsAgainst]). */
         val COUNTED = setOf(UNCATEGORISED_ITEMS, SUPPLY_DATE_MISSING)

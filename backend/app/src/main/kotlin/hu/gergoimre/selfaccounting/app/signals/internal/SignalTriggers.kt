@@ -53,7 +53,7 @@ class SignalTriggers(
         if (event.movesSupplyDates()) requests.request(SIGNALS, Catalog.text("partner.cause.dueOnIssue"))
     }
 
-    /** What the returns owe or what is paid on them changed: the reserve follows it. */
+    /** What the returns owe or what is paid on them changed, or a return was filed: the reserve and the deadline reminders follow it. */
     @ApplicationModuleListener
     fun on(event: FilingFiguresChanged) {
         requests.request(SIGNALS, Catalog.text("signals.cause.filingFigures.${event.change}"))

@@ -5,8 +5,8 @@ import java.time.Instant
 import java.util.UUID
 
 /**
- * What the returns owe or what is paid on them changed: a new version, a payment, a submission that
- * replaced a version, or the HIPA advance paid. The tax reserve follows it.
+ * What the returns owe or what is paid on them changed: a new version, a payment, a return filed (by
+ * hand or through eÁFA), or the HIPA advance paid. The tax reserve and the deadline reminders follow it.
  */
 data class FilingFiguresChanged(
     val change: FilingFiguresChange,

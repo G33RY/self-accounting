@@ -50,12 +50,10 @@ class FilingSubmissions(
             throw FilingError.NOT_APPROVED.exception(filing.labelParams("state" to repo.existing(id).state))
         }
         // The self-revision replaces the earlier submission as the valid return for the period.
-        filing.revisesFilingId?.let {
-            repo.setState(it, FilingState.SUPERSEDED)
-            figures.changed(FilingFiguresChange.SUBMITTED)
-        }
+        filing.revisesFilingId?.let { repo.setState(it, FilingState.SUPERSEDED) }
         // Filed by hand: the app no longer sends this version to NAV.
         navSubmissions.filedByHand(id)
+        figures.changed(FilingFiguresChange.SUBMITTED)
         audit.record(actor, AuditAction.FILING_SUBMITTED, "filing", id, mapOf("submissionRef" to ref, "receiptDocumentId" to receiptId))
         return repo.existing(id)
     }

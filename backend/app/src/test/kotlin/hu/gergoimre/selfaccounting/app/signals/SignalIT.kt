@@ -86,4 +86,28 @@ class SignalIT : IntegrationTest() {
         // A nil return has nothing to pay, so submitting it is enough.
         signalAlerts(deadlineAlerts) shouldBe before
     }
+
+    // The owner's words: the "overdue" alert "stays after the return was filed". Close it when the cause goes.
+    @Test
+    fun `filing an overdue return closes its overdue alert`() {
+        val november = repo.versions(FilingKind.VAT_RETURN, LocalDate.parse("2026-11-01")).first()
+        val overdue = "dedupe_key like 'signal:DEADLINE:VAT_RETURN:2026-11-01..2026-11-30:%' and acked_at is null"
+        signalAlerts(overdue) shouldBe 1
+
+        mockMvc
+            .post("/api/v1/filings/${november.id}/approve") {
+                idempotencyKey()
+                ifMatch(mockMvc.currentETag("/api/v1/filings/${november.id}"))
+            }.andExpect { status { isOk() } }
+        mockMvc
+            .post("/api/v1/filings/${november.id}/mark-submitted") {
+                idempotencyKey()
+                ifMatch(mockMvc.currentETag("/api/v1/filings/${november.id}"))
+                contentType = MediaType.APPLICATION_JSON
+                content = """{"submissionRef":"26-123"}"""
+            }.andExpect { status { isOk() } }
+        settle()
+
+        signalAlerts(overdue) shouldBe 0
+    }
 }
