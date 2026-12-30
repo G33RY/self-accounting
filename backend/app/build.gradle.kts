@@ -185,6 +185,13 @@ tasks.test {
     val rolesScript = rootProject.layout.projectDirectory.file("../deploy/db-init/10-roles.sh")
     inputs.file(rolesScript)
     systemProperty("db.rolesScript", rolesScript.asFile.absolutePath)
+    // PostgresImageTest keeps the tests' and the local databases' Postgres equal to production's.
+    val productionCompose = rootProject.layout.projectDirectory.file("../deploy/docker-compose.yml")
+    inputs.file(productionCompose)
+    systemProperty("compose.production", productionCompose.asFile.absolutePath)
+    val localCompose = rootProject.layout.projectDirectory.file("compose.yaml")
+    inputs.file(localCompose)
+    systemProperty("compose.local", localCompose.asFile.absolutePath)
     // Integration tests need Docker (Testcontainers). Colima does not provide /var/run/docker.sock,
     // so point Testcontainers at its socket unless the environment already names a Docker host.
     val colimaSocket = file("${System.getProperty("user.home")}/.colima/default/docker.sock")

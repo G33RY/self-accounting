@@ -67,8 +67,8 @@ x-app-environment: &app-environment
 
 services:
   db:
-    # 18, not 19: the newest major Flyway is verified with (the app's tests run on 17). Moving to a
-    # new major later needs a dump and restore into a fresh volume.
+    # 18, not 19: the newest major Flyway is verified with. The tests and the local databases run the
+    # same image (PostgresImageTest). Moving to a new major later needs a dump and restore into a fresh volume.
     image: postgres:18-alpine3.25
     <<: *hardening
     restart: unless-stopped
