@@ -163,7 +163,14 @@ class FilingPaymentService(
                 .toSet()
         if (lines.isEmpty() || !matches.map { it.taxType }.toSet().containsAll(lines)) return false
         val lastDebit = matches.maxOf { bank.get(it.bankTransactionId).bookedAt }
-        repo.markPaid(filing.id, matches.map { it.amount }.sum(Forint.HUF), lastDebit.atZone(clock.zone).toInstant())
+        if (!repo.markPaidIfUnpaid(
+                filing.id,
+                matches.map { it.amount }.sum(Forint.HUF),
+                lastDebit.atZone(clock.zone).toInstant(),
+            )
+        ) {
+            return false
+        }
         audit.record(
             "system",
             AuditAction.FILING_PAID,
