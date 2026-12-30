@@ -218,7 +218,7 @@ export const hu: Catalog<typeof en> = {
   HUF_AMOUNT_MISSING: { title: 'Egy számlasornak nincs forintösszege.', action: 'Pótold az árfolyamot vagy a forintösszeget a számlán.', summary: '{count} számlán hiányzik a forintösszeg' },
   INCOME_IN_UNINSURED_QUARTER: { title: 'Jövedelem van egy olyan negyedévben, amelyben nincs biztosított hónap.', action: 'Ellenőrizd a biztosítási státuszt a profilban.' },
   INSURANCE_MISSING: { title: 'A profilból hiányzik a biztosítási státusz (másodállás vagy főállás) egy időszakra.', action: 'Pótold a Beállítások › Profil oldalon.' },
-  INVOICE_DATE_MISSING: { title: 'A(z) {number} számlán ({partner}) nincs kiállítási dátum, így nem tudni, melyik időszakba tartozik.', action: 'Pótold a számla adatlapján.', summary: '{count} számlán nincs dátum' },
+  INVOICE_DATE_MISSING: { title: '{number} számla ({partner}): nincs kiállítási dátum, így nem tudni, melyik időszakba tartozik.', action: 'Pótold a számla adatlapján.', summary: '{count} számlán nincs dátum' },
   INVOICE_GROSS_NOT_POSITIVE: { title: 'Egy számla bruttó összege nem pozitív, ezért a fizetés nem osztható rá.', action: 'Javítsd a bruttó összeget a számla adatlapján.' },
   INVOICE_NOT_CLASSIFIED: { title: 'Egy kifizetett számla még nincs besorolva.', action: 'Sorold be a Bizonylatok oldalon.', summary: '{count} kifizetett számla nincs besorolva' },
   INVOICE_NOT_REVIEWED: { title: 'Egy kiolvasott számla adatai még nincsenek jóváhagyva.', action: 'Nézd át és erősítsd meg a számlát a Bizonylatok oldalon.', summary: '{count} számla még nincs jóváhagyva' },
