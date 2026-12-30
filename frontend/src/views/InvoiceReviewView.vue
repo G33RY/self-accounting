@@ -555,7 +555,8 @@ const barStatus = computed<{ tone: 'danger' | 'warning' | 'success' | 'muted'; t
   if (!inv.value || dirty.value) return null
   const failed = failedChecks.value ?? []
   if (failed.length) return { tone: blocking.value.length ? 'danger' : 'warning', text: tn('invoice.checks.failedCount', failed.length), toChecks: true }
-  if (nothingFilledIn.value) return { tone: 'muted', text: t('invoice.actions.emptyStatus'), toChecks: false }
+  // The line under the bar already says why an empty draft cannot be confirmed.
+  if (nothingFilledIn.value) return needsConfirm.value && nothingToConfirm.value ? null : { tone: 'muted', text: t('invoice.actions.emptyStatus'), toChecks: false }
   if (needsConfirm.value) return { tone: 'success', text: t('invoice.actions.ready'), toChecks: false }
   return inv.value.status === 'CONFIRMED' ? { tone: 'muted', text: t('invoice.actions.confirmedStatus'), toChecks: false } : null
 })

@@ -691,13 +691,18 @@ describe('InvoiceReviewView an empty draft', () => {
     expect(w!.text()).toContain('Még semmi nincs kitöltve, így nincs mit ellenőrizni. Írd be a számla adatait a bizonylatról, majd mentsd.')
   })
 
-  // Found in the browser review: the same empty draft's action bar said "Ready to confirm".
-  it('does not call the empty draft ready to confirm', async () => {
+  // Found in the browser review: the same empty draft's action bar said "Ready to confirm"; and later,
+  // with the reason the confirm button is disabled, it said that nothing is filled in twice.
+  it('does not call the empty draft ready to confirm, and its action bar says why once', async () => {
     await open(empty())
-    expect(w!.find('.bar-status').text()).toBe('Nothing filled in yet')
+    const bar = () => w!.find('[data-bottom-bar]').text()
+    expect(bar()).not.toContain('Ready to confirm')
+    expect(bar()).not.toContain('Nothing filled in yet')
+    expect(bar()).toContain('Fill in the invoice’s details first: there is nothing to confirm yet.')
     setLocale('hu')
     await flushPromises()
-    expect(w!.find('.bar-status').text()).toBe('Még semmi nincs kitöltve')
+    expect(bar()).not.toContain('Még semmi nincs kitöltve')
+    expect(bar()).toContain('Előbb töltsd ki a számla adatait: még nincs mit jóváhagyni.')
   })
 
   // The owner's decision (2026-12-30): "disable the 'Correct, confirm' button until something is filled in, and say why it is disabled".
