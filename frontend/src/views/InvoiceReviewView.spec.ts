@@ -698,6 +698,28 @@ describe('InvoiceReviewView an empty draft', () => {
     expect(w!.find('.bar-status').text()).toBe('Még semmi nincs kitöltve')
   })
 
+  // The owner's decision (2026-12-30): "disable the 'Correct, confirm' button until something is filled in, and say why it is disabled".
+  it('disables "Correct, confirm" on the empty draft and says why, in both languages', async () => {
+    await open(empty())
+    const confirmButton = () => w!.findAll('button').find((b) => b.text() === 'Correct, confirm' || b.text() === 'Helyes, jóváhagyom')!
+    expect(confirmButton().attributes('disabled')).toBeDefined()
+    const reason = () => w!.find(`#${confirmButton().attributes('aria-describedby')}`)
+    expect(reason().text()).toBe('Fill in the invoice’s details first: there is nothing to confirm yet.')
+    expect(reason().isVisible()).toBe(true)
+    setLocale('hu')
+    await flushPromises()
+    expect(confirmButton().attributes('disabled')).toBeDefined()
+    expect(reason().text()).toBe('Előbb töltsd ki a számla adatait: még nincs mit jóváhagyni.')
+  })
+
+  it('lets the owner confirm once a detail is filled in', async () => {
+    await open(empty())
+    await w!.find('#f-invoiceNumber').setValue('EX-2027-001')
+    const confirmButton = w!.findAll('button').find((b) => b.text() === 'Correct, confirm')!
+    expect(confirmButton.attributes('disabled')).toBeUndefined()
+    expect(w!.text()).not.toContain('there is nothing to confirm yet')
+  })
+
   it('still says every check passed once the invoice has details and nothing failed', async () => {
     await open(invoiceDetailFixture({ checks: [] }))
     expect(w!.text()).toContain('All checks passed.')

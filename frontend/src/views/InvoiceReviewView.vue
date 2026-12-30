@@ -44,7 +44,9 @@ import {
   displayValue,
   fieldLabel,
   formFromInvoice,
+  formIsEmpty,
   formValue,
+  invoiceIsEmpty,
   lineFieldOf,
   lineHuf,
   periodIgnored,
@@ -339,12 +341,9 @@ function focusField(id: string) {
 
 const failedChecks = computed(() => review.value?.problems ?? null)
 /** An empty draft (a document no details were read from yet): no check failing means nothing was checked. */
-const nothingFilledIn = computed(() => {
-  const i = inv.value
-  if (!i) return false
-  const details = [i.invoiceNumber, i.issueDate, i.deliveryDate, i.supplierName, i.supplierTaxNumber, i.customerName, i.customerTaxNumber, i.netAmount, i.vatAmount, i.grossAmount]
-  return details.every((d) => d == null || d === '') && !i.lines.length
-})
+const nothingFilledIn = computed(() => !!inv.value && invoiceIsEmpty(inv.value))
+/** Nothing typed into the form either: confirming would confirm an empty invoice. */
+const nothingToConfirm = computed(() => !!inv.value && formIsEmpty(form))
 /** What the other checks noticed (e.g. a matching bank payment); passed checks are not listed. */
 const findings = computed(() => (review.value?.findings ?? []).filter((c) => c.level === 'INFO' || c.level === 'WARNING'))
 const blocking = computed(() => (failedChecks.value ?? []).filter((c) => c.blocking))
@@ -518,9 +517,12 @@ const saveAction = computed<BarAction>(() => ({
 const confirmAction = computed<BarAction>(() => ({
   label: confirm.pending.value ? t('invoice.actions.confirming') : verification.value === 'AI_UNVERIFIED' ? t('invoice.actions.confirmVerified') : t('invoice.actions.confirm'),
   icon: CircleCheck,
-  disabled: pending.value || confirmBlocked.value,
+  disabled: pending.value || confirmBlocked.value || nothingToConfirm.value,
   describedby:
-    [confirmBlocked.value ? 'confirm-blocked' : verification.value === 'AI_UNVERIFIED' ? 'unverified-hint' : null, supplyOpen.value ? 'confirm-supply-open' : null]
+    [
+      nothingToConfirm.value ? 'confirm-empty' : confirmBlocked.value ? 'confirm-blocked' : verification.value === 'AI_UNVERIFIED' ? 'unverified-hint' : null,
+      supplyOpen.value ? 'confirm-supply-open' : null,
+    ]
       .filter((id) => id !== null)
       .join(' ') || undefined,
   run: () => void confirm.run(),
@@ -1074,6 +1076,7 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
           <div class="actions" data-bottom-bar role="group" :aria-label="t('invoice.actions.label')">
             <p v-if="save.error.value || confirm.error.value" class="field-error" role="alert">{{ save.error.value ?? confirm.error.value }}</p>
             <ReloadLatest v-if="save.stale.value || confirm.stale.value" @reload="invoice.reload" />
+            <p v-if="needsConfirm && nothingToConfirm" id="confirm-empty" class="small secondary">{{ t('invoice.actions.nothingToConfirm') }}</p>
             <div class="action-row">
               <span v-if="dirty" class="xs unsaved" role="status">{{ t('invoice.actions.unsaved') }}</span>
               <a v-else-if="roomy && barStatus?.toChecks" href="#checks-title" class="bar-status small" :class="`tone-${barStatus.tone}`" @click.prevent="focusChecks">
