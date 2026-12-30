@@ -163,6 +163,15 @@ class CatalogTest {
         assertThat(wrong.keys).isEmpty()
     }
 
+    /** Found in the browser review: "Shadow phase" is jargon; the owner reads what is compared, in plain words. */
+    @Test
+    fun `no text calls the comparison with the accountant's returns a shadow phase`() {
+        // Placeholders may name catalog keys ({unit@shadow.unit}); only the words around them are read.
+        val words = { text: String -> text.replace(Regex("\\{[^}]*}"), "") }
+        assertThat(all.getValue(Language.EN).filterValues { words(it).contains("shadow", ignoreCase = true) }.keys).isEmpty()
+        assertThat(all.getValue(Language.HU).filterValues { words(it).contains("árnyék", ignoreCase = true) }.keys).isEmpty()
+    }
+
     /** The owner's request (2026-12-30): the missing tax number is fixed in the app, and the blocker says where. */
     @Test
     fun `a missing tax number says to enter it in Settings, not to edit the server and restart`() {
