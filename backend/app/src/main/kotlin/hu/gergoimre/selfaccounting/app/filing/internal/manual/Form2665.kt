@@ -11,7 +11,8 @@ import java.time.LocalDate
  * cannot disagree.
  *
  * Field ids: NAV's `2665_mezoazonositok.xlsx` (2026.01.01), checked against the template
- * `NAV_2665_2_0.tem.enyk` (v2.0, 2026.08.26) and the 2665A form. Column b is the tax base, c the tax;
+ * `NAV_2665_2_0.tem.enyk` (v2.0, 2026.08.26) and the 2665A form; rows 12–14, 69 and 70 were read from
+ * the same workbook on 2026-12-30. Column b is the tax base, c the tax;
  * on rows 82–86 column b holds the original amount of a self-revision only, so a base return fills c.
  */
 object Form2665 {
@@ -86,6 +87,11 @@ object Form2665 {
             row("05", "01-01", "0B", 'C', Prefill.FROM_ONLINE_SZAMLA),
             row("06", "01-01", "0B", 'C', Prefill.FROM_ONLINE_SZAMLA),
             row("07", "01-01", "0B", 'C', Prefill.FROM_ONLINE_SZAMLA),
+            // Goods acquired from another member state, by rate (5, 18, 27%; NAV eÁFA codes MP12–MP14): the
+            // foreign supplier reports nothing to Online Számla.
+            row("12", "01-01", "0B", 'C', Prefill.BY_HAND),
+            row("13", "01-01", "0B", 'C', Prefill.BY_HAND),
+            row("14", "01-01", "0B", 'C', Prefill.BY_HAND),
             // Services bought from abroad: the foreign supplier reports nothing to Online Számla.
             row("18", "01-01", "0B", 'C', Prefill.BY_HAND),
             row("27", "01-01", "0B", 'C', Prefill.BY_HAND),
@@ -97,6 +103,10 @@ object Form2665 {
             row("65", "01-02", "0C", 'C', Prefill.FROM_ONLINE_SZAMLA),
             row("66", "01-02", "0C", 'C', Prefill.FROM_ONLINE_SZAMLA),
             row("67", "01-02", "0C", 'C', Prefill.BY_HAND),
+            // The deductible VAT of goods acquired from another member state, and import VAT paid on a customs
+            // decision. Row 70's "a" field is import VAT assigned by another importer (sheet 2665A-03): not filled.
+            row("69", "01-02", "0C", 'C', Prefill.BY_HAND),
+            row("70", "01-02", "0C", 'C', Prefill.BY_HAND),
             row("76", "01-03", "0D", 'C', Prefill.COMPUTED),
             row("82", "01-03", "0D", 'D', Prefill.COMPUTED, base = false),
             row("83", "01-03", "0D", 'D', Prefill.COMPUTED, base = false),

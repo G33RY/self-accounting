@@ -79,6 +79,42 @@ class AnykXmlWriterTest {
         xml shouldNotContain "0B0001C0031BA"
     }
 
+    /**
+     * Field ids from NAV's `2665_mezoazonositok.xlsx` (2026.01.01): rows 12–14 on sheet 01-01 and
+     * rows 69–70 on sheet 01-02, column b the base and c the tax.
+     */
+    @Test
+    fun `EU goods acquired and customs import VAT fill rows 12 to 14, 69 and 70 under NAV's field ids`() {
+        val goods =
+            result.copy(
+                rows =
+                    mapOf(
+                        row("12", 20, 1),
+                        row("13", 50, 9),
+                        row("14", 100, 27),
+                        row("36", 170, 37),
+                        row("69", 170, 37),
+                        row("70", 40, 11),
+                        row("76", 210, 48),
+                    ),
+            )
+
+        val xml = AnykXmlWriter.vat(november.start, november.end!!, goods, "H", "12345676142", "8123456789")
+
+        xml shouldContain """<mezo eazon="0B0001C0012BA">20</mezo>"""
+        xml shouldContain """<mezo eazon="0B0001C0012CA">1</mezo>"""
+        xml shouldContain """<mezo eazon="0B0001C0013BA">50</mezo>"""
+        xml shouldContain """<mezo eazon="0B0001C0013CA">9</mezo>"""
+        xml shouldContain """<mezo eazon="0B0001C0014BA">100</mezo>"""
+        xml shouldContain """<mezo eazon="0B0001C0014CA">27</mezo>"""
+        xml shouldContain """<mezo eazon="0C0001C0069BA">170</mezo>"""
+        xml shouldContain """<mezo eazon="0C0001C0069CA">37</mezo>"""
+        xml shouldContain """<mezo eazon="0C0001C0070BA">40</mezo>"""
+        xml shouldContain """<mezo eazon="0C0001C0070CA">11</mezo>"""
+        // Row 70's "a" field is import VAT assigned by another importer (sheet 2665A-03), not this case.
+        xml shouldNotContain "0C0001C0070AA"
+    }
+
     @Test
     fun `the rule book's 2026 template is the one the field ids were taken from`() {
         val inForce =
