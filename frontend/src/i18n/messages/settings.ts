@@ -169,7 +169,7 @@ export const hu: Catalog<typeof en> = {
     unavailable: 'NEM elérhető',
     lastNavSync: 'Utolsó NAV-szinkron',
     lastMnbFetch: 'Utolsó MNB-árfolyam',
-    baseRateValue: '{rate}, {since} óta',
+    baseRateValue: '{rate} ({since} óta)',
     baseRateChecked: 'ellenőrizve: {date}',
     baseRateNeverChecked: 'az MNB-nél még nincs ellenőrizve',
     telegram: 'Telegram',
