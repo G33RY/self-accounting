@@ -5,6 +5,7 @@ import hu.gergoimre.selfaccounting.core.profile.TaxpayerProfile
 import hu.gergoimre.selfaccounting.core.profile.VatStatus
 import hu.gergoimre.selfaccounting.core.time.DateRange
 import java.time.LocalDate
+import java.time.YearMonth
 
 /**
  * The adjustment of input VAT deducted on a capital asset (tárgyi eszköz) or property right whose use
@@ -34,4 +35,24 @@ object VatSchemeExits {
         profile: TaxpayerProfile,
         period: DateRange,
     ): List<LocalDate> = of(profile).filter { period.contains(it.minusDays(1)) }
+}
+
+/**
+ * What the owner marked a purchase line as, and for how many months from the month it was first put to its
+ * intended use ("rendeltetésszerű használatbavétel") a change in its use can still adjust the VAT deducted on it
+ * (Áfa tv. 135. §). PROPERTY's 240 months and their start are NAV's (Adózási kérdés 2023/8, nav.gov.hu); ASSET's
+ * 60 months rest on secondary sources only: no official text of 135. § could be read yet.
+ */
+enum class CapitalAssetKind(
+    val adjustmentMonths: Long,
+) {
+    ASSET(60),
+    PROPERTY(240),
+    ;
+
+    /** Whether [month] is still inside the adjustment period of an asset first used in [inUseFrom]. */
+    fun inAdjustmentPeriod(
+        inUseFrom: YearMonth,
+        month: YearMonth,
+    ): Boolean = month < inUseFrom.plusMonths(adjustmentMonths)
 }

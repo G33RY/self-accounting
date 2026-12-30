@@ -82,6 +82,7 @@ class FilingCalculator(
     private val hipaAdvances: HipaAdvances,
     private val props: AppProperties,
     private val json: Json,
+    private val capitalAssets: CapitalAssetQuestions,
 ) {
     private val hipaEngine = HipaEngine(ruleBook)
 
@@ -149,12 +150,16 @@ class FilingCalculator(
             }
         val vatInputs = inputs.vatLines(period.start, period.end)
         issues += vatInputs.issues
+        val assets = capitalAssets.of(profile, period.start, period.end, vatInputs.lines)
+        issues += assets.issues
         val engine =
             vatEngine.computePeriod(
                 profile,
                 DateRange(period.start, period.end),
                 vatInputs.lines,
                 Money.ofUnits(carry, Forint.THOUSAND, Forint.HUF),
+                capitalAssetAdjustment = assets.payable,
+                capitalAssetExtraDeduction = assets.extraDeduction,
             )
         issues += engine.issues
 
@@ -186,7 +191,7 @@ class FilingCalculator(
                 "carry" to carry,
                 "periodIssues" to period.issues,
                 "provisional" to provisional,
-            )
+            ) + (if (assets.hashInput.isEmpty()) emptyMap() else mapOf("capitalAssets" to assets.hashInput))
         return computed(
             period,
             issues,

@@ -1,5 +1,6 @@
 package hu.gergoimre.selfaccounting.app.filing.api
 
+import com.fasterxml.jackson.annotation.JsonInclude
 import hu.gergoimre.platform.core.money.Money
 import hu.gergoimre.selfaccounting.core.Issue
 import hu.gergoimre.selfaccounting.core.Text
@@ -119,6 +120,9 @@ data class VatLineSnapshot(
     val counterpartyEuVatNumber: String?,
     val deductibleShare: BigDecimal,
     val note: Text?,
+    // Left out while false, so the returns stored before the mark existed keep their hash.
+    @field:JsonInclude(JsonInclude.Include.NON_DEFAULT)
+    val capitalAsset: Boolean = false,
 ) {
     companion object {
         fun of(l: VatLine) =
@@ -132,6 +136,7 @@ data class VatLineSnapshot(
                 l.counterpartyEuVatNumber,
                 l.deductibleShare,
                 l.note,
+                l.capitalAsset,
             )
     }
 }

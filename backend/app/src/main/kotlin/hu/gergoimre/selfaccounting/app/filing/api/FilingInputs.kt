@@ -184,9 +184,12 @@ class FilingInputs(
         val decided = ci.copy(items = ci.items.filter { !it.needsDecision })
         val build = core.vatLines(decided, converter, decisions)
         issues += build.issues.map { it.forInvoice(invoice.id) }
-        // A share the owner set on a line wins over the partner-wide one.
-        val shareByLine = invoice.lines.associate { "${ci.facts.id}/${it.lineNo}" to it.deductibleShare }
-        val lines = build.lines.map { line -> shareByLine[line.id]?.let { line.copy(deductibleShare = it) } ?: line }
+        // A share the owner set on a line wins over the partner-wide one; an asset mark is the owner's alone.
+        val byLine = invoice.lines.associateBy { "${ci.facts.id}/${it.lineNo}" }
+        val lines =
+            build.lines.map { line ->
+                byLine[line.id]?.let { line.copy(deductibleShare = it.deductibleShare, capitalAsset = it.capitalAsset != null) } ?: line
+            }
         return InvoiceVat(lines, issues)
     }
 

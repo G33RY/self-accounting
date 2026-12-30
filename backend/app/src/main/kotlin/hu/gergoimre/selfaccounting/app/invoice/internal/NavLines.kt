@@ -81,6 +81,9 @@ class NavLines(
                         deductibleShare = same.deductibleShare,
                         taxPoint = same.taxPoint,
                         treatmentBasis = same.treatmentBasis,
+                        capitalAsset = same.capitalAsset,
+                        capitalAssetInUseFrom = same.capitalAssetInUseFrom,
+                        soldAssetInvoiceId = same.soldAssetInvoiceId,
                     )
                 }
             val stillClassified = ownerClassified && lines.all { it.vatTreatment != null }

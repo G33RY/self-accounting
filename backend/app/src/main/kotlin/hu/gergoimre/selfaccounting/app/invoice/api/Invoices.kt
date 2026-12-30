@@ -119,6 +119,12 @@ class Invoices(
     /** Invoices by id, with lines. */
     fun findAll(ids: Collection<InvoiceId>): List<Invoice> = repository.findAll(ids)
 
+    /** Every sale line the owner linked to the purchase of the asset it sells. */
+    fun assetSales(): List<AssetSale> = lines.assetSales()
+
+    /** The invoices with a line the owner marked as a capital asset. */
+    fun withCapitalAssets(): List<Invoice> = repository.findAll(lines.withCapitalAssets())
+
     /** Purchases with a document, not cancelled. */
     fun purchasesWithDocument(): List<Invoice> = repository.purchasesWithDocument()
 

@@ -12,11 +12,13 @@ import hu.gergoimre.selfaccounting.core.Text
 import hu.gergoimre.selfaccounting.core.classify.BillingKind
 import hu.gergoimre.selfaccounting.core.classify.CustomerVatStatus
 import hu.gergoimre.selfaccounting.core.classify.SupplyKind
+import hu.gergoimre.selfaccounting.core.vat.CapitalAssetKind
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import io.swagger.v3.oas.annotations.media.Schema
 import java.math.BigDecimal
 import java.time.LocalDate
 import java.time.OffsetDateTime
+import java.time.YearMonth
 
 enum class InvoiceSourceKind { NAV, EMAIL, UPLOAD, MANUAL }
 
@@ -54,6 +56,19 @@ data class InvoiceLine(
     val hufPrinted: Boolean = false,
     /** Why [vatTreatment] is what it is: the classifier's rule or the owner's decision. */
     val treatmentBasis: Text? = null,
+    /** The owner marked this purchase line as a capital asset (Áfa tv. 135–136. §); null otherwise. */
+    val capitalAsset: CapitalAssetKind? = null,
+    /** The month the marked asset was first put to its intended use: set exactly when [capitalAsset] is. */
+    val capitalAssetInUseFrom: YearMonth? = null,
+    /** On a sale line: the purchase invoice of the asset this line sells. */
+    val soldAssetInvoiceId: InvoiceId? = null,
+)
+
+/** A sale line the owner linked to the purchase invoice of the asset it sells. */
+data class AssetSale(
+    val saleInvoiceId: InvoiceId,
+    val lineNo: Int,
+    val purchaseInvoiceId: InvoiceId,
 )
 
 /** One line item of a document and the period it bills, as printed on the line; null days when it prints none (Áfa tv. 58. §). */

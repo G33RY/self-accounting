@@ -134,11 +134,13 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
         ).andExpect { status { isOk() } }
         settle()
 
+        // October's laptop deducted 108 thousand with nothing to pay, carried to November's row 82: 22 - 108 = -86.
         mockMvc.get("/api/v1/filings/${vatFilingId("2026-11-01")}").andExpect {
             jsonPath("$.result.vat.rows.35.base") { value(80) }
             jsonPath("$.result.vat.rows.35.tax") { value(22) }
             jsonPath("$.result.vat.rows.36.tax") { value(22) }
-            jsonPath("$.result.vat.payable") { value(22) }
+            jsonPath("$.result.vat.rows.82.tax") { value(108) }
+            jsonPath("$.result.vat.rows.83.tax") { value(-86) }
         }
         storedVat("2026-11-01") shouldNotContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
     }
@@ -346,7 +348,7 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
 
         storedVat("2026-11-01") shouldContain "CAPITAL_ASSET_SALE_NO_ASSET"
 
-        setLine(laptopId, laptopLine("ASSET")).andExpect { status { isOk() } }
+        setLine(laptopId, laptopLine("ASSET", "2026-07")).andExpect { status { isOk() } }
         settle()
         val november = storedVat("2026-11-01")
         november shouldNotContain "CAPITAL_ASSET_SALE_NO_ASSET"

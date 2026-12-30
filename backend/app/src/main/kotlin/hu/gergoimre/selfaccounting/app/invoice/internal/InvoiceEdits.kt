@@ -7,6 +7,7 @@ import hu.gergoimre.selfaccounting.app.invoice.api.FxRateSource
 import hu.gergoimre.selfaccounting.app.invoice.api.Invoice
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceCheck
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceData
+import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceDirection
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceError
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceFields
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
@@ -46,6 +47,8 @@ class InvoiceEdits(
         val navChanged: List<String>,
         val reason: String?,
         val humanClassified: Boolean,
+        /** The owner changed a capital asset mark or a sold asset's link, which no field diff shows. */
+        val assetMarksChanged: Boolean,
     )
 
     /** [current] with [patch] applied, refused as [InvoiceService.patch] says. */
@@ -69,6 +72,7 @@ class InvoiceEdits(
                 )
         }
         updated = withDedupeKey(updated, current)
+        requireAssetMarks(updated)
 
         val changes = InvoiceFields.diff(InvoiceFields.values(current), InvoiceFields.values(updated))
         val held = InvoiceFields.values(current)
@@ -79,7 +83,8 @@ class InvoiceEdits(
             throw InvoiceError.NAV_CORRECTION_NEEDS_REASON.exception("fields" to navChanged.map { Catalog.text("field.$it") })
         }
         updated = updated.copy(fieldSources = current.fieldSources + changes.keys.associateWith { FieldSource.OWNER })
-        return Correction(updated, changes, navChanged, reason, humanClassified)
+        val assetMarksChanged = lines != null && assetMarks(current.lines) != assetMarks(updated.lines)
+        return Correction(updated, changes, navChanged, reason, humanClassified, assetMarksChanged)
     }
 
     /** Confirming goes through its own action, a currency is an ISO 4217 code and the rate source one of [FxRateSource]. */
@@ -108,6 +113,27 @@ class InvoiceEdits(
         if (refusal != null) throw refusal
     }
 
+    /**
+     * A capital asset mark, with the month the asset was first put to use, belongs on a purchase line; a sale
+     * line names the asset it sells by another invoice that is a purchase (the owner's decision of 2026-12-30).
+     */
+    private fun requireAssetMarks(invoice: Invoice) {
+        for (line in invoice.lines) {
+            val markRefused =
+                (line.capitalAsset == null) != (line.capitalAssetInUseFrom == null) ||
+                    (line.capitalAsset != null && invoice.direction != InvoiceDirection.INBOUND)
+            if (markRefused) throw InvoiceError.BAD_CAPITAL_ASSET.exception("line" to line.lineNo)
+            val sold = line.soldAssetInvoiceId ?: continue
+            val purchase = if (sold == invoice.id) null else repo.find(sold)
+            if (invoice.direction != InvoiceDirection.OUTBOUND || purchase?.direction != InvoiceDirection.INBOUND) {
+                throw InvoiceError.BAD_SOLD_ASSET.exception("line" to line.lineNo)
+            }
+        }
+    }
+
+    private fun assetMarks(lines: List<InvoiceLine>) =
+        lines.map { Triple(it.capitalAsset, it.capitalAssetInUseFrom, it.soldAssetInvoiceId) }
+
     /** The owner's lines, numbered from 1; the forint amounts follow in [InvoiceForints]. */
     private fun patchedLines(
         patches: List<LinePatch>,
@@ -134,6 +160,9 @@ class InvoiceEdits(
                     advance = l.advance ?: false,
                     hufPrinted = l.netHuf != null && l.vatHuf != null,
                     treatmentBasis = l.vatTreatment?.let { byHand },
+                    capitalAsset = l.capitalAsset,
+                    capitalAssetInUseFrom = l.capitalAssetInUseFrom,
+                    soldAssetInvoiceId = l.soldAssetInvoiceId?.let(::InvoiceId),
                 )
             }
         if (lines.any { it.deductibleShare < BigDecimal.ZERO || it.deductibleShare > BigDecimal.ONE }) {

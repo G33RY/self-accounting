@@ -83,7 +83,9 @@ class OwnerInvoiceChanges(
         if (humanClassified) classifier.rememberTreatment(repo.existing(id), actor)
         if (updated.lines.isNotEmpty() && updated.invoiceNumber != null) questions.cancelOpen("invoice", id, QuestionKind.MANUAL_ENTRY)
         if (!humanClassified && updated.classificationStatus != ClassificationStatus.CONFIRMED) classifier.classify(id)
-        val changed = correction.changes.isNotEmpty() || patch.status != null || humanClassified || partnerChanged
+        val changed =
+            correction.changes.isNotEmpty() || patch.status != null || humanClassified || partnerChanged ||
+                correction.assetMarksChanged
         val impact = if (changed) followUps.afterChange(id, actor) else emptyList()
         return InvoiceUpdate(repo.existing(id), impact)
     }

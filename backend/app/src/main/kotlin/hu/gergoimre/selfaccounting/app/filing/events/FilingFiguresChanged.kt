@@ -15,4 +15,4 @@ data class FilingFiguresChanged(
     override val version: Int = 1,
 ) : DomainEvent
 
-enum class FilingFiguresChange { NEW_VERSION, PAID, SUBMITTED, HIPA_ADVANCE }
+enum class FilingFiguresChange { NEW_VERSION, PAID, SUBMITTED, HIPA_ADVANCE, CAPITAL_ASSET_ADJUSTMENT }

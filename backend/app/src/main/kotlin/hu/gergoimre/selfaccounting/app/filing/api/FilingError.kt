@@ -12,6 +12,8 @@ enum class FilingError(
 ) : ErrorType {
     AMOUNT_NEGATIVE("error.amountNegative", 400),
     AMOUNT_REQUIRED("error.filing.amountRequired", 400),
+    CAPITAL_ASSET_ANSWER_INVALID("error.filing.capitalAssetAnswerInvalid", 400),
+    CAPITAL_ASSET_QUESTION_NOT_FOUND("error.filing.capitalAssetQuestionNotFound", 404),
     CHANGED_MEANWHILE("error.filing.changedMeanwhile", 409),
     CONFIRMATION_EXPIRED("error.filing.confirmationExpired", 409),
     GUIDE_BEFORE_APPROVAL("error.filing.guideBeforeApproval", 409),
