@@ -2,7 +2,6 @@ package hu.gergoimre.selfaccounting.core.classify
 
 import hu.gergoimre.selfaccounting.core.Template
 import hu.gergoimre.selfaccounting.core.classify.ItemContext.Companion.DOMESTIC_REVERSE_CHARGE
-import hu.gergoimre.selfaccounting.core.classify.ItemContext.Companion.VAT_RATE_UNSUPPORTED
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 
 /** The [VatTreatment] of an item of an OUTBOUND invoice (a sale). */
@@ -161,11 +160,8 @@ internal object SaleRules {
                 )
             }
 
-            !HungarianVatRates.isKnown(item.vatPercentage) -> {
-                c.unsupported(VAT_RATE_UNSUPPORTED, "rate" to item.vatPercentage)
-            }
-
             else -> {
+                c.unknownRate(item.vatPercentage)?.let { return it }
                 ClassifiedItem(
                     item.id,
                     VatTreatment.DOMESTIC_SALE,

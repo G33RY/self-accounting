@@ -78,11 +78,11 @@ import java.time.YearMonth
  */
 class CoreGoldenTest {
     private val rules = RuleBook.DEFAULT
-    private val vat = VatEngine()
+    private val vat = VatEngine(RuleBook.DEFAULT)
     private val atalany = AtalanyEngine(rules)
     private val hipa = HipaEngine(rules)
     private val signals = Signals(rules)
-    private val classifier = InvoiceClassifier(OWN)
+    private val classifier = InvoiceClassifier(OWN, RuleBook.DEFAULT)
 
     /** MNB-like EUR, USD and JPY (per 100) rates for every weekday of 2026–2027, varying by day. */
     private val series = MnbRateSeries(
@@ -169,7 +169,9 @@ class CoreGoldenTest {
     private fun month(year: Int, m: Int): DateRange = YearMonth.of(year, m).let { DateRange(it.atDay(1), it.atEndOfMonth()) }
 
     private fun lines(invoices: List<InvoiceFacts>): List<VatLine> =
-        invoices.flatMap { VatLines.convert(classifier.classify(it, SupplierMemory.EMPTY), fx, SupplierMemory.EMPTY).lines }
+        invoices.flatMap {
+            VatLines.convert(classifier.classify(it, SupplierMemory.EMPTY), fx, SupplierMemory.EMPTY, RuleBook.DEFAULT).lines
+        }
 
     /** Monthly VAT returns of [months], each month's row 86 carried into the next month's row 82. */
     private fun vatYear(
@@ -290,7 +292,8 @@ class CoreGoldenTest {
             "core/2027/reconciliation",
             mapOf(
                 "outboundPaidOrOpen" to Reconciliation.outboundInvoicesPaidOrOpen(outbound, matched, d("2027-12-31")),
-                "vatReturnMatchesNav" to Reconciliation.vatReturnMatchesNavInvoices(owner, march, returns[2].rows, navLines),
+                "vatReturnMatchesNav" to
+                    Reconciliation.vatReturnMatchesNavInvoices(vat, owner, march, returns[2].rows, navLines),
                 "navPayments" to navPayments,
                 "navPaymentsMatchPayables" to Reconciliation.navPaymentsMatchPayables(navPayments, d("2027-08-31")),
                 "atalanyRevenueMatchesCredits" to Reconciliation.atalanyRevenueMatchesCredits(year, revenue.items),
@@ -620,6 +623,9 @@ class CoreGoldenTest {
             customerVatStatus = CustomerVatStatus.OTHER,
             taxPointDate = LocalDate.parse("2026-11-08"),
         )
-        Golden.verify("core/fx/invoice-lines", VatLines.convert(classifier.classify(sale, SupplierMemory.EMPTY), fx, SupplierMemory.EMPTY))
+        Golden.verify(
+            "core/fx/invoice-lines",
+            VatLines.convert(classifier.classify(sale, SupplierMemory.EMPTY), fx, SupplierMemory.EMPTY, RuleBook.DEFAULT),
+        )
     }
 }

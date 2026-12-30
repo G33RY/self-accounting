@@ -24,6 +24,7 @@ import hu.gergoimre.selfaccounting.core.fx.VatFxElection
 import hu.gergoimre.selfaccounting.core.hu
 import hu.gergoimre.selfaccounting.core.money.bd
 import hu.gergoimre.selfaccounting.core.money.huf
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
@@ -33,7 +34,7 @@ import java.math.BigDecimal
 class RevenueRecognizerTest {
     private val profile = profile()
     private val fx = FxConverter(MnbRateSeries(listOf(eur("2026-11-06", "390.12"), eur("2026-11-09", "391.50"))), VatFxElection.MNB)
-    private val classifier = InvoiceClassifier(OWN)
+    private val classifier = InvoiceClassifier(OWN, RuleBook.DEFAULT)
 
     private val euSale =
         invoice(

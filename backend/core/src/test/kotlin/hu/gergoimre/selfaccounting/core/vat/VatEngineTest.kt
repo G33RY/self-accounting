@@ -3,6 +3,7 @@ package hu.gergoimre.selfaccounting.core.vat
 import hu.gergoimre.platform.core.money.CurrencyCode
 import hu.gergoimre.platform.core.money.CurrencyMismatchException
 import hu.gergoimre.platform.core.money.Money
+import hu.gergoimre.selfaccounting.core.Books
 import hu.gergoimre.selfaccounting.core.Fixtures.always
 import hu.gergoimre.selfaccounting.core.Fixtures.d
 import hu.gergoimre.selfaccounting.core.Fixtures.profile
@@ -11,6 +12,7 @@ import hu.gergoimre.selfaccounting.core.money.bd
 import hu.gergoimre.selfaccounting.core.money.huf
 import hu.gergoimre.selfaccounting.core.profile.Period
 import hu.gergoimre.selfaccounting.core.profile.VatStatus
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import hu.gergoimre.selfaccounting.core.time.DateRange
 import io.kotest.assertions.throwables.shouldThrow
 import io.kotest.matchers.collections.shouldContain
@@ -19,7 +21,7 @@ import io.kotest.matchers.string.shouldContain
 import org.junit.jupiter.api.Test
 
 class VatEngineTest {
-    private val engine = VatEngine()
+    private val engine = VatEngine(RuleBook.DEFAULT)
     private val november = DateRange(d("2026-11-01"), d("2026-11-30"))
     private val standard = profile(start = d("2026-06-01"))
     private val exempt = profile(start = d("2026-06-01"), vatStatus = always(d("2026-06-01"), VatStatus.SMALL_BUSINESS_EXEMPT))
@@ -54,6 +56,34 @@ class VatEngineTest {
         result.returnRequired shouldBe true
         result.a60Required shouldBe false
         result.isBlocked shouldBe false
+    }
+
+    @Test
+    fun `a VAT rate the period year's rule book does not list blocks the period`() {
+        val result =
+            VatEngine(Books.ruleBookWithRates(2026, "0.05", "0.27")).computePeriod(
+                standard,
+                november,
+                listOf(line("sale", VatTreatment.DOMESTIC_SALE, 100_000, 18_000, rate = "0.18")),
+            )
+
+        result.isBlocked shouldBe true
+        result.issues.onEach { it.hu() }.map { it.code } shouldContain "VAT_RATE_UNSUPPORTED"
+        result.rows.keys.filter { it in setOf("05", "06", "07") } shouldBe emptyList()
+    }
+
+    @Test
+    fun `a period in a year without a rule book blocks instead of assuming that year's rate rows`() {
+        val december2025 = DateRange(d("2025-12-01"), d("2025-12-31"))
+        val result =
+            engine.computePeriod(
+                profile(start = d("2025-06-01")),
+                december2025,
+                listOf(line("sale", VatTreatment.DOMESTIC_SALE, 100_000, 27_000, date = "2025-12-03")),
+            )
+
+        result.isBlocked shouldBe true
+        result.issues.onEach { it.hu() }.map { it.code } shouldContain "RULES_MISSING"
     }
 
     @Test

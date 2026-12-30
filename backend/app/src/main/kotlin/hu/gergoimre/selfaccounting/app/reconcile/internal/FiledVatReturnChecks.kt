@@ -11,6 +11,7 @@ import hu.gergoimre.selfaccounting.core.profile.TaxpayerProfile
 import hu.gergoimre.selfaccounting.core.reconcile.CheckResult
 import hu.gergoimre.selfaccounting.core.reconcile.Reconciliation
 import hu.gergoimre.selfaccounting.core.time.DateRange
+import hu.gergoimre.selfaccounting.core.vat.VatEngine
 import org.springframework.stereotype.Component
 import java.time.LocalDate
 
@@ -20,6 +21,7 @@ class FiledVatReturnChecks(
     private val inputs: FilingInputs,
     private val filings: Filings,
     private val json: Json,
+    private val vatEngine: VatEngine,
 ) {
     fun checks(
         profile: TaxpayerProfile,
@@ -44,7 +46,13 @@ class FiledVatReturnChecks(
                 .lines
                 .filter { it.id.substringBefore('/') in navInvoiceIds }
         return listOf(
-            Reconciliation.vatReturnMatchesNavInvoices(profile, DateRange(filing.periodStart, filing.periodEnd), filed.rows, navLines),
+            Reconciliation.vatReturnMatchesNavInvoices(
+                vatEngine,
+                profile,
+                DateRange(filing.periodStart, filing.periodEnd),
+                filed.rows,
+                navLines,
+            ),
             Reconciliation.a60MatchesRows(filed),
         ).map { it.copy(id = "${it.id}:${filing.periodStart}") }
     }

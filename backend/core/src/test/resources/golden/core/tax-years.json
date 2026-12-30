@@ -182,6 +182,31 @@
         "source": "Art. 2. melléklet I. B) 3.1, https://net.jogtar.hu/jogszabaly?docid=a1700150.tv",
         "value": 1000000
       },
+      "vatRates": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Áfa tv. 82. § (1)–(2), 3. és 3/A. melléklet",
+        "value": {
+          "general": 0.27,
+          "rates": [
+            {
+              "purchaseRow": "64",
+              "rate": 0.05,
+              "saleRow": "05"
+            },
+            {
+              "purchaseRow": "65",
+              "rate": 0.18,
+              "saleRow": "06"
+            },
+            {
+              "purchaseRow": "66",
+              "rate": 0.27,
+              "saleRow": "07"
+            }
+          ]
+        }
+      },
       "vatSmallBusinessExemptionThreshold": {
         "certainty": "CONFIRMED",
         "isProvisional": false,
@@ -404,6 +429,31 @@
         "isProvisional": false,
         "source": "Art. 2. melléklet I. B) 3.1, https://net.jogtar.hu/jogszabaly?docid=a1700150.tv",
         "value": 1000000
+      },
+      "vatRates": {
+        "certainty": "CONFIRMED",
+        "isProvisional": false,
+        "source": "Áfa tv. 82. § (1)–(2), 3. és 3/A. melléklet",
+        "value": {
+          "general": 0.27,
+          "rates": [
+            {
+              "purchaseRow": "64",
+              "rate": 0.05,
+              "saleRow": "05"
+            },
+            {
+              "purchaseRow": "65",
+              "rate": 0.18,
+              "saleRow": "06"
+            },
+            {
+              "purchaseRow": "66",
+              "rate": 0.27,
+              "saleRow": "07"
+            }
+          ]
+        }
       },
       "vatSmallBusinessExemptionThreshold": {
         "certainty": "CONFIRMED",

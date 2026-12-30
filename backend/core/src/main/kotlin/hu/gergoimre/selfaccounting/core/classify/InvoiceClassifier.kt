@@ -3,28 +3,9 @@ package hu.gergoimre.selfaccounting.core.classify
 import hu.gergoimre.selfaccounting.core.Issue
 import hu.gergoimre.selfaccounting.core.Template
 import hu.gergoimre.selfaccounting.core.Text
-import hu.gergoimre.selfaccounting.core.rules.Sourced
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import java.math.BigDecimal
-
-/** Hungarian VAT rates the classifier accepts on domestic invoices. */
-object HungarianVatRates {
-    // TODO(RuleBook): move into TaxYearRules; VatEngine's row mapping (05/06/07, 64/65/66) uses the same three rates.
-    val rates: Sourced<List<BigDecimal>> =
-        Sourced.confirmed(
-            listOf(BigDecimal("0.05"), BigDecimal("0.18"), BigDecimal("0.27")),
-            "Áfa tv. 82. § (1)–(2), 3. és 3/A. melléklet",
-        )
-
-    /**
-     * The general rate, used for reverse-charged services (Áfa tv. 82. § (1)).
-     *
-     * TODO(RuleBook): move into TaxYearRules.
-     */
-    val general: Sourced<BigDecimal> = Sourced.confirmed(BigDecimal("0.27"), "Áfa tv. 82. § (1)")
-
-    fun isKnown(rate: BigDecimal): Boolean = rates.value.any { it.compareTo(rate) == 0 }
-}
 
 /** The VAT treatment decided for one invoice item, with the rule that decided it. */
 data class ClassifiedItem(
@@ -60,6 +41,8 @@ data class ClassifiedInvoice(
  */
 class InvoiceClassifier(
     own: OwnIdentity,
+    /** The VAT rates of the invoice's tax point year come from here. */
+    private val ruleBook: RuleBook,
 ) {
     private val purchases = PurchaseRules(own)
 
@@ -100,9 +83,11 @@ class InvoiceClassifier(
                         t in allowedFor(invoice.direction)
                 }
             }
+        val year = invoice.taxPointDate.year
+        val rates = if (ruleBook.has(year)) ruleBook.forYear(year).vatRates.value else null
         val items =
             invoice.items.map { item ->
-                val context = ItemContext(invoice, item, usableDecision)
+                val context = ItemContext(invoice, item, usableDecision, rates)
                 when (invoice.direction) {
                     InvoiceDirection.INBOUND -> purchases.classify(context)
                     InvoiceDirection.OUTBOUND -> SaleRules.classify(context)

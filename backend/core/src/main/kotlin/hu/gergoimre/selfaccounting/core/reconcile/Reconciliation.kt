@@ -140,12 +140,13 @@ object Reconciliation {
      * reported but still fails, because it must be a decision, not an accident.
      */
     fun vatReturnMatchesNavInvoices(
+        engine: VatEngine,
         profile: TaxpayerProfile,
         period: DateRange,
         filedRows: Map<String, VatReturnRow>,
         navLines: List<VatLine>,
     ): CheckResult {
-        val rebuilt = VatEngine().computePeriod(profile, period, navLines)
+        val rebuilt = engine.computePeriod(profile, period, navLines)
         val details = mutableListOf<Text>()
         for (code in NAV_COVERED_ROWS) {
             val ours = rebuilt.row(code)

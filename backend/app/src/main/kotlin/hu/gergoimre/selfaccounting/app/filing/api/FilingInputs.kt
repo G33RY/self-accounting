@@ -27,7 +27,6 @@ import hu.gergoimre.selfaccounting.core.atalany.RevenueItem
 import hu.gergoimre.selfaccounting.core.classify.BankCategory
 import hu.gergoimre.selfaccounting.core.classify.ClassifiedInvoice
 import hu.gergoimre.selfaccounting.core.classify.SupplierMemory
-import hu.gergoimre.selfaccounting.core.classify.VatLines
 import hu.gergoimre.selfaccounting.core.fx.FxConverter
 import hu.gergoimre.selfaccounting.core.matching.CashPayment
 import hu.gergoimre.selfaccounting.core.matching.InvoiceMatchResult
@@ -180,7 +179,7 @@ class FilingInputs(
             issues += issue("INVOICE_UNCLASSIFIED", blocking = true, ref + ("line" to it.itemId))
         }
         val decided = ci.copy(items = ci.items.filter { !it.needsDecision })
-        val build = VatLines.convert(decided, converter, decisions)
+        val build = core.vatLines(decided, converter, decisions)
         issues += build.issues.map { it.forInvoice(invoice.id) }
         // A share the owner set on a line wins over the partner-wide one.
         val shareByLine = invoice.lines.associate { "${ci.facts.id}/${it.lineNo}" to it.deductibleShare }

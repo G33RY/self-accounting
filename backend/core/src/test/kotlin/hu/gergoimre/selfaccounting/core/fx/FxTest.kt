@@ -15,6 +15,7 @@ import hu.gergoimre.selfaccounting.core.hu
 import hu.gergoimre.selfaccounting.core.money.bd
 import hu.gergoimre.selfaccounting.core.money.huf
 import hu.gergoimre.selfaccounting.core.money.money
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -112,9 +113,9 @@ class FxTest {
             ).copy(
                 taxPointDate = LocalDate.parse("2026-11-06"),
             )
-        val classified = InvoiceClassifier(OWN).classify(eurPurchase, SupplierMemory.EMPTY)
+        val classified = InvoiceClassifier(OWN, RuleBook.DEFAULT).classify(eurPurchase, SupplierMemory.EMPTY)
 
-        val build = VatLines.convert(classified, FxConverter(series, VatFxElection.MNB), SupplierMemory.EMPTY)
+        val build = VatLines.convert(classified, FxConverter(series, VatFxElection.MNB), SupplierMemory.EMPTY, RuleBook.DEFAULT)
 
         build.lines.single().netHuf shouldBe huf(39_500)
         build.lines.single().vatHuf shouldBe huf(10_665)

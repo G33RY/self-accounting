@@ -88,12 +88,12 @@ class ReconciliationTest {
     @Test
     fun `the filed VAT rows match NAV invoice data within one thousand, and a gap is reported per row`() {
         val profile = profile(start = d("2026-06-01"))
-        val filed = VatEngine().computePeriod(profile, november, navLines).rows
+        val filed = VatEngine(RuleBook.DEFAULT).computePeriod(profile, november, navLines).rows
 
-        Reconciliation.vatReturnMatchesNavInvoices(profile, november, filed, navLines).passed shouldBe true
+        Reconciliation.vatReturnMatchesNavInvoices(VatEngine(RuleBook.DEFAULT), profile, november, filed, navLines).passed shouldBe true
 
         val wrong = filed + ("07" to VatReturnRow("07", huf(120_000), huf(38_000)))
-        val check = Reconciliation.vatReturnMatchesNavInvoices(profile, november, wrong, navLines)
+        val check = Reconciliation.vatReturnMatchesNavInvoices(VatEngine(RuleBook.DEFAULT), profile, november, wrong, navLines)
         check.passed shouldBe false
         check.details.single().english shouldContain "Row 07"
     }
@@ -101,7 +101,7 @@ class ReconciliationTest {
     @Test
     fun `rows 18 and 92 equal the A60 totals`() {
         val result =
-            VatEngine().computePeriod(
+            VatEngine(RuleBook.DEFAULT).computePeriod(
                 profile(start = d("2026-06-01")),
                 november,
                 listOf(
@@ -187,7 +187,7 @@ class ReconciliationTest {
 
     @Test
     fun `foreign VAT on a supplier invoice and a deducted AAM invoice both fail their checks`() {
-        val classifier = InvoiceClassifier(OWN)
+        val classifier = InvoiceClassifier(OWN, RuleBook.DEFAULT)
         val irish =
             classifier.classify(
                 invoice(

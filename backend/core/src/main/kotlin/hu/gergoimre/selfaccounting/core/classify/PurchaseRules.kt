@@ -3,7 +3,6 @@ package hu.gergoimre.selfaccounting.core.classify
 import hu.gergoimre.selfaccounting.core.Issue
 import hu.gergoimre.selfaccounting.core.Template
 import hu.gergoimre.selfaccounting.core.classify.ItemContext.Companion.DOMESTIC_REVERSE_CHARGE
-import hu.gergoimre.selfaccounting.core.classify.ItemContext.Companion.VAT_RATE_UNSUPPORTED
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import java.math.BigDecimal
 
@@ -174,7 +173,7 @@ internal class PurchaseRules(
         c: ItemContext,
         rate: BigDecimal,
     ): ClassifiedItem {
-        if (!HungarianVatRates.isKnown(rate)) return c.unsupported(VAT_RATE_UNSUPPORTED, "rate" to rate)
+        c.unknownRate(rate)?.let { return it }
         val issues = mutableListOf<Issue>()
         c.vatAmountCheck()?.let(issues::add)
         if (!own.huTaxNumberOn(c.invoice)) {

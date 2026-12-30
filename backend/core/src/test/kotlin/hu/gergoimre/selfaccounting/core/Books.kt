@@ -13,6 +13,7 @@ import hu.gergoimre.selfaccounting.core.fx.FxRate
 import hu.gergoimre.selfaccounting.core.money.bd
 import hu.gergoimre.selfaccounting.core.money.huf
 import hu.gergoimre.selfaccounting.core.money.money
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import java.time.LocalDate
 import java.time.LocalDateTime
 import java.time.LocalTime
@@ -47,6 +48,29 @@ object Books {
             fee = money("0", currency),
             currency = CurrencyCode.of(currency),
             balance = balance?.let { money(it, currency) },
+        )
+    }
+
+    /** The built-in rule book with [year]'s VAT rates replaced by [rates] (the rows stay the real ones of each rate). */
+    fun ruleBookWithRates(
+        year: Int,
+        vararg rates: String,
+    ): RuleBook {
+        val real = RuleBook.DEFAULT.forYear(year)
+        val kept =
+            real.vatRates.value.rates
+                .filter { rate -> rates.any { bd(it).compareTo(rate.rate) == 0 } }
+        val vatRates = real.vatRates.copy(value = real.vatRates.value.copy(rates = kept))
+        return RuleBook(
+            RuleBook.DEFAULT.taxYears.associateWith {
+                if (it ==
+                    year
+                ) {
+                    real.copy(vatRates = vatRates)
+                } else {
+                    RuleBook.DEFAULT.forYear(it)
+                }
+            },
         )
     }
 

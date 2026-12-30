@@ -38,7 +38,7 @@ class PurchaseStornoCorrectionTest {
                 kind = VatLineKind.DEDUCTION_REVERSAL,
             )
 
-        val result = VatEngine().computePeriod(profile(start = d("2026-01-01")), february, listOf(reversal))
+        val result = VatEngine(RuleBook.DEFAULT).computePeriod(profile(start = d("2026-01-01")), february, listOf(reversal))
 
         result.row("31").tax shouldBe huf(27_000)
         result.row("31").base shouldBe huf(0)
@@ -60,7 +60,7 @@ class PurchaseStornoCorrectionTest {
                 kind = VatLineKind.DEDUCTION_REVERSAL,
             )
         val result =
-            VatEngine().computePeriod(
+            VatEngine(RuleBook.DEFAULT).computePeriod(
                 profile(start = d("2026-01-01")),
                 DateRange(d("2026-02-01"), d("2026-02-28")),
                 listOf(reversal),

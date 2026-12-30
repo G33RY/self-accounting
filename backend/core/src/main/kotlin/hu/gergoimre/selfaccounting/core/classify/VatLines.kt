@@ -7,6 +7,7 @@ import hu.gergoimre.selfaccounting.core.fx.FxConverter
 import hu.gergoimre.selfaccounting.core.fx.ItemForints
 import hu.gergoimre.selfaccounting.core.money.Forint
 import hu.gergoimre.selfaccounting.core.money.toWholeForint
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import hu.gergoimre.selfaccounting.core.vat.VatLine
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import java.math.BigDecimal
@@ -32,6 +33,8 @@ object VatLines {
         item: ClassifiedItem,
         netHuf: Money,
         vatHuf: Money,
+        /** Has the tax point year: [convert] blocks a self-assessed line of a year it lacks. */
+        ruleBook: RuleBook,
         deductibleShare: BigDecimal = BigDecimal.ONE,
     ): VatLine {
         val facts = invoice.facts
@@ -45,7 +48,9 @@ object VatLines {
                 }
 
                 in SELF_ASSESSED -> {
-                    HungarianVatRates.general.value
+                    ruleBook
+                        .forYear(facts.taxPointDate.year)
+                        .vatRates.value.general
                 }
 
                 else -> {
@@ -90,34 +95,54 @@ object VatLines {
         )
     }
 
+    /** Why [item] cannot become a line (a domestic line without its rate, a self-assessed one without its year's rates), or null. */
+    private fun unbuildable(
+        invoice: ClassifiedInvoice,
+        item: ClassifiedItem,
+        itemFacts: InvoiceItemFacts,
+        ruleBook: RuleBook,
+    ): Issue? {
+        val label = listOf("invoice" to invoice.facts.number, "item" to item.itemId, "partner" to invoice.facts.partnerName)
+        val year = invoice.facts.taxPointDate.year
+        return when {
+            item.treatment in DOMESTIC && itemFacts.vatPercentage == null -> {
+                Template(
+                    "issue.VAT_RATE_MISSING.domestic",
+                    "Invoice {invoice} item {item} ({partner}) is domestic, but has no VAT rate: complete the invoice data",
+                ).issue(blocking = true, label)
+            }
+
+            item.treatment in SELF_ASSESSED && !ruleBook.has(year) -> {
+                ItemContext.RULES_MISSING_VAT_RATES.issue(blocking = true, label + ("year" to year))
+            }
+
+            else -> {
+                null
+            }
+        }
+    }
+
     /**
      * Converts and builds every line of [invoice]. Forint amounts printed on the invoice (Áfa tv. 172. §)
      * are used for domestic lines, because deductible VAT cannot exceed the VAT on the invoice
      * (127. § (4)); a different result from our own conversion is reported. Lines of foreign
      * suppliers are converted with the taxpayer's 80. § rate. A domestic line without a VAT rate (the
-     * owner's answer made it domestic) blocks: its VAT cannot go in any rate's row.
+     * owner's answer made it domestic) blocks: its VAT cannot go in any rate's row, and so does a
+     * self-assessed line in a year without a rule book: its rate would be a guess.
      */
     fun convert(
         invoice: ClassifiedInvoice,
         fx: FxConverter,
         memory: SupplierMemory,
+        ruleBook: RuleBook,
     ): VatLineBuild {
         val issues = mutableListOf<Issue>()
         val share = memory.find(PartnerKeys.forInvoice(invoice.facts))?.deductibleShare ?: BigDecimal.ONE
         val lines =
             invoice.items.mapNotNull { item ->
                 val itemFacts = invoice.facts.items.first { it.id == item.itemId }
-                if (item.treatment in DOMESTIC && itemFacts.vatPercentage == null) {
-                    issues +=
-                        Template(
-                            "issue.VAT_RATE_MISSING.domestic",
-                            "Invoice {invoice} item {item} ({partner}) is domestic, but has no VAT rate: complete the invoice data",
-                        ).issue(
-                            blocking = true,
-                            "invoice" to invoice.facts.number,
-                            "item" to item.itemId,
-                            "partner" to invoice.facts.partnerName,
-                        )
+                unbuildable(invoice, item, itemFacts, ruleBook)?.let {
+                    issues += it
                     return@mapNotNull null
                 }
                 when (val forints = fx.vatForints(invoice.facts, itemFacts)) {
@@ -152,7 +177,7 @@ object VatLines {
                                     "rateDate" to forints.rate.date,
                                 )
                         }
-                        build(invoice, item, forints.net, forints.vat, share)
+                        build(invoice, item, forints.net, forints.vat, ruleBook, share)
                     }
                 }
             }

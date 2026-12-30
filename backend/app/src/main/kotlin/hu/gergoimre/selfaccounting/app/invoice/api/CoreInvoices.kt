@@ -11,7 +11,6 @@ import hu.gergoimre.selfaccounting.core.classify.BillingKind
 import hu.gergoimre.selfaccounting.core.classify.BillingPeriod
 import hu.gergoimre.selfaccounting.core.classify.ClassifiedInvoice
 import hu.gergoimre.selfaccounting.core.classify.ClassifiedItem
-import hu.gergoimre.selfaccounting.core.classify.HungarianVatRates
 import hu.gergoimre.selfaccounting.core.classify.InvoiceClassifier
 import hu.gergoimre.selfaccounting.core.classify.InvoiceFacts
 import hu.gergoimre.selfaccounting.core.classify.InvoiceItemFacts
@@ -21,7 +20,11 @@ import hu.gergoimre.selfaccounting.core.classify.SupplyDate
 import hu.gergoimre.selfaccounting.core.classify.SupplyDates
 import hu.gergoimre.selfaccounting.core.classify.SupplyKind
 import hu.gergoimre.selfaccounting.core.classify.SupplyTerms
+import hu.gergoimre.selfaccounting.core.classify.VatLineBuild
+import hu.gergoimre.selfaccounting.core.classify.VatLines
+import hu.gergoimre.selfaccounting.core.fx.FxConverter
 import hu.gergoimre.selfaccounting.core.money.Forint
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import org.springframework.stereotype.Component
 import java.math.BigDecimal
@@ -42,10 +45,11 @@ data class FactsResult(
 @Component
 class CoreInvoices(
     props: AppProperties,
+    private val ruleBook: RuleBook,
     private val dueOnIssueSuppliers: DueOnIssueSuppliers,
 ) {
     private val ownTaxNumber = props.nav.taxNumber
-    private val classifier = InvoiceClassifier(OwnIdentity(ownTaxNumber, props.ownEuVatNumber.ifBlank { null }))
+    private val classifier = InvoiceClassifier(OwnIdentity(ownTaxNumber, props.ownEuVatNumber.ifBlank { null }), ruleBook)
 
     /**
      * The invoice as core's facts, its tax point set by core's supply-date rule ([SupplyDates]); a
@@ -213,7 +217,7 @@ class CoreInvoices(
             paymentDueDate = invoice.paymentDueDate,
             currency = header.currency,
             periodicSettlement = invoice.periodicSettlement,
-            foreignVatCharged = inbound && foreignVatCharged(invoice, partnerCountry),
+            foreignVatCharged = inbound && foreignVatCharged(invoice, partnerCountry, invoice.deliveryDate ?: header.issueDate),
             ownTaxNumbersOnInvoice =
                 listOfNotNull(
                     if (inbound) invoice.customerTaxNumber else invoice.supplierTaxNumber,
@@ -225,6 +229,13 @@ class CoreInvoices(
 
     private fun invoiceRef(invoice: Invoice): List<Pair<String, Any?>> =
         listOf("invoiceId" to invoice.id, "number" to (invoice.invoiceNumber ?: "–"))
+
+    /** The VAT lines of a classified invoice, at the rates of its tax point year ([VatLines.convert]). */
+    fun vatLines(
+        classified: ClassifiedInvoice,
+        fx: FxConverter,
+        memory: SupplierMemory,
+    ): VatLineBuild = VatLines.convert(classified, fx, memory, ruleBook)
 
     /**
      * Core's classification with the owner's supplier decisions. When the owner set every line's
@@ -279,10 +290,15 @@ class CoreInvoices(
     private fun foreignVatCharged(
         invoice: Invoice,
         partnerCountry: String?,
-    ): Boolean =
-        partnerCountry != null && partnerCountry != "HU" &&
+        printedDate: LocalDate,
+    ): Boolean {
+        // Without that year's rates nothing is foreign for sure; the VAT period of that year blocks anyway (RULES_MISSING).
+        if (!ruleBook.has(printedDate.year)) return false
+        val rates = ruleBook.forYear(printedDate.year).vatRates.value
+        return partnerCountry != null && partnerCountry != "HU" &&
             invoice.lines.any { line ->
                 val rate = line.vatRate
-                (line.vatAmount ?: BigDecimal.ZERO).signum() > 0 && rate != null && rate.signum() > 0 && !HungarianVatRates.isKnown(rate)
+                (line.vatAmount ?: BigDecimal.ZERO).signum() > 0 && rate != null && rate.signum() > 0 && !rates.isKnown(rate)
             }
+    }
 }
