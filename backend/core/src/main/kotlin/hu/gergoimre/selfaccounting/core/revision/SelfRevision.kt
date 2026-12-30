@@ -61,36 +61,10 @@ data class QuarterRevision(
     val needsSelfRevision: Boolean get() = changes.isNotEmpty()
 }
 
-/** Jegybanki alapkamat from [from] until the next period starts, in percent per year (e.g. 6.50). */
-data class BaseRatePeriod(
-    val from: LocalDate,
-    val ratePercent: BigDecimal,
-)
-
-/** Whether the self-revised tax was already paid, which caps the surcharge (Art. 212. § (2)–(3)). */
-enum class PaymentSituation {
-    /** The extra tax is paid with the self-revision: no cap. */
-    UNPAID,
-
-    /** Paid in full at the original due date or by an earlier self-revision: capped at 5 000 Ft (212. § (2)). */
-    PAID_IN_FULL,
-
-    /** Declared and paid in a later return: capped at the késedelmi pótlék between the two returns (212. § (3)). */
-    DECLARED_IN_LATER_RETURN,
-}
-
-/** [basis] says how [amount] was computed (or why it was not), shown to the owner. */
-data class Surcharge(
-    val amount: Money?,
-    val days: Long,
-    val basis: Text,
-    val issues: List<Issue>,
-)
-
 /**
  * Compares a filing as stored with a recomputation of the same period. Any difference is a blocking
  * "önellenőrzés kell" issue: a filed return is never corrected silently. The önellenőrzési pótlék is
- * computed from Art. 211–212. § (njt.hu, time state 2026-12-01).
+ * computed by [SelfCheckSurcharge] from the rule book's rule.
  */
 object SelfRevision {
     /** Art. 56. § (3): only a correction of more than 1 000 Ft may be self-revised. */
@@ -240,124 +214,6 @@ object SelfRevision {
         return QuarterRevision(filed.quarter, changes, deltaSzja, deltaTb, deltaSzocho, issues)
     }
 
-    /**
-     * Önellenőrzési pótlék for one tax: for each calendar day of delay, the jegybanki alapkamat in force
-     * that day ÷ 365 (Art. 212. § (1)), the daily rate in percent cut to three decimals (212. § (1b) →
-     * 209. § (2)); one and a half times for a repeated self-revision of the same return (212. § (1a)).
-     * Nothing is due for a correction in the taxpayer's favour (57. § (3)).
-     *
-     * The days run from the day after the original due date to the day of the self-revision, by
-     * analogy with késedelmi pótlék (Art. 206. § (1)); Art. 212 does not state the first day itself.
-     */
-    fun surcharge(
-        taxIncreaseHuf: Money,
-        originalDueDate: LocalDate,
-        revisionDate: LocalDate,
-        baseRates: List<BaseRatePeriod>,
-        repeated: Boolean,
-        situation: PaymentSituation,
-    ): Surcharge {
-        taxIncreaseHuf.requireCurrency(Forint.HUF)
-        if (!taxIncreaseHuf.isPositive) {
-            return Surcharge(
-                Forint.ZERO,
-                0,
-                Template(
-                    "surcharge.basis.inFavour",
-                    "correction in the taxpayer's favour: no " +
-                        "surcharge (Tax Procedure Act § 57 (3))",
-                ).text(),
-                emptyList(),
-            )
-        }
-        if (situation == PaymentSituation.DECLARED_IN_LATER_RETURN) {
-            return Surcharge(
-                null,
-                0,
-                Template("surcharge.basis.laterReturnCap", "Tax Procedure Act § 212 (3) cap").text(),
-                listOf(
-                    Template(
-                        "issue.SURCHARGE_NOT_COMPUTED",
-                        "The tax was declared in a later return: " +
-                            "the surcharge is capped at the late-payment surcharge between the two " +
-                            "returns (Tax Procedure Act § 212 (3)), " +
-                            "which this app does not compute",
-                    ).issue(blocking = true),
-                ),
-            )
-        }
-        val sortedRates = baseRates.sortedBy { it.from }
-        val delayDays = generateSequence(originalDueDate.plusDays(1)) { it.plusDays(1) }.takeWhile { !it.isAfter(revisionDate) }.toList()
-        val rates = delayDays.map { day -> sortedRates.lastOrNull { !it.from.isAfter(day) } ?: return baseRateMissing(day) }
-        var total = Forint.ZERO
-        for (rate in rates) {
-            val dailyPercent = rate.ratePercent.divide(BigDecimal(DAYS_PER_YEAR), DAILY_RATE_DECIMALS, RoundingMode.DOWN)
-            total += taxIncreaseHuf * dailyPercent.movePointLeft(2)
-        }
-        if (repeated) total = total * BigDecimal("1.5")
-        val computed = total.toWholeForint()
-        val capped = situation == PaymentSituation.PAID_IN_FULL && computed > CAP_WHEN_PAID
-        val days = rates.size.toLong()
-        return Surcharge(if (capped) CAP_WHEN_PAID else computed, days, surchargeBasis(repeated, capped).text("days" to days), emptyList())
-    }
-
-    private fun baseRateMissing(day: LocalDate): Surcharge =
-        Surcharge(
-            null,
-            0,
-            Template("surcharge.basis.baseRate", "Tax Procedure Act § 212 (1)").text(),
-            listOf(
-                Template("issue.BASE_RATE_MISSING", "No jegybanki alapkamat known for {date}: add the MNB base-rate history")
-                    .issue(blocking = true, "date" to day),
-            ),
-        )
-
-    private fun surchargeBasis(
-        repeated: Boolean,
-        capped: Boolean,
-    ): Template =
-        when {
-            repeated && capped -> {
-                Template(
-                    "surcharge.basis.computedRepeatedCapped",
-                    "Tax Procedure Act §§ 211–212: {days} {days|day|days}, base rate ÷ 365 cut to 3 decimals, " +
-                        "×1.5 repeated self-revision (§ 212 (1a)), " +
-                        "capped at HUF 5,000 because the tax was paid in full (§ 212 (2))",
-                )
-            }
-
-            repeated -> {
-                Template(
-                    "surcharge.basis.computedRepeated",
-                    "Tax Procedure Act §§ 211–212: {days} {days|day|days}, base rate ÷ 365 cut to 3 " +
-                        "decimals, ×1.5 repeated self-revision (§ 212 (1a))",
-                )
-            }
-
-            capped -> {
-                Template(
-                    "surcharge.basis.computedCapped",
-                    "Tax Procedure Act §§ 211–212: {days} {days|day|days}, base rate ÷ 365 cut to 3 decimals, " +
-                        "capped at HUF 5,000 because the tax was paid in full (§ 212 (2))",
-                )
-            }
-
-            else -> {
-                Template(
-                    "surcharge.basis.computed",
-                    "Tax Procedure Act §§ 211–212: {days} " +
-                        "{days|day|days}, base rate ÷ 365 cut to 3 decimals",
-                )
-            }
-        }
-
-    private val CAP_WHEN_PAID = Forint.of(5_000)
-
-    /** Art. 212. § (1): the base rate is divided by 365 in every year. */
-    private const val DAYS_PER_YEAR = 365
-
-    /** Art. 212. § (1b) → 209. § (2): the daily rate in percent is cut to three decimals. */
-    private const val DAILY_RATE_DECIMALS = 3
     private val DEDUCTION_SIDE_ROWS = setOf("64", "65", "66", "67", "76", "83", "84", "86")
 
     /** [tax] is the tax's short name (VAT, SZJA, TB, szocho) and [period] the period it is due for. */

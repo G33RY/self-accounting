@@ -14,10 +14,7 @@ import java.time.MonthDay
  */
 class RuleBook(
     private val years: Map<Int, TaxYearRules>,
-    /**
-     * Null while the statute text is unconfirmed: the secondary sources disagree on the formula, a
-     * 5,000 Ft cap and rounding to 1,000 Ft, so a self-check that needs it is blocked, never guessed.
-     */
+    /** Null leaves the surcharge unset: a self-check that needs it is then blocked, never guessed. */
     val selfCheckSurcharge: SelfCheckSurchargeRule? = null,
 ) {
     fun forYear(year: Int): TaxYearRules = years[year] ?: throw MissingRulesException("No rule book for tax year $year")
@@ -210,6 +207,6 @@ class RuleBook(
             )
 
         /** The built-in rule books. */
-        val DEFAULT = RuleBook(mapOf(2026 to rules2026, 2027 to rules2027))
+        val DEFAULT = RuleBook(mapOf(2026 to rules2026, 2027 to rules2027), SelfCheckSurchargeRules.RULE)
     }
 }

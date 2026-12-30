@@ -48,8 +48,6 @@ import hu.gergoimre.selfaccounting.core.profile.VatFilingFrequency
 import hu.gergoimre.selfaccounting.core.profile.VatStatus
 import hu.gergoimre.selfaccounting.core.reconcile.Reconciliation
 import hu.gergoimre.selfaccounting.core.reconcile.StatementPeriod
-import hu.gergoimre.selfaccounting.core.revision.BaseRatePeriod
-import hu.gergoimre.selfaccounting.core.revision.PaymentSituation
 import hu.gergoimre.selfaccounting.core.revision.SelfRevision
 import hu.gergoimre.selfaccounting.core.reserve.TaxReserves
 import hu.gergoimre.selfaccounting.core.rules.RuleBook
@@ -433,26 +431,6 @@ class CoreGoldenTest {
                 "general" to h(full, 2027, "3000000", method = HipaMethod.entries.last()),
                 "endedMidYear" to h(profile(start = d("2026-01-01"), end = d("2027-08-31")), 2027, "4000000", advance = "20000"),
             ),
-        )
-    }
-
-    @Test
-    fun `self-revision surcharges`() {
-        val rates = listOf(BaseRatePeriod(d("2024-09-25"), bd("6.50")), BaseRatePeriod(d("2026-08-05"), bd("13.00")))
-        Golden.verify(
-            "core/boundaries/surcharge",
-            PaymentSituation.entries.flatMap { situation ->
-                listOf(false, true).flatMap { repeated ->
-                    listOf("1", "99999.5", "100000", "-5000").map { amount ->
-                        listOf(
-                            amount,
-                            repeated,
-                            situation,
-                            SelfRevision.surcharge(huf(amount), d("2026-07-20"), d("2026-08-19"), rates, repeated, situation),
-                        )
-                    }
-                }
-            },
         )
     }
 

@@ -64,7 +64,7 @@ enum class SurchargeExemption {
 /**
  * The self-check surcharge (önellenőrzési pótlék, Art. 211–212. §), every part a separately sourced
  * value: base rates by date, the daily-rate formula, which days count, the repeat multiplier, rounding
- * and cap, and the exemptions. [RuleBook.DEFAULT] holds none until the statute text is confirmed.
+ * and cap, and the exemptions. [RuleBook.DEFAULT] holds [SelfCheckSurchargeRules.RULE].
  */
 data class SelfCheckSurchargeRule(
     val baseRates: Sourced<BaseRates>,
