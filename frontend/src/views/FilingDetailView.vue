@@ -2,6 +2,7 @@
 import ReloadLatest from '@/components/ReloadLatest.vue'
 import { ifMatch } from '@/api/etag'
 import { computed, nextTick, ref, useId, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { CircleCheck, FileText, Send, TriangleAlert, Wallet, X } from '@lucide/vue'
 import { api, postForm, unwrap } from '@/api/client'
 import type { Filing, FilingDetail, FilingState } from '@/api/types'
@@ -16,6 +17,7 @@ import StatusChip from '@/components/StatusChip.vue'
 import ApprovePanel from '@/components/filing/ApprovePanel.vue'
 import ContributionsResult from '@/components/filing/ContributionsResult.vue'
 import FilingGuide from '@/components/filing/FilingGuide.vue'
+import HipaAdvancePanel from '@/components/filing/HipaAdvancePanel.vue'
 import NavSubmissionPanel from '@/components/filing/NavSubmissionPanel.vue'
 import ShadowCompare from '@/components/filing/ShadowCompare.vue'
 import VatCarryForward from '@/components/filing/VatCarryForward.vue'
@@ -250,6 +252,19 @@ function reload() {
   void filing.reload()
   void versions.reload()
 }
+
+const router = useRouter()
+/** The HIPA advance is asked on the yearly HIPA return it belongs to, while that return can still change. */
+const hipaYear = computed(() => (f.value?.kind === 'HIPA' && f.value.state !== 'SUPERSEDED' && f.value.state !== 'EXTERNAL' ? Number(f.value.periodStart.slice(0, 4)) : null))
+
+/** A recorded advance makes a new version of the return: open it, or reload when nothing changed. */
+async function onAdvanceRecalculated() {
+  await versions.reload()
+  const all = versions.data.value ?? []
+  const newest = [...all].sort((a, b) => b.version - a.version)[0]
+  if (newest && newest.id !== props.id) await router.replace(paths.filing(newest.id))
+  else void filing.reload()
+}
 </script>
 
 <template>
@@ -303,6 +318,8 @@ function reload() {
             </h2>
             <IssueList :issues="f.issues" />
           </section>
+
+          <HipaAdvancePanel v-if="hipaYear !== null" :key="hipaYear" :year="hipaYear" @recalculated="onAdvanceRecalculated" />
 
           <div v-if="f.provisionalInputs.length && f.state !== 'AWAITING_APPROVAL'" class="notice notice-warning">
             <TriangleAlert :size="18" aria-hidden="true" />

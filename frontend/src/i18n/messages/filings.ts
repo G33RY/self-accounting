@@ -308,6 +308,16 @@ export const en = {
       SERVICES_RECEIVED: '04 · services received',
     },
   },
+  hipaAdvance: {
+    title: 'Local business tax (HIPA) advance paid for {year}',
+    help: 'The total local business tax advance you paid to the municipality for {year}. The return subtracts it from the year’s tax, so it waits until you enter it. Enter 0 if you paid none.',
+    none: 'Not recorded yet',
+    amount: 'Advance paid',
+    unit: 'HUF',
+    invalid: 'Enter the advance in whole forints: 0 or more. Enter 0 if you paid none.',
+    saving: 'Saving and recalculating…',
+    saved: 'Advance saved and the returns recalculated.',
+  },
   contributions: {
     noQuarter: 'There is no calculated quarter for this period.',
     intro: 'Form {form}: monthly contribution bases and contributions, in HUF.',
@@ -635,6 +645,16 @@ export const hu: Catalog<typeof en> = {
       SERVICES_SUPPLIED: '03 · nyújtott szolgáltatás',
       SERVICES_RECEIVED: '04 · igénybe vett szolgáltatás',
     },
+  },
+  hipaAdvance: {
+    title: '{year}. évre befizetett HIPA-előleg',
+    help: 'Az önkormányzatnak {year}. évre befizetett iparűzésiadó-előleg összesen. A bevallás levonja az év adójából, ezért addig vár, amíg meg nem adod. Ha nem fizettél, írj 0-t.',
+    none: 'Még nincs rögzítve',
+    amount: 'Befizetett előleg',
+    unit: 'Ft',
+    invalid: 'Az előleget egész forintban add meg: 0 vagy több. Ha nem fizettél, írj 0-t.',
+    saving: 'Mentés és újraszámolás…',
+    saved: 'Előleg elmentve, a bevallások újraszámolva.',
   },
   contributions: {
     noQuarter: 'Ehhez az időszakhoz nincs számított negyedév.',

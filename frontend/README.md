@@ -186,7 +186,9 @@ every invoice from that supplier, then it reads the partner's version, sets the 
 `If-Match` and reloads the invoice. It is not offered while the invoice has unsaved changes. A tax number another partner already
 has is refused with a link to that partner (`PartnerActionError`, from the problem's `params`).
 
-An approved filing shows the manual submission guide (`GET /api/v1/filings/{id}/guide`): the steps,
+The yearly HIPA return's page asks for the HIPA advance paid for its year (`GET`, `PUT
+/api/v1/filings/hipa-advance/{year}`), which the return waits for; saving it recalculates the returns and opens the
+new version. An approved filing shows the manual submission guide (`GET /api/v1/filings/{id}/guide`): the steps,
 every value with a copy button and its place on the form, and which rows NAV pre-fills. The VAT
 return (2665) also offers the ÁNYK XML when the server can build it; otherwise the server's reason is
 shown. Marking a filing submitted needs NAV's érkeztetési szám and can attach the receipt PDF

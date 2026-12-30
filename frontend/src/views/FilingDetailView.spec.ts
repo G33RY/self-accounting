@@ -4,7 +4,8 @@ import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 const get = vi.fn()
-vi.mock('vue-router', () => ({ useRoute: () => ({ query: {}, hash: '' }), useRouter: () => ({ replace: vi.fn(), push: vi.fn() }) }))
+const replace = vi.fn()
+vi.mock('vue-router', () => ({ useRoute: () => ({ query: {}, hash: '' }), useRouter: () => ({ replace, push: vi.fn() }) }))
 vi.mock('@/api/client', () => ({
   api: { GET: (...args: unknown[]) => get(...args), POST: vi.fn() },
   postForm: vi.fn(),
@@ -88,6 +89,11 @@ async function page(f: Record<string, unknown>) {
         ContributionsResult: true,
         ShadowCompare: true,
         ApprovePanel: true,
+        HipaAdvancePanel: {
+          template: '<section data-hipa-advance :data-year="year"><button data-stub-recalculated @click="$emit(\'recalculated\')" /></section>',
+          props: ['year'],
+          emits: ['recalculated'],
+        },
       },
     },
   })
@@ -333,5 +339,45 @@ describe('FilingDetailView versions', () => {
       { version: 'Version 3', amount: false },
       { version: 'Version 2', amount: true },
     ])
+  })
+})
+
+// The owner's decision (2026-12-30): "A screen to enter the HIPA advance, so its blocking issue can be cleared in the app".
+describe('FilingDetailView, the HIPA advance', () => {
+  const hipa = (over: Record<string, unknown> = {}) =>
+    filing({ kind: 'HIPA', state: 'BLOCKED', periodStart: '2026-01-01', periodEnd: '2026-12-31', deadline: '2027-05-31', result: { form: '26HIPAK' }, ...over })
+
+  beforeEach(() => {
+    get.mockReset()
+    replace.mockReset()
+  })
+  afterEach(() => {
+    versions = []
+  })
+
+  it('offers the advance of the return’s year on the HIPA return’s page, and on no other return', async () => {
+    const w = await page(hipa())
+    expect(w.find('[data-hipa-advance]').attributes('data-year')).toBe('2026')
+    expect((await page(filing())).find('[data-hipa-advance]').exists()).toBe(false)
+    expect((await page(hipa({ state: 'SUPERSEDED' }))).find('[data-hipa-advance]').exists()).toBe(false)
+  })
+
+  it('its blocking issue says where on the page to enter the advance, in both languages', async () => {
+    const unknown = { code: 'HIPA_ADVANCE_PAID_UNKNOWN', key: 'issue.HIPA_ADVANCE_PAID_UNKNOWN.noBankPayments', params: { year: '2026' }, message: 'x', blocking: true }
+    const w = await page(hipa({ issues: [unknown] }))
+    expect(w.find('#issues').text()).toContain('Enter it on this return’s page, under “Local business tax (HIPA) advance paid”. Saving it recalculates the return.')
+    setLocale('hu')
+    await flushPromises()
+    // Hungarian hyphenated words carry a word joiner so they break only at the hyphen.
+    expect(w.find('#issues').text().replace(/\u2060/g, '')).toContain('Add meg ennek a bevallásnak az oldalán, a „befizetett HIPA-előleg” résznél. Mentéskor a bevallás újraszámolódik.')
+    setLocale('en')
+  })
+
+  it('opens the recalculated version of the return once the advance is saved', async () => {
+    const w = await page(hipa())
+    versions = [hipa({ id: testId(8), version: 2, state: 'AWAITING_APPROVAL' }), hipa({ state: 'SUPERSEDED' })]
+    await w.find('[data-stub-recalculated]').trigger('click')
+    await flushPromises()
+    expect(replace).toHaveBeenCalledWith(`/filings/${testId(8)}`)
   })
 })
