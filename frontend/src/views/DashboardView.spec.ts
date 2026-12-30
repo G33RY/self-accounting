@@ -306,7 +306,7 @@ describe('DashboardView sales marked paid with no bank credit', () => {
   it('points to the one invoice, asking its question in the app’s date format', async () => {
     const row = await pointer({ ...dashboard, paidWithoutBankCredit: [invented(1)] })
 
-    expect(plain(row.text())).toContain('one invoice marked paid, but no bank credit matches')
+    expect(plain(row.text())).toContain('One invoice marked paid, but no bank credit matches')
     expect(plain(row.text())).toContain('Paid on 2 March 2031, but no bank credit matches. Was it paid in cash?')
     expect(row.findComponent(RouterLinkStub).props('to')).toBe('/documents/invoice/0190a4b2-7c00-7000-8000-000000000201')
   })
@@ -435,5 +435,47 @@ describe('DashboardView › Waiting for you', () => {
     const hungarian = await needMeta()
     expect(hungarian).toContain('lejárt, a határidő ápr. 6. volt')
     expect(hungarian).not.toContain('napja')
+  })
+})
+
+// The owner's words: "one invoice to check", "one bank transaction to categorise" must start with a capital letter, in both languages.
+describe('DashboardView › Waiting for you, one of each', () => {
+  beforeEach(() => {
+    get.mockReset()
+  })
+  afterEach(() => setLocale('en'))
+
+  const one = {
+    ...dashboard,
+    invoicesToCheck: 1,
+    invoicesToCheckAiRead: 0,
+    bankTransactionsNeedingReview: 1,
+    paidWithoutBankCredit: [{ invoiceId: '0190a4b2-7c00-7000-8000-000000000301', number: 'EX-2031-003', message: 'Example question' }],
+  }
+
+  async function rowTitles() {
+    serve(health({}), [], one)
+    const w = mount(DashboardView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    await flushPromises()
+    const titles = w.findAll('.row-title').map((r) => r.text())
+    w.unmount()
+    return titles
+  }
+
+  it('starts each count with a capital letter, in English', async () => {
+    expect(await rowTitles()).toEqual(
+      expect.arrayContaining([
+        'One invoice to check',
+        'One bank transaction to categorise',
+        'One invoice marked paid, but no bank credit matches',
+      ]),
+    )
+  })
+
+  it('starts each count with its number, in Hungarian', async () => {
+    setLocale('hu', { remember: false })
+    expect(await rowTitles()).toEqual(
+      expect.arrayContaining(['1 számla ellenőrzésre vár', '1 banki tétel besorolásra vár', '1 kifizetettnek jelölt számlához nincs banki jóváírás']),
+    )
   })
 })
