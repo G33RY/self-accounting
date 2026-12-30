@@ -1,7 +1,7 @@
 package hu.gergoimre.selfaccounting.app.invoice
 
 import hu.gergoimre.selfaccounting.app.invoice.api.CoreInvoices
-import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
+import hu.gergoimre.selfaccounting.app.invoice.api.OwnerNumbers
 import hu.gergoimre.selfaccounting.core.classify.BillingKind
 import hu.gergoimre.selfaccounting.core.classify.SupplyDate
 import hu.gergoimre.selfaccounting.core.classify.SupplyDateRule
@@ -14,7 +14,7 @@ import java.time.LocalDate
 
 /** An invoice enters the engines only with a currency the app knows; anything else blocks instead of being guessed. */
 class CoreInvoicesTest {
-    private val core = CoreInvoices(AppProperties()) { false }
+    private val core = CoreInvoices(OwnerNumbers({ null }, null)) { false }
 
     @Test
     fun `an invoice in a known currency reaches the engine`() {

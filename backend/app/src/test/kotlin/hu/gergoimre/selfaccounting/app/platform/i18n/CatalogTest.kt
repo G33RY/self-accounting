@@ -163,14 +163,17 @@ class CatalogTest {
         assertThat(wrong.keys).isEmpty()
     }
 
-    /** The owner can only act on a missing server setting by adding it there and restarting. */
+    /** The owner's request (2026-12-30): the missing tax number is fixed in the app, and the blocker says where. */
     @Test
-    fun `a missing tax number in the server's settings says to add it there and restart the app`() {
-        assertThat(
-            all.getValue(Language.EN).getValue("issue.OWN_TAX_NUMBER_NOT_SET"),
-        ).endsWith("add it to the server's settings and restart the app.")
+    fun `a missing tax number says to enter it in Settings, not to edit the server and restart`() {
+        assertThat(all.getValue(Language.EN).getValue("issue.OWN_TAX_NUMBER_NOT_SET"))
+            .endsWith("enter it in Settings, under “Your tax number”.")
+            .doesNotContain("restart")
         assertThat(all.getValue(Language.HU).getValue("issue.OWN_TAX_NUMBER_NOT_SET"))
-            .endsWith("add meg a szerver beállításaiban, és indítsd újra az alkalmazást.")
+            .endsWith("add meg a Beállításokban, „Az adószámod” résznél.")
+            .doesNotContain("indítsd újra")
+        assertThat(all.getValue(Language.EN).getValue("guide.xml.taxNumber")).contains("in Settings, under “Your tax number”")
+        assertThat(all.getValue(Language.HU).getValue("guide.xml.taxNumber")).contains("a Beállításokban, „Az adószámod” résznél")
     }
 
     // The owner's words: the Notes box shows a note "starting with a lowercase" field name.

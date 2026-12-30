@@ -19,7 +19,6 @@ import hu.gergoimre.selfaccounting.app.invoice.api.InvoicePayments
 import hu.gergoimre.selfaccounting.app.invoice.api.NavXmlMapping
 import hu.gergoimre.selfaccounting.app.invoice.api.StornoCorrections
 import hu.gergoimre.selfaccounting.app.partner.api.TaxpayerRegister
-import hu.gergoimre.selfaccounting.app.platform.i18n.OwnerLanguageStore
 import hu.gergoimre.selfaccounting.app.platform.web.IfMatch
 import hu.gergoimre.selfaccounting.core.classify.BankCategory
 import io.kotest.matchers.shouldBe
@@ -37,7 +36,6 @@ import java.util.UUID
 @ApplicationModuleTest(ApplicationModuleTest.BootstrapMode.ALL_DEPENDENCIES)
 @MockitoBean(
     types = [
-        OwnerLanguageStore::class,
         CreditInvoices::class,
         FilingsOfDocuments::class,
         InvoiceImpactAssessor::class,

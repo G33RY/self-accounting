@@ -136,7 +136,7 @@ documents wait for manual entry; NAV not configured: NAV sync reports itself ski
 | `NAV_PASSWORD` | — | Technical user password. |
 | `NAV_SIGN_KEY` | — | Technical user signing key. |
 | `NAV_EXCHANGE_KEY` | — | Technical user exchange key. |
-| `NAV_TAX_NUMBER` | — | The taxpayer's own tax number (its first eight digits tell sales from purchases). |
+| `NAV_TAX_NUMBER` | — | The taxpayer's own tax number (its first eight digits tell sales from purchases). Set, it wins over the Settings page (shown there read-only); empty, the owner enters it in Settings › Your tax number, which needs no restart and sorts the open invoices again. NAV access needs it here, with the other NAV credentials. |
 | `NAV_SOFTWARE_ID` | — | The `softwareId` every NAV request carries: 18 characters `[0-9A-Z-]`, by NAV's convention `HU`, the developer's 8-digit tax number and a suffix of your own (e.g. `HU12345676-ABC0001`). Whoever runs the app is its developer for NAV. Required once the NAV credentials are set: the start-up stops without it. |
 | `NAV_SOFTWARE_DEV_TAX_NUMBER` | — | The developer's tax number in the same block (usually the eight digits in `NAV_SOFTWARE_ID`). Required with it. |
 | `NAV_REQUEST_ID_PREFIX` | empty | Up to 10 characters of `[+a-zA-Z0-9_]` that start every NAV `requestId` (the rest is random, 30 characters in all), so your requests are easy to find in NAV's logs. Empty: fully random. |

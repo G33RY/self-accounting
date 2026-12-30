@@ -18,7 +18,6 @@ import hu.gergoimre.selfaccounting.app.invoice.api.PaidInvoices
 import hu.gergoimre.selfaccounting.app.invoice.api.StornoCorrections
 import hu.gergoimre.selfaccounting.app.partner.api.PartnerPaymentFigures
 import hu.gergoimre.selfaccounting.app.partner.api.TaxpayerRegister
-import hu.gergoimre.selfaccounting.app.platform.i18n.OwnerLanguageStore
 import io.kotest.matchers.shouldBe
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
@@ -30,7 +29,6 @@ import java.util.UUID
 @ApplicationModuleTest(ApplicationModuleTest.BootstrapMode.ALL_DEPENDENCIES)
 @MockitoBean(
     types = [
-        OwnerLanguageStore::class,
         FilingsOfDocuments::class,
         InvoiceImpactAssessor::class,
         InvoicePayments::class,

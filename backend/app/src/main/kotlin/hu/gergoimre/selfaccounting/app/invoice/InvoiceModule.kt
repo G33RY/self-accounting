@@ -14,6 +14,8 @@ import org.springframework.modulith.ApplicationModule
         "partner::api",
         "partner::events",
         "platform",
+        "settings::api",
+        "settings::events",
     ],
 )
 class InvoiceModule

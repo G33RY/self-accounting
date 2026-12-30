@@ -1,5 +1,7 @@
 package hu.gergoimre.selfaccounting.app.invoice.internal
 
+import hu.gergoimre.selfaccounting.app.platform.common.HuTaxNumberFormat
+
 /**
  * Format checks of tax identifiers, offline: the Hungarian adószám with its check digit, and the
  * EU VAT number's national format. Nothing is looked up (no VIES call).
@@ -7,23 +9,13 @@ package hu.gergoimre.selfaccounting.app.invoice.internal
 object IdentifierChecks {
     enum class Problem { FORMAT, CHECKSUM }
 
-    private val HU_TAX_NUMBER = Regex("\\d{8}(-?[1-5]-?\\d{2})?")
-    private val CDV_WEIGHTS = intArrayOf(9, 7, 3, 1, 9, 7, 3)
-    private const val CDV_MODULUS = 10
-
-    /**
-     * A Hungarian adószám (12345678-1-42) or its törzsszám (12345678): eight digits whose last is the
-     * check digit of the first seven (weights 9, 7, 3, 1, 9, 7, 3; the digit makes the sum a
-     * multiple of ten), then the VAT code 1–5 and the two-digit county code. Null when it is valid.
-     */
-    fun huTaxNumber(raw: String): Problem? {
-        val compact = raw.trim().replace(" ", "")
-        if (!HU_TAX_NUMBER.matches(compact)) return Problem.FORMAT
-        val digits = compact.filter(Char::isDigit).map { it - '0' }
-        val sum = CDV_WEIGHTS.indices.sumOf { digits[it] * CDV_WEIGHTS[it] }
-        val checkDigit = digits[CDV_WEIGHTS.size]
-        return if ((CDV_MODULUS - sum % CDV_MODULUS) % CDV_MODULUS == checkDigit) null else Problem.CHECKSUM
-    }
+    /** A Hungarian adószám or its törzsszám, with its check digit ([HuTaxNumberFormat.check]). Null when it is valid. */
+    fun huTaxNumber(raw: String): Problem? =
+        when (HuTaxNumberFormat.check(raw)) {
+            null -> null
+            HuTaxNumberFormat.Problem.FORMAT -> Problem.FORMAT
+            HuTaxNumberFormat.Problem.CHECKSUM -> Problem.CHECKSUM
+        }
 
     /**
      * The national formats of EU VAT numbers, after the two-letter prefix (Greece uses EL, Northern

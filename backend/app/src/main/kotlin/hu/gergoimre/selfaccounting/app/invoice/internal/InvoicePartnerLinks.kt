@@ -8,16 +8,15 @@ import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoicePartnerBasis
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceSourceKind
 import hu.gergoimre.selfaccounting.app.invoice.api.Invoices
+import hu.gergoimre.selfaccounting.app.invoice.api.OwnerNumbers
 import hu.gergoimre.selfaccounting.app.invoice.api.PartnerChoice
 import hu.gergoimre.selfaccounting.app.invoice.api.Verification
-import hu.gergoimre.selfaccounting.app.invoice.api.ownNumbers
 import hu.gergoimre.selfaccounting.app.invoice.events.InvoicePartnerChanged
 import hu.gergoimre.selfaccounting.app.partner.api.ObservedParty
 import hu.gergoimre.selfaccounting.app.partner.api.PartnerId
 import hu.gergoimre.selfaccounting.app.partner.api.PartnerResolution
 import hu.gergoimre.selfaccounting.app.partner.api.Partners
 import hu.gergoimre.selfaccounting.app.platform.common.exception
-import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
 import hu.gergoimre.selfaccounting.app.platform.events.DomainEvents
 import hu.gergoimre.selfaccounting.core.classify.CustomerVatStatus
 import hu.gergoimre.selfaccounting.core.partner.DataSource
@@ -37,7 +36,7 @@ class InvoicePartnerLinks(
     private val repo: Invoices,
     private val links: InvoicePartnerRepository,
     private val partners: Partners,
-    private val props: AppProperties,
+    private val ownerNumbers: OwnerNumbers,
     private val events: DomainEvents,
     private val audit: AuditLog,
     private val tx: TransactionTemplate,
@@ -65,7 +64,7 @@ class InvoicePartnerLinks(
                     invoice.customerGroupMemberTaxNumber,
                 )
             }
-        if (props.ownNumbers.isOwn(party.taxNumber, party.euVatNumber)) return null
+        if (ownerNumbers.current().isOwn(party.taxNumber, party.euVatNumber)) return null
         return party.takeIf { listOf(it.name, it.taxNumber, it.euVatNumber).any { v -> !v.isNullOrBlank() } }
     }
 

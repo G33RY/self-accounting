@@ -9,7 +9,6 @@ import hu.gergoimre.selfaccounting.app.invoice.internal.InvoiceClassifier
 import hu.gergoimre.selfaccounting.app.invoice.internal.NavInvoiceImports
 import hu.gergoimre.selfaccounting.app.invoice.internal.OwnerInvoiceChanges
 import hu.gergoimre.selfaccounting.app.invoice.internal.existing
-import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
 import hu.gergoimre.selfaccounting.app.platform.web.IfMatch
 import hu.gergoimre.selfaccounting.core.Text
 import hu.gergoimre.selfaccounting.core.classify.BillingKind
@@ -110,7 +109,7 @@ data class AppliedReading(
 @Service
 class InvoiceService(
     private val repo: Invoices,
-    private val props: AppProperties,
+    private val ownerNumbers: OwnerNumbers,
     private val classifier: InvoiceClassifier,
     private val drafts: DocumentInvoiceDrafts,
     private val navImports: NavInvoiceImports,
@@ -129,7 +128,7 @@ class InvoiceService(
         supplierTaxNumber: String?,
         supplierEuVatNumber: String?,
     ): InvoiceDirection =
-        if (props.ownNumbers.isOwn(supplierTaxNumber, supplierEuVatNumber)) InvoiceDirection.OUTBOUND else InvoiceDirection.INBOUND
+        if (ownerNumbers.current().isOwn(supplierTaxNumber, supplierEuVatNumber)) InvoiceDirection.OUTBOUND else InvoiceDirection.INBOUND
 
     /**
      * Stores a draft read from a document. If the same invoice is already known (e.g. from NAV), the

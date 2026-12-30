@@ -62,3 +62,16 @@ describe('IssueList hyphenated words', () => {
     expect(mount(IssueList, { props: { issues: hipa } }).find('.title').text()).toContain('HIPA-\u2060bevallás és -\u2060különbözet')
   })
 })
+
+// The owner's request (2026-12-30): the tax-number blocker said to edit the server's settings and restart; it now says where in the app.
+describe('IssueList, the missing tax number', () => {
+  const missing = [{ code: 'OWN_TAX_NUMBER_NOT_SET', key: 'issue.OWN_TAX_NUMBER_NOT_SET', params: {}, message: 'x', blocking: true }] as unknown as Issue[]
+
+  it('says to enter it in Settings, in both languages, and never to restart', () => {
+    expect(mount(IssueList, { props: { issues: missing } }).text()).toContain('Enter it in Settings, under “Your tax number”.')
+    setLocale('hu')
+    const hu = mount(IssueList, { props: { issues: missing } }).text()
+    expect(hu).toContain('Add meg a Beállításokban, „Az adószámod” résznél.')
+    expect(hu).not.toContain('indítsd újra')
+  })
+})

@@ -21,6 +21,7 @@ import hu.gergoimre.selfaccounting.app.platform.common.exception
 import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
 import hu.gergoimre.selfaccounting.app.platform.i18n.Catalog
 import hu.gergoimre.selfaccounting.app.profile.api.ProfileService
+import hu.gergoimre.selfaccounting.app.settings.api.OwnTaxNumber
 import hu.gergoimre.selfaccounting.core.Issue
 import hu.gergoimre.selfaccounting.core.Text
 import hu.gergoimre.selfaccounting.core.atalany.QuarterResult
@@ -113,6 +114,7 @@ class FilingGuides(
     private val ruleBook: RuleBook,
     private val invoices: Invoices,
     private val props: AppProperties,
+    private val ownTaxNumber: OwnTaxNumber,
     private val json: Json,
 ) {
     fun forFiling(id: FilingId): FilingGuide {
@@ -137,7 +139,7 @@ class FilingGuides(
                 filing.periodEnd,
                 vat,
                 frequency(filing),
-                digits(props.nav.taxNumber),
+                digits(ownTaxNumber.get().orEmpty()),
                 props.ownerTaxId.filter(Char::isDigit),
             ),
         )
@@ -363,7 +365,7 @@ class FilingGuides(
                 Catalog.text("guide.xml.selfRevision")
             }
 
-            digits(props.nav.taxNumber).length != HuTaxNumberFormat.DIGITS -> {
+            digits(ownTaxNumber.get().orEmpty()).length != HuTaxNumberFormat.DIGITS -> {
                 Catalog.text("guide.xml.taxNumber")
             }
 

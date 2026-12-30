@@ -14,9 +14,15 @@ enum class SettingsChange {
 
     /** The accountant's last row 86, the first managed VAT period's carry-forward. */
     OPENING_VAT_CARRY_FORWARD,
+
+    /** The owner's own tax number entered on the Settings page: which invoices are theirs, and the returns' header. */
+    OWN_TAX_NUMBER,
 }
 
-/** A setting the returns depend on changed: which periods are the app's, or the opening carry-forward. */
+/**
+ * A setting the invoices or the returns depend on changed: which periods are the app's, the opening
+ * carry-forward, or the owner's tax number.
+ */
 data class SettingsChanged(
     val change: SettingsChange,
     val managedFrom: LocalDate?,
