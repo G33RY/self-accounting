@@ -749,7 +749,7 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
 
             <section v-if="supply" class="panel panel-pad stack" aria-labelledby="supply-title">
               <h2 id="supply-title">{{ t('invoice.supply.title') }}</h2>
-              <p v-if="showBilling && !customsDecision" class="muted">{{ t('invoice.supply.intro') }}</p>
+              <p v-if="showBilling && !customsDecision && !supply?.acquisitionTaxPoint" class="muted">{{ t('invoice.supply.intro') }}</p>
               <!-- The server works the date out from the saved invoice: an unsaved change makes its words stale. -->
               <p v-if="dirty" role="status" aria-live="polite">{{ t('invoice.supply.onSave') }}</p>
               <div v-else :class="supply.blocking ? 'notice notice-warning stack-sm' : 'stack-sm'" role="status" aria-live="polite">
