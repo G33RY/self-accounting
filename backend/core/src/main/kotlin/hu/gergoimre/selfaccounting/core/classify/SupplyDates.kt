@@ -193,7 +193,7 @@ object SupplyDates {
     private const val MAX_PERIOD_MONTHS = 12L
 
     fun determine(terms: SupplyTerms): SupplyDate {
-        if (terms.customsDecision) return customsDecision(terms)
+        if (terms.customsDecision) return CustomsDecisionDates.determine(terms) { ownerSet(it, periodic = false, prepayment = false) }
         val issuerDetermined = terms.direction == InvoiceDirection.OUTBOUND || terms.partnerCountry?.uppercase() == "HU"
         if (issuerDetermined) return issuerDate(terms)
         val period = terms.billingPeriod
@@ -234,16 +234,6 @@ object SupplyDates {
             printed != null -> determined(printed, SupplyDateRule.ISSUER_PRINTED)
             else -> determined(terms.issueDate, SupplyDateRule.ISSUER_ISSUE_DATE)
         }
-    }
-
-    /**
-     * Import VAT is deducted with the customs decision and the proof that it was paid (Áfa tv. 120. § c),
-     * 127. § (1) c) ca)): on the decision's day, or the payment day when that is later.
-     */
-    private fun customsDecision(terms: SupplyTerms): SupplyDate {
-        terms.ownerDate?.let { return ownerSet(it, periodic = false, prepayment = false) }
-        val paid = terms.paidDate ?: return unknown(terms, SupplyDateGap.IMPORT_VAT_PAID)
-        return determined(maxOf(terms.issueDate, paid), SupplyDateRule.CUSTOMS_DECISION)
     }
 
     private fun prepayment(terms: SupplyTerms): SupplyDate {
@@ -408,12 +398,6 @@ object SupplyDates {
                 ),
             SupplyDateRule.PREPAYMENT to
                 Template("supplyDate.rule.PREPAYMENT", "{date}: a prepayment, taxed on the day it was paid (VAT Act § 59 (1), (3))"),
-            SupplyDateRule.CUSTOMS_DECISION to
-                Template(
-                    "supplyDate.rule.CUSTOMS_DECISION",
-                    "{date}: import VAT set by a customs decision, deductible once the decision is held and the tax paid " +
-                        "(VAT Act § 120 c), § 127 (1) c))",
-                ),
             SupplyDateRule.OWNER to Template("supplyDate.rule.OWNER", "{date}: set by hand"),
         )
 
@@ -461,11 +445,6 @@ object SupplyDates {
                     "issue.SUPPLY_DATE_UNKNOWN.supplyDate",
                     "Invoice {number} from a supplier outside the EU bills a one-off supply without a supply date (VAT Act § 55 (1)); " +
                         "set the day the supply was completed",
-                ),
-            "importVatPaid" to
-                Template(
-                    "issue.SUPPLY_DATE_UNKNOWN.importVatPaid",
-                    "Customs decision {number}: its import VAT is deducted once paid (VAT Act § 127 (1) c)); set the day you paid it",
                 ),
         )
 }
