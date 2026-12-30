@@ -167,6 +167,14 @@ function hintText(h: ArithmeticHint): string {
   return t(`invoice.hints.${h.code}` as MessageKey, { expected: money(h.expected), actual: money(h.actual) })
 }
 
+/** The server's check that says what a live hint says, for the values as saved. */
+const CHECK_OF_HINT: Partial<Record<ArithmeticHint['code'], string>> = {
+  lineVat: 'LINE_VAT_NOT_RATE_TIMES_NET',
+  netTotal: 'LINES_DO_NOT_ADD_UP',
+  vatTotal: 'LINES_DO_NOT_ADD_UP',
+  grossTotal: 'NET_PLUS_VAT_NOT_GROSS',
+}
+
 function checksAt(path: string | null): Check[] {
   return path ? (review.value?.checks ?? []).filter((c) => c.field === path) : []
 }
@@ -178,7 +186,8 @@ function fieldReview(saved: string | null, current: string): FieldReview {
   const out: FieldReview = {
     provenance,
     checks: checksAt(saved),
-    hints: hints.value.filter((h) => h.field === current).map(hintText),
+    // A failed check already says it under the field; the hint would repeat it.
+    hints: hints.value.filter((h) => h.field === current && !checksAt(saved).some((c) => c.code === CHECK_OF_HINT[h.code])).map(hintText),
     error: errors.value[current],
   }
   if (provenance?.nav !== undefined && saved && !sameValue(provenance.nav, value)) out.nav = displayValue(saved, provenance.nav, currency.value)
