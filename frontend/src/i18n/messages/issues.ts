@@ -308,7 +308,7 @@ export const hu: Catalog<typeof en> = {
   FOREIGN_GOODS_SALE: { title: 'Termékértékesítés külföldre (Közösségen belüli értékesítés vagy export), ezt a rendszer nem vallja be.', action: 'Ehhez könyvelő kell, vagy küldd be a bevallást kézzel az útmutatóval.' },
   EU_GOODS_ADVANCE: { title: 'Előleg másik uniós országból beszerzett termékre, ezt a rendszer nem vallja be.', action: 'Ehhez könyvelő kell, vagy küldd be a bevallást kézzel az útmutatóval.' },
   EU_GOODS_WHILE_EXEMPT: { title: 'Termékbeszerzés másik uniós országból alanyi adómentesként, ezt a rendszer nem vallja be.', action: 'Ehhez könyvelő kell, vagy küldd be a bevallást kézzel az útmutatóval.' },
-  IMPORT_CUSTOMS_DECISION_NEEDED: { title: 'Termékimport az Unión kívülről: az áfája a vámhatározatban van, nem ezen a számlán.', action: 'Töltsd fel a vámhatározatot, és jelöld az áfasorát import áfának.' },
+  IMPORT_CUSTOMS_DECISION_NEEDED: { title: 'Termékimport az Unión kívülről: az ÁFÁ-ja a vámhatározatban van, nem ezen a számlán.', action: 'Töltsd fel a vámhatározatot, és jelöld az ÁFA-sorát import ÁFÁ-nak.' },
   VAT_EXEMPTION_UNSUPPORTED: { title: 'Egy számlasoron olyan adómentességi eset áll, amelyet a rendszer nem vall be.', action: 'Ehhez könyvelő kell, vagy küldd be a bevallást kézzel az útmutatóval.' },
   VAT_CASE_UNSUPPORTED: { title: 'Egy belföldi értékesítésen olyan ÁFA-eset áll, amelyet a rendszer nem vall be.', action: 'Ehhez könyvelő kell, vagy küldd be a bevallást kézzel az útmutatóval.' },
   VAT_OUT_OF_SCOPE_UNSUPPORTED: { title: 'Egy számlasoron olyan ÁFA hatályán kívüli eset áll, amelyet a rendszer nem vall be.', action: 'Ehhez könyvelő kell, vagy küldd be a bevallást kézzel az útmutatóval.' },
