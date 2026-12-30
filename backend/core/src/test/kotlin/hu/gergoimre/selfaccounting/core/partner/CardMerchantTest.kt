@@ -37,4 +37,12 @@ class CardMerchantTest {
         names("GOOGLE CLOUD EMEA") shouldBe listOf("GOOGLE CLOUD EMEA", "GOOGLE CLOUD", "GOOGLE")
         names("SQUAREDEAL BUDAPEST") shouldBe listOf("SQUAREDEAL BUDAPEST", "SQUAREDEAL")
     }
+
+    @Test
+    fun `a card charge is remembered by the merchant behind the processor's prefix, without a changing order reference`() {
+        CardMerchant.merchant("BARION *EXAMPLESHOP") shouldBe "EXAMPLESHOP"
+        CardMerchant.merchant("PayPal * Examplestore") shouldBe "Examplestore"
+        CardMerchant.merchant("AMZN Mktp DE*1A2B3C4D5") shouldBe "AMZN Mktp"
+        CardMerchant.merchant("Examplehost.com") shouldBe "Examplehost.com"
+    }
 }

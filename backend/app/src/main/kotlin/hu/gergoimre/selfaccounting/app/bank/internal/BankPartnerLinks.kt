@@ -12,6 +12,7 @@ import hu.gergoimre.selfaccounting.app.platform.common.exception
 import hu.gergoimre.selfaccounting.core.bank.BankFormat
 import hu.gergoimre.selfaccounting.core.classify.BankCategory
 import hu.gergoimre.selfaccounting.core.classify.SupplierMemory
+import hu.gergoimre.selfaccounting.core.partner.CardMerchant
 import hu.gergoimre.selfaccounting.core.partner.DecisionField
 import org.springframework.stereotype.Component
 import org.springframework.transaction.support.TransactionTemplate
@@ -44,7 +45,7 @@ class BankPartnerLinks(
 
     /**
      * Remembers [category] for the row's partner: the one the owner chose, which also learns the
-     * row's name; else the partner of the invoice it pays; else the one partner known by the row's
+     * row's name (a card payment's merchant, [CardMerchant.merchant]); else the partner of the invoice it pays; else the one partner known by the row's
      * name, made when nobody is (an own account for an own transfer). A name several partners share
      * is not remembered: nobody can tell whose.
      */
@@ -55,7 +56,7 @@ class BankPartnerLinks(
         actor: String,
     ) {
         tx.executeWithoutResult {
-            val name = names(row).first()
+            val name = cardMerchant(row)?.let(CardMerchant::merchant) ?: names(row).first()
             val seenOn = row.bookedAt.toLocalDate()
             val partner =
                 if (chosen != null) {
@@ -121,14 +122,14 @@ class BankPartnerLinks(
 
     /** The one partner the row's names find; null when none does or several do. */
     private fun byName(row: StoredBankTransaction): PartnerId? {
-        if (BankFormat.of(row.bank)?.isCard(row.type) ==
-            true
-        ) {
-            return partners.holdersOfMerchant(row.counterparty ?: row.description).singleOrNull()
-        }
+        cardMerchant(row)?.let { return partners.holdersOfMerchant(it).singleOrNull() }
         // The first name any partner holds decides: a description is tried only when nobody has the counterparty's name.
         return names(row).firstNotNullOfOrNull { name -> partners.holdersOfName(name).takeIf { it.isNotEmpty() } }?.singleOrNull()
     }
+
+    /** A card payment's merchant as the card network printed it; null for any other row. */
+    private fun cardMerchant(row: StoredBankTransaction): String? =
+        (row.counterparty ?: row.description).takeIf { BankFormat.of(row.bank)?.isCard(row.type) == true }
 
     /** The names a row goes by: its counterparty, then its description (card payments carry the merchant there). */
     fun names(row: StoredBankTransaction): List<String> =

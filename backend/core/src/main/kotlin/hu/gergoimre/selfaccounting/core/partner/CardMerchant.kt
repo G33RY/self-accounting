@@ -28,6 +28,19 @@ object CardMerchant {
         return (listOfNotNull(PartnerIdentity.parse(IdentifierKind.NAME, descriptor)) + leadingWords(merchant)).distinctBy { it.normalised }
     }
 
+    /**
+     * The name a card charge's merchant is remembered by, as printed: behind a processor's prefix the
+     * merchant, for the marketplace the marketplace; else the whole descriptor.
+     */
+    fun merchant(descriptor: String): String =
+        MARKETPLACE.find(descriptor)?.groupValues?.get(1)
+            ?: PROCESSOR
+                .find(descriptor)
+                ?.groupValues
+                ?.get(1)
+                ?.trim()
+            ?: descriptor
+
     private fun leadingWords(name: String): List<PartnerIdentifier> {
         val words = PartnerIdentity.name(name)?.split(' ') ?: return emptyList()
         return (words.size downTo 1)

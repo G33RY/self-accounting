@@ -149,6 +149,38 @@ class BankPartnerLinksIT : IntegrationTest() {
     }
 
     @Test
+    fun `a marketplace charge the owner gave a partner links the next charge, whose order reference differs, to it too`() {
+        val marketplace = partner("Example Marketplace Sarl")
+        import(
+            """
+            Type,Product,Started Date,Completed Date,Description,Amount,Fee,Currency,State,Balance
+            CARD_PAYMENT,Current,2026-11-05 11:00:00,2026-11-05 12:00:00,AMZN Mktp DE*1A2B3C4D5,-5490.00,0.00,HUF,COMPLETED,94510.00
+            """.trimIndent(),
+        )
+        val first = rows().getValue("AMZN Mktp DE*1A2B3C4D5")
+        mockMvc
+            .patch("/api/v1/bank-transactions/${first["id"].asString()}") {
+                ifMatch(mockMvc.bankTransactionETag(java.util.UUID.fromString(first["id"].asString())))
+                contentType = MediaType.APPLICATION_JSON
+                content = """{"category":"BUSINESS_EXPENSE","partnerId":"$marketplace","remember":true}"""
+            }.andExpect { status { isOk() } }
+        settle()
+        val before = partners()
+
+        import(
+            """
+            Type,Product,Started Date,Completed Date,Description,Amount,Fee,Currency,State,Balance
+            CARD_PAYMENT,Current,2026-11-20 11:00:00,2026-11-20 12:00:00,AMZN Mktp DE*7Z8Y9X0W1,-2990.00,0.00,HUF,COMPLETED,91520.00
+            """.trimIndent(),
+        )
+
+        val next = rows().getValue("AMZN Mktp DE*7Z8Y9X0W1")
+        linkedPartner(next) shouldBe marketplace
+        next["partnerLink"]["basis"].asString() shouldBe "NAME"
+        partners() shouldBe before
+    }
+
+    @Test
     fun `card payments imported without their merchant get it, and their partner, from the linking job`() {
         val host = partner("Examplehost GmbH")
         val electronics = partner("Példa Elektronika Kft", alias = "Exampletronic")
