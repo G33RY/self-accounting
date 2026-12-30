@@ -499,6 +499,9 @@ describe('InvoiceReviewView supply date', () => {
       invoiceDetailFixture({
         ...upgrade,
         supplyDate: { date: null, rule: null, blocking: true, missing: 'PERIOD', dueOnIssue: false, message: question },
+        // As the server sends it: the same supply-date issue is also why the invoice awaits classification.
+        classificationStatus: 'NEEDS_REVIEW',
+        classificationReasons: [{ key: 'issue.SUPPLY_DATE_UNKNOWN.period', params: { number: 'EP-1120' }, message: question }],
         checks: ['billingPeriodStart', 'billingPeriodEnd'].map((field) => ({
           field,
           code: 'SUPPLY_DATE_UNKNOWN',

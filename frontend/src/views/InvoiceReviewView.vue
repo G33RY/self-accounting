@@ -495,6 +495,13 @@ const needsConfirm = computed(() => {
   return !!v && v.status !== 'CANCELLED' && (v.status === 'NEEDS_REVIEW' || v.classificationStatus !== 'CONFIRMED' || verification.value === 'AI_UNVERIFIED')
 })
 /** The classification's reasons are a question for the owner only while it is not decided; after that they say how it was decided. */
+/**
+ * Why the invoice awaits classification. The supply date's own issue is written out in full under
+ * "Supply date", together with its question, so it is not repeated here.
+ */
+const classificationReasons = computed(() =>
+  (inv.value?.classificationReasons ?? []).filter((r) => !(supply.value && r.key.startsWith('issue.SUPPLY_DATE_UNKNOWN'))),
+)
 const awaitsClassification = computed(() => inv.value?.classificationStatus === 'NEEDS_REVIEW' || inv.value?.classificationStatus === 'UNCLASSIFIED')
 /** Blocking checks on the saved invoice stop a plain confirm, unless edits are waiting: saving them may fix it. */
 const confirmBlocked = computed(() => blocking.value.length > 0 && !dirty.value)
@@ -692,16 +699,16 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
             {{ t('invoice.checks.allPassed') }}
           </p>
 
-          <div v-if="inv.classificationReasons.length && awaitsClassification" class="notice notice-info">
+          <div v-if="classificationReasons.length && awaitsClassification" class="notice notice-info">
             <div class="stack-sm">
               <p class="strong">{{ t('invoice.classificationReasons') }}</p>
               <ul class="plain-list">
-                <li v-for="(r, n) in inv.classificationReasons" :key="n">{{ serverText(r.message) }}</li>
+                <li v-for="(r, n) in classificationReasons" :key="n">{{ serverText(r.message) }}</li>
               </ul>
             </div>
           </div>
-          <ul v-else-if="inv.classificationReasons.length" class="plain-list small secondary">
-            <li v-for="(r, n) in inv.classificationReasons" :key="n">{{ serverText(r.message) }}</li>
+          <ul v-else-if="classificationReasons.length" class="plain-list small secondary">
+            <li v-for="(r, n) in classificationReasons" :key="n">{{ serverText(r.message) }}</li>
           </ul>
 
           <div v-if="findings.length" class="notice notice-info">
