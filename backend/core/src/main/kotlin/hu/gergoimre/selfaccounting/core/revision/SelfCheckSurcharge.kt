@@ -6,13 +6,13 @@ import hu.gergoimre.selfaccounting.core.money.Forint
 import hu.gergoimre.selfaccounting.core.rules.SelfCheckSurchargeRule
 import hu.gergoimre.selfaccounting.core.rules.SurchargeExemption
 import java.math.BigDecimal
-import java.math.MathContext
+import java.math.RoundingMode
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
 /**
  * Computes a self-check surcharge from a [SelfCheckSurchargeRule]: each accruing day is charged at
- * the daily rate of the base rate in force on it, the total is multiplied for a repeated self-check,
+ * the daily rate of the base rate in force on it, cut to the rule's decimals, the total is multiplied for a repeated self-check,
  * then rounded and capped. It applies only what the rule says; it holds no legal value of its own.
  */
 object SelfCheckSurcharge {
@@ -53,8 +53,6 @@ object SelfCheckSurcharge {
         ) : Result
     }
 
-    private val PRECISION = MathContext.DECIMAL64
-
     fun compute(
         rule: SelfCheckSurchargeRule,
         input: Input,
@@ -85,7 +83,11 @@ object SelfCheckSurcharge {
                     runs
                 }.map { run ->
                     val rate = run.first().second
-                    val perDay = (rate * daily.multiplier + daily.addition).divide(BigDecimal(daily.yearDays), PRECISION)
+                    val perDayPercent =
+                        (rate * daily.multiplier + daily.addition)
+                            .movePointRight(2)
+                            .divide(BigDecimal(daily.yearDays), daily.percentDecimals, RoundingMode.DOWN)
+                    val perDay = perDayPercent.movePointLeft(2)
                     Segment(run.first().first, run.last().first, run.size, rate, input.increase * (perDay * BigDecimal(run.size)))
                 }
         val raw = segments.map { it.amount }.sum(Forint.HUF)

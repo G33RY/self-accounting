@@ -22,11 +22,15 @@ data class BaseRates(
         if (day.isAfter(knownUntil)) null else segments.filter { !it.from.isAfter(day) }.maxByOrNull { it.from }?.rate
 }
 
-/** The surcharge's daily rate: (base rate × [multiplier] + [addition]) / [yearDays]. */
+/**
+ * The surcharge's daily rate: (base rate × [multiplier] + [addition]) / [yearDays], in percent cut
+ * to [percentDecimals] decimals, the further decimals dropped.
+ */
 data class DailyRateRule(
     val multiplier: BigDecimal,
     val addition: BigDecimal,
     val yearDays: Int,
+    val percentDecimals: Int,
 )
 
 /** Which days accrue: from the due date or the day after it, through the self-check's day or the day before it. */

@@ -76,7 +76,7 @@ class SelfCheckSheetsTest {
                     BaseRates(listOf(BaseRateSegment(LocalDate.of(2027, 1, 1), BigDecimal("0.0365"))), LocalDate.of(2027, 12, 31)),
                     "test",
                 ),
-                Sourced.provisional(DailyRateRule(BigDecimal.ONE, BigDecimal.ZERO, 365), "test"),
+                Sourced.provisional(DailyRateRule(BigDecimal.ONE, BigDecimal.ZERO, 365, 3), "test"),
                 Sourced.provisional(DayCountRule(startsDayAfterDue = true, includesSelfCheckDay = true), "test"),
                 Sourced.provisional(BigDecimal("1.5"), "test"),
                 Sourced.provisional(SurchargeLimits(Forint.of(1), RoundingMode.HALF_UP, null), "test"),
