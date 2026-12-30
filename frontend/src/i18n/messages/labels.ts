@@ -168,6 +168,7 @@ export const en = {
   jobName: {
     'nav-sync': 'NAV sync',
     'mnb-rates': 'MNB exchange rates',
+    'mnb-base-rate': 'MNB base rate',
     'mnb-rates-backfill': 'Missing MNB rates',
     'filings-refresh': 'Filing refresh',
     'eafa-prepare': 'Sending returns to NAV for checking',
@@ -435,6 +436,7 @@ export const hu: Catalog<typeof en> = {
   jobName: {
     'nav-sync': 'NAV-szinkron',
     'mnb-rates': 'MNB-árfolyamok',
+    'mnb-base-rate': 'MNB-alapkamat',
     'mnb-rates-backfill': 'Hiányzó MNB-árfolyamok',
     'filings-refresh': 'Bevallások frissítése',
     'eafa-prepare': 'Bevallások küldése a NAV-nak ellenőrzésre',

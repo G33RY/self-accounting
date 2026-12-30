@@ -36,6 +36,14 @@ const jobProblems = computed(() => {
     ...(jobs.undeliveredEvents > 0 ? [{ text: t('settings.system.undeliveredEvents', { count: jobs.undeliveredEvents }), job: null }] : []),
   ]
 })
+/** The base rate the self-check surcharge uses, since when, and when MNB was last asked about it. */
+const baseRateText = computed(() => {
+  const rate = health.data.value?.baseRate
+  if (!rate) return '–'
+  const value = t('settings.system.baseRateValue', { rate: formatPercent(rate.rate), since: formatDate(rate.since) })
+  const checked = rate.checkedAt ? t('settings.system.baseRateChecked', { date: formatDateTime(rate.checkedAt) }) : t('settings.system.baseRateNeverChecked')
+  return `${value} · ${checked}`
+})
 /** Each job once, with its latest run: the table answers "how is each job doing", not the whole journal. */
 const runs = usePagedList(() => unwrap(api.GET('/api/v1/job-runs', { params: { query: { latest: true } } })))
 /** The latest eÁFA connection test, from the same list; undefined until the list is loaded in the current language. */
@@ -210,6 +218,13 @@ const current = computed(() => profile.data.value)
               </dd>
               <dt>{{ t('settings.system.lastMnbFetch') }}</dt>
               <dd>{{ health.data.value.lastMnbFetchAt ? formatDateTime(health.data.value.lastMnbFetchAt) : t('settings.system.neverRan') }}</dd>
+              <dt>{{ shownJobName('mnb-base-rate') }}</dt>
+              <dd class="base-rate">
+                <span>{{ baseRateText }}</span>
+                <button type="button" class="btn btn-sm" :disabled="runJob.pending.value" @click="runJob.run('mnb-base-rate')">
+                  {{ runningJob === 'mnb-base-rate' ? t('settings.system.runningNow') : t('settings.system.runNow') }}
+                </button>
+              </dd>
               <dt>{{ t('settings.system.telegram') }}</dt>
               <dd>
                 <template v-if="!health.data.value.telegram.enabled">{{ t('settings.system.notConfigured') }}</template>
@@ -321,6 +336,13 @@ const current = computed(() => profile.data.value)
 
 <style scoped>
 /* The notice's text takes the room and its Run now button wraps below it when the line is narrow. */
+.base-rate {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2);
+}
+
 .job-problem {
   flex-wrap: wrap;
   align-items: center;
