@@ -7,6 +7,9 @@ import hu.gergoimre.selfaccounting.core.Books.item
 import hu.gergoimre.selfaccounting.core.Fixtures.d
 import hu.gergoimre.selfaccounting.core.classify.InvoiceDirection.INBOUND
 import hu.gergoimre.selfaccounting.core.classify.InvoiceDirection.OUTBOUND
+import hu.gergoimre.selfaccounting.core.fx.FxConverter
+import hu.gergoimre.selfaccounting.core.fx.MnbRateSeries
+import hu.gergoimre.selfaccounting.core.fx.VatFxElection
 import hu.gergoimre.selfaccounting.core.hu
 import hu.gergoimre.selfaccounting.core.money.bd
 import hu.gergoimre.selfaccounting.core.money.huf
@@ -272,6 +275,23 @@ class InvoiceClassifierTest {
         codes(classifier.classify(foreignPrivate, none)) shouldBe listOf("FOREIGN_B2C_SALE")
         codes(classifier.classify(huVatAbroad, none)) shouldBe listOf("HU_VAT_ON_FOREIGN_SALE")
         codes(classifier.classify(reverse, none)) shouldBe listOf("DOMESTIC_REVERSE_CHARGE")
+    }
+
+    // Never guess: a domestic line needs its VAT rate, also when the owner's answer made it domestic.
+    @Test
+    fun `a sale the owner calls domestic but whose VAT has no rate blocks instead of becoming a 0 percent line`() {
+        val vatWithoutRate =
+            invoice("EV-6", OUTBOUND, "Example GmbH", "DE", listOf(item("100", "27")))
+                .copy(partnerCommunityVatNumber = "DE123456789", customerVatStatus = CustomerVatStatus.OTHER)
+        codes(classifier.classify(vatWithoutRate, none)) shouldBe listOf("HU_VAT_ON_FOREIGN_SALE")
+        val memory = SupplierMemory(listOf(decision(PartnerKeys.name("Example GmbH"), VatTreatment.DOMESTIC_SALE)))
+        val answered = classifier.classify(vatWithoutRate, memory)
+        answered.item("1").treatment shouldBe VatTreatment.DOMESTIC_SALE
+
+        val build = VatLines.convert(answered, FxConverter(MnbRateSeries(emptyList()), VatFxElection.MNB), memory)
+
+        build.lines.shouldBeEmpty()
+        build.issues.onEach { it.hu() }.map { it.code to it.blocking } shouldBe listOf("VAT_RATE_MISSING" to true)
     }
 
     @Test
