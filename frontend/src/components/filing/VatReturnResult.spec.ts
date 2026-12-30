@@ -94,3 +94,23 @@ describe('VatReturnResult, A60 sheet of goods acquired', () => {
     })
   }
 })
+
+// The A60 lines are kept in whole forints, while the main sheet above is in thousands as entered;
+// the form takes the A60 in thousands too (GuideRows: toWholeThousandForint), so the table says both.
+describe('VatReturnResult names the A60 lines’ unit', () => {
+  afterEach(() => setLocale('en'))
+
+  const withA60 = { ...result, a60Form: '31A60', vat: { ...result.vat, a60Required: true, a60: [{ sheet: 'SERVICES_SUPPLIED', euVatNumber: 'DE123456789', netHuf: 1234567 }] } }
+
+  for (const [language, caption] of [
+    ['en', 'Net in HUF, before the form rounds it to HUF thousand.'],
+    ['hu', 'Nettó forintban, mielőtt a nyomtatvány ezer forintra kerekíti.'],
+  ] as const) {
+    it(`in the A60 table's caption (${language})`, () => {
+      setLocale(language, { remember: false })
+      const w = mount(VatReturnResult, { props: { result: withA60 } })
+
+      expect(w.find('table.a60 caption').text()).toBe(caption)
+    })
+  }
+})
