@@ -1,6 +1,8 @@
 package hu.gergoimre.selfaccounting.app.operations.web
 
 import hu.gergoimre.platform.security.authz.HasAuthority
+import hu.gergoimre.selfaccounting.app.fx.api.BaseRateService
+import hu.gergoimre.selfaccounting.app.fx.api.BaseRateStatus
 import hu.gergoimre.selfaccounting.app.fx.api.MnbFetchStatus
 import hu.gergoimre.selfaccounting.app.nav.api.NavSyncStatus
 import hu.gergoimre.selfaccounting.app.operations.api.OperationsAuthorities
@@ -30,6 +32,8 @@ data class OperationsHealth(
     val navConnected: Boolean,
     val lastNavSyncAt: Instant?,
     val lastMnbFetchAt: Instant?,
+    /** The central bank base rate the self-check surcharge uses; null when the database is down. */
+    val baseRate: BaseRateStatus?,
     val telegram: TelegramHealth,
     val jobs: JobsHealth,
 )
@@ -46,6 +50,7 @@ class HealthController(
     private val jobs: JobsHealthIndicator,
     private val navSync: NavSyncStatus,
     private val mnbFetch: MnbFetchStatus,
+    private val baseRates: BaseRateService,
 ) {
     @Operation(summary = "UP (200) or DOWN (503), never cached; public")
     @GetMapping("/api/v1/health")
@@ -67,6 +72,7 @@ class HealthController(
             navConnected = navSync.connected(),
             lastNavSyncAt = if (database) navSync.lastSyncAt() else null,
             lastMnbFetchAt = if (database) mnbFetch.lastFetchAt() else null,
+            baseRate = if (database) baseRates.status() else null,
             telegram = telegram.snapshot(),
             jobs = if (database) jobs.snapshot() else JobsHealth(emptyList(), emptyList(), 0),
         )

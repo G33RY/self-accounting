@@ -41,7 +41,8 @@ class MnbBaseRateIT : IntegrationTest() {
 
     private val cut2027 = BaseRateSegment(LocalDate.of(2027, 1, 27), BigDecimal("0.0525"))
 
-    private fun on(day: String) = clock.fixedAt(ZonedDateTime.of(LocalDate.parse(day).atTime(10, 0), ZoneId.of("Europe/Budapest")).toInstant())
+    private fun on(day: String) =
+        clock.fixedAt(ZonedDateTime.of(LocalDate.parse(day).atTime(10, 0), ZoneId.of("Europe/Budapest")).toInstant())
 
     private fun fetchNow(): RunOutcome = requests.start("mnb-base-rate").await()
 
@@ -147,7 +148,10 @@ class MnbBaseRateIT : IntegrationTest() {
 
         fetchNow() shouldBe RunOutcome.FAILED
 
-        baseRates.selfCheckSurcharge().shouldNotBeNull().baseRates.value.knownUntil shouldBe LocalDate.of(2026, 12, 30)
+        baseRates
+            .selfCheckSurcharge()
+            .shouldNotBeNull()
+            .baseRates.value.knownUntil shouldBe LocalDate.of(2026, 12, 30)
         count("base_rate") shouldBe 0
     }
 }
