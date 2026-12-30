@@ -31,7 +31,7 @@ internal object CustomsDecisionDates {
     private val DATED =
         Template(
             "supplyDate.rule.CUSTOMS_DECISION",
-            "{date}: import VAT set by a customs decision, deductible once the decision is held and the tax paid " +
+            "{date}: import VAT set by a customs decision, deducted on the decision's day or, if later, the day the tax was paid " +
                 "(VAT Act § 120 c), § 127 (1) c))",
         )
 
