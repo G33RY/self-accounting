@@ -41,10 +41,11 @@ class GoodsPurchaseVatIT : IntegrationTest() {
 
     private fun vat(period: Pair<LocalDate, LocalDate>) = inputs.vatLines(period.first, period.second)
 
-    /** Stores [source] as a one-off supply and sets its one line as the owner would on the review page; returns its id. */
+    /** Stores [source], sets [header] (a one-off supply by default) and its one line as the owner would; returns its id. */
     private fun stored(
         source: SourceInvoice,
         line: String,
+        header: String = "\"billingKind\":\"ONE_OFF\",",
     ): InvoiceId {
         invoices.importFromSource(source, "test")
         val id = InvoiceId(jdbc.sql("select id from invoice").query(UUID::class.java).single())
@@ -53,7 +54,7 @@ class GoodsPurchaseVatIT : IntegrationTest() {
             .patch(url) {
                 ifMatch(mockMvc.currentETag(url))
                 contentType = MediaType.APPLICATION_JSON
-                content = """{"billingKind":"ONE_OFF","lines":[$line],"reason":"the owner sets the line as the paper document shows"}"""
+                content = """{$header"lines":[$line],"reason":"the owner sets the line as the paper document shows"}"""
             }.andExpect { status { isOk() } }
         return id
     }
@@ -115,5 +116,33 @@ class GoodsPurchaseVatIT : IntegrationTest() {
         line.taxPoint shouldBe LocalDate.parse("2026-11-12")
         line.netHuf shouldBe Forint.of(200_000)
         line.vatHuf shouldBe Forint.of(54_000)
+    }
+
+    @Test
+    fun `import VAT of a customs decision paid in December is deducted in December, without asking what the decision bills`() {
+        // Áfa tv. 127. § (1) c): the deduction needs the decision and the proof of payment. The owner gives
+        // neither the issuer's country nor what the document bills: neither applies to a customs decision.
+        val decision =
+            TestInvoices
+                .source(
+                    direction = InvoiceDirection.INBOUND,
+                    number = "VH-2026-000124",
+                    issue = "2026-11-12",
+                    supplier = Triple("Example Customs Office", null, null),
+                    customer = Triple("Saját EV", TestInvoices.OWN_TAX_NUMBER, "HU"),
+                    customerStatus = CustomerVatStatus.DOMESTIC,
+                    amounts = TestInvoices.Amounts(bd(200_000), bd(54_000), bd("0.27")),
+                ).copy(deliveryDate = null)
+        val id =
+            stored(
+                decision,
+                """{"vatRate":0.27,"netAmount":"200000","vatAmount":"54000","grossAmount":"254000","vatTreatment":"IMPORT_VAT"}""",
+                header = "\"paidDate\":\"2026-12-03\",",
+            )
+
+        vat(november).invoiceIds shouldNotContain id
+        val line = vat(LocalDate.parse("2026-12-01") to LocalDate.parse("2026-12-31")).lines.single()
+        line.treatment shouldBe VatTreatment.IMPORT_VAT
+        line.taxPoint shouldBe LocalDate.parse("2026-12-03")
     }
 }

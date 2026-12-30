@@ -317,4 +317,39 @@ class SupplyDatesTest {
         determined(domestic.copy(partnerCountry = "IE", direction = InvoiceDirection.OUTBOUND)).rule shouldBe
             SupplyDateRule.ISSUER_ISSUE_DATE
     }
+
+    /** A customs decision whose only line is the import VAT it set (Áfa tv. 155. §); its country is not needed. */
+    private val customs =
+        usage.copy(
+            number = "VH-2026-000123",
+            partnerCountry = null,
+            issueDate = d("2026-11-12"),
+            paymentDueDate = null,
+            billingKind = null,
+            billingPeriod = null,
+            customsDecision = true,
+        )
+
+    @Test
+    fun `import VAT paid on the day of the customs decision is dated by the decision, without asking what it bills`() {
+        val supply = determined(customs.copy(paidDate = d("2026-11-12")))
+
+        supply.date shouldBe d("2026-11-12")
+        supply.rule shouldBe SupplyDateRule.CUSTOMS_DECISION
+        supply.basis.english shouldContain "§ 127 (1) c)"
+    }
+
+    @Test
+    fun `import VAT paid after the customs decision is deducted from the day it was paid`() {
+        // Áfa tv. 127. § (1) c): the deduction needs the decision and the proof that the tax was paid.
+        determined(customs.copy(paidDate = d("2026-12-03"))).date shouldBe d("2026-12-03")
+    }
+
+    @Test
+    fun `import VAT not yet paid asks for the payment day`() {
+        val issue = undetermined(customs)
+
+        issue.message shouldContain "VH-2026-000123"
+        SupplyDates.determine(customs).shouldBeInstanceOf<SupplyDate.Undetermined>().gap shouldBe SupplyDateGap.IMPORT_VAT_PAID
+    }
 }
