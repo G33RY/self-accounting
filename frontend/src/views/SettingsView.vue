@@ -6,6 +6,7 @@ import { api, unwrap } from '@/api/client'
 import type { AuditDetailLine, TaxpayerProfile } from '@/api/types'
 import AsyncState from '@/components/AsyncState.vue'
 import EafaConnectionTest from '@/components/EafaConnectionTest.vue'
+import OwnTaxNumberSettings from '@/components/OwnTaxNumberSettings.vue'
 import FilingStartSettings from '@/components/FilingStartSettings.vue'
 import LanguageSwitch from '@/components/LanguageSwitch.vue'
 import PageHeader from '@/components/PageHeader.vue'
@@ -162,6 +163,11 @@ const current = computed(() => profile.data.value)
             </li>
           </ol>
         </details>
+      </section>
+
+      <section id="tax-number" aria-labelledby="tax-number-title" class="stack-sm">
+        <div class="section-title"><h2 id="tax-number-title">{{ t('settings.ownTaxNumber.title') }}</h2></div>
+        <OwnTaxNumberSettings />
       </section>
 
       <section id="filing-start" aria-labelledby="filing-start-title" class="stack-sm">

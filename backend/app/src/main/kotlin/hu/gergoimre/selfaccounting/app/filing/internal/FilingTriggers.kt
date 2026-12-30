@@ -31,6 +31,7 @@ class FilingTriggers(
             when (event.change) {
                 SettingsChange.MANAGED_FROM_ENVIRONMENT -> Catalog.text("filing.cause.managedFromEnv", "managedFrom" to event.managedFrom)
                 SettingsChange.MANAGED_FROM, SettingsChange.OPENING_VAT_CARRY_FORWARD -> Catalog.text("filing.cause.settings")
+                SettingsChange.OWN_TAX_NUMBER -> Catalog.text("settings.cause.ownTaxNumber")
             }
         requests.request(FilingJobs.FILINGS_REFRESH, cause)
     }

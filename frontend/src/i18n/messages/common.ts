@@ -99,6 +99,7 @@ export const en = {
   routes: {
     filing: 'Tax return',
     upload: 'Upload',
+    byHand: 'Enter by hand',
     invoice: 'Invoice',
     partner: 'Partner',
     document: 'Document',
@@ -239,6 +240,7 @@ export const hu: Catalog<typeof en> = {
   routes: {
     filing: 'Bevallás',
     upload: 'Feltöltés',
+    byHand: 'Kézi rögzítés',
     invoice: 'Számla',
     partner: 'Partner',
     document: 'Dokumentum',

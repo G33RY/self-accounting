@@ -828,6 +828,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/invoices/by-hand": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Start an invoice by hand from its file (multipart part `file`): the file is stored but not read, and an empty draft of it is made. The same file again answers the invoice already made from it. */
+        post: operations["byHand"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/job-runs": {
         parameters: {
             query?: never;
@@ -1489,6 +1506,12 @@ export interface components {
             remember?: boolean;
             /** @enum {string|null} */
             taxType?: "VAT" | "SZJA" | "TB" | "SZOCHO" | "HIPA" | null;
+        };
+        ByHandDraft: {
+            /** Format: uuid */
+            documentId: string;
+            /** Format: uuid */
+            invoiceId: string;
         };
         CashPayment: {
             amount: components["schemas"]["Money"];
@@ -3111,6 +3134,13 @@ export interface components {
             managedFromSource: "ENV" | "SETTINGS" | "NONE";
             /** @description Row 86 (carried forward) of the accountant's last VAT return before managedFrom, in thousand forints. Null in a PUT leaves it unchanged. */
             openingVatCarryForward?: number | null;
+            /** @description The owner's own adószám, written 12345678-1-42. Null until set; null in a PUT leaves it unchanged. A PUT takes it with or without hyphens and refuses anything but a whole adószám with a correct check digit (400). While ownTaxNumberSource is ENV it is read-only: a PUT with another number is 409. */
+            ownTaxNumber?: string | null;
+            /**
+             * @description Where ownTaxNumber comes from: ENV (NAV_TAX_NUMBER on the server, read-only here), SETTINGS (set on this page), NONE (not set: invoices wait for it). Ignored in a PUT.
+             * @enum {string}
+             */
+            ownTaxNumberSource: "ENV" | "SETTINGS" | "NONE";
             /**
              * Format: int32
              * @description The settings' ETag value: a PUT sends it back as `If-Match`. Ignored in a PUT.
@@ -3135,6 +3165,13 @@ export interface components {
             managedFromSource?: "ENV" | "SETTINGS" | "NONE";
             /** @description Row 86 (carried forward) of the accountant's last VAT return before managedFrom, in thousand forints. Null in a PUT leaves it unchanged. */
             openingVatCarryForward?: number | null;
+            /** @description The owner's own adószám, written 12345678-1-42. Null until set; null in a PUT leaves it unchanged. A PUT takes it with or without hyphens and refuses anything but a whole adószám with a correct check digit (400). While ownTaxNumberSource is ENV it is read-only: a PUT with another number is 409. */
+            ownTaxNumber?: string | null;
+            /**
+             * @description Where ownTaxNumber comes from: ENV (NAV_TAX_NUMBER on the server, read-only here), SETTINGS (set on this page), NONE (not set: invoices wait for it). Ignored in a PUT.
+             * @enum {string}
+             */
+            ownTaxNumberSource?: "ENV" | "SETTINGS" | "NONE";
             /**
              * Format: int32
              * @description The settings' ETag value: a PUT sends it back as `If-Match`. Ignored in a PUT.
@@ -4792,6 +4829,33 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["InvoiceProposal"];
+                };
+            };
+        };
+    };
+    byHand: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["ByHandDraft"];
                 };
             };
         };

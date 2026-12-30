@@ -44,7 +44,9 @@ import {
   displayValue,
   fieldLabel,
   formFromInvoice,
+  formIsEmpty,
   formValue,
+  invoiceIsEmpty,
   lineFieldOf,
   lineHuf,
   periodIgnored,
@@ -339,12 +341,9 @@ function focusField(id: string) {
 
 const failedChecks = computed(() => review.value?.problems ?? null)
 /** An empty draft (a document no details were read from yet): no check failing means nothing was checked. */
-const nothingFilledIn = computed(() => {
-  const i = inv.value
-  if (!i) return false
-  const details = [i.invoiceNumber, i.issueDate, i.deliveryDate, i.supplierName, i.supplierTaxNumber, i.customerName, i.customerTaxNumber, i.netAmount, i.vatAmount, i.grossAmount]
-  return details.every((d) => d == null || d === '') && !i.lines.length
-})
+const nothingFilledIn = computed(() => !!inv.value && invoiceIsEmpty(inv.value))
+/** Nothing typed into the form either: confirming would confirm an empty invoice. */
+const nothingToConfirm = computed(() => !!inv.value && formIsEmpty(form))
 /** What the other checks noticed (e.g. a matching bank payment); passed checks are not listed. */
 const findings = computed(() => (review.value?.findings ?? []).filter((c) => c.level === 'INFO' || c.level === 'WARNING'))
 const blocking = computed(() => (failedChecks.value ?? []).filter((c) => c.blocking))
@@ -496,6 +495,13 @@ const needsConfirm = computed(() => {
   return !!v && v.status !== 'CANCELLED' && (v.status === 'NEEDS_REVIEW' || v.classificationStatus !== 'CONFIRMED' || verification.value === 'AI_UNVERIFIED')
 })
 /** The classification's reasons are a question for the owner only while it is not decided; after that they say how it was decided. */
+/**
+ * Why the invoice awaits classification. The supply date's own issue is written out in full under
+ * "Supply date", together with its question, so it is not repeated here.
+ */
+const classificationReasons = computed(() =>
+  (inv.value?.classificationReasons ?? []).filter((r) => !(supply.value && r.key.startsWith('issue.SUPPLY_DATE_UNKNOWN'))),
+)
 const awaitsClassification = computed(() => inv.value?.classificationStatus === 'NEEDS_REVIEW' || inv.value?.classificationStatus === 'UNCLASSIFIED')
 /** Blocking checks on the saved invoice stop a plain confirm, unless edits are waiting: saving them may fix it. */
 const confirmBlocked = computed(() => blocking.value.length > 0 && !dirty.value)
@@ -518,9 +524,12 @@ const saveAction = computed<BarAction>(() => ({
 const confirmAction = computed<BarAction>(() => ({
   label: confirm.pending.value ? t('invoice.actions.confirming') : verification.value === 'AI_UNVERIFIED' ? t('invoice.actions.confirmVerified') : t('invoice.actions.confirm'),
   icon: CircleCheck,
-  disabled: pending.value || confirmBlocked.value,
+  disabled: pending.value || confirmBlocked.value || nothingToConfirm.value,
   describedby:
-    [confirmBlocked.value ? 'confirm-blocked' : verification.value === 'AI_UNVERIFIED' ? 'unverified-hint' : null, supplyOpen.value ? 'confirm-supply-open' : null]
+    [
+      nothingToConfirm.value ? 'confirm-empty' : confirmBlocked.value ? 'confirm-blocked' : verification.value === 'AI_UNVERIFIED' ? 'unverified-hint' : null,
+      supplyOpen.value ? 'confirm-supply-open' : null,
+    ]
       .filter((id) => id !== null)
       .join(' ') || undefined,
   run: () => void confirm.run(),
@@ -546,7 +555,8 @@ const barStatus = computed<{ tone: 'danger' | 'warning' | 'success' | 'muted'; t
   if (!inv.value || dirty.value) return null
   const failed = failedChecks.value ?? []
   if (failed.length) return { tone: blocking.value.length ? 'danger' : 'warning', text: tn('invoice.checks.failedCount', failed.length), toChecks: true }
-  if (nothingFilledIn.value) return { tone: 'muted', text: t('invoice.actions.emptyStatus'), toChecks: false }
+  // The line under the bar already says why an empty draft cannot be confirmed.
+  if (nothingFilledIn.value) return needsConfirm.value && nothingToConfirm.value ? null : { tone: 'muted', text: t('invoice.actions.emptyStatus'), toChecks: false }
   if (needsConfirm.value) return { tone: 'success', text: t('invoice.actions.ready'), toChecks: false }
   return inv.value.status === 'CONFIRMED' ? { tone: 'muted', text: t('invoice.actions.confirmedStatus'), toChecks: false } : null
 })
@@ -690,16 +700,16 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
             {{ t('invoice.checks.allPassed') }}
           </p>
 
-          <div v-if="inv.classificationReasons.length && awaitsClassification" class="notice notice-info">
+          <div v-if="classificationReasons.length && awaitsClassification" class="notice notice-info">
             <div class="stack-sm">
               <p class="strong">{{ t('invoice.classificationReasons') }}</p>
               <ul class="plain-list">
-                <li v-for="(r, n) in inv.classificationReasons" :key="n">{{ serverText(r.message) }}</li>
+                <li v-for="(r, n) in classificationReasons" :key="n">{{ serverText(r.message) }}</li>
               </ul>
             </div>
           </div>
-          <ul v-else-if="inv.classificationReasons.length" class="plain-list small secondary">
-            <li v-for="(r, n) in inv.classificationReasons" :key="n">{{ serverText(r.message) }}</li>
+          <ul v-else-if="classificationReasons.length" class="plain-list small secondary">
+            <li v-for="(r, n) in classificationReasons" :key="n">{{ serverText(r.message) }}</li>
           </ul>
 
           <div v-if="findings.length" class="notice notice-info">
@@ -1074,6 +1084,7 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
           <div class="actions" data-bottom-bar role="group" :aria-label="t('invoice.actions.label')">
             <p v-if="save.error.value || confirm.error.value" class="field-error" role="alert">{{ save.error.value ?? confirm.error.value }}</p>
             <ReloadLatest v-if="save.stale.value || confirm.stale.value" @reload="invoice.reload" />
+            <p v-if="needsConfirm && nothingToConfirm" id="confirm-empty" class="small secondary">{{ t('invoice.actions.nothingToConfirm') }}</p>
             <div class="action-row">
               <span v-if="dirty" class="xs unsaved" role="status">{{ t('invoice.actions.unsaved') }}</span>
               <a v-else-if="roomy && barStatus?.toChecks" href="#checks-title" class="bar-status small" :class="`tone-${barStatus.tone}`" @click.prevent="focusChecks">

@@ -114,3 +114,37 @@ describe('QuestionsView after "Revenue (I will link it to an invoice)"', () => {
     expect(get.mock.calls.some(([url]) => url === '/api/v1/bank-transactions/{id}/paid-invoices')).toBe(false)
   })
 })
+
+// Found in the browser review: "Answered earlier" stood as a heading with nothing under it.
+describe('QuestionsView, questions answered earlier', () => {
+  const answeredQuestion = {
+    ...question,
+    id: testId(43),
+    status: 'ANSWERED',
+    answer: 'PRIVATE',
+    answeredAt: '2026-12-20T10:00:00Z',
+    answeredVia: 'WEB',
+  } as Question
+
+  function serveAnswered(answered: Question[]) {
+    get.mockImplementation((url: string, init?: { params?: { query?: { status?: string } } }) => {
+      if (url === '/api/v1/questions') return Promise.resolve({ data: init?.params?.query?.status === 'ANSWERED' ? answered : [] })
+      return Promise.resolve({ data: [] })
+    })
+  }
+
+  it('shows no "Answered earlier" heading while nothing was answered', async () => {
+    serveAnswered([])
+    w = mount(QuestionsView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    await flushPromises()
+    expect(w.text()).not.toContain('Answered earlier')
+  })
+
+  it('lists the questions answered earlier under their heading', async () => {
+    serveAnswered([answeredQuestion])
+    w = mount(QuestionsView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    await flushPromises()
+    expect(w.find('.answered summary').text()).toBe('Answered earlier')
+    expect(w.find('.answered').text()).toContain('Not revenue')
+  })
+})

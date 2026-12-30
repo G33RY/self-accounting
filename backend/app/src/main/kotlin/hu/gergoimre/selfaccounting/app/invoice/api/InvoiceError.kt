@@ -14,6 +14,7 @@ enum class InvoiceError(
     BAD_DEDUCTIBLE_SHARE("error.invoice.badDeductibleShare", 400),
     BAD_FX_RATE_SOURCE("error.invoice.badFxRateSource", 400),
     BLOCKING_CHECKS("error.invoice.blockingChecks", 409),
+    BY_HAND_FILING_DOCUMENT("error.invoice.byHandFilingDocument", 409),
     CANCELLED("error.invoice.cancelled", 409),
     CASH_ABOVE_OPEN("error.invoice.cashAboveOpen", 400),
     CASH_BEFORE_ISSUE("error.invoice.cashBeforeIssue", 409),

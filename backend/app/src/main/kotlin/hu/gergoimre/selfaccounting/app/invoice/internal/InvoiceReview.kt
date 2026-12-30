@@ -13,9 +13,9 @@ import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceFields
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceStatus
 import hu.gergoimre.selfaccounting.app.invoice.api.MatchingPayments
+import hu.gergoimre.selfaccounting.app.invoice.api.OwnerNumbers
 import hu.gergoimre.selfaccounting.app.invoice.api.ReadingIssues
 import hu.gergoimre.selfaccounting.app.invoice.api.Verification
-import hu.gergoimre.selfaccounting.app.invoice.api.ownNumbers
 import hu.gergoimre.selfaccounting.app.platform.common.contentKey
 import hu.gergoimre.selfaccounting.app.platform.common.sha256Hex
 import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
@@ -32,6 +32,7 @@ import java.time.LocalDate
 class InvoiceReview(
     private val payments: MatchingPayments,
     private val props: AppProperties,
+    private val ownerNumbers: OwnerNumbers,
     private val clock: Clock,
     private val notifications: NotificationService,
     private val messages: Messages,
@@ -55,7 +56,7 @@ class InvoiceReview(
     fun context(invoice: Invoice) =
         CheckContext(
             today = LocalDate.now(clock),
-            own = props.ownNumbers,
+            own = ownerNumbers.current(),
             matchingPayment = payments.find(invoice),
         )
 

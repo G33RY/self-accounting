@@ -7,7 +7,6 @@ export const en = {
   saved: 'Answer saved: {answer}',
   noOptions: 'No answers to choose from; open the item.',
   answeredTitle: 'Answered earlier',
-  answeredEmpty: 'No answered questions yet.',
   answer: 'Answer:',
   via: {
     WEB: 'on the web',
@@ -30,7 +29,6 @@ export const hu: Catalog<typeof en> = {
   saved: 'Válasz elmentve: {answer}',
   noOptions: 'Nincs választható válasz; nyisd meg a tételt.',
   answeredTitle: 'Korábban megválaszolt',
-  answeredEmpty: 'Még nincs megválaszolt kérdés.',
   answer: 'Válasz:',
   via: {
     WEB: 'weben',

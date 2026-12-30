@@ -38,6 +38,30 @@ export const HEADER_CHOICES = ['direction', 'goodsOrServices', 'billingKind'] as
 export type HeaderField = (typeof HEADER_TEXT)[number] | (typeof HEADER_DATES)[number] | (typeof HEADER_AMOUNTS)[number] | (typeof HEADER_CHOICES)[number]
 export const HEADER_FIELDS: readonly HeaderField[] = [...HEADER_CHOICES, ...HEADER_TEXT, ...HEADER_DATES, ...HEADER_AMOUNTS]
 
+/** The details that make an invoice something to check and confirm; with none of them and no line it is empty. */
+const DETAIL_FIELDS = [
+  'invoiceNumber',
+  'issueDate',
+  'deliveryDate',
+  'supplierName',
+  'supplierTaxNumber',
+  'customerName',
+  'customerTaxNumber',
+  'netAmount',
+  'vatAmount',
+  'grossAmount',
+] as const satisfies readonly HeaderField[]
+
+/** A saved invoice with nothing read or typed into it yet. */
+export function invoiceIsEmpty(inv: Invoice): boolean {
+  return DETAIL_FIELDS.every((name) => inv[name] == null || inv[name] === '') && !inv.lines.length
+}
+
+/** The form with nothing filled in, so there is nothing to confirm. */
+export function formIsEmpty(form: InvoiceForm): boolean {
+  return DETAIL_FIELDS.every((name) => !form.header[name].trim()) && !form.lines.length
+}
+
 export const LINE_AMOUNTS = ['netAmount', 'vatAmount', 'grossAmount', 'netHuf', 'vatHuf'] as const
 export const LINE_PERCENTS = ['vatRate', 'deductibleShare'] as const
 export type LineField = 'description' | 'vatTreatment' | 'taxPoint' | (typeof LINE_AMOUNTS)[number] | (typeof LINE_PERCENTS)[number]

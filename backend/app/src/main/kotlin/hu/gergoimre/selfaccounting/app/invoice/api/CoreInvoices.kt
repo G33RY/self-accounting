@@ -3,7 +3,6 @@ package hu.gergoimre.selfaccounting.app.invoice.api
 import hu.gergoimre.platform.core.money.CurrencyCode
 import hu.gergoimre.platform.core.money.Money
 import hu.gergoimre.selfaccounting.app.partner.api.DueOnIssueSuppliers
-import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
 import hu.gergoimre.selfaccounting.app.platform.i18n.Catalog
 import hu.gergoimre.selfaccounting.app.platform.i18n.issue
 import hu.gergoimre.selfaccounting.core.Issue
@@ -41,11 +40,11 @@ data class FactsResult(
  */
 @Component
 class CoreInvoices(
-    props: AppProperties,
+    private val owner: OwnerNumbers,
     private val dueOnIssueSuppliers: DueOnIssueSuppliers,
 ) {
-    private val ownTaxNumber = props.nav.taxNumber
-    private val classifier = InvoiceClassifier(OwnIdentity(ownTaxNumber, props.ownEuVatNumber.ifBlank { null }))
+    /** Built per use: the owner's tax number can be entered in Settings while the app runs. */
+    private fun classifier() = InvoiceClassifier(OwnIdentity(owner.taxNumber().orEmpty(), owner.euVatNumber))
 
     /**
      * The invoice as core's facts, its tax point set by core's supply-date rule ([SupplyDates]); a
@@ -61,7 +60,7 @@ class CoreInvoices(
         val lines = invoice.lines.map { item(invoice, it, header.currency) }
         issues += lines.mapNotNull { (it as? Read.Blocked)?.issue }
         val items = lines.mapNotNull { (it as? Read.Ok)?.value }
-        if (ownTaxNumber.isBlank()) {
+        if (owner.taxNumber() == null) {
             issues += issue("OWN_TAX_NUMBER_NOT_SET", blocking = true)
         }
         val printed = invoiceFacts(invoice, header, items)
@@ -235,7 +234,7 @@ class CoreInvoices(
         facts: InvoiceFacts,
         memory: SupplierMemory,
     ): ClassifiedInvoice {
-        val classified = classifier.classify(facts, memory)
+        val classified = classifier().classify(facts, memory)
         if (invoice.classificationStatus != ClassificationStatus.CONFIRMED) return classified
         val byLine = invoice.lines.associateBy { "${it.lineNo}" }
         val items =

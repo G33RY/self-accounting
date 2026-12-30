@@ -4,11 +4,15 @@ import hu.gergoimre.selfaccounting.app.audit.api.AuditAction
 import hu.gergoimre.selfaccounting.app.audit.api.AuditLog
 import hu.gergoimre.selfaccounting.app.document.api.DocumentId
 import hu.gergoimre.selfaccounting.app.document.api.DocumentService
+import hu.gergoimre.selfaccounting.app.document.api.DocumentSource
 import hu.gergoimre.selfaccounting.app.document.api.DocumentStatus
+import hu.gergoimre.selfaccounting.app.document.api.IncomingFile
 import hu.gergoimre.selfaccounting.app.inbox.api.QuestionKind
 import hu.gergoimre.selfaccounting.app.inbox.api.QuestionService
+import hu.gergoimre.selfaccounting.app.invoice.api.ByHandDraft
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceData
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceDirection
+import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceError
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceKeys
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceSourceKind
@@ -16,6 +20,7 @@ import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceStatus
 import hu.gergoimre.selfaccounting.app.invoice.api.Invoices
 import hu.gergoimre.selfaccounting.app.invoice.api.Verification
 import hu.gergoimre.selfaccounting.app.platform.common.Ids
+import hu.gergoimre.selfaccounting.app.platform.common.exception
 import hu.gergoimre.selfaccounting.app.platform.i18n.Catalog
 import hu.gergoimre.selfaccounting.core.Text
 import org.springframework.stereotype.Component
@@ -44,6 +49,8 @@ class DocumentInvoiceDrafts(
         actor: String,
     ): InvoiceId {
         val documentId = requireNotNull(data.documentId)
+        // The owner chose to enter it by hand while it was being read: their draft is the document's one invoice.
+        documents.get(documentId).invoiceId?.let { return InvoiceId(it) }
         val key =
             InvoiceKeys.dedupeKey(
                 data.direction,
@@ -108,6 +115,20 @@ class DocumentInvoiceDrafts(
             subjectId = id,
         )
         return id
+    }
+
+    /**
+     * The owner starts an invoice by hand from its file: stored without being queued for reading, with
+     * an empty draft to fill in. The same file again answers the draft (or invoice) already made from it.
+     */
+    fun byHand(
+        file: IncomingFile,
+        actor: String,
+    ): ByHandDraft {
+        val doc = documents.store(file, DocumentSource.UPLOAD, null, actor, initialStatus = DocumentStatus.NEEDS_REVIEW).document
+        if (doc.status == DocumentStatus.FILING) throw InvoiceError.BY_HAND_FILING_DOCUMENT.exception("fileName" to doc.fileName)
+        val source = if (doc.source == DocumentSource.EMAIL) InvoiceSourceKind.EMAIL else InvoiceSourceKind.UPLOAD
+        return ByHandDraft(manual(doc.id, source, Catalog.text("manualDraft.ownerChoseByHand"), actor), doc.id)
     }
 
     private fun linkDocument(

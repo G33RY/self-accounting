@@ -2,6 +2,7 @@
 import ReloadLatest from '@/components/ReloadLatest.vue'
 import { ifMatch } from '@/api/etag'
 import { computed, nextTick, ref, useId, watch } from 'vue'
+import { useRouter } from 'vue-router'
 import { CircleCheck, FileText, Send, TriangleAlert, Wallet, X } from '@lucide/vue'
 import { api, postForm, unwrap } from '@/api/client'
 import type { Filing, FilingDetail, FilingState } from '@/api/types'
@@ -16,6 +17,8 @@ import StatusChip from '@/components/StatusChip.vue'
 import ApprovePanel from '@/components/filing/ApprovePanel.vue'
 import ContributionsResult from '@/components/filing/ContributionsResult.vue'
 import FilingGuide from '@/components/filing/FilingGuide.vue'
+import HipaAdvancePanel from '@/components/filing/HipaAdvancePanel.vue'
+import HipaResult from '@/components/filing/HipaResult.vue'
 import NavSubmissionPanel from '@/components/filing/NavSubmissionPanel.vue'
 import ShadowCompare from '@/components/filing/ShadowCompare.vue'
 import VatCarryForward from '@/components/filing/VatCarryForward.vue'
@@ -250,6 +253,19 @@ function reload() {
   void filing.reload()
   void versions.reload()
 }
+
+const router = useRouter()
+/** The HIPA advance is asked on the yearly HIPA return it belongs to, while that return can still change. */
+const hipaYear = computed(() => (f.value?.kind === 'HIPA' && f.value.state !== 'SUPERSEDED' && f.value.state !== 'EXTERNAL' ? Number(f.value.periodStart.slice(0, 4)) : null))
+
+/** A recorded advance makes a new version of the return: open it, or reload when nothing changed. */
+async function onAdvanceRecalculated() {
+  await versions.reload()
+  const all = versions.data.value ?? []
+  const newest = [...all].sort((a, b) => b.version - a.version)[0]
+  if (newest && newest.id !== props.id) await router.replace(paths.filing(newest.id))
+  else void filing.reload()
+}
 </script>
 
 <template>
@@ -304,6 +320,8 @@ function reload() {
             <IssueList :issues="f.issues" />
           </section>
 
+          <HipaAdvancePanel v-if="hipaYear !== null" :key="hipaYear" :year="hipaYear" @recalculated="onAdvanceRecalculated" />
+
           <div v-if="f.provisionalInputs.length && f.state !== 'AWAITING_APPROVAL'" class="notice notice-warning">
             <TriangleAlert :size="18" aria-hidden="true" />
             <p><strong>{{ t('filings.provisionalLabel') }}</strong> {{ f.provisionalInputs.map(explainProvisional).join('; ') }}.</p>
@@ -324,10 +342,7 @@ function reload() {
             <h2 id="rows-title">{{ t('filings.detail.rowsTitle') }}</h2>
             <VatReturnResult v-if="f.kind === 'VAT_RETURN'" :result="f.result" />
             <ContributionsResult v-else-if="f.kind === 'CONTRIBUTIONS_2658'" :result="f.result" />
-            <details>
-              <summary class="small">{{ t('filings.detail.raw') }}</summary>
-              <pre class="raw">{{ JSON.stringify(f.result, null, 2) }}</pre>
-            </details>
+            <HipaResult v-else-if="f.kind === 'HIPA'" :result="f.result" />
           </section>
 
           <section v-if="inputs.all.length" class="panel" aria-labelledby="inputs-title" data-inputs>
@@ -671,16 +686,6 @@ function reload() {
   flex-direction: column;
   align-items: flex-end;
   gap: var(--s-1);
-}
-
-.raw {
-  margin: var(--s-2) 0 0;
-  padding: var(--s-3);
-  border-radius: var(--r-2);
-  background: var(--surface-2);
-  font-size: var(--t-xs);
-  max-height: 24rem;
-  overflow: auto;
 }
 
 details summary {

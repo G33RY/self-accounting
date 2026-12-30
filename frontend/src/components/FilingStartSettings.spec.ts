@@ -16,7 +16,7 @@ vi.mock('@/api/client', () => ({
 
 const { default: FilingStartSettings } = await import('./FilingStartSettings.vue')
 
-const settings = (over: Partial<Settings>): Settings => ({ language: 'en', managedFrom: '2027-04-01', managedFromSource: 'SETTINGS', openingVatCarryForward: null, version: 3, ...over })
+const settings = (over: Partial<Settings>): Settings => ({ language: 'en', managedFrom: '2027-04-01', managedFromSource: 'SETTINGS', openingVatCarryForward: null, ownTaxNumber: null, ownTaxNumberSource: 'NONE', version: 3, ...over })
 
 describe('FilingStartSettings', () => {
   beforeEach(() => {

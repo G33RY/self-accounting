@@ -2,6 +2,9 @@ package hu.gergoimre.selfaccounting.app.invoice.api
 
 import hu.gergoimre.selfaccounting.app.invoice.internal.IdentifierChecks
 import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
+import hu.gergoimre.selfaccounting.app.settings.api.OwnTaxNumber
+import org.springframework.beans.factory.annotation.Autowired
+import org.springframework.stereotype.Component
 
 /**
  * What a printed tax identifier is, by its shape alone: a Hungarian adószám (12345678-1-42, its 11
@@ -57,7 +60,7 @@ object PrintedTaxIds {
 }
 
 /**
- * The owner's identifiers ([taxNumber] from NAV_TAX_NUMBER, [euVatNumber] from OWN_EU_VAT_NUMBER),
+ * The owner's identifiers ([taxNumber] from NAV_TAX_NUMBER or Settings, [euVatNumber] from OWN_EU_VAT_NUMBER),
  * recognised however an invoice prints them: the adószám, its törzsszám, or HU + törzsszám (the
  * Hungarian közösségi adószám is always that), in either field.
  */
@@ -65,7 +68,7 @@ class OwnNumbers(
     taxNumber: String,
     euVatNumber: String?,
 ) {
-    /** The owner's törzsszám; null while NAV_TAX_NUMBER is not set. */
+    /** The owner's törzsszám; null while the tax number is not set. */
     val base: String? = InvoiceKeys.taxNumberBase(taxNumber)
 
     private val euVat: String? = euVatNumber?.takeIf { it.isNotBlank() }?.let(PrintedTaxIds::euCompact)
@@ -88,5 +91,20 @@ class OwnNumbers(
     ): Boolean = isOwn(taxNumber) || isOwn(euVatNumber)
 }
 
-/** The owner's numbers from the configuration (NAV_TAX_NUMBER, OWN_EU_VAT_NUMBER). */
-val AppProperties.ownNumbers: OwnNumbers get() = OwnNumbers(nav.taxNumber, ownEuVatNumber)
+/**
+ * The owner's numbers as they are now: the tax number from NAV_TAX_NUMBER or the Settings page (read on
+ * every call, so an entry there needs no restart), the EU VAT number from OWN_EU_VAT_NUMBER.
+ */
+@Component
+class OwnerNumbers(
+    private val taxNumber: () -> String?,
+    val euVatNumber: String?,
+) {
+    @Autowired
+    constructor(ownTaxNumber: OwnTaxNumber, props: AppProperties) : this(ownTaxNumber::get, props.ownEuVatNumber.ifBlank { null })
+
+    /** The owner's adószám; null while it is set neither on the server nor in Settings. */
+    fun taxNumber(): String? = taxNumber.invoke()?.takeIf { it.isNotBlank() }
+
+    fun current(): OwnNumbers = OwnNumbers(taxNumber().orEmpty(), euVatNumber)
+}

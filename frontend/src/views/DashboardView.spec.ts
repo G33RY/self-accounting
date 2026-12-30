@@ -431,7 +431,7 @@ describe('DashboardView › Waiting for you', () => {
     const english = await needMeta()
     expect(english).toContain('overdue, the deadline was 6 Apr')
     expect(english).not.toContain('ago')
-    setLocale('hu', { remember: false })
+    setLocale('hu')
     const hungarian = await needMeta()
     expect(hungarian).toContain('lejárt, a határidő ápr. 6. volt')
     expect(hungarian).not.toContain('napja')
@@ -477,5 +477,34 @@ describe('DashboardView › Waiting for you, one of each', () => {
     expect(await rowTitles()).toEqual(
       expect.arrayContaining(['1 számla ellenőrzésre vár', '1 banki tétel besorolásra vár', '1 kifizetettnek jelölt számlához nincs banki jóváírás']),
     )
+  })
+})
+
+// Found in the browser review: the card's title "Shadow phase" is jargon; it says in plain words what is compared.
+describe('DashboardView › the accountant’s returns compared', () => {
+  beforeEach(() => {
+    get.mockReset()
+  })
+  afterEach(() => setLocale('en'))
+
+  const board = {
+    ...dashboard,
+    shadowPhase: { from: '2031-01-01', firstAppDeadline: '2031-05-20', matching: 2, differing: 0, notRecorded: 1, cannotCompute: 0 },
+  } as unknown as Dashboard
+
+  it('names the card in plain words, in both languages', async () => {
+    serve(health({}), [], board)
+    const card = async () => {
+      const w = mount(DashboardView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+      await flushPromises()
+      const text = w.find('[data-shadow-phase]').text().replace(/\u00A0/g, ' ')
+      w.unmount()
+      return text
+    }
+    expect(await card()).toContain('Comparing the accountant’s returns with the app’s, until 20 May 2031')
+    setLocale('hu')
+    const hu = await card()
+    expect(hu).toContain('A könyvelő bevallásainak összevetése az appéval (vége: 2031. május 20.)')
+    expect(hu).not.toMatch(/árnyék/i)
   })
 })

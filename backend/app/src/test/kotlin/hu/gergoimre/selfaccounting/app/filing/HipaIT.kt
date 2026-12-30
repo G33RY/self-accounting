@@ -15,6 +15,8 @@ import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.shouldBe
+import io.kotest.matchers.string.shouldContain
+import io.kotest.matchers.string.shouldNotContain
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.HttpHeaders
@@ -22,6 +24,8 @@ import org.springframework.http.MediaType
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.put
 import java.time.LocalDate
+import java.time.ZonedDateTime
+import java.util.UUID
 
 /**
  * The yearly HIPA return (banded method). Today is 2026-12-27, so the 2026 return is computed as it
@@ -88,6 +92,36 @@ class HipaIT : IntegrationTest() {
 
         hipa2026().issues.map(Issue::code) shouldNotContain "HIPA_ADVANCE_PAID_UNKNOWN"
         count("audit_log", "action = 'HIPA_ADVANCE_PAID_SET' and details->>'year' = '2026'") shouldBe 1
+    }
+
+    /** The 2026 HIPA return the owner sees: the period's current version. */
+    private fun storedHipa2026(): String {
+        val id =
+            jdbc
+                .sql(
+                    "select id from filing where kind = 'HIPA' and period_start = date '2026-01-01' and state <> 'SUPERSEDED' " +
+                        "order by version desc limit 1",
+                ).query(UUID::class.java)
+                .single()
+        return mockMvc
+            .get("/api/v1/filings/$id")
+            .andExpect { status { isOk() } }
+            .andReturn()
+            .response.contentAsString
+    }
+
+    // Found in the browser review: the advance saved from the return's page left the return blocked until the next day's refresh.
+    @Test
+    fun `recording the advance clears the stored return's blocking issue without waiting for the daily refresh`() {
+        // In January 2027 the finished 2026 is stored as a return of its own.
+        clock.fixedAt(ZonedDateTime.parse("2027-01-10T09:00:00+01:00[Europe/Budapest]").toInstant())
+        saveProfile("2025-06-01")
+        storedHipa2026() shouldContain "HIPA_ADVANCE_PAID_UNKNOWN"
+
+        putAdvance(2026, "25000", mockMvc.currentETag("/api/v1/filings/hipa-advance/2026")).andExpect { status { isOk() } }
+        settle()
+
+        storedHipa2026() shouldNotContain "HIPA_ADVANCE_PAID_UNKNOWN"
     }
 
     private fun putAdvance(

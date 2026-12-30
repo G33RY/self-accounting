@@ -99,14 +99,13 @@ describe('the checks of a supply date that waits for the owner', () => {
   })
   const other = { field: 'supplierEuVatNumber', code: 'EU_VAT_FORMAT', level: 'WARNING' as const, blocking: false, key: 'k', params: {}, message: 'Format' }
 
-  it('point each field the question asks for to the full text under “Supply date”, and are one problem', () => {
+  // The owner's request (2026-12-30): the supply date's question is shown once per invoice, not three times.
+  // The fields it asks for sit under the question itself, so they repeat nothing; the problems list points there once.
+  it('are one problem pointing to the full text under “Supply date”, and repeat nothing under the fields it asks for', () => {
     const review = reviewOf(invoiceDetailFixture({ checks: [waiting('billingPeriodStart'), other, waiting('billingPeriodEnd')] }))
     const pointer = 'The supply date waits for this: what is missing and why is explained at the top of “Supply date”.'
 
-    expect(review.checks.filter((c) => c.code === 'SUPPLY_DATE_UNKNOWN').map((c) => [c.field, c.message])).toEqual([
-      ['billingPeriodStart', pointer],
-      ['billingPeriodEnd', pointer],
-    ])
+    expect(review.checks.map((c) => c.code)).toEqual(['EU_VAT_FORMAT'])
     expect(review.problems.map((c) => [c.field, c.message])).toEqual([
       ['billingPeriodStart', pointer],
       ['supplierEuVatNumber', 'Format'],

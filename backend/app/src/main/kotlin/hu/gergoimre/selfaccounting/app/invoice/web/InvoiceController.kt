@@ -4,7 +4,9 @@ import com.fasterxml.jackson.annotation.JsonUnwrapped
 import hu.gergoimre.platform.core.money.Money
 import hu.gergoimre.platform.security.authz.HasAuthority
 import hu.gergoimre.platform.web.idempotency.RequiresIdempotencyKey
+import hu.gergoimre.selfaccounting.app.document.api.IncomingFile
 import hu.gergoimre.selfaccounting.app.inbox.api.AlertId
+import hu.gergoimre.selfaccounting.app.invoice.api.ByHandDraft
 import hu.gergoimre.selfaccounting.app.invoice.api.CashPaymentId
 import hu.gergoimre.selfaccounting.app.invoice.api.CashPaymentService
 import hu.gergoimre.selfaccounting.app.invoice.api.FilingImpact
@@ -37,6 +39,7 @@ import io.swagger.v3.oas.annotations.Operation
 import io.swagger.v3.oas.annotations.media.Schema
 import org.springdoc.core.annotations.ParameterObject
 import org.springframework.format.annotation.DateTimeFormat
+import org.springframework.http.MediaType
 import org.springframework.http.ResponseEntity
 import org.springframework.stereotype.Component
 import org.springframework.web.bind.annotation.GetMapping
@@ -46,7 +49,9 @@ import org.springframework.web.bind.annotation.PostMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
+import org.springframework.web.bind.annotation.RequestPart
 import org.springframework.web.bind.annotation.RestController
+import org.springframework.web.multipart.MultipartFile
 import java.time.LocalDate
 import java.util.UUID
 
@@ -106,6 +111,18 @@ class InvoiceController(
     fun get(
         @PathVariable id: UUID,
     ): ResponseEntity<InvoiceDetail> = invoices.get(InvoiceId(id)).let { versioned(details.of(it), it.version) }
+
+    @Operation(
+        summary =
+            "Start an invoice by hand from its file (multipart part `file`): the file is stored but not read, and an empty " +
+                "draft of it is made. The same file again answers the invoice already made from it.",
+    )
+    @RequiresIdempotencyKey
+    @HasAuthority(InvoiceAuthorities.WRITE)
+    @PostMapping("/by-hand", consumes = [MediaType.MULTIPART_FORM_DATA_VALUE])
+    fun byHand(
+        @RequestPart("file") file: MultipartFile,
+    ): ByHandDraft = invoices.startByHand(IncomingFile(file.bytes, file.originalFilename, file.contentType), Actor.current())
 
     @Operation(summary = "Correct an invoice; a value NAV reported needs a reason. The returns are recomputed at once.")
     @HasAuthority(InvoiceAuthorities.WRITE)

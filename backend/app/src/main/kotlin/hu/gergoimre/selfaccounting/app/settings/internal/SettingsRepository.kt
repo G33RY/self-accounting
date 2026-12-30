@@ -36,4 +36,8 @@ class SettingsRepository(
     fun openingVatCarryForwardHuf(): BigDecimal? = row.read(SETTINGS.OPENING_VAT_CARRY_FORWARD_HUF)
 
     fun setOpeningVatCarryForwardHuf(huf: BigDecimal?) = row.write(SETTINGS.OPENING_VAT_CARRY_FORWARD_HUF, huf)
+
+    fun ownTaxNumber(): String? = row.read(SETTINGS.OWN_TAX_NUMBER)
+
+    fun setOwnTaxNumber(taxNumber: String) = row.write(SETTINGS.OWN_TAX_NUMBER, taxNumber)
 }

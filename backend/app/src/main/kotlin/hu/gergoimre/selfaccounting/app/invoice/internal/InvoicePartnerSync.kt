@@ -29,6 +29,8 @@ import hu.gergoimre.selfaccounting.app.platform.jobs.JobRequests
 import hu.gergoimre.selfaccounting.app.platform.jobs.RetryPolicy
 import hu.gergoimre.selfaccounting.app.platform.jobs.Schedule
 import hu.gergoimre.selfaccounting.app.platform.jobs.StartupJob
+import hu.gergoimre.selfaccounting.app.settings.events.SettingsChange
+import hu.gergoimre.selfaccounting.app.settings.events.SettingsChanged
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.modulith.events.ApplicationModuleListener
@@ -121,6 +123,12 @@ class InvoicePartnerSync(
         if (event.movesSupplyDates()) requests.request(InvoiceForints.JOB, Catalog.text("partner.cause.dueOnIssue"))
     }
 
+    /** The owner's tax number decides which invoices are theirs, so the open ones are sorted again with it. */
+    @ApplicationModuleListener
+    fun on(event: SettingsChanged) {
+        if (event.change == SettingsChange.OWN_TAX_NUMBER) requests.request(RECLASSIFY_JOB, Catalog.text("settings.cause.ownTaxNumber"))
+    }
+
     /** Links up to [BATCH] invoices never linked yet (those stored before partners). */
     fun backfill(): LinkBackfill {
         val batch = stored.unresolved(BATCH)
@@ -154,7 +162,7 @@ class InvoicePartnerJobs {
         run.outcome("job.result.invoicePartnerLinks")
     }
 
-    /** Sorts the open invoices again after a partner's decisions changed, a merge or a split. */
+    /** Sorts the open invoices again after a partner's decisions changed, a merge or a split, or the owner's tax number changed. */
     @Bean
     fun invoicesReclassifyJob(sync: InvoicePartnerSync) =
         Job(InvoicePartnerSync.RECLASSIFY_JOB, Schedule.OnRequest, InvoicePartnerSync.JOB_TIMEOUT, RetryPolicy.NONE) {

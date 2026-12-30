@@ -492,12 +492,16 @@ describe('InvoiceReviewView supply date', () => {
     expect(w!.find('#confirm-supply-open').exists()).toBe(false)
   })
 
-  it('lists the supply date’s question once among the problems, as a pointer to the full text under “Supply date”', async () => {
+  // The owner's request (2026-12-30): the supply-date question shown once per invoice, not three times.
+  it('lists the supply date’s question once among the problems, as a pointer to the full text under “Supply date”, and nowhere else', async () => {
     const question = 'Invoice EP-1120 bills a period, but not which one, and its supply date depends on it (Áfa tv. 58. §); set the period’s first and last day'
     await open(
       invoiceDetailFixture({
         ...upgrade,
         supplyDate: { date: null, rule: null, blocking: true, missing: 'PERIOD', dueOnIssue: false, message: question },
+        // As the server sends it: the same supply-date issue is also why the invoice awaits classification.
+        classificationStatus: 'NEEDS_REVIEW',
+        classificationReasons: [{ key: 'issue.SUPPLY_DATE_UNKNOWN.period', params: { number: 'EP-1120' }, message: question }],
         checks: ['billingPeriodStart', 'billingPeriodEnd'].map((field) => ({
           field,
           code: 'SUPPLY_DATE_UNKNOWN',
@@ -514,9 +518,7 @@ describe('InvoiceReviewView supply date', () => {
     const problems = w!.findAll('section[aria-labelledby="checks-title"] li')
     expect(problems).toHaveLength(1)
     expect(problems[0]!.text()).toContain(pointer)
-    for (const field of ['billingPeriodStart', 'billingPeriodEnd']) {
-      expect(w!.find(`[data-field="f-${field}"] .msgs`).text()).toContain(pointer)
-    }
+    expect(w!.text().split(pointer)).toHaveLength(2)
     expect(w!.text().split('its supply date depends on it')).toHaveLength(2)
   })
 
@@ -689,13 +691,40 @@ describe('InvoiceReviewView an empty draft', () => {
     expect(w!.text()).toContain('Még semmi nincs kitöltve, így nincs mit ellenőrizni. Írd be a számla adatait a bizonylatról, majd mentsd.')
   })
 
-  // Found in the browser review: the same empty draft's action bar said "Ready to confirm".
-  it('does not call the empty draft ready to confirm', async () => {
+  // Found in the browser review: the same empty draft's action bar said "Ready to confirm"; and later,
+  // with the reason the confirm button is disabled, it said that nothing is filled in twice.
+  it('does not call the empty draft ready to confirm, and its action bar says why once', async () => {
     await open(empty())
-    expect(w!.find('.bar-status').text()).toBe('Nothing filled in yet')
+    const bar = () => w!.find('[data-bottom-bar]').text()
+    expect(bar()).not.toContain('Ready to confirm')
+    expect(bar()).not.toContain('Nothing filled in yet')
+    expect(bar()).toContain('Fill in the invoice’s details first: there is nothing to confirm yet.')
     setLocale('hu')
     await flushPromises()
-    expect(w!.find('.bar-status').text()).toBe('Még semmi nincs kitöltve')
+    expect(bar()).not.toContain('Még semmi nincs kitöltve')
+    expect(bar()).toContain('Előbb töltsd ki a számla adatait: még nincs mit jóváhagyni.')
+  })
+
+  // The owner's decision (2026-12-30): "disable the 'Correct, confirm' button until something is filled in, and say why it is disabled".
+  it('disables "Correct, confirm" on the empty draft and says why, in both languages', async () => {
+    await open(empty())
+    const confirmButton = () => w!.findAll('button').find((b) => b.text() === 'Correct, confirm' || b.text() === 'Helyes, jóváhagyom')!
+    expect(confirmButton().attributes('disabled')).toBeDefined()
+    const reason = () => w!.find(`#${confirmButton().attributes('aria-describedby')}`)
+    expect(reason().text()).toBe('Fill in the invoice’s details first: there is nothing to confirm yet.')
+    expect(reason().isVisible()).toBe(true)
+    setLocale('hu')
+    await flushPromises()
+    expect(confirmButton().attributes('disabled')).toBeDefined()
+    expect(reason().text()).toBe('Előbb töltsd ki a számla adatait: még nincs mit jóváhagyni.')
+  })
+
+  it('lets the owner confirm once a detail is filled in', async () => {
+    await open(empty())
+    await w!.find('#f-invoiceNumber').setValue('EX-2027-001')
+    const confirmButton = w!.findAll('button').find((b) => b.text() === 'Correct, confirm')!
+    expect(confirmButton.attributes('disabled')).toBeUndefined()
+    expect(w!.text()).not.toContain('there is nothing to confirm yet')
   })
 
   it('still says every check passed once the invoice has details and nothing failed', async () => {

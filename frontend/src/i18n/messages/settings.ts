@@ -20,6 +20,14 @@ export const en = {
     missingBody: 'tax returns need it.',
     history: 'Earlier versions ({count})',
   },
+  ownTaxNumber: {
+    title: 'Your tax number',
+    label: 'Tax number (adószám)',
+    hint: 'Your own adószám, as 12345678-1-42. The app tells your invoices from others’ by it, and writes it on the returns.',
+    missing: 'Not set yet: the app cannot tell which invoices are yours, so they wait for it.',
+    required: 'Enter your tax number, as 12345678-1-42.',
+    saved: 'Tax number saved. Your invoices are checked again within a minute.',
+  },
   filingStart: {
     title: 'Where the app takes over',
     month: 'App files from',
@@ -118,6 +126,14 @@ export const hu: Catalog<typeof en> = {
     missingTitle: 'Még nincs profil;',
     missingBody: 'a bevallásokhoz kell.',
     history: 'Korábbi verziók ({count})',
+  },
+  ownTaxNumber: {
+    title: 'Az adószámod',
+    label: 'Adószám',
+    hint: 'A saját adószámod, így: 12345678-1-42. Ebből tudja az app, melyik számla a tiéd, és ezt írja a bevallásokra.',
+    missing: 'Még nincs megadva: az app nem tudja, melyik számla a tiéd, ezért a számláid erre várnak.',
+    required: 'Add meg az adószámodat, így: 12345678-1-42.',
+    saved: 'Adószám elmentve. A számláidat egy percen belül újra ellenőrzi az app.',
   },
   filingStart: {
     title: 'Mikortól küld be az app',

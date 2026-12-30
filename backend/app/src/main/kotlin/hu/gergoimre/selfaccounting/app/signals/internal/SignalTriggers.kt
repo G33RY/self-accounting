@@ -74,7 +74,7 @@ class SignalTriggers(
      */
     @ApplicationModuleListener
     fun on(event: SettingsChanged) {
-        if (event.change != SettingsChange.OPENING_VAT_CARRY_FORWARD) {
+        if (event.change == SettingsChange.MANAGED_FROM || event.change == SettingsChange.MANAGED_FROM_ENVIRONMENT) {
             requests.request(SIGNALS, Catalog.text("signals.cause.managedFrom", "managedFrom" to event.managedFrom))
         }
     }

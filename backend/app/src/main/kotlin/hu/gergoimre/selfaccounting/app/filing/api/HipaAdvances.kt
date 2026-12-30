@@ -5,8 +5,11 @@ import hu.gergoimre.selfaccounting.app.audit.api.AuditAction
 import hu.gergoimre.selfaccounting.app.audit.api.AuditLog
 import hu.gergoimre.selfaccounting.app.filing.events.FilingFiguresChange
 import hu.gergoimre.selfaccounting.app.filing.internal.FilingFigures
+import hu.gergoimre.selfaccounting.app.filing.internal.FilingJobs
 import hu.gergoimre.selfaccounting.app.filing.internal.HipaAdvanceRepository
 import hu.gergoimre.selfaccounting.app.platform.common.exception
+import hu.gergoimre.selfaccounting.app.platform.i18n.Catalog
+import hu.gergoimre.selfaccounting.app.platform.jobs.JobRequests
 import hu.gergoimre.selfaccounting.app.platform.web.IfMatch
 import io.swagger.v3.oas.annotations.media.Schema
 import org.springframework.stereotype.Component
@@ -34,6 +37,7 @@ class HipaAdvances(
     private val audit: AuditLog,
     private val tx: TransactionTemplate,
     private val figures: FilingFigures,
+    private val requests: JobRequests,
 ) {
     fun paid(year: Int): BigDecimal? = repository.find(year)?.amountHuf?.amount
 
@@ -67,6 +71,8 @@ class HipaAdvances(
                     mapOf("year" to year, "amountHuf" to amount, "previous" to previous.amountHuf?.amount),
                 )
                 figures.changed(FilingFiguresChange.HIPA_ADVANCE)
+                // The year's stored HIPA return was computed without it: recompute now, not at the daily refresh.
+                requests.request(FilingJobs.FILINGS_REFRESH, Catalog.text("filing.cause.hipaAdvance", "year" to year))
                 get(year)
             },
         ) { "the transaction returned nothing" }

@@ -31,8 +31,8 @@ export const en = {
     due: 'due {date} ({relative})',
   },
   shadow: {
-    title: 'Shadow phase until {date}',
-    titleOpen: 'Shadow phase',
+    title: 'Comparing the accountant’s returns with the app’s, until {date}',
+    titleOpen: 'Comparing the accountant’s returns with the app’s',
     match: 'none match | one match | {count} match',
     difference: 'no differences | one difference | {count} differences',
     notRecorded: 'none not recorded | one not recorded | {count} not recorded',
@@ -115,8 +115,8 @@ export const hu: Catalog<typeof en> = {
     due: 'határidő {date} ({relative})',
   },
   shadow: {
-    title: 'Árnyékidőszak (vége: {date})',
-    titleOpen: 'Árnyékidőszak',
+    title: 'A könyvelő bevallásainak összevetése az appéval (vége: {date})',
+    titleOpen: 'A könyvelő bevallásainak összevetése az appéval',
     match: '{count} egyezik',
     difference: '{count} eltér',
     notRecorded: '{count} nincs rögzítve',
