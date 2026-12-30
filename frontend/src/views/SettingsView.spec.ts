@@ -394,7 +394,7 @@ describe('Settings › MNB base rate', () => {
     serve({ health: checked })
     const w = await render()
 
-    expect(baseRateRow(w).text()).toContain(`5,25%, 2027. január 27. óta · ellenőrizve: ${formatDateTime('2027-02-10T09:00:00Z')}`)
+    expect(baseRateRow(w).text()).toContain(`5,25% (2027. január 27. óta) · ellenőrizve: ${formatDateTime('2027-02-10T09:00:00Z')}`)
     expect(baseRateRow(w).find('button').text()).toBe('Indítás most')
   })
 
