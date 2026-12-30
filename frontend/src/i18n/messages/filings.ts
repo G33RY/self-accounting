@@ -304,6 +304,7 @@ export const en = {
     euVatNumber: 'EU VAT number',
     net: 'Net',
     sheets: {
+      GOODS_ACQUIRED: '02 · goods acquired',
       SERVICES_SUPPLIED: '03 · services supplied',
       SERVICES_RECEIVED: '04 · services received',
     },
@@ -632,6 +633,7 @@ export const hu: Catalog<typeof en> = {
     euVatNumber: 'Közösségi adószám',
     net: 'Nettó',
     sheets: {
+      GOODS_ACQUIRED: '02 · Közösségen belüli termékbeszerzés',
       SERVICES_SUPPLIED: '03 · nyújtott szolgáltatás',
       SERVICES_RECEIVED: '04 · igénybe vett szolgáltatás',
     },

@@ -33,6 +33,7 @@ const a60Form = computed(() => (typeof props.result.a60Form === 'string' ? props
 const rows = computed(() => Object.values(vat.value.rows ?? {}).sort((a, b) => a.code.localeCompare(b.code)))
 const TOTALS = new Set(['36', '76', '83', '84', '86'])
 function sheetLabel(sheet: string): string {
+  if (sheet === 'GOODS_ACQUIRED') return t('filings.vat.sheets.GOODS_ACQUIRED')
   if (sheet === 'SERVICES_SUPPLIED') return t('filings.vat.sheets.SERVICES_SUPPLIED')
   if (sheet === 'SERVICES_RECEIVED') return t('filings.vat.sheets.SERVICES_RECEIVED')
   return sheet
