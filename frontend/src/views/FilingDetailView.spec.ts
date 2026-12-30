@@ -297,21 +297,51 @@ describe('FilingDetailView, payment of a blocked return', () => {
       payments: [{ label: { key: 'payment.vat', params: {}, message: 'VAT' }, account: '10032000-06055950', amountHuf: 54000, reference: '8765432123', taxType: 'VAT' }],
     })
 
-  it('shows no amount or copy buttons as payable, and says what blocks the return instead', async () => {
+  it('shows no amount or copy buttons as payable, and says the return cannot be computed yet and what to do', async () => {
     const w = await page(blocked())
 
     const card = w.find('#payment')
     expect(card.find('.payable').exists()).toBe(false)
     expect(card.findAllComponents({ name: 'CopyField' }).length).toBe(0)
-    expect(card.text()).toContain('Nothing to pay yet: the return cannot be completed while this blocks it.')
-    expect(card.text()).toContain('not confirmed')
+    expect(card.text()).toBe('PaymentCannot be computed yet, so there is no amount to pay. Resolve the issue listed under Blocked; the app then recalculates the return.')
+    expect(card.text()).not.toContain('Nothing to pay')
   })
 
   it('says so in Hungarian too', async () => {
     setLocale('hu', { remember: false })
     const w = await page(blocked())
 
-    expect(w.find('#payment').text()).toContain('Még nincs mit fizetni: a bevallás nem készülhet el, amíg ez akadályozza.')
+    expect(w.find('#payment').text()).toContain(
+      'Még nem számolható ki, ezért nincs fizetendő összeg. Oldd meg az Elakadt alatt felsorolt akadályt; utána a rendszer újraszámolja a bevallást.',
+    )
+  })
+
+  it('shows no lines of the return, as it has no figures yet, and says when they come', async () => {
+    const w = await page(blocked())
+
+    const rows = w.find('[aria-labelledby="rows-title"]')
+    expect(rows.findComponent({ name: 'VatReturnResult' }).exists()).toBe(false)
+    expect(rows.text()).toContain('The lines are filled in once nothing blocks the return.')
+    setLocale('hu', { remember: false })
+    await w.vm.$nextTick()
+    expect(w.find('[aria-labelledby="rows-title"]').text()).toContain('A sorok akkor töltődnek ki, amikor már semmi nem akadályozza a bevallást.')
+  })
+
+  it('shows its blocker once, in the list of what blocks it', async () => {
+    const unchecked = { id: testId(31), invoiceNumber: 'EX-2026-0044', supplierName: 'Example Supplier Kft', grossAmount: '12700', currency: 'HUF', verification: 'AI_UNVERIFIED', link: '' }
+    const w = await page({ ...blocked(), inputInvoices: [unchecked], unverifiedInvoiceIds: [unchecked.id] })
+
+    expect(w.findAll('#issues .issues > li').length).toBe(1)
+    expect(w.find('.issue-summary').exists()).toBe(false)
+    expect(w.find('[data-unverified-warning]').exists()).toBe(false)
+  })
+
+  it('shows no figures for an accountant-filed period the app cannot compute either', async () => {
+    const w = await page({ ...blocked(), state: 'EXTERNAL', payableHuf: { amount: '0', currency: 'HUF' } })
+
+    expect(w.find('#payment .payable').exists()).toBe(false)
+    expect(w.find('#payment').text()).not.toContain('Nothing to pay')
+    expect(w.find('[aria-labelledby="rows-title"]').findComponent({ name: 'VatReturnResult' }).exists()).toBe(false)
   })
 
   it('shows the amount and copy buttons once nothing blocks it', async () => {
