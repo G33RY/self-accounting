@@ -145,11 +145,14 @@ const goodsOptions = computed<SelectOption[]>(() => [
   ...GOODS_OR_SERVICES.map((g) => ({ value: g, label: t(`invoice.goods.${g}`) })),
 ])
 
-/** The source most fields of this invoice came from: only fields from elsewhere get a badge. */
+/**
+ * The source most fields of this invoice came from: only fields from elsewhere get a badge. An
+ * invoice entered by hand keeps its document's source (upload, e-mail), so its verification tells.
+ */
 const usualSource = computed(() => {
   const source = inv.value?.source
   if (source === 'NAV') return 'NAV' as const
-  if (source === 'MANUAL') return 'OWNER' as const
+  if (source === 'MANUAL' || verification.value === 'MANUAL') return 'OWNER' as const
   return 'CLAUDE' as const
 })
 /** "Needs review" says the same as the AI badge while the invoice is unchecked; shown only otherwise. */

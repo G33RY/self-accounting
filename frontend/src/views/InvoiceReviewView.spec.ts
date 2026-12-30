@@ -694,3 +694,24 @@ describe('InvoiceReviewView an empty draft', () => {
     expect(w!.text()).toContain('All checks passed.')
   })
 })
+
+// The owner's words: the "Manual" tag "shows where it shouldn't".
+describe('InvoiceReviewView source tags on an invoice entered by hand', () => {
+  const typed = (value: string) => ({ value, source: 'OWNER', confidence: null, originalValue: null, navValue: null })
+
+  it('tags no field "Manual" when the owner typed the whole invoice', async () => {
+    await open(
+      invoiceDetailFixture({
+        source: 'UPLOAD',
+        verification: 'MANUAL',
+        provenance: { invoiceNumber: typed('A-1'), supplierName: typed('Supplier Kft.'), grossAmount: typed('12700') },
+      } as Partial<InvoiceDetail>),
+    )
+    expect(w!.findAll('.src [aria-hidden="true"]').map((s) => s.text())).toEqual([])
+  })
+
+  it('still tags a field the owner corrected on an invoice read by AI', async () => {
+    await open(invoiceDetailFixture({ provenance: { invoiceNumber: typed('A-1') } } as Partial<InvoiceDetail>))
+    expect(w!.findAll('.src [aria-hidden="true"]').map((s) => s.text())).toEqual(['Manual'])
+  })
+})
