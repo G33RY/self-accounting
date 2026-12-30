@@ -21,6 +21,7 @@ and asks you for one thing per return: your approval.
 <br>
 
 <picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="docs/images/dashboard-phone-dark.png">
   <source media="(max-width: 600px)" srcset="docs/images/dashboard-phone.png">
   <source media="(prefers-color-scheme: dark)" srcset="docs/images/dashboard-dark.png">
   <img src="docs/images/dashboard-light.png" alt="The overview: what waits for you, the next deadlines, how much to set aside, and the year's revenue against the flat-rate limit" width="100%">
