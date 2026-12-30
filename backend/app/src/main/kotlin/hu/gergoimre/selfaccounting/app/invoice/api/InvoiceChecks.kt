@@ -75,6 +75,7 @@ object InvoiceChecks {
     ): List<InvoiceCheck> =
         buildList {
             addAll(SumChecks.run(i))
+            addAll(acquisitionRates(i))
             addAll(identifiers(i))
             addAll(dates(i, ctx.today))
             addAll(currency(i))
@@ -94,6 +95,16 @@ object InvoiceChecks {
                     ),
                 )
             }
+        }
+
+    /**
+     * An EU goods line is self-assessed at the Hungarian rate of its goods (Áfa tv. 82. §, 3. melléklet),
+     * which the supplier's invoice does not show: the owner must give it, nothing is assumed.
+     */
+    private fun acquisitionRates(i: Invoice): List<InvoiceCheck> =
+        i.lines.mapIndexedNotNull { index, l ->
+            if (l.vatTreatment != VatTreatment.EU_GOODS_PURCHASE || l.vatRate != null) return@mapIndexedNotNull null
+            InvoiceCheck.of(InvoiceFields.lineField(index, "vatRate"), "ACQUISITION_RATE_MISSING", CheckLevel.BLOCKING, "line" to l.lineNo)
         }
 
     private fun identifiers(i: Invoice): List<InvoiceCheck> =
