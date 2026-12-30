@@ -17,6 +17,7 @@ import hu.gergoimre.selfaccounting.nav.eafa.declaration.PositionType
 import hu.gergoimre.selfaccounting.nav.eafa.declaration.StatementCategory
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldContain
+import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
@@ -274,6 +275,22 @@ class EafaDocumentBuilderTest {
         val customs = line("$phone/1", VatTreatment.IMPORT_VAT, 100_000, 27_000)
 
         build(vatLines = lines + customs).issues.map { it.code } shouldContain "EAFA_NO_TABLE_ROW"
+    }
+
+    /**
+     * Row 35 (Áfa tv. 135–136. §) is the owner's own figure with no invoice behind it, and its eÁFA code is
+     * confirmed only by a third-party copy of NAV's table: such a return is filed by hand.
+     */
+    @Test
+    fun `a capital asset adjustment on row 35 blocks the NAV submission with its own reason`() {
+        val rows = approved().vat.rows.mapValues { (_, r) -> r.base.toLong() to r.tax.toLong() } + ("35" to (80L to 22L))
+
+        val draft = build(approved(rows = rows))
+
+        draft.vat.shouldBeNull()
+        draft.issues.map { it.code } shouldContain "EAFA_CAPITAL_ASSET_ADJUSTMENT"
+        draft.issues.map { it.code } shouldNotContain "EAFA_ROW_MISMATCH"
+        draft.issues.single { it.code == "EAFA_CAPITAL_ASSET_ADJUSTMENT" }.blocking shouldBe true
     }
 
     @Test
