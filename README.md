@@ -16,7 +16,7 @@ and asks you for one thing per return: your approval.
 ![PostgreSQL 18](https://img.shields.io/badge/PostgreSQL-18-4169E1?logo=postgresql&logoColor=white)
 ![Self-hosted](https://img.shields.io/badge/self--hosted-yes-555)
 
-**[Features](#what-it-does) · [Screens](#screens) · [Run it](#run-it-locally) · [Hosting](#hosting) · [Docs](#documentation)**
+**[Features](#what-it-does) · [Screens](#screens) · [Run it](#run-it-locally) · [Docs](#documentation)**
 
 <br>
 
@@ -120,7 +120,10 @@ Revenue linked to its invoices, tax payments recognised, and one new sender wait
 Mobile first: share an invoice to it, and approve a return on the go.
 
 <p align="center">
-  <img src="docs/images/phone-pair.png" alt="The overview and a VAT return on a phone" width="640">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/phone-pair-dark.png">
+    <img src="docs/images/phone-pair.png" alt="The overview and a VAT return on a phone" width="640">
+  </picture>
 </p>
 
 ## How it works
@@ -142,12 +145,12 @@ Mobile first: share an invoice to it, and approve a return on the go.
 
 ### Built with
 
-- **[`backend/core`](backend/core)**: Kotlin 2.5 with no framework. The rule book, the VAT, flat-rate tax and HIPA engines, the work calendar, classification, payment matching, reconciliation and self-revision.
-- **[`backend/nav`](backend/nav)**: the NAV Online Számla v3 and eÁFA M2M clients, with JAXB bindings generated from NAV's XSDs.
-- **[`backend/app`](backend/app)**: Spring Boot 4.2 and Spring Modulith, PostgreSQL 18 with Flyway and jOOQ, scheduled jobs, the Telegram bot, the Claude reader and R2 storage.
-- **[`frontend`](frontend)**: Vue 3, Vite and TypeScript. An installable PWA with a share target, in English and Hungarian, with an API client generated from OpenAPI.
-- **[`edge`](edge)**: a Cloudflare Worker that receives invoice email, retries, and alerts you when a message gets stuck.
-- **[`deploy`](deploy)**: Docker Compose for the server. The app image is built on your machine, never on the server.
+- **[`backend/core`](backend/core)** — Kotlin 2.5 with no framework. The rule book, the VAT, flat-rate tax and HIPA engines, the work calendar, classification, payment matching, reconciliation and self-revision.
+- **[`backend/nav`](backend/nav)** — the NAV Online Számla v3 and eÁFA M2M clients, with JAXB bindings generated from NAV's XSDs.
+- **[`backend/app`](backend/app)** — Spring Boot 4.2 and Spring Modulith, PostgreSQL 18 with Flyway and jOOQ, scheduled jobs, the Telegram bot, the Claude reader and R2 storage.
+- **[`frontend`](frontend)** — Vue 3, Vite and TypeScript. An installable PWA with a share target, in English and Hungarian, with an API client generated from OpenAPI.
+- **[`edge`](edge)** — a Cloudflare Worker that receives invoice email, retries, and alerts you when a message gets stuck.
+- **[`deploy`](deploy)** — Docker Compose for the server. The app image is built on your machine, never on the server.
 
 ## Run it locally
 
@@ -180,13 +183,13 @@ Your real settings (NAV technical user, bank accounts, owner decisions) stay in 
 
 ## Documentation
 
-- **[`backend/app/README.md`](backend/app/README.md)**: the application in depth, covering modules, configuration, what it does with each engine, invoice review, filing, the API and the background jobs.
-- **[`frontend/README.md`](frontend/README.md)**: the web app, covering commands, the API client, languages and formats.
-- **[`docs/deploy.md`](docs/deploy.md)**: production setup and operations.
-- **[`docs/app-terv.md`](docs/app-terv.md)**: the system design and the contract between the modules (in Hungarian).
-- **[`docs/eafa-m2m.md`](docs/eafa-m2m.md)**: submitting VAT returns to NAV over eÁFA M2M (in Hungarian).
-- **[`research_notes/`](research_notes)**: the tax research behind the rules, with sources.
-- **[`AGENTS.md`](AGENTS.md)**: the rules of the code base, for people and coding agents alike.
+- **[`backend/app/README.md`](backend/app/README.md)** — the application in depth, covering modules, configuration, what it does with each engine, invoice review, filing, the API and the background jobs.
+- **[`frontend/README.md`](frontend/README.md)** — the web app, covering commands, the API client, languages and formats.
+- **[`docs/deploy.md`](docs/deploy.md)** — production setup and operations.
+- **[`docs/app-terv.md`](docs/app-terv.md)** — the system design and the contract between the modules (in Hungarian).
+- **[`docs/eafa-m2m.md`](docs/eafa-m2m.md)** — submitting VAT returns to NAV over eÁFA M2M (in Hungarian).
+- **[`research_notes/`](research_notes)** — the tax research behind the rules, with sources.
+- **[`AGENTS.md`](AGENTS.md)** — the rules of the code base, for people and coding agents alike.
 
 ## License
 
