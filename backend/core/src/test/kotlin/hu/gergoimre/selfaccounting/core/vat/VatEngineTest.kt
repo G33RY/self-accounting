@@ -20,6 +20,7 @@ import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import org.junit.jupiter.api.Test
+import java.math.BigDecimal
 
 class VatEngineTest {
     private val engine = VatEngine(RuleBook.DEFAULT)

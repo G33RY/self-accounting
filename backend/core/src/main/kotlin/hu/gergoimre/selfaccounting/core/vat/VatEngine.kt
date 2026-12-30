@@ -85,6 +85,8 @@ data class VatLine(
     /** Where the line comes from and why it is treated so, shown to the owner. */
     val note: Text? = null,
     val kind: VatLineKind = VatLineKind.SUPPLY,
+    /** The owner marked this purchase as a tárgyi eszköz: its deducted VAT is also shown on row 77. */
+    val capitalAsset: Boolean = false,
 ) {
     /**
      * The input VAT this purchase deducts under the VAT scheme: the invoice's VAT, or the tax the buyer
@@ -190,10 +192,13 @@ class VatEngine(
         carriedForwardClaim: Money = Forint.ZERO,
         /** Row 35, as the owner gave it; null when the period has none. */
         capitalAssetAdjustment: CapitalAssetAdjustment? = null,
+        /** Row 75: the extra deductible VAT on a capital asset, as the owner gave it; null when the period has none. */
+        capitalAssetExtraDeduction: Money? = null,
     ): VatPeriodResult {
         carriedForwardClaim.requireCurrency(Forint.HUF)
         capitalAssetAdjustment?.base?.requireCurrency(Forint.HUF)
         capitalAssetAdjustment?.tax?.requireCurrency(Forint.HUF)
+        capitalAssetExtraDeduction?.requireCurrency(Forint.HUF)
         lines.forEach {
             it.netHuf.requireCurrency(Forint.HUF)
             it.vatHuf.requireCurrency(Forint.HUF)
@@ -216,7 +221,7 @@ class VatEngine(
                 Template("issue.RULES_MISSING.vatPeriod", "No rule book for {year}: the VAT rate rows of {from}..{to} cannot be filled")
                     .issue(blocking = true, range + ("year" to year))
         }
-        val rows = rowsOf(inPeriod, capitalAssetAdjustment, exempt, rates, issues).toMutableMap()
+        val rows = rowsOf(inPeriod, capitalAssetAdjustment, capitalAssetExtraDeduction, exempt, rates, issues).toMutableMap()
         val balance = addTotalRows(rows, carriedForwardClaim)
         val payable = if (balance.isPositive) balance else Forint.ZERO
         val carryForward = if (balance.isNegative) -balance else Forint.ZERO
@@ -302,12 +307,20 @@ class VatEngine(
     private fun rowsOf(
         inPeriod: List<VatLine>,
         capitalAssetAdjustment: CapitalAssetAdjustment?,
+        capitalAssetExtraDeduction: Money?,
         exempt: Boolean,
         rates: VatRates?,
         issues: MutableList<Issue>,
     ): Map<String, VatReturnRow> {
         val acc = RowAccumulator()
         capitalAssetAdjustment?.let { acc.add(CAPITAL_ASSET_ADJUSTMENT_ROW, it.base, it.tax) }
+        capitalAssetExtraDeduction?.let { acc.add(CAPITAL_ASSET_EXTRA_DEDUCTION_ROW, Forint.ZERO, it) }
+        if (!exempt) {
+            for (line in inPeriod.filter { it.capitalAsset }) {
+                val deducted = line.deductibleTax() ?: continue
+                if (deducted.isPositive || deducted.isNegative) acc.add(CAPITAL_ASSET_PURCHASE_ROW, line.netHuf, deducted)
+            }
+        }
         for (line in inPeriod) {
             if (line.kind == VatLineKind.DEDUCTION_REVERSAL) {
                 acc.add(DEDUCTION_REVERSAL_ROW, Forint.ZERO, line.vatHuf)
@@ -588,7 +601,17 @@ class VatEngine(
         private const val CAPITAL_ASSET_ADJUSTMENT_ROW = "35"
         private val PAYABLE_ROWS =
             listOf("05", "06", "07", "12", "13", "14", "18", "27", DEDUCTION_REVERSAL_ROW, CAPITAL_ASSET_ADJUSTMENT_ROW)
-        private val DEDUCTIBLE_ROWS = listOf("64", "65", "66", "67", GOODS_ACQUISITION_DEDUCTION_ROW, IMPORT_VAT_ROW)
+
+        /** The owner's extra deductible VAT on a capital asset (2665 kitöltési útmutató, 75. sor: no base). */
+        private const val CAPITAL_ASSET_EXTRA_DEDUCTION_ROW = "75"
+
+        /**
+         * Of row 76, the VAT deducted on purchases the owner marked as tárgyi eszköz, with its base (2665
+         * kitöltési útmutató, 77. sor); not part of row 76's sum.
+         */
+        private const val CAPITAL_ASSET_PURCHASE_ROW = "77"
+        private val DEDUCTIBLE_ROWS =
+            listOf("64", "65", "66", "67", GOODS_ACQUISITION_DEDUCTION_ROW, IMPORT_VAT_ROW, CAPITAL_ASSET_EXTRA_DEDUCTION_ROW)
         private val ALWAYS_SHOWN = setOf("36", "76", "83", "84", "86")
     }
 }

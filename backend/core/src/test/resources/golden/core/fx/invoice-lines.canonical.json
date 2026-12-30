@@ -2,6 +2,7 @@
   "issues": [],
   "lines": [
     {
+      "capitalAsset": false,
       "counterpartyEuVatNumber": "DE123456789",
       "deductibleShare": 1,
       "id": "<id:1>",
@@ -24,6 +25,7 @@
       "vatHuf": 0
     },
     {
+      "capitalAsset": false,
       "counterpartyEuVatNumber": null,
       "deductibleShare": 1,
       "id": "<id:2>",
