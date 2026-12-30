@@ -90,7 +90,10 @@ for a foreign currency, and a line's HUF amounts are read-only: once its amounts
 the save leaves them empty for the server to work out again. A source badge appears only on a value
 that did not come from the invoice's usual source, or that Claude was unsure about. The action bar is
 one sticky row: the main action (Save while edits wait, else confirm) and a More menu; the way past a
-failing check ("confirm with a reason") sits in the check card. `/documents?ids=1,2` lists just those
+failing check ("confirm with a reason") sits in the check card. The bar's Save is the form's submit
+button, so Enter in a single-line field saves the same way (not while a save is running, and not while
+Confirm is the main action); `e2e/invoice-save.spec.ts` checks it in a real browser, with the API
+answered in the test. `/documents?ids=1,2` lists just those
 invoices (the Overview's issue lines link there).
 
 ## Forms
