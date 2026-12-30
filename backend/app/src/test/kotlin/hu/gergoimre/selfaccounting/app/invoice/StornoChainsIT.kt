@@ -15,6 +15,7 @@ import hu.gergoimre.selfaccounting.app.ifMatch
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceService
 import hu.gergoimre.selfaccounting.app.invoice.api.NavOperation
 import hu.gergoimre.selfaccounting.app.invoice.api.SourceInvoice
+import hu.gergoimre.selfaccounting.core.money.bd
 import io.kotest.matchers.collections.shouldContain
 import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.shouldBe
@@ -172,6 +173,37 @@ class StornoChainsIT : IntegrationTest() {
             )["items"]
             .toList()
             .associateBy { it["invoiceNumber"].asString() }
+
+    // StornoReviews took "the first line at that rate" when no line had the storno line's number and rate.
+    @Test
+    fun `a storno whose line cannot be matched to one line of its original waits for review instead of taking one line's decisions`() {
+        val one = purchase("SZ-2026-0110", "2026-03-05", 10_000, 2_700)
+        val line = one.lines.single()
+        val original =
+            one.copy(
+                lines =
+                    listOf(
+                        line,
+                        line.copy(lineNumber = 2, netAmount = bd(4_000), vatAmount = bd(1_080), netHuf = bd(4_000), vatHuf = bd(1_080)),
+                    ),
+                netAmount = bd(14_000),
+                vatAmount = bd(3_780),
+                grossAmount = bd(17_780),
+            )
+        import(original)
+        status("SZ-2026-0110") shouldBe "CONFIRMED"
+        // The owner deducts only half of the second line's VAT; the first line's is deducted in full.
+        jdbc
+            .sql("update invoice_vat_line set deductible_share = 0.5 where invoice_id = :id and line_no = 2")
+            .param("id", id("SZ-2026-0110"))
+            .update() shouldBe 1
+
+        // One storno line reversing both lines at 27%: its totals mirror the original, but which line's share it takes is not known.
+        import(storno(original, "SZ-2026-0110-S", "2026-03-20"))
+
+        status("SZ-2026-0110-S") shouldBe "NEEDS_REVIEW"
+        audits("STORNO_AUTO_CONFIRMED") shouldBe 0
+    }
 
     @Test
     fun `acceptance 11 - a storno off by 1 Ft waits for review with STORNO_NOT_MIRROR naming rate, field, expected, actual`() {

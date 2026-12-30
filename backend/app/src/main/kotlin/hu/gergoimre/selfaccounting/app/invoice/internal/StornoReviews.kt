@@ -66,10 +66,11 @@ class StornoReviews(
             tx.execute {
                 val storno = repo.lockedExisting(id)
                 val chain = chains.of(storno) ?: return@execute null
-                val confirmable = chains.autoConfirmable(storno, chain)
+                val originals = chain.base?.let { originalLines(storno, it) }
+                val confirmable = chains.autoConfirmable(storno, chain) && originals != null
                 when {
                     storno.status == InvoiceStatus.NEEDS_REVIEW && confirmable -> {
-                        confirm(storno, chain)
+                        confirm(storno, chain, checkNotNull(originals))
                         false
                     }
 
@@ -92,12 +93,12 @@ class StornoReviews(
     private fun confirm(
         storno: Invoice,
         chain: InvoiceChain,
+        originals: List<InvoiceLine>,
     ) {
         val base = checkNotNull(chain.base) { "a confirmable storno has its original" }
         val basis = Catalog.text(STORNO_BASIS, "number" to (base.invoiceNumber ?: "–"))
         val lines =
-            storno.lines.map { line ->
-                val original = originalLine(line, base) ?: return@map line
+            storno.lines.zip(originals) { line, original ->
                 line.copy(vatTreatment = original.vatTreatment, treatmentBasis = basis, deductibleShare = original.deductibleShare)
             }
         repo.save(
@@ -145,15 +146,34 @@ class StornoReviews(
     private fun autoConfirmed(storno: Invoice): Boolean =
         storno.lines.isNotEmpty() && storno.lines.all { it.treatmentBasis?.key == STORNO_BASIS }
 
-    /** The original's line a storno line reverses: the same line number at the same rate, else the first at that rate. */
+    /** Each storno line's original line, in order; null when a line cannot be matched to one. */
+    private fun originalLines(
+        storno: Invoice,
+        base: Invoice,
+    ): List<InvoiceLine>? = storno.lines.map { originalLine(it, base) ?: return null }
+
+    /**
+     * The original's line whose treatment and deductible share a storno line takes: the line of its
+     * number and rate it reverses exactly, else any line at its rate when all of them were decided
+     * alike. Lines at one rate decided differently leave a storno line that reverses none of them
+     * exactly to the owner, as its VAT cannot be split between them without a guess.
+     */
     private fun originalLine(
         line: InvoiceLine,
         base: Invoice,
     ): InvoiceLine? {
         val rate = line.vatRate
-
-        fun sameRate(other: InvoiceLine) = if (rate == null) other.vatRate == null else other.vatRate?.compareTo(rate) == 0
-        return base.lines.firstOrNull { it.lineNo == line.lineNo && sameRate(it) } ?: base.lines.firstOrNull(::sameRate)
+        val atRate = base.lines.filter { if (rate == null) it.vatRate == null else it.vatRate?.compareTo(rate) == 0 }
+        val net = line.netAmount
+        atRate.firstOrNull { it.lineNo == line.lineNo && net != null && it.netAmount?.negate()?.compareTo(net) == 0 }?.let { return it }
+        val first = atRate.firstOrNull() ?: return null
+        return first.takeIf {
+            atRate.all {
+                it.vatTreatment == first.vatTreatment && it.deductibleShare.compareTo(
+                    first.deductibleShare,
+                ) == 0
+            }
+        }
     }
 
     companion object {
