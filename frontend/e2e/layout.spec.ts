@@ -151,16 +151,57 @@ const partner = {
   taxpayerLookup: 'GAVE_UP',
 }
 
+/** The partner's figures for the period asked: no invoices and no bank rows, as `GET …/analytics` answers it. */
+function partnerFigures(query: URLSearchParams) {
+  const payments = { open: 0, overdue: 0, paid: 0, withoutDueDate: 0 }
+  const direction = { invoiceCount: 0, byCurrency: [], byTreatment: [], payments }
+  return {
+    partnerId: partner.id,
+    from: query.get('from'),
+    to: query.get('to'),
+    granularity: query.get('granularity'),
+    dateBasis: 'ISSUE_DATE',
+    sales: direction,
+    purchases: direction,
+    bank: { moneyIn: [], moneyOut: [], rowsWithoutInvoice: 0 },
+    quality: { needsReview: 0, unverified: 0 },
+    series: [],
+    excluded: { unconverted: 0, unconvertedInvoiceIds: [] },
+    firstInvoiceDate: null,
+  }
+}
+
+/**
+ * Answers the partner page's API as the server would: the partner, its figures and empty lists.
+ * Returns the page's uncaught errors, so a test can check the page rendered without one.
+ */
+async function servePartner(page: Page, language: 'en' | 'hu'): Promise<string[]> {
+  const errors: string[] = []
+  page.on('pageerror', (e) => errors.push(e.message))
+  await page.addInitScript((lang) => localStorage.setItem('locale', lang), language)
+  await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
+    const path = new URL(route.request().url()).pathname
+    if (path === `/api/v1/partners/${partner.id}`) return route.fulfill({ json: partner })
+    if (path === `/api/v1/partners/${partner.id}/analytics`) return route.fulfill({ json: partnerFigures(new URL(route.request().url()).searchParams) })
+    if (path === '/api/v1/settings') return route.fulfill({ json: { language, version: 1 } })
+    return route.fulfill({ json: { items: [], nextCursor: null } })
+  })
+  return errors
+}
+
+// The owner's words: the partner page "sometimes fails with 'Cannot read properties of undefined (reading 'net')'".
+test('the partner page shows its figures without an error', async ({ page }) => {
+  const errors = await servePartner(page, 'en')
+  await page.goto(`/partners/${partner.id}`)
+
+  await expect(page.locator('main dl.tiles')).toBeVisible()
+  expect(errors).toEqual([])
+})
+
 for (const language of ['en', 'hu'] as const) {
   test(`the "NAV could not be asked" label stays inside its card on a 375 px phone, in ${language === 'en' ? 'English' : 'Hungarian'}`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 })
-    await page.addInitScript((lang) => localStorage.setItem('locale', lang), language)
-    await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
-      const path = new URL(route.request().url()).pathname
-      if (path === `/api/v1/partners/${partner.id}`) return route.fulfill({ json: partner })
-      if (path === '/api/v1/settings') return route.fulfill({ json: { language, version: 1 } })
-      return route.fulfill({ json: { items: [], nextCursor: null } })
-    })
+    await servePartner(page, language)
     await page.goto(`/partners/${partner.id}`)
     const card = page.locator('section[aria-labelledby="partner-facts"]')
     const label = card.locator('.chips-row .chip-warning')
@@ -172,13 +213,7 @@ for (const language of ['en', 'hu'] as const) {
 
   test(`every tab of the partner page shows whole on a 375 px phone, in ${language === 'en' ? 'English' : 'Hungarian'}`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 })
-    await page.addInitScript((lang) => localStorage.setItem('locale', lang), language)
-    await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
-      const path = new URL(route.request().url()).pathname
-      if (path === `/api/v1/partners/${partner.id}`) return route.fulfill({ json: partner })
-      if (path === '/api/v1/settings') return route.fulfill({ json: { language, version: 1 } })
-      return route.fulfill({ json: { items: [], nextCursor: null } })
-    })
+    await servePartner(page, language)
     await page.goto(`/partners/${partner.id}`)
     const tabs = page.getByRole('tab')
     await expect(tabs.last()).toBeAttached()
@@ -203,13 +238,7 @@ for (const language of ['en', 'hu'] as const) {
 
   test(`no period option of the partner page sits alone on its row on a 375 px phone, in ${language === 'en' ? 'English' : 'Hungarian'}`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 })
-    await page.addInitScript((lang) => localStorage.setItem('locale', lang), language)
-    await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
-      const path = new URL(route.request().url()).pathname
-      if (path === `/api/v1/partners/${partner.id}`) return route.fulfill({ json: partner })
-      if (path === '/api/v1/settings') return route.fulfill({ json: { language, version: 1 } })
-      return route.fulfill({ json: { items: [], nextCursor: null } })
-    })
+    await servePartner(page, language)
     await page.goto(`/partners/${partner.id}`)
     const options = page.locator('main .segmented:not([role="tablist"]) .seg')
     await expect(options).toHaveCount(4)
@@ -227,13 +256,7 @@ for (const language of ['en', 'hu'] as const) {
 
   test(`a partner page whose code is slow to arrive says it is loading, in ${language === 'en' ? 'English' : 'Hungarian'}`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 })
-    await page.addInitScript((lang) => localStorage.setItem('locale', lang), language)
-    await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
-      const path = new URL(route.request().url()).pathname
-      if (path === `/api/v1/partners/${partner.id}`) return route.fulfill({ json: partner })
-      if (path === '/api/v1/settings') return route.fulfill({ json: { language, version: 1 } })
-      return route.fulfill({ json: { items: [], nextCursor: null } })
-    })
+    await servePartner(page, language)
     // The page's own code (a lazily loaded chunk) arrives over a slow connection.
     let release!: () => void
     const released = new Promise<void>((resolve) => (release = resolve))
@@ -271,13 +294,7 @@ const jobRuns = (language: 'en' | 'hu') =>
 for (const language of ['en', 'hu'] as const) {
   test(`the partner page's three actions share one row on a 375 px phone, each label on one line, in ${language === 'en' ? 'English' : 'Hungarian'}`, async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 667 })
-    await page.addInitScript((lang) => localStorage.setItem('locale', lang), language)
-    await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
-      const path = new URL(route.request().url()).pathname
-      if (path === `/api/v1/partners/${partner.id}`) return route.fulfill({ json: partner })
-      if (path === '/api/v1/settings') return route.fulfill({ json: { language, version: 1 } })
-      return route.fulfill({ json: { items: [], nextCursor: null } })
-    })
+    await servePartner(page, language)
     await page.goto(`/partners/${partner.id}`)
     const actions = page.locator('main .actions[role="group"] button')
     await expect(actions).toHaveCount(3)
@@ -348,13 +365,7 @@ for (const language of ['en', 'hu'] as const) {
 for (const colorScheme of ['light', 'dark'] as const) {
   test(`the partner page's unselected tabs read as clickable and the selected one stands out, in the ${colorScheme} theme`, async ({ page }) => {
     await page.emulateMedia({ colorScheme })
-    await page.addInitScript(() => localStorage.setItem('locale', 'en'))
-    await page.route((url) => url.pathname.startsWith('/api/'), async (route) => {
-      const path = new URL(route.request().url()).pathname
-      if (path === `/api/v1/partners/${partner.id}`) return route.fulfill({ json: partner })
-      if (path === '/api/v1/settings') return route.fulfill({ json: { language: 'en', version: 1 } })
-      return route.fulfill({ json: { items: [], nextCursor: null } })
-    })
+    await servePartner(page, 'en')
     await page.goto(`/partners/${partner.id}`)
     await expect(page.getByRole('tab', { selected: true })).toBeVisible()
 
