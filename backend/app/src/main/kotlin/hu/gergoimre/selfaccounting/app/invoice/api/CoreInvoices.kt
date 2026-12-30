@@ -143,7 +143,7 @@ class CoreInvoices(
 
     private fun header(invoice: Invoice): Read<Header> {
         val ref = invoiceRef(invoice)
-        val issueDate = invoice.issueDate ?: return Read.Blocked(issue("INVOICE_DATE_MISSING", blocking = true, ref))
+        val issueDate = invoice.issueDate ?: return Read.Blocked(issue("INVOICE_DATE_MISSING", blocking = true, ref + ("partner" to (partnerName(invoice) ?: "–"))))
         val linePoints = invoice.lines.mapNotNull { it.taxPoint }.distinct()
         if (linePoints.size > 1) {
             return Read.Blocked(
@@ -198,7 +198,7 @@ class CoreInvoices(
         items: List<InvoiceItemFacts>,
     ): InvoiceFacts {
         val inbound = invoice.direction == InvoiceDirection.INBOUND
-        val partnerName = (if (inbound) invoice.supplierName else invoice.customerName)?.takeIf { it.isNotBlank() }
+        val partnerName = partnerName(invoice)
         val partnerCountry = (if (inbound) invoice.supplierCountry else invoice.customerCountry)?.uppercase()
         return InvoiceFacts(
             id = "invoice:${invoice.id}",
@@ -226,6 +226,9 @@ class CoreInvoices(
             items = items,
         )
     }
+
+    private fun partnerName(invoice: Invoice): String? =
+        (if (invoice.direction == InvoiceDirection.INBOUND) invoice.supplierName else invoice.customerName)?.takeIf { it.isNotBlank() }
 
     private fun invoiceRef(invoice: Invoice): List<Pair<String, Any?>> =
         listOf("invoiceId" to invoice.id, "number" to (invoice.invoiceNumber ?: "–"))
