@@ -1,4 +1,5 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test } from './test'
+import type { Page, Route } from '@playwright/test'
 import type { Filing, InvoiceDetail } from '@/api/types'
 import { ID_PATTERN } from '@/lib/ids'
 import { testId } from '@/test/ids'

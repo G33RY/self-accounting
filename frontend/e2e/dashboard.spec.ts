@@ -1,4 +1,5 @@
-import { expect, test, type Page, type Route } from '@playwright/test'
+import { expect, test } from './test'
+import type { Page, Route } from '@playwright/test'
 
 /**
  * The dashboard on a 375 px phone, with the API answered here: no backend is needed

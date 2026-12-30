@@ -36,6 +36,7 @@ insert into role_permissions (role_name, authority) values
     ('owner', 'accounting:nav:sync'),
     ('owner', 'accounting:operations:read'),
     ('owner', 'accounting:operations:run'),
+    ('owner', 'accounting:operations:report-csp'),
     ('owner', 'accounting:reference:read'),
     ('owner', 'accounting:partner:read'),
     ('owner', 'accounting:partner:write'),

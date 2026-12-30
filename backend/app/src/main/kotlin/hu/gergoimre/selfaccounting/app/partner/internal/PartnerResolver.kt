@@ -15,7 +15,11 @@ import hu.gergoimre.selfaccounting.core.partner.PartnerCandidate
 import hu.gergoimre.selfaccounting.core.partner.PartnerIdentifier
 import hu.gergoimre.selfaccounting.core.partner.PartnerIdentity
 import hu.gergoimre.selfaccounting.core.partner.Resolution
+import org.springframework.dao.DuplicateKeyException
 import org.springframework.stereotype.Component
+import org.springframework.transaction.PlatformTransactionManager
+import org.springframework.transaction.TransactionDefinition
+import org.springframework.transaction.support.TransactionTemplate
 import java.time.LocalDate
 import java.util.UUID
 
@@ -31,8 +35,18 @@ class PartnerResolver(
     private val addressRepo: PartnerAddressRepository,
     private val taxpayerRepo: TaxpayerLookupRepository,
     private val suggestions: PartnerMergeSuggestions,
+    transactionManager: PlatformTransactionManager,
 ) {
-    fun resolve(observed: ObservedParty): PartnerResolution {
+    /** A savepoint in the caller's transaction: a partner another writer created first is found instead of failing it. */
+    private val savepoint =
+        TransactionTemplate(transactionManager).apply { propagationBehavior = TransactionDefinition.PROPAGATION_NESTED }
+
+    fun resolve(observed: ObservedParty): PartnerResolution = resolve(observed, retried = false)
+
+    private fun resolve(
+        observed: ObservedParty,
+        retried: Boolean,
+    ): PartnerResolution {
         val identifiers = PartnerIdentity.identifiersOf(observed.party)
         if (identifiers.isEmpty()) return PartnerResolution.NOBODY
         val holders = identifierRepo.holders(identifiers)
@@ -57,12 +71,29 @@ class PartnerResolver(
             }
 
             is Resolution.Create -> {
-                val id = create(observed, resolution.identifiers, observed.kindIfNew)
+                val id =
+                    createFirst(observed, resolution.identifiers) ?: run {
+                        // Another writer created the partner since the identifiers were read: link to theirs.
+                        check(!retried) { "a partner holding ${resolution.identifiers} was created and gone again" }
+                        return resolve(observed, retried = true)
+                    }
                 resolution.mergeSuggestions.forEach { suggestions.suggest(id, partnerId(it)) }
                 PartnerResolution(id, if (identifiers.any { it.kind.strong }) LinkBasis.IDENTIFIER else LinkBasis.NAME)
             }
         }
     }
+
+    /** [create], or null when another writer's partner holds one of the strong [identifiers] by now (the unique index decides). */
+    private fun createFirst(
+        observed: ObservedParty,
+        identifiers: List<PartnerIdentifier>,
+    ): PartnerId? =
+        try {
+            savepoint.execute { create(observed, identifiers, observed.kindIfNew) }
+        } catch (taken: DuplicateKeyException) {
+            if (!PartnerIdentifierRepository.isStrongIdentifierTaken(taken)) throw taken
+            null
+        }
 
     /** A new partner from [observed], holding [identifiers]; named by the printed name, else its first identifier. */
     fun create(

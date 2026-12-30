@@ -11,4 +11,6 @@ enum class OperationsError(
     override val status: Int,
 ) : ErrorType {
     JOB_RUN_NOT_FOUND("error.jobRun.notFound", 404),
+    CSP_REPORT_TOO_LARGE("error.cspReport.tooLarge", 413),
+    CSP_REPORT_UNREADABLE("error.cspReport.unreadable", 400),
 }

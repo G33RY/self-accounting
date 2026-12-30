@@ -3,11 +3,12 @@
 # A container stands in for the server: it has the accounting user, /opt/accounting laid out as
 # provision-server.sh and ship.sh leave it, and the host's Docker socket. Everything runs
 # under a unique compose project name and is removed on exit.
-#   deploy/test/update-test.sh <app image>     e.g. accounting-app:<sha> built by ship.sh's command
-# Takes several minutes: the app starts six times (under emulation on an arm64 Mac).
+#   deploy/test/update-test.sh <app image>      e.g. accounting-app:<sha> built by ship.sh's command
+#   deploy/test/update-test.sh --jar <app.jar>  the image's runtime stage around a jar already built
+#                                               (backend's `./gradlew build` runs it this way)
+# Takes several minutes: the app starts six times (under emulation on an arm64 machine).
 set -euo pipefail
 
-source_image=${1:?usage: $0 <app image, e.g. accounting-app:abc123>}
 here=$(cd "$(dirname "$0")" && pwd)
 deploy_dir=$(dirname "$here")
 run_id="updtest-$(date +%s)-$$"
@@ -19,10 +20,44 @@ tag_b="$run_id-b"
 tag_broken="$run_id-broken"
 tag_unstartable="$run_id-unstartable"
 
+usage="usage: $0 <app image, e.g. accounting-app:abc123> | --jar <path of app.jar>"
+jar_image=""
+# The image ship.sh builds is amd64; an image made here from a jar is for this machine, so the app
+# does not start under emulation (which outlasts the health wait on an arm64 machine).
+app_platform=linux/amd64
+case ${1:?$usage} in
+--jar)
+	jar=${2:?$usage}
+	[[ -f $jar ]] || {
+		echo "FAIL: no jar at $jar" >&2
+		exit 1
+	}
+	jar_image="accounting-app:$run_id-jar"
+	app_platform=$(docker version --format '{{.Server.Os}}/{{.Server.Arch}}')
+	source_image=$jar_image
+	;;
+*) source_image=$1 ;;
+esac
+
+# A free loopback port for the app, so this run does not depend on 8090 being free on this machine.
+free_port() {
+	local port
+	for _ in {1..50}; do
+		port=$((20000 + RANDOM % 20000))
+		if ! (exec 3<>"/dev/tcp/127.0.0.1/$port") 2>/dev/null; then
+			echo "$port"
+			return 0
+		fi
+	done
+	echo "FAIL: found no free port" >&2
+	exit 1
+}
+app_port=$(free_port)
+
 # docker compose on the stand-in host, for inspection, restore and cleanup (the tag only satisfies
 # the file). --interactive forwards stdin, which the restore pipes the dump through.
 host_compose() {
-	docker exec --interactive --env APP_IMAGE_TAG=inspect "$host" docker compose --project-name "$project" \
+	docker exec --interactive --env APP_IMAGE_TAG=inspect --env APP_HOST_PORT="$app_port" --env APP_PLATFORM="$app_platform" "$host" docker compose --project-name "$project" \
 		--file /opt/accounting/docker-compose.yml --env-file /opt/accounting/accounting.env "$@"
 }
 
@@ -30,7 +65,7 @@ cleanup() {
 	host_compose down --volumes --remove-orphans --timeout 5 >/dev/null 2>&1 || true
 	docker rm --force "$host" >/dev/null 2>&1 || true
 	docker image rm "accounting-app:$tag_a" "accounting-app:$tag_b" "accounting-app:$tag_broken" \
-		"accounting-app:$tag_unstartable" "$host_image" >/dev/null 2>&1 || true
+		"accounting-app:$tag_unstartable" "$host_image" ${jar_image:+"$jar_image"} >/dev/null 2>&1 || true
 }
 trap cleanup EXIT
 
@@ -43,6 +78,7 @@ fail() {
 # read, as ship.sh does: its ssh session starts in the login user's home.
 update() {
 	docker exec --user accounting --workdir /root --env COMPOSE_PROJECT_NAME="$project" --env HEALTH_WAIT_SECONDS=240 \
+		--env APP_HOST_PORT="$app_port" --env APP_PLATFORM="$app_platform" \
 		"$host" /opt/accounting/update.sh "$@"
 }
 state() {
@@ -53,6 +89,13 @@ running_image() {
 }
 
 echo "== preparing images"
+if [[ -n $jar_image ]]; then
+	# The Dockerfile's runtime stage, with the jar standing in for its backend stage's output (/app.jar)
+	# and the placeholder frontend: what update.sh is tested on is how the image starts, not its build.
+	docker buildx build --quiet --platform "$app_platform" --file "$deploy_dir/Dockerfile" --target runtime \
+		--build-context backend="$(cd "$(dirname "$jar")" && pwd)" --build-arg FRONTEND=none \
+		--tag "$jar_image" --load "$(dirname "$deploy_dir")" >/dev/null
+fi
 docker tag "$source_image" "accounting-app:$tag_a"
 docker tag "$source_image" "accounting-app:$tag_b"
 # A release that cannot even start: no java in it.
@@ -75,7 +118,7 @@ RUN apk add --no-cache bash coreutils curl findutils gzip \\
 EOF
 
 echo "== starting the stand-in host"
-# Host networking: like the server, the stand-in reaches the app on the published 127.0.0.1:8090.
+# Host networking: like the server, the stand-in reaches the app on its published loopback port.
 docker run --detach --name "$host" --network host --volume /var/run/docker.sock:/var/run/docker.sock \
 	--entrypoint sleep "$host_image" infinity >/dev/null
 docker cp "$deploy_dir/docker-compose.yml" "$host:/opt/accounting/docker-compose.yml"

@@ -23,6 +23,16 @@ export default defineConfigWithVueTs(
     },
   },
   {
+    // e2e/test.ts keeps a spec's requests off Chromium's network stack, which fails them at random.
+    files: ['e2e/**/*.spec.ts'],
+    rules: {
+      'no-restricted-imports': [
+        'error',
+        { paths: [{ name: '@playwright/test', importNames: ['test', 'expect'], message: "Import test and expect from './test'." }] },
+      ],
+    },
+  },
+  {
     files: ['scripts/**/*.mjs', 'eslint.config.js'],
     extends: [vueTsConfigs.disableTypeChecked],
   },

@@ -15,6 +15,9 @@ object OperationsAuthorities {
 
     /** Start a job now. */
     const val RUN = "accounting:operations:run"
+
+    /** Report a Content-Security-Policy violation (the owner's browser does, on its own). */
+    const val REPORT_CSP = "accounting:operations:report-csp"
 }
 
 /** The operations module's permission catalogue, checked by platform-security's `PermissionRegistry` at start. */
@@ -23,6 +26,7 @@ enum class OperationsPermission(
 ) : Permission {
     READ(OperationsAuthorities.READ),
     RUN(OperationsAuthorities.RUN),
+    REPORT_CSP(OperationsAuthorities.REPORT_CSP),
 }
 
 @Configuration

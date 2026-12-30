@@ -197,6 +197,21 @@ class FilingRepository(
             .where(FILING.ID.eq(id.value).and(atRowVersion(expectedRowVersion)))
             .execute() == 1
 
+    /**
+     * The bank's payment of a return nobody marked paid yet; false when someone did meanwhile (the
+     * owner by hand), whose amount and day stand.
+     */
+    fun markPaidIfUnpaid(
+        id: FilingId,
+        amount: Money,
+        paidAt: Instant,
+    ): Boolean =
+        update()
+            .set(FILING.PAID_AT, paidAt.utc())
+            .set(FILING.PAID_AMOUNT, amount.forintAmount())
+            .where(FILING.ID.eq(id.value).and(FILING.PAID_AT.isNull))
+            .execute() == 1
+
     private fun transition(
         id: FilingId,
         from: Set<FilingState>,

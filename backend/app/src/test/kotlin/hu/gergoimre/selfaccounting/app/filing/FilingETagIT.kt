@@ -2,6 +2,7 @@ package hu.gergoimre.selfaccounting.app.filing
 
 import hu.gergoimre.platform.web.etag.ETagSupport
 import hu.gergoimre.selfaccounting.app.IntegrationTest
+import hu.gergoimre.selfaccounting.app.IntegrationTest.Companion.TEST_OWNER
 import hu.gergoimre.selfaccounting.app.TestInvoices
 import hu.gergoimre.selfaccounting.app.TestProfiles
 import hu.gergoimre.selfaccounting.app.concurrently
@@ -17,6 +18,7 @@ import hu.gergoimre.selfaccounting.app.idempotencyKey
 import hu.gergoimre.selfaccounting.app.ifMatch
 import hu.gergoimre.selfaccounting.app.intake.TestMails
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceService
+import hu.gergoimre.selfaccounting.app.writeWhileAnotherCommits
 import io.kotest.matchers.collections.shouldContainExactly
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
@@ -36,6 +38,7 @@ import org.springframework.test.web.servlet.multipart
 import org.springframework.test.web.servlet.patch
 import org.springframework.test.web.servlet.post
 import org.springframework.test.web.servlet.put
+import org.springframework.transaction.support.TransactionTemplate
 import java.time.LocalDate
 import java.util.UUID
 
@@ -49,6 +52,8 @@ class FilingETagIT : IntegrationTest() {
     @Autowired lateinit var repo: Filings
 
     @Autowired lateinit var invoices: InvoiceService
+
+    @Autowired lateinit var tx: TransactionTemplate
 
     /** Each conditional write, with the state it starts from and the state it leaves the filing in. */
     enum class Write(
@@ -241,6 +246,27 @@ class FilingETagIT : IntegrationTest() {
         mockMvc.get("/api/v1/filings/${filing.id}").andExpect { header { string(HttpHeaders.ETAG, etag(filing.rowVersion + 1)) } }
         // The page that showed the filing before can no longer write over the approval.
         send(Write.MARK_PAID, filing.id, before).andExpect { jsonPath("$.code") { value("web.etag.version_mismatch") } }
+    }
+
+    /**
+     * A recomputation reads the latest version before it replaces it. An approval that commits in
+     * between stands: the recomputation does not overwrite it with SUPERSEDED, and its new figures come
+     * as a new version that revises the approved one, as for any approved return whose figures change.
+     */
+    @Test
+    fun `an approval that commits while a recomputation is under way stands, and the new figures revise it`() {
+        val first = november(FilingState.AWAITING_APPROVAL)
+        invoices.importFromSource(TestInvoices.sale("E-2026-11", "2026-11-03", 120_000, 32_400), "test")
+
+        writeWhileAnotherCommits(tx, jdbc, "filing", other = { filings.approve(first.id, "WEB", TEST_OWNER, null) }) {
+            filings.refreshAll()
+        }
+
+        current(first.id).state shouldBe FilingState.APPROVED
+        count("audit_log", "action = 'FILING_SUPERSEDED' and subject_id = '${first.id}'") shouldBe 0
+        val latest = repo.versions(FilingKind.VAT_RETURN, first.periodStart).first()
+        latest.version shouldBe 2
+        latest.revisesFilingId shouldBe first.id
     }
 
     @Test

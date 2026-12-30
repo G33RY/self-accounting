@@ -496,7 +496,11 @@ services whose configuration changed.
 | `deploy/deploy-email-worker.sh` | your machine | deploys the email-intake Worker for your app URL and intake address |
 | `deploy/set-worker-secrets.sh` | your machine | changes the Worker's secrets on the deployed Worker |
 | `deploy/worker-secrets.sh` | your machine | sourced by the two Worker scripts: where each Worker secret comes from |
-| `deploy/test/update-test.sh` | your machine (Docker) | end-to-end test of update.sh with the real image |
+| `deploy/test/update-test.sh` | your machine (Docker) | end-to-end test of update.sh with the real image, or (`--jar`) the image's runtime stage around a built jar, for this machine's platform and on a free port |
 | `deploy/test/install-env-test.sh` | your machine (Docker) | make-env.sh and install-env.sh against a stand-in server, with invented settings |
 | `deploy/test/compose-config-test.sh` | your machine (docker CLI) | the app and migrate get `BANK_ACCOUNTS_FILE` and mount `/config` |
 | `deploy/test/app-env-test.sh` | your machine (docker CLI) | every setting `application.yaml` reads reaches the app container, and none with an app default arrives empty |
+
+The four tests under `deploy/test` run in backend's `./gradlew build` (`check` depends on the
+`deployTest-*` tasks in `backend/build.gradle.kts`), so a failing one fails the build; each runs
+again only when a deploy file, `application.yaml` or the app jar changed.
