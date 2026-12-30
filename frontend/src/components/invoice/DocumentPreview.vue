@@ -16,10 +16,21 @@ const props = defineProps<{ documentId: string | null | undefined }>()
 const MAX_PAGES = 30
 const MIN_ZOOM = 1
 const MAX_ZOOM = 5
+// The smallest canvas the major browsers can draw (iOS Safari's area, 32,767 pixels a side elsewhere):
+// a long receipt drawn larger comes out blank, or never comes out at all.
+const MAX_CANVAS_PIXELS = 16_777_216
+const MAX_CANVAS_SIDE = 32_767
+// pdf.js gives no time limit of its own; a draw that stalls must not leave the preview loading forever.
+const RENDER_TIME_LIMIT_MS = 60_000
+
+/** The browser drew the page but cannot turn it into an image (it is too large for its canvas). */
+class PageTooLarge extends Error {}
+/** Drawing the file took longer than RENDER_TIME_LIMIT_MS. */
+class RenderTimedOut extends Error {}
 
 const doc = shallowRef<Document | null>(null)
 const pages = ref<string[]>([])
-const state = ref<'idle' | 'loading' | 'ready' | 'failed' | 'unreadable' | 'unsupported'>('idle')
+const state = ref<'idle' | 'loading' | 'ready' | 'failed' | 'unreadable' | 'unsupported' | 'tooLarge' | 'timedOut'>('idle')
 const error = ref<string | null>(null)
 const zoom = ref(1)
 const viewport = ref<HTMLElement>()
@@ -32,32 +43,61 @@ function release() {
   pages.value = []
 }
 
-async function renderPdf(blob: Blob, mine: number): Promise<string[]> {
+/** The scale that draws a page at `targetWidth`, or smaller when that canvas would be beyond what browsers draw. */
+function drawScale(width: number, height: number, targetWidth: number): number {
+  return Math.min(targetWidth / width, Math.sqrt(MAX_CANVAS_PIXELS / (width * height)), MAX_CANVAS_SIDE / Math.max(width, height))
+}
+
+async function renderPdf(blob: Blob, mine: number, signal: AbortSignal): Promise<string[]> {
   const [pdfjs, worker] = await Promise.all([import('pdfjs-dist'), import('pdfjs-dist/build/pdf.worker.min.mjs?worker&url')])
   pdfjs.GlobalWorkerOptions.workerSrc = worker.default
   const task = pdfjs.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) })
-  const pdf = await task.promise
   const urls: string[] = []
   try {
+    const pdf = await task.promise
     // Sharp enough to read small print at a few times zoom, without huge canvases on a phone.
     const targetWidth = Math.min(2400, Math.max(1200, (viewport.value?.clientWidth ?? 600) * (window.devicePixelRatio || 1) * 2))
     for (let n = 1; n <= Math.min(pdf.numPages, MAX_PAGES); n++) {
-      if (mine !== generation) break
+      if (mine !== generation || signal.aborted) break
       const page = await pdf.getPage(n)
       const base = page.getViewport({ scale: 1 })
-      const view = page.getViewport({ scale: targetWidth / base.width })
+      const view = page.getViewport({ scale: drawScale(base.width, base.height, targetWidth) })
       const canvas = document.createElement('canvas')
       canvas.width = Math.floor(view.width)
       canvas.height = Math.floor(view.height)
       await page.render({ canvas, viewport: view }).promise
       const png = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'))
-      if (png) urls.push(URL.createObjectURL(png))
       page.cleanup()
+      if (!png) throw new PageTooLarge()
+      urls.push(URL.createObjectURL(png))
     }
+  } catch (e) {
+    for (const url of urls) URL.revokeObjectURL(url)
+    throw e
   } finally {
     void task.destroy()
   }
   return urls
+}
+
+/** Draws the PDF, giving up after RENDER_TIME_LIMIT_MS; giving up stops pdf.js too. */
+async function renderPdfInTime(blob: Blob, mine: number): Promise<string[]> {
+  const stop = new AbortController()
+  let timer: ReturnType<typeof setTimeout> | undefined
+  const timedOut = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => {
+      stop.abort()
+      reject(new RenderTimedOut())
+    }, RENDER_TIME_LIMIT_MS)
+  })
+  const drawing = renderPdf(blob, mine, stop.signal)
+  // A draw that ends after the time limit has nobody waiting for it: free its pages.
+  drawing.then((urls) => stop.signal.aborted && urls.forEach((url) => URL.revokeObjectURL(url))).catch(() => undefined)
+  try {
+    return await Promise.race([drawing, timedOut])
+  } finally {
+    clearTimeout(timer)
+  }
 }
 
 async function load() {
@@ -84,10 +124,13 @@ async function load() {
     const blob = await fetchBlob(`/api/v1/documents/${props.documentId}/file`)
     let urls: string[]
     try {
-      urls = pdf ? await renderPdf(blob, mine) : [URL.createObjectURL(blob)]
-    } catch {
+      urls = pdf ? await renderPdfInTime(blob, mine) : [URL.createObjectURL(blob)]
+    } catch (e) {
+      if (mine !== generation) return
+      if (e instanceof PageTooLarge) state.value = 'tooLarge'
+      else if (e instanceof RenderTimedOut) state.value = 'timedOut'
       // The file arrived but the PDF reader cannot draw it (damaged, or not a PDF); its own message is English only.
-      if (mine === generation) state.value = 'unreadable'
+      else state.value = 'unreadable'
       return
     }
     if (mine !== generation) {
@@ -214,7 +257,13 @@ const zoomPercent = computed(() => Math.round(zoom.value * 100))
       >
         <p v-if="state === 'loading'" class="status small secondary" role="status">{{ t('invoice.preview.loading') }}</p>
         <div v-else-if="state === 'failed'" class="status notice notice-warning" role="alert">
-          <p>{{ t('invoice.preview.failed') }} {{ error }}</p>
+          <p>{{ t('invoice.preview.failed', { error }) }}</p>
+        </div>
+        <div v-else-if="state === 'tooLarge'" class="status notice notice-warning" role="alert">
+          <p>{{ t('invoice.preview.tooLarge') }}</p>
+        </div>
+        <div v-else-if="state === 'timedOut'" class="status notice notice-warning" role="alert">
+          <p>{{ t('invoice.preview.timedOut') }}</p>
         </div>
         <div v-else-if="state === 'unreadable'" class="status notice notice-warning" role="alert">
           <p>{{ t('invoice.preview.unreadable') }}</p>
