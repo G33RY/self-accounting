@@ -4,6 +4,7 @@ import hu.gergoimre.selfaccounting.app.invoice.internal.IdentifierChecks
 import hu.gergoimre.selfaccounting.app.platform.common.HuTaxNumberFormat
 import hu.gergoimre.selfaccounting.app.platform.i18n.Catalog
 import hu.gergoimre.selfaccounting.core.Text
+import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import io.swagger.v3.oas.annotations.media.Schema
 import java.math.BigDecimal
 import java.time.LocalDate
@@ -405,6 +406,8 @@ private object SumChecks {
         unit: BigDecimal,
     ): List<InvoiceCheck> =
         i.lines.mapIndexedNotNull { index, l ->
+            // An EU goods line's rate is the one the buyer self-assesses at (Áfa tv. 19. § a)); the supplier charged no VAT.
+            if (l.vatTreatment == VatTreatment.EU_GOODS_PURCHASE) return@mapIndexedNotNull null
             val rate = l.vatRate
             val lineVat = l.vatAmount
             val expected = l.netAmount?.let { rate?.times(it) }

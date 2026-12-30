@@ -347,7 +347,9 @@ export function arithmeticHints(form: InvoiceForm, lang: Locale): ArithmeticHint
     const gross = num('grossAmount', line.grossAmount)
     nets.push(net)
     vats.push(vat)
-    if (net !== null && rate !== null && vat !== null && off(roundTo(net * rate, 2), vat)) {
+    // An EU goods line's rate is the one the buyer self-assesses at; the supplier charged no VAT (Áfa tv. 19. § a)).
+    const selfAssessedRate = line.vatTreatment === 'EU_GOODS_PURCHASE'
+    if (!selfAssessedRate && net !== null && rate !== null && vat !== null && off(roundTo(net * rate, 2), vat)) {
       hints.push({ field: `lines.${i}.vatAmount`, code: 'lineVat', expected: roundTo(net * rate, 2), actual: vat })
     }
     if (net !== null && vat !== null && gross !== null && off(net + vat, gross)) {
