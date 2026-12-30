@@ -689,6 +689,15 @@ describe('InvoiceReviewView an empty draft', () => {
     expect(w!.text()).toContain('Még semmi nincs kitöltve, így nincs mit ellenőrizni. Írd be a számla adatait a bizonylatról, majd mentsd.')
   })
 
+  // Found in the browser review: the same empty draft's action bar said "Ready to confirm".
+  it('does not call the empty draft ready to confirm', async () => {
+    await open(empty())
+    expect(w!.find('.bar-status').text()).toBe('Nothing filled in yet')
+    setLocale('hu')
+    await flushPromises()
+    expect(w!.find('.bar-status').text()).toBe('Még semmi nincs kitöltve')
+  })
+
   it('still says every check passed once the invoice has details and nothing failed', async () => {
     await open(invoiceDetailFixture({ checks: [] }))
     expect(w!.text()).toContain('All checks passed.')
