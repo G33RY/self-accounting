@@ -69,12 +69,15 @@ class FilingRefresher(
      * any alert or notification. A version the owner already approved or filed in the app is kept as
      * it is; an open one (a task from before the setting) is replaced and its alerts are closed.
      */
-    private fun reconcileExternal(c: ComputedFiling): FilingChange? {
+    private fun reconcileExternal(
+        c: ComputedFiling,
+        attempt: Int = 1,
+    ): FilingChange? {
         val latest = repo.versions(c.kind, c.periodStart).firstOrNull()
         if (latest == null) return change(repo.insert(c, 1, FilingState.EXTERNAL, revises = null), null)
-        if (latest.state in FILED_IN_APP) return null
-        if (latest.state == FilingState.EXTERNAL && latest.inputsHash == c.inputsHash) return null
-        repo.setState(latest.id, FilingState.SUPERSEDED)
+        val unchanged = latest.state == FilingState.EXTERNAL && latest.inputsHash == c.inputsHash
+        if (latest.state in FILED_IN_APP || unchanged) return null
+        if (!supersede(latest, attempt)) return reconcileExternal(c, attempt + 1)
         val next = repo.insert(c, latest.version + 1, FilingState.EXTERNAL, revises = null)
         audit.record("system", AuditAction.FILING_SUPERSEDED, "filing", latest.id, mapOf("newFilingId" to next.id, "external" to true))
         announcements.withdraw(latest)
@@ -85,6 +88,7 @@ class FilingRefresher(
     private fun reconcile(
         c: ComputedFiling,
         causes: List<Text>,
+        attempt: Int = 1,
     ): FilingChange? {
         val latest = repo.versions(c.kind, c.periodStart).firstOrNull()
         if (latest == null) {
@@ -100,13 +104,16 @@ class FilingRefresher(
             in REVISABLE -> {
                 val check = if (c.blocked) null else revisionChecks.check(latest, c)
                 val unchanged = if (check != null) !check.needed else latest.resultHash == c.resultHash
-                if (unchanged) return null
-                val revision = repo.insert(c, latest.version + 1, initialState(c), revises = latest.id)
-                selfRevision(latest, revision, check, causes)
+                if (unchanged) {
+                    null
+                } else {
+                    val revision = repo.insert(c, latest.version + 1, initialState(c), revises = latest.id)
+                    selfRevision(latest, revision, check, causes)
+                }
             }
 
             else -> {
-                repo.setState(latest.id, FilingState.SUPERSEDED)
+                if (!supersede(latest, attempt)) return reconcile(c, causes, attempt + 1)
                 val next = repo.insert(c, latest.version + 1, initialState(c), revises = latest.revisesFilingId)
                 audit.record("system", AuditAction.FILING_SUPERSEDED, "filing", latest.id, mapOf("newFilingId" to next.id))
                 val revised = latest.revisesFilingId?.let(repo::get)?.takeIf { it.state in REVISABLE }
@@ -122,6 +129,21 @@ class FilingRefresher(
                 }
             }
         }
+    }
+
+    /**
+     * Marks [latest] SUPERSEDED only while it is as this recomputation read it. A write that came in
+     * between (the owner's approval, a submission) wins, and the period is reconciled again against
+     * the version as it now is: false. Each retry follows a committed change of the row, so a few
+     * are enough; more means something keeps changing it, and the run fails rather than guess.
+     */
+    private fun supersede(
+        latest: Filing,
+        attempt: Int,
+    ): Boolean {
+        if (repo.transition(latest.id, setOf(latest.state), FilingState.SUPERSEDED, latest.rowVersion)) return true
+        check(attempt < MAX_RECONCILE_ATTEMPTS) { "${latest.kind} ${latest.periodStart} kept changing while it was recomputed" }
+        return false
     }
 
     /** The alert and question of [revision], a new version of [submitted]; a blocked one says only what blocks it. */
@@ -155,5 +177,8 @@ class FilingRefresher(
 
         /** The owner acted on these in the app; a later [ManagedFrom] does not undo that. */
         val FILED_IN_APP = setOf(FilingState.APPROVED, FilingState.SUBMITTED, FilingState.ACCEPTED, FilingState.REJECTED)
+
+        /** How many times a period is reconciled again after a write that came in between. */
+        const val MAX_RECONCILE_ATTEMPTS = 3
     }
 }
