@@ -19,13 +19,12 @@ import java.math.RoundingMode
 import java.time.LocalDate
 
 /**
- * The self-check surcharge calculator with INVENTED rule values: none of the numbers below is the law.
- * The statute (Art. 211–212. §) has not been read; the rule stays unset in [RuleBook.DEFAULT] until it is.
+ * The self-check surcharge calculator with INVENTED rule values, apart from the worked example built from
+ * the statute's steps. The rule stays unset in [RuleBook.DEFAULT] until the owner confirms its values.
  *
- * For orientation only, a secondary source's worked example (BDO): 4,000,000 Ft × 1 day × 0.015% (base
- * rate 5.75%) + 4,000,000 Ft × 51 days × 0.015% (base rate 5.50%) = 31,200 Ft. It is not used as an
- * expected legal value: it applies one flat daily rate to two different base rates, which another
- * secondary source (Pénzcentrum) words differently, with a 5,000 Ft cap and rounding to 1,000 Ft.
+ * A secondary source's example (BDO): 4,000,000 Ft × 1 day × 0.015% (base rate 5.75%) + 4,000,000 Ft ×
+ * 51 days × 0.015% (base rate 5.50%) = 31,200 Ft. One daily rate for both base rates is what the
+ * statute gives: both are 0.015% once cut to three decimals (Art. 212. § (1b) → 209. § (2)).
  */
 class SelfCheckSurchargeTest {
     private val source = "invented for the test"
@@ -48,7 +47,11 @@ class SelfCheckSurchargeTest {
                 ),
                 source,
             ),
-        dailyRate = Sourced.provisional(DailyRateRule(multiplier = BigDecimal.ONE, addition = BigDecimal.ZERO, yearDays = 365), source),
+        dailyRate =
+            Sourced.provisional(
+                DailyRateRule(multiplier = BigDecimal.ONE, addition = BigDecimal.ZERO, yearDays = 365, percentDecimals = 3),
+                source,
+            ),
         dayCount = Sourced.provisional(DayCountRule(startsDayAfterDue = true, includesSelfCheckDay = true), source),
         repeatMultiplier = Sourced.provisional(repeatMultiplier, source),
         limits = Sourced.provisional(SurchargeLimits(Forint.of(roundingStep), RoundingMode.HALF_UP, cap?.let(Forint::of)), source),
@@ -112,15 +115,72 @@ class SelfCheckSurchargeTest {
         SelfCheckSurcharge.compute(rule(), refund).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
     }
 
+    /**
+     * Art. 211. § (3) c): "az önellenőrzést a bevallás benyújtásától, de legkésőbb az esedékességétől
+     * számított tizenöt napon belül nyújtja be": 15 days from the filing, or from the due date when the
+     * return was filed after it; nothing ends the window at the due date. The day the count starts on
+     * does not count (Air. 52. § (1)). Due date 29 January.
+     */
     @Test
-    fun `the eÁFA exemption needs both the 15 days and the due date`() {
+    fun `the eÁFA exemption runs 15 days from the filing, or from the due date for a late return`() {
         val rule = rule(exemptions = setOf(SurchargeExemption.EAFA_WITHIN_15_DAYS))
-        val late = input(selfCheckDate = LocalDate.of(2030, 1, 31), originalSubmitted = LocalDate.of(2030, 1, 20))
-        val slow = input(selfCheckDate = LocalDate.of(2030, 1, 28), originalSubmitted = LocalDate.of(2030, 1, 10))
 
-        SelfCheckSurcharge.compute(rule, late).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
-        // Before the due date nothing accrues anyway: no day is charged.
-        SelfCheckSurcharge.compute(rule, slow).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe Forint.ZERO
+        fun check(
+            filed: LocalDate,
+            selfCheck: LocalDate,
+        ) = SelfCheckSurcharge.compute(rule, input(selfCheckDate = selfCheck, originalSubmitted = filed))
+        val exempt = SelfCheckSurcharge.Result.Exempt(SurchargeExemption.EAFA_WITHIN_15_DAYS)
+
+        // Filed 20 January: the 15 days end on 4 February, after the due date.
+        check(LocalDate.of(2030, 1, 20), LocalDate.of(2030, 1, 31)) shouldBe exempt
+        check(LocalDate.of(2030, 1, 20), LocalDate.of(2030, 2, 4)) shouldBe exempt
+        check(LocalDate.of(2030, 1, 20), LocalDate.of(2030, 2, 5)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
+        // Filed late, on 10 February: the 15 days run from the due date and end on 13 February.
+        check(LocalDate.of(2030, 2, 10), LocalDate.of(2030, 2, 13)) shouldBe exempt
+        check(LocalDate.of(2030, 2, 10), LocalDate.of(2030, 2, 14)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
+        // Filed 10 January, self-checked on 28 January: outside the 15 days, but before the due date no day is charged.
+        check(LocalDate.of(2030, 1, 10), LocalDate.of(2030, 1, 28)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe
+            Forint.ZERO
+    }
+
+    /**
+     * A worked example from the statute's own steps (NAV gives none): Art. 212. § (1) base rate ÷ 365 a
+     * day, its daily rate in percent cut to three decimals (212. § (1b) → 209. § (2)), the days from the
+     * day after the deadline to the filing day (NAV 2678 kitöltési útmutató, 2026-12-08). MNB base rate
+     * 5.75% from 2026-07-22, 5.50% from 2026-08-26: both a day are 0.015% (5.75 ÷ 365 = 0.01575…,
+     * 5.50 ÷ 365 = 0.01506…). Due 2026-08-20, filed 2026-09-19: 30 days × 10,000,000 Ft × 0.015% =
+     * 45,000 Ft (uncut it would be 45,548 Ft).
+     */
+    @Test
+    fun `the daily rate in percent is cut to three decimals before the days are charged`() {
+        val rule =
+            rule().copy(
+                baseRates =
+                    Sourced.provisional(
+                        BaseRates(
+                            listOf(
+                                BaseRateSegment(LocalDate.of(2026, 7, 22), BigDecimal("0.0575")),
+                                BaseRateSegment(LocalDate.of(2026, 8, 26), BigDecimal("0.0550")),
+                            ),
+                            knownUntil = LocalDate.of(2026, 12, 31),
+                        ),
+                        source,
+                    ),
+            )
+        val input =
+            SelfCheckSurcharge.Input(
+                Forint.of(10_000_000),
+                LocalDate.of(2026, 8, 20),
+                LocalDate.of(2026, 9, 19),
+                false,
+                false,
+                null,
+            )
+
+        val result = SelfCheckSurcharge.compute(rule, input).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
+
+        result.segments.map { it.days to it.amount } shouldBe listOf(5 to Forint.of(7_500), 25 to Forint.of(37_500))
+        result.amount shouldBe Forint.of(45_000)
     }
 
     @Test

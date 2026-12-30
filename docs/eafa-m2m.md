@@ -325,7 +325,7 @@ A tiltás nem eÁFA-hibaválasz: a spec szerint ezek XML-ek (`GeneralExceptionRe
 20. **A60-fejléc egyéni vállalkozónál.** A név nincs az app beállításai között, ezért az A60 M2M-en blokkolt (`EAFA_A60_NAME_MISSING`), és kézzel adandó be.
 21. **A60 helyesbítése nulla sorra** és a megszűnt partnerek `DELETE` sorainak pontos szabálya nem tisztázott; ilyenkor kézi út.
 22. **eBEV követése** a beadás után 7 napig, 30 percenként.
-23. **Önellenőrzési pótlék.** A BDO és a Pénzcentrum leírása eltér a pótlék számításában; az MNB-alapkamat: 6,50% 2025 végéig, 6,25% 2026-02-25-től, 6,00% 2026-06-24-től, 5,75% 2026-07-22-től, 5,50% 2026-08-26-tól, változatlan 2026-12-15-én. A szabály a tulajdonos megerősítéséig beállítatlan.
+23. **Önellenőrzési pótlék.** A törvény szövege (Art. 209. § (2), 211. §, 212. §, időállapot 2026-12-01; a 2026. évi LXXX. törvény nem módosítja) és a NAV kitöltési útmutatói alapján a számoló: napi mérték az alapkamat 365-öd része, százalékban három tizedesre csonkolva; ismételt önellenőrzésnél másfélszeres; az eredeti határidőt követő naptól a benyújtás napjáig (a törvény ezt nem mondja ki, a NAV 2678 útmutató és pótlékkalkulátor igen); ezer forintra kerekítve (2665 útmutató). Az eÁFA-mentesség (211. § (3) c)) a beadástól, késve beadott bevallásnál az esedékességtől számított 15 napig tart, az esedékesség után is. Az MNB-alapkamat: 6,50% 2024-09-25-től, 6,25% 2026-02-25-től, 6,00% 2026-06-24-től, 5,75% 2026-07-22-től, 5,50% 2026-08-26-tól, változatlan 2026-12-15-én. A szabály a tulajdonos megerősítéséig beállítatlan.
 
 ## Teendők a tulajdonosnak
 
