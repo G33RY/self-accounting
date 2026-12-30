@@ -259,6 +259,34 @@ describe('InvoiceReviewView supply date', () => {
     expect(w!.text()).toContain('The period cannot end before it starts: check both days.')
   })
 
+  it('says when the VAT of goods from another EU country is due, apart from their supply date', async () => {
+    await open({
+      ...blocked(),
+      supplierCountry: 'DE',
+      supplyDate: { date: '2026-10-20', rule: 'ONE_OFF_PRINTED', blocking: false, dueOnIssue: false, message: '2026-10-20: a one-off supply', acquisitionTaxPoint: '2026-11-15' },
+    })
+
+    const panel = w!.find('section[aria-labelledby="supply-title"]')
+    expect(panel.text()).toContain('The VAT on goods from another EU country is due on 15 November 2026')
+    expect(panel.text()).not.toContain('the month its supply date falls in')
+  })
+
+  it('gives a customs decision no word about foreign suppliers and what an invoice bills', async () => {
+    await open({ ...blocked(), supplyDate: { date: '2026-11-12', rule: 'CUSTOMS_DECISION', blocking: false, dueOnIssue: false, message: '2026-11-12: import VAT set by a customs decision' } })
+
+    const panel = w!.find('section[aria-labelledby="supply-title"]')
+    expect(panel.text()).not.toContain('what the invoice bills')
+  })
+
+  it('asks a customs decision for the day its import VAT was paid, not what it bills', async () => {
+    await open({ ...blocked(), supplyDate: { ...blocked().supplyDate!, missing: 'IMPORT_VAT_PAID' } })
+
+    const panel = w!.find('[aria-labelledby="supply-title"]')
+    expect(panel.find('#supply-question').text()).toBe('On which day did you pay the import VAT?')
+    expect(panel.find('#f-paidDate').exists()).toBe(true)
+    expect(panel.find('#f-billingKind').exists()).toBe(false)
+  })
+
   it('asks the one question the supply date waits for, beside its field', async () => {
     await open({ ...blocked(), supplyDate: { ...blocked().supplyDate!, missing: 'KIND' } })
 

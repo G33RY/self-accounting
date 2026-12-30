@@ -6494,6 +6494,8 @@
               "EU_SERVICE_PURCHASE",
               "NON_EU_SERVICE_PURCHASE",
               "NO_VAT_PURCHASE",
+              "EU_GOODS_PURCHASE",
+              "IMPORT_VAT",
               "UNSUPPORTED",
               null
             ]
@@ -6905,6 +6907,7 @@
               "LINE_PERIODS_PRINTED",
               "LINE_PERIODS_ISSUE_DATE",
               "OWNER",
+              "CUSTOMS_DECISION",
               null
             ]
           },
@@ -6930,12 +6933,21 @@
               "DUE_DATE",
               "PAID_DATE",
               "SUPPLY_DATE",
+              "IMPORT_VAT_PAID",
               null
             ]
           },
           "dueOnIssue": {
             "type": "boolean",
             "description": "True when the due date that decided is the issue date, because the owner said the partner's invoices fall due on their issue date (the partner's DUE_ON_ISSUE decision); the invoice prints none and the owner entered none"
+          },
+          "acquisitionTaxPoint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "For an invoice with goods acquired from another member state: the day their VAT is due, the issue date but at the latest the 15th of the month after the supply (Áfa tv. 63. § (1)); it decides their VAT return"
           }
         },
         "required": [
@@ -8270,6 +8282,8 @@
               "EU_SERVICE_PURCHASE",
               "NON_EU_SERVICE_PURCHASE",
               "NO_VAT_PURCHASE",
+              "EU_GOODS_PURCHASE",
+              "IMPORT_VAT",
               "UNSUPPORTED",
               null
             ]
@@ -8801,6 +8815,8 @@
                   "EU_SERVICE_PURCHASE",
                   "NON_EU_SERVICE_PURCHASE",
                   "NO_VAT_PURCHASE",
+                  "EU_GOODS_PURCHASE",
+                  "IMPORT_VAT",
                   "UNSUPPORTED"
                 ]
               }
@@ -9504,6 +9520,8 @@
               "EU_SERVICE_PURCHASE",
               "NON_EU_SERVICE_PURCHASE",
               "NO_VAT_PURCHASE",
+              "EU_GOODS_PURCHASE",
+              "IMPORT_VAT",
               "UNSUPPORTED",
               null
             ]

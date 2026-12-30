@@ -29,7 +29,7 @@ class SelfRevisionTest {
         vat: Long,
     ) = VatLine(id, d("2026-10-10"), treatment, huf(net), bd("0.27"), huf(vat))
 
-    private fun vat(vararg lines: VatLine) = VatEngine().computePeriod(standard, october, lines.toList())
+    private fun vat(vararg lines: VatLine) = VatEngine(RuleBook.DEFAULT).computePeriod(standard, october, lines.toList())
 
     private val sale = line("sale", VatTreatment.DOMESTIC_SALE, 120_000, 32_400)
 

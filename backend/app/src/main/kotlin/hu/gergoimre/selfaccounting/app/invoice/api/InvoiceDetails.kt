@@ -11,6 +11,8 @@ import hu.gergoimre.selfaccounting.app.platform.i18n.Messages
 import hu.gergoimre.selfaccounting.core.classify.SupplyDate
 import hu.gergoimre.selfaccounting.core.classify.SupplyDateGap
 import hu.gergoimre.selfaccounting.core.classify.SupplyDateRule
+import hu.gergoimre.selfaccounting.core.classify.VatLines
+import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import io.swagger.v3.oas.annotations.media.Schema
 import org.springframework.stereotype.Component
 import java.time.LocalDate
@@ -44,6 +46,12 @@ data class SupplyDateView(
                 "their issue date (the partner's DUE_ON_ISSUE decision); the invoice prints none and the owner entered none",
     )
     val dueOnIssue: Boolean = false,
+    @field:Schema(
+        description =
+            "For an invoice with goods acquired from another member state: the day their VAT is due, the issue date but at " +
+                "the latest the 15th of the month after the supply (Áfa tv. 63. § (1)); it decides their VAT return",
+    )
+    val acquisitionTaxPoint: LocalDate? = null,
 )
 
 @Schema(
@@ -165,7 +173,7 @@ class InvoiceDetails(
             InvoiceFields.provenance(invoice),
             failed,
             findings,
-            supplyDate(supply),
+            supplyDate(supply, invoice),
             impact?.map(::view),
             partner,
             chains.of(invoice)?.let { chainView(invoice, it) },
@@ -254,19 +262,30 @@ class InvoiceDetails(
         }
     }
 
-    private fun supplyDate(supply: SupplyDate?): SupplyDateView? =
+    private fun supplyDate(
+        supply: SupplyDate?,
+        invoice: Invoice,
+    ): SupplyDateView? =
         when (supply) {
             null -> {
                 null
             }
 
             is SupplyDate.Determined -> {
+                val acquired = invoice.lines.any { it.vatTreatment == VatTreatment.EU_GOODS_PURCHASE }
                 SupplyDateView(
                     supply.date,
                     supply.rule,
                     messages.forRequest(supply.basis),
                     blocking = false,
                     dueOnIssue = supply.dueOnIssue,
+                    acquisitionTaxPoint =
+                        invoice.issueDate?.takeIf { acquired }?.let {
+                            VatLines.goodsAcquisitionTaxPoint(
+                                it,
+                                supply.date,
+                            )
+                        },
                 )
             }
 
@@ -293,6 +312,7 @@ class InvoiceDetails(
                 "periodReversed" to PERIOD_DAYS,
                 "periodTooLong" to PERIOD_DAYS,
                 "supplyDate" to listOf("deliveryDate"),
+                "importVatPaid" to listOf("paidDate"),
             )
     }
 }

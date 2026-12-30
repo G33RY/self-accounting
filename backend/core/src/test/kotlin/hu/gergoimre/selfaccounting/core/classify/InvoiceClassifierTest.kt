@@ -1,5 +1,6 @@
 package hu.gergoimre.selfaccounting.core.classify
 
+import hu.gergoimre.selfaccounting.core.Books
 import hu.gergoimre.selfaccounting.core.Books.OWN
 import hu.gergoimre.selfaccounting.core.Books.domesticSale
 import hu.gergoimre.selfaccounting.core.Books.invoice
@@ -13,6 +14,7 @@ import hu.gergoimre.selfaccounting.core.fx.VatFxElection
 import hu.gergoimre.selfaccounting.core.hu
 import hu.gergoimre.selfaccounting.core.money.bd
 import hu.gergoimre.selfaccounting.core.money.huf
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import io.kotest.matchers.collections.shouldBeEmpty
 import io.kotest.matchers.collections.shouldNotContain
@@ -22,7 +24,7 @@ import io.kotest.matchers.string.shouldEndWith
 import org.junit.jupiter.api.Test
 
 class InvoiceClassifierTest {
-    private val classifier = InvoiceClassifier(OWN)
+    private val classifier = InvoiceClassifier(OWN, RuleBook.DEFAULT)
     private val none = SupplierMemory.EMPTY
 
     /** The issue codes, after checking that each issue renders from both catalogs. */
@@ -67,6 +69,34 @@ class InvoiceClassifierTest {
 
         result.item("1").treatment shouldBe VatTreatment.DOMESTIC_PURCHASE
         result.issues.shouldBeEmpty()
+    }
+
+    @Test
+    fun `a VAT rate the invoice year's rule book does not list blocks the item`() {
+        val without18 = Books.ruleBookWithRates(2026, "0.05", "0.27")
+        val result =
+            InvoiceClassifier(OWN, without18).classify(
+                invoice("SH-18", INBOUND, "Example Shop Kft.", "HU", listOf(item("1000", "180", "0.18")))
+                    .copy(partnerHuTaxNumber = "11111111-2-42"),
+                none,
+            )
+
+        result.item("1").treatment shouldBe VatTreatment.UNSUPPORTED
+        codes(result) shouldBe listOf("VAT_RATE_UNSUPPORTED")
+    }
+
+    @Test
+    fun `a VAT-rated invoice in a year without a rule book blocks instead of assuming that year's rates`() {
+        val result =
+            classifier.classify(
+                invoice("SH-25", INBOUND, "Example Shop Kft.", "HU", listOf(item("1000", "270", "0.27")), issue = "2025-11-02")
+                    .copy(partnerHuTaxNumber = "11111111-2-42"),
+                none,
+            )
+
+        result.item("1").treatment shouldBe VatTreatment.UNSUPPORTED
+        codes(result) shouldBe listOf("RULES_MISSING")
+        result.issues.single().message shouldContain "no rule book for 2025"
     }
 
     @Test
@@ -173,12 +203,47 @@ class InvoiceClassifierTest {
     }
 
     @Test
-    fun `EU goods are not supported and an unknown supply kind is asked`() {
-        val goods = aiSupplier.copy(items = listOf(item("20.00", kind = SupplyKind.GOODS)))
+    fun `goods from an EU supplier invoiced to our community VAT number without VAT are an intra-Community acquisition we self-assess`() {
+        val goods = aiSupplier.copy(items = listOf(item("20.00", rate = "0.27", kind = SupplyKind.GOODS)))
+
+        val result = classifier.classify(goods, none)
+
+        result.item("1").treatment shouldBe VatTreatment.EU_GOODS_PURCHASE
+        result.item("1").basis.english shouldContain "VAT Act § 19 a)"
+        result.issues.shouldBeEmpty()
+    }
+
+    @Test
+    fun `EU goods without our community VAT number on the invoice wait for the owner, suggested as an acquisition`() {
+        val goods = aiSupplier.copy(ownTaxNumbersOnInvoice = emptySet(), items = listOf(item("20.00", kind = SupplyKind.GOODS)))
+
+        val asked = classifier.classify(goods, none)
+
+        asked.item("1").treatment shouldBe VatTreatment.UNSUPPORTED
+        asked.item("1").needsDecision shouldBe true
+        asked.item("1").suggestion shouldBe VatTreatment.EU_GOODS_PURCHASE
+        codes(asked) shouldBe listOf("OWN_EU_VAT_NUMBER_NOT_ON_INVOICE")
+    }
+
+    @Test
+    fun `an EU supplier's line of unknown kind is asked, suggested as a service`() {
         val unknown = aiSupplier.copy(items = listOf(item("20.00", kind = SupplyKind.UNKNOWN)))
 
-        codes(classifier.classify(goods, none)) shouldBe listOf("EU_GOODS_ACQUISITION")
         classifier.classify(unknown, none).item("1").suggestion shouldBe VatTreatment.EU_SERVICE_PURCHASE
+    }
+
+    @Test
+    fun `goods from outside the EU have no VAT on their invoice, the import VAT is deducted from the customs decision`() {
+        val result =
+            classifier.classify(
+                invoice("CN-7", INBOUND, "Example Trading Ltd", "CN", listOf(item("80.00", kind = SupplyKind.GOODS)), currency = "USD"),
+                none,
+            )
+
+        result.item("1").treatment shouldBe VatTreatment.NO_VAT_PURCHASE
+        result.item("1").basis.english shouldContain "§ 155"
+        result.isBlocked shouldBe false
+        codes(result) shouldBe listOf("IMPORT_CUSTOMS_DECISION_NEEDED")
     }
 
     @Test
@@ -288,7 +353,7 @@ class InvoiceClassifierTest {
         val answered = classifier.classify(vatWithoutRate, memory)
         answered.item("1").treatment shouldBe VatTreatment.DOMESTIC_SALE
 
-        val build = VatLines.convert(answered, FxConverter(MnbRateSeries(emptyList()), VatFxElection.MNB), memory)
+        val build = VatLines.convert(answered, FxConverter(MnbRateSeries(emptyList()), VatFxElection.MNB), memory, RuleBook.DEFAULT)
 
         build.lines.shouldBeEmpty()
         build.issues.onEach { it.hu() }.map { it.code to it.blocking } shouldBe listOf("VAT_RATE_MISSING" to true)
@@ -312,7 +377,7 @@ class InvoiceClassifierTest {
     fun `a self-assessed EU service becomes a 27 percent VAT line with the supplier's normalised VAT number`() {
         val classified = classifier.classify(aiSupplier, none)
 
-        val line = VatLines.build(classified, classified.item("1"), huf(7_400), huf(0))
+        val line = VatLines.build(classified, classified.item("1"), huf(7_400), huf(0), RuleBook.DEFAULT)
 
         line.treatment shouldBe VatTreatment.EU_SERVICE_PURCHASE
         line.rate shouldBe bd("0.27")
@@ -324,7 +389,7 @@ class InvoiceClassifierTest {
     fun `a self-assessed line's note cites the general rate the English way in English and quotes no rule-book source`() {
         val classified = classifier.classify(aiSupplier, none)
 
-        val note = VatLines.build(classified, classified.item("1"), huf(7_400), huf(0)).note!!
+        val note = VatLines.build(classified, classified.item("1"), huf(7_400), huf(0), RuleBook.DEFAULT).note!!
 
         note.english shouldEndWith "(self-assessed at the general rate, VAT Act § 82 (1))"
         note.hu() shouldEndWith "(fordított adózás az általános adókulccsal, Áfa tv. 82. § (1))"

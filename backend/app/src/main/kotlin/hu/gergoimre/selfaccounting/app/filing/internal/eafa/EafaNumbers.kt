@@ -12,7 +12,7 @@ import java.math.BigDecimal
 internal const val TORZSSZAM_DIGITS = 8
 
 /** The VAT lines that have an EU partner on the A60. */
-internal val EU_LINES = setOf(VatTreatment.EU_B2B_SERVICE_SALE, VatTreatment.EU_SERVICE_PURCHASE)
+internal val EU_LINES = setOf(VatTreatment.EU_B2B_SERVICE_SALE, VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.EU_GOODS_PURCHASE)
 
 /** An amount in whole thousand forints, as NAV's figures are (spec p. 71). */
 internal fun thousands(money: Money): BigDecimal = money.toWholeThousandForint().amountInUnitsOf(Forint.THOUSAND)

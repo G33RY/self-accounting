@@ -5,6 +5,7 @@ import hu.gergoimre.selfaccounting.app.invoice.api.OwnerNumbers
 import hu.gergoimre.selfaccounting.core.classify.BillingKind
 import hu.gergoimre.selfaccounting.core.classify.SupplyDate
 import hu.gergoimre.selfaccounting.core.classify.SupplyDateRule
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import io.kotest.matchers.nulls.shouldBeNull
 import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
@@ -14,7 +15,7 @@ import java.time.LocalDate
 
 /** An invoice enters the engines only with a currency the app knows; anything else blocks instead of being guessed. */
 class CoreInvoicesTest {
-    private val core = CoreInvoices(OwnerNumbers({ null }, null)) { false }
+    private val core = CoreInvoices(OwnerNumbers({ null }, null), RuleBook.DEFAULT) { false }
 
     @Test
     fun `an invoice in a known currency reaches the engine`() {

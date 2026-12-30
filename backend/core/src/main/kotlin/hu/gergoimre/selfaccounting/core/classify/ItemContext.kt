@@ -4,6 +4,7 @@ import hu.gergoimre.selfaccounting.core.Issue
 import hu.gergoimre.selfaccounting.core.Template
 import hu.gergoimre.selfaccounting.core.Text
 import hu.gergoimre.selfaccounting.core.money.Forint
+import hu.gergoimre.selfaccounting.core.rules.VatRates
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import java.math.BigDecimal
 
@@ -15,6 +16,8 @@ internal class ItemContext(
     val invoice: InvoiceFacts,
     val item: InvoiceItemFacts,
     val decision: SupplierDecision?,
+    /** The Hungarian VAT rates of the invoice's tax point year; null when the rule book has no such year. */
+    private val vatRates: VatRates?,
 ) {
     val country: String? = invoice.resolvedPartnerCountry
     val kind: SupplyKind =
@@ -55,7 +58,7 @@ internal class ItemContext(
         val answer = decision ?: return null
         val treatment = answer.treatmentFor(invoice.direction) ?: return null
         val issues =
-            if (treatment in setOf(VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.EU_B2B_SERVICE_SALE)) {
+            if (treatment in setOf(VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.EU_B2B_SERVICE_SALE, VatTreatment.EU_GOODS_PURCHASE)) {
                 listOfNotNull(
                     missingPartnerVatNumber(
                         Template(
@@ -69,6 +72,17 @@ internal class ItemContext(
             }
         return ClassifiedItem(item.id, treatment, answer.describe(), false, null, issues)
     }
+
+    /**
+     * Null when [rate] is a Hungarian VAT rate of the invoice's year; otherwise the item, blocked because
+     * the rate is not one of that year's, or because the rule book has no rates for that year.
+     */
+    fun unknownRate(rate: BigDecimal): ClassifiedItem? =
+        when {
+            vatRates == null -> unsupported(RULES_MISSING_VAT_RATES, "year" to invoice.taxPointDate.year)
+            vatRates.isKnown(rate) -> null
+            else -> unsupported(VAT_RATE_UNSUPPORTED, "rate" to rate)
+        }
 
     /** [template] says why the number is needed; it is an `issue.PARTNER_EU_VAT_NUMBER_MISSING.*` wording. */
     fun missingPartnerVatNumber(template: Template): Issue? =
@@ -110,6 +124,12 @@ internal class ItemContext(
                 "issue.DOMESTIC_REVERSE_CHARGE",
                 "Invoice {invoice} item {item} ({partner}) is domestic reverse charge (VAT Act § 142), which this app does not file",
             )
-        val VAT_RATE_UNSUPPORTED = Template("issue.VAT_RATE_UNSUPPORTED", "Invoice {invoice} item {item} ({partner}) has VAT rate {rate}")
+        val RULES_MISSING_VAT_RATES =
+            Template(
+                "issue.RULES_MISSING.vatRates",
+                "Invoice {invoice} item {item} ({partner}): there is no rule book for {year}, so its VAT rate cannot be checked",
+            )
+        val VAT_RATE_UNSUPPORTED =
+            Template("issue.VAT_RATE_UNSUPPORTED", "Invoice {invoice} item {item} ({partner}) has VAT rate {rate}")
     }
 }

@@ -2298,7 +2298,7 @@ export interface components {
             vatOutOfScopeCase?: string | null;
             vatRate?: number | null;
             /** @enum {string|null} */
-            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "UNSUPPORTED" | null;
+            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "EU_GOODS_PURCHASE" | "IMPORT_VAT" | "UNSUPPORTED" | null;
         };
         InvoiceLinePeriod: {
             /**
@@ -2511,7 +2511,7 @@ export interface components {
             vatOutOfScopeCase?: string | null;
             vatRate?: number | null;
             /** @enum {string|null} */
-            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "UNSUPPORTED" | null;
+            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "EU_GOODS_PURCHASE" | "IMPORT_VAT" | "UNSUPPORTED" | null;
         };
         /** @description A long list served on its own address, loaded only by the form that needs it */
         ListLink: {
@@ -3070,7 +3070,7 @@ export interface components {
             vatRates: components["schemas"]["VatRates"];
             /** @description The VAT treatments a line of an inbound or outbound invoice may have; UNSUPPORTED (decide later) last */
             vatTreatments: {
-                [key: string]: ("DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "UNSUPPORTED")[];
+                [key: string]: ("DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "EU_GOODS_PURCHASE" | "IMPORT_VAT" | "UNSUPPORTED")[];
             };
         };
         Requirement: {
@@ -3336,6 +3336,11 @@ export interface components {
         };
         /** @description The invoice's supply date (teljesítés) and the rule that gave it, or why it cannot be determined */
         SupplyDate: {
+            /**
+             * Format: date
+             * @description For an invoice with goods acquired from another member state: the day their VAT is due, the issue date but at the latest the 15th of the month after the supply (Áfa tv. 63. § (1)); it decides their VAT return
+             */
+            acquisitionTaxPoint?: string | null;
             /** @description True when it cannot be determined: every return the invoice may belong to waits for it */
             blocking: boolean;
             /**
@@ -3351,12 +3356,12 @@ export interface components {
              * @description What it waits for, while it cannot be determined; the page asks the owner for it
              * @enum {string|null}
              */
-            missing?: "KIND" | "PERIOD" | "PERIOD_REVERSED" | "PERIOD_TOO_LONG" | "DUE_DATE" | "PAID_DATE" | "SUPPLY_DATE" | null;
+            missing?: "KIND" | "PERIOD" | "PERIOD_REVERSED" | "PERIOD_TOO_LONG" | "DUE_DATE" | "PAID_DATE" | "SUPPLY_DATE" | "IMPORT_VAT_PAID" | null;
             /**
              * @description The rule that decided; null while it cannot be determined
              * @enum {string|null}
              */
-            rule?: "ISSUER_PRINTED" | "ISSUER_ISSUE_DATE" | "ONE_OFF_PRINTED" | "ONE_OFF_ISSUE_DATE" | "PERIOD_END" | "PERIOD_ISSUE_DATE" | "PERIOD_DUE_DATE" | "PERIOD_DUE_DATE_CAPPED" | "PREPAYMENT" | "PAID_BEFORE_SUPPLY" | "LINE_PERIODS_PRINTED" | "LINE_PERIODS_ISSUE_DATE" | "OWNER" | null;
+            rule?: "ISSUER_PRINTED" | "ISSUER_ISSUE_DATE" | "ONE_OFF_PRINTED" | "ONE_OFF_ISSUE_DATE" | "PERIOD_END" | "PERIOD_ISSUE_DATE" | "PERIOD_DUE_DATE" | "PERIOD_DUE_DATE_CAPPED" | "PREPAYMENT" | "PAID_BEFORE_SUPPLY" | "LINE_PERIODS_PRINTED" | "LINE_PERIODS_ISSUE_DATE" | "OWNER" | "CUSTOMS_DECISION" | null;
         };
         TaxpayerProfile: {
             activities: components["schemas"]["PeriodListActivity"][];
@@ -3405,7 +3410,7 @@ export interface components {
              * @description Null for lines not classified yet
              * @enum {string|null}
              */
-            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "UNSUPPORTED" | null;
+            vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "EU_GOODS_PURCHASE" | "IMPORT_VAT" | "UNSUPPORTED" | null;
         };
         UpcomingObligation: {
             done: boolean;

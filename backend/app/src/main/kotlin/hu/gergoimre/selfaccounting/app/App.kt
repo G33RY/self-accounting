@@ -20,7 +20,7 @@ class App {
     fun ruleBook(): RuleBook = RuleBook.DEFAULT
 
     @Bean
-    fun vatEngine(): VatEngine = VatEngine()
+    fun vatEngine(ruleBook: RuleBook): VatEngine = VatEngine(ruleBook)
 
     @Bean
     fun atalanyEngine(ruleBook: RuleBook): AtalanyEngine = AtalanyEngine(ruleBook)

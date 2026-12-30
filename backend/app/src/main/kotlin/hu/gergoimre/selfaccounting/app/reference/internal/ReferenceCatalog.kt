@@ -6,7 +6,7 @@ import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceDirection
 import hu.gergoimre.selfaccounting.app.invoice.api.VatTreatmentsByDirection
 import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
 import hu.gergoimre.selfaccounting.core.classify.EuMemberStates
-import hu.gergoimre.selfaccounting.core.classify.HungarianVatRates
+import hu.gergoimre.selfaccounting.core.rules.Certainty
 import hu.gergoimre.selfaccounting.core.rules.RuleBook
 import org.springframework.stereotype.Component
 import java.security.MessageDigest
@@ -39,7 +39,7 @@ class ReferenceCatalog(
             ReferenceLists(
                 currencies = currencies(props.mnb.currencies),
                 countries = countries(),
-                vatRates = vatRates(),
+                vatRates = vatRates(rules),
                 costRatios =
                     rules.taxYears.map { year ->
                         rules.forYear(year).costRatios.let {
@@ -94,15 +94,17 @@ class ReferenceCatalog(
             all.filter { it !in eu }.map { CountryChoice(it, eu = false, CountryGroup.OTHER) }
     }
 
-    private fun vatRates(): VatRates {
-        val rates = HungarianVatRates.rates
+    /** Every rate of every rule-book year, so an invoice of any of those years can be entered. */
+    private fun vatRates(rules: RuleBook): VatRates {
+        val years = rules.taxYears.map { rules.forYear(it).vatRates }
+        val rates = years.flatMap { year -> year.value.rates.map { it.rate } }.distinctBy { it.stripTrailingZeros() }
         return VatRates(
             options =
-                rates.value.sortedDescending().map { VatRateChoice(VatRateKind.RATE, it.toPlainString()) } +
+                rates.sortedDescending().map { VatRateChoice(VatRateKind.RATE, it.toPlainString()) } +
                     VatRateChoice(VatRateKind.NO_RATE) +
                     VatRateChoice(VatRateKind.OTHER),
-            source = rates.source,
-            certainty = rates.certainty,
+            source = years.map { it.source }.distinct().joinToString("; "),
+            certainty = if (years.any { it.isProvisional }) Certainty.PROVISIONAL else Certainty.CONFIRMED,
         )
     }
 

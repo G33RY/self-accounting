@@ -156,6 +156,7 @@ export const en = {
   supply: {
     title: 'Supply date',
     intro: 'The invoice goes in the VAT return of the month its supply date falls in. For a foreign supplier, that date depends on what the invoice bills.',
+    acquisitionTaxPoint: 'The VAT on goods from another EU country is due on {date}: the invoice’s issue date, but no later than the 15th of the month after the supply (VAT Act § 63 (1)). That day decides their VAT return.',
     date: 'Supply date for VAT',
     unknown: 'Not known yet',
     ask: {
@@ -186,6 +187,10 @@ export const en = {
       SUPPLY_DATE: {
         question: 'On which day was the supply completed?',
         help: 'Set the day the service was completed or the goods were delivered.',
+      },
+      IMPORT_VAT_PAID: {
+        question: 'On which day did you pay the import VAT?',
+        help: 'Set the payment day. The import VAT is deducted once you hold the customs decision and have paid it: in the month of the decision, or the later month you paid in.',
       },
     },
     onSave: 'The supply date is worked out again when you save.',
@@ -537,6 +542,7 @@ export const hu: Catalog<typeof en> = {
   supply: {
     title: 'Teljesítés napja az áfában',
     intro: 'A számla abba az áfabevallásba tartozik, amelybe a teljesítés napja esik. Külföldi szállítónál ez attól függ, mit számláz a számla.',
+    acquisitionTaxPoint: 'A másik uniós országból vett termék ÁFÁ-ja {date} napján esedékes: a számla kiállításának napján, de legkésőbb a teljesítést követő hónap 15-én (Áfa tv. 63. § (1)). Ez a nap dönti el, melyik áfabevallásba tartozik.',
     date: 'Teljesítés napja',
     unknown: 'Még nem ismert',
     ask: {
@@ -567,6 +573,10 @@ export const hu: Catalog<typeof en> = {
       SUPPLY_DATE: {
         question: 'Melyik napon teljesült a szállítás?',
         help: 'Add meg, melyik napon fejeződött be a szolgáltatás, vagy melyik napon szállították le az árut.',
+      },
+      IMPORT_VAT_PAID: {
+        question: 'Melyik napon fizetted meg az import ÁFÁ-t?',
+        help: 'Add meg a fizetés napját. Az import ÁFA akkor vonható le, ha megvan a vámhatározat és megfizetted: a határozat hónapjában, vagy a fizetés későbbi hónapjában.',
       },
     },
     onSave: 'A teljesítés napját mentéskor újra kiszámolja az alkalmazás.',

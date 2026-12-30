@@ -214,7 +214,7 @@ object SelfRevision {
         return QuarterRevision(filed.quarter, changes, deltaSzja, deltaTb, deltaSzocho, issues)
     }
 
-    private val DEDUCTION_SIDE_ROWS = setOf("64", "65", "66", "67", "76", "83", "84", "86")
+    private val DEDUCTION_SIDE_ROWS = setOf("64", "65", "66", "67", "70", "76", "83", "84", "86")
 
     /** [tax] is the tax's short name (VAT, SZJA, TB, szocho) and [period] the period it is due for. */
     private fun thresholdNote(

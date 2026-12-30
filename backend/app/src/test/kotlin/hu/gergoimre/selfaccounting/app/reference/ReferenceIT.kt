@@ -107,7 +107,15 @@ class ReferenceIT : IntegrationTest() {
     @Test
     fun `VAT treatments are offered by direction, undecided last, and the exchange-rate sources are MNB and the invoice`() {
         strings("/api/v1/reference", "$.vatTreatments.INBOUND") shouldContainExactly
-            listOf("DOMESTIC_PURCHASE", "EU_SERVICE_PURCHASE", "NON_EU_SERVICE_PURCHASE", "NO_VAT_PURCHASE", "UNSUPPORTED")
+            listOf(
+                "DOMESTIC_PURCHASE",
+                "EU_SERVICE_PURCHASE",
+                "NON_EU_SERVICE_PURCHASE",
+                "NO_VAT_PURCHASE",
+                "EU_GOODS_PURCHASE",
+                "IMPORT_VAT",
+                "UNSUPPORTED",
+            )
         strings("/api/v1/reference", "$.vatTreatments.OUTBOUND") shouldContainExactly
             listOf("DOMESTIC_SALE", "EU_B2B_SERVICE_SALE", "NON_EU_SERVICE_SALE", "UNSUPPORTED")
         strings("/api/v1/reference", "$.fxRateSources") shouldContainExactly listOf("MNB", "INVOICE")

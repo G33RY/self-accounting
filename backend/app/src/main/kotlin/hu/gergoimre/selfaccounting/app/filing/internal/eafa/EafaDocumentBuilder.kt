@@ -276,7 +276,9 @@ object EafaDocumentBuilder {
         )
     }
 
-    private val REVERSE_CHARGED = setOf(VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.NON_EU_SERVICE_PURCHASE)
+    /** Lines whose tax the buyer computes at the line's rate: reverse-charged services and EU goods acquisitions. */
+    private val REVERSE_CHARGED =
+        setOf(VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.NON_EU_SERVICE_PURCHASE, VatTreatment.EU_GOODS_PURCHASE)
 
     /** The partner as the analytics names it (spec pp. 57–59); null when a required tax identifier is missing. */
     private fun partner(

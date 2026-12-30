@@ -3,7 +3,6 @@ package hu.gergoimre.selfaccounting.core.classify
 import hu.gergoimre.selfaccounting.core.Issue
 import hu.gergoimre.selfaccounting.core.Template
 import hu.gergoimre.selfaccounting.core.classify.ItemContext.Companion.DOMESTIC_REVERSE_CHARGE
-import hu.gergoimre.selfaccounting.core.classify.ItemContext.Companion.VAT_RATE_UNSUPPORTED
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import java.math.BigDecimal
 
@@ -174,7 +173,7 @@ internal class PurchaseRules(
         c: ItemContext,
         rate: BigDecimal,
     ): ClassifiedItem {
-        if (!HungarianVatRates.isKnown(rate)) return c.unsupported(VAT_RATE_UNSUPPORTED, "rate" to rate)
+        c.unknownRate(rate)?.let { return it }
         val issues = mutableListOf<Issue>()
         c.vatAmountCheck()?.let(issues::add)
         if (!own.huTaxNumberOn(c.invoice)) {
@@ -200,13 +199,7 @@ internal class PurchaseRules(
     ): ClassifiedItem =
         when (c.kind) {
             SupplyKind.GOODS -> {
-                c.unsupported(
-                    Template(
-                        "issue.EU_GOODS_ACQUISITION",
-                        "Invoice {invoice} item {item} ({partner}) is goods from another member state " +
-                            "(intra-Community acquisition of goods)",
-                    ),
-                )
+                euGoods(c, country)
             }
 
             SupplyKind.UNKNOWN -> {
@@ -214,7 +207,7 @@ internal class PurchaseRules(
                     Template(
                         "issue.SUPPLY_KIND_UNKNOWN.euPurchase",
                         "Invoice {invoice} item {item} ({partner}): goods or service? " +
-                            "An EU service is reverse charged, EU goods are not supported",
+                            "An EU service is reverse charged, EU goods are an intra-Community acquisition",
                     ),
                     VatTreatment.EU_SERVICE_PURCHASE,
                 )
@@ -254,15 +247,84 @@ internal class PurchaseRules(
             }
         }
 
+    /**
+     * Goods from a supplier in another member state, without VAT: an intra-Community acquisition we
+     * self-assess (Áfa tv. 19. § a)), deductible with an invoice in our name (127. § (1) ba)). The rate is
+     * the one of the goods in Hungary, which the owner gives on the line; [VatLines] blocks without it.
+     */
+    private fun euGoods(
+        c: ItemContext,
+        country: String,
+    ): ClassifiedItem {
+        if (c.item.advance) {
+            return c.unsupported(
+                Template(
+                    "issue.EU_GOODS_ADVANCE",
+                    "Invoice {invoice} item {item} ({partner}) is an advance for goods from another member state, " +
+                        "which this app does not file",
+                ),
+            )
+        }
+        if (!own.communityVatNumberOn(c.invoice)) {
+            return c.undecided(
+                Template(
+                    "issue.OWN_EU_VAT_NUMBER_NOT_ON_INVOICE.goods",
+                    "Invoice {invoice} item {item} ({partner}): EU goods without VAT, but our EU VAT number is not on the invoice. " +
+                        "Deduction needs an invoice in our name (VAT Act § 127 (1) ba)): " +
+                        "ask the supplier for a corrected invoice or confirm",
+                ),
+                VatTreatment.EU_GOODS_PURCHASE,
+            )
+        }
+        val issues =
+            listOfNotNull(
+                c.missingPartnerVatNumber(
+                    Template(
+                        "issue.PARTNER_EU_VAT_NUMBER_MISSING.goods",
+                        "Invoice {invoice} item {item} ({partner}): the supplier's EU VAT number is missing; the A60 sheet 02 needs it",
+                    ),
+                ),
+            )
+        val basis =
+            Template(
+                "invoice.basis.euGoodsPurchase",
+                "goods from a supplier in {country}, invoiced to our EU VAT number without VAT: an intra-Community acquisition " +
+                    "we self-assess at the Hungarian rate of the goods (VAT Act § 19 a), § 63 (1)), rows 12–14 + 69, A60 sheet 02",
+            ).text("country" to country)
+        return ClassifiedItem(c.item.id, VatTreatment.EU_GOODS_PURCHASE, basis, false, null, issues)
+    }
+
+    /**
+     * Goods from outside the EU: for an importer without a customs self-assessment permit (Áfa tv. 156. §)
+     * the customs authority sets the import VAT in its decision (155. §), and that decision, not the
+     * seller's invoice, carries the deduction (120. § c), 127. § (1) c)). The invoice itself has no row.
+     */
+    private fun importedGoods(
+        c: ItemContext,
+        country: String,
+    ): ClassifiedItem {
+        val reminder =
+            Template(
+                "issue.IMPORT_CUSTOMS_DECISION_NEEDED",
+                "Invoice {invoice} item {item} ({partner}): goods imported from {country}. To deduct the import VAT, add the customs " +
+                    "decision that set it and mark its VAT line as import VAT (row 70)",
+            ).issue(blocking = false, c.label + ("country" to country))
+        val basis =
+            Template(
+                "invoice.basis.importedGoods",
+                "goods from a supplier in {country} (outside the EU): no VAT on this invoice; the customs authority sets the import VAT " +
+                    "in its decision (VAT Act § 155), which is deducted in row 70 (§ 120 c), § 127 (1) c))",
+            ).text("country" to country)
+        return ClassifiedItem(c.item.id, VatTreatment.NO_VAT_PURCHASE, basis, false, null, listOf(reminder))
+    }
+
     private fun nonEuPurchase(
         c: ItemContext,
         country: String,
     ): ClassifiedItem =
         when (c.kind) {
             SupplyKind.GOODS -> {
-                c.unsupported(
-                    Template("issue.IMPORT_OF_GOODS", "Invoice {invoice} item {item} ({partner}) is goods from outside the EU (import)"),
-                )
+                importedGoods(c, country)
             }
 
             SupplyKind.UNKNOWN -> {
@@ -270,7 +332,7 @@ internal class PurchaseRules(
                     Template(
                         "issue.SUPPLY_KIND_UNKNOWN.nonEuPurchase",
                         "Invoice {invoice} item {item} ({partner}): goods or service? " +
-                            "A third-country service is reverse charged, imports are not supported",
+                            "A third-country service is reverse charged, imported goods are taxed through the customs decision",
                     ),
                     VatTreatment.NON_EU_SERVICE_PURCHASE,
                 )

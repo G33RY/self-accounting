@@ -51,6 +51,11 @@ data class SupplyTerms(
      * whose lines bill different periods. They decide only while [billingPeriod] is unknown.
      */
     val linePeriods: List<BillingPeriod?> = emptyList(),
+    /**
+     * Every line is import VAT a customs authority set in this decision (Áfa tv. 155. §): it bills no
+     * supply, and its date is the one its deduction may be claimed on ([SupplyDateRule.CUSTOMS_DECISION]).
+     */
+    val customsDecision: Boolean = false,
 )
 
 /** Which rule decided an invoice's supply date. */
@@ -93,6 +98,9 @@ enum class SupplyDateRule {
 
     /** The owner set the date by hand. */
     OWNER,
+
+    /** Import VAT of a customs decision: the decision's day, or the later day the tax was paid (127. § (1) c)). */
+    CUSTOMS_DECISION,
 }
 
 /** An invoice's supply date, or why it cannot be determined. */
@@ -159,6 +167,9 @@ enum class SupplyDateGap(
 
     /** A non-EU one-off supply's completion day (55. § (1)). */
     SUPPLY_DATE("supplyDate", readable = true),
+
+    /** The day the import VAT a customs decision set was paid (127. § (1) c)); the decision does not print it. */
+    IMPORT_VAT_PAID("importVatPaid", readable = false),
 }
 
 /**
@@ -182,6 +193,7 @@ object SupplyDates {
     private const val MAX_PERIOD_MONTHS = 12L
 
     fun determine(terms: SupplyTerms): SupplyDate {
+        if (terms.customsDecision) return CustomsDecisionDates.determine(terms) { ownerSet(it, periodic = false, prepayment = false) }
         val issuerDetermined = terms.direction == InvoiceDirection.OUTBOUND || terms.partnerCountry?.uppercase() == "HU"
         if (issuerDetermined) return issuerDate(terms)
         val period = terms.billingPeriod

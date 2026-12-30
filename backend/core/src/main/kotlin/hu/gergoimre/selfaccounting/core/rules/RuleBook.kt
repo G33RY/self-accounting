@@ -82,6 +82,24 @@ class RuleBook(
                 DEADLINES,
             )
 
+        // Rows 05–07, 64–66 and 12–14 of the 2665 (and of the 2765 draft, whose core rows keep their numbers).
+        // 12–14: NAV eÁFA tax codes MP12–MP14 "Közösségen belülről történő 5/18/27%-os kulcs alá tartozó
+        // termékbeszerzés"; an MPnn code is main row nn (NAV eVAT, docs/standard_adokod/Readme.md); spec 2.4
+        // codes a 27% car acquisition "MP14 MD69".
+        private val vatRates =
+            Sourced.confirmed(
+                VatRates(
+                    general = BigDecimal("0.27"),
+                    rates =
+                        listOf(
+                            VatRate(BigDecimal("0.05"), saleRow = "05", purchaseRow = "64", acquisitionRow = "12"),
+                            VatRate(BigDecimal("0.18"), saleRow = "06", purchaseRow = "65", acquisitionRow = "13"),
+                            VatRate(BigDecimal("0.27"), saleRow = "07", purchaseRow = "66", acquisitionRow = "14"),
+                        ),
+                ),
+                "Áfa tv. 82. § (1)–(2), 3. és 3/A. melléklet",
+            )
+
         private val annualVatLimits = Sourced.confirmed(VatAnnualFilingLimits(Forint.of(250_000), Forint.of(50_000_000)), ART_ANNUAL_VAT)
         private val aamExitNoticeDays = Sourced.provisional(15, AAM_EXIT_NOTICE)
 
@@ -127,6 +145,7 @@ class RuleBook(
                 personalIncomeTaxRate = Sourced.confirmed(BigDecimal("0.15"), NAV_100),
                 socialSecurityContributionRate = Sourced.confirmed(BigDecimal("0.185"), NAV_03),
                 socialContributionTaxRate = Sourced.confirmed(BigDecimal("0.13"), NAV_03),
+                vatRates = vatRates,
                 vatSmallBusinessExemptionThreshold = Sourced.confirmed(Forint.of(20_000_000), AFA_TV_188),
                 vatMonthlyFilingThreshold = Sourced.confirmed(Forint.of(1_000_000), ART_2_MELL),
                 vatAnnualFilingLimits = annualVatLimits,
@@ -177,6 +196,7 @@ class RuleBook(
                 personalIncomeTaxRate = Sourced.confirmed(BigDecimal("0.15"), NAV_100),
                 socialSecurityContributionRate = Sourced.confirmed(BigDecimal("0.185"), NAV_03),
                 socialContributionTaxRate = Sourced.confirmed(BigDecimal("0.13"), NAV_03),
+                vatRates = vatRates,
                 vatSmallBusinessExemptionThreshold = Sourced.confirmed(Forint.of(22_000_000), "$AFA_TV_188 (2027.I.1-től)"),
                 vatMonthlyFilingThreshold = Sourced.confirmed(Forint.of(1_000_000), ART_2_MELL),
                 vatAnnualFilingLimits = annualVatLimits,

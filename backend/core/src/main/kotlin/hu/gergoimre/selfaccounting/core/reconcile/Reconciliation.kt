@@ -140,12 +140,13 @@ object Reconciliation {
      * reported but still fails, because it must be a decision, not an accident.
      */
     fun vatReturnMatchesNavInvoices(
+        engine: VatEngine,
         profile: TaxpayerProfile,
         period: DateRange,
         filedRows: Map<String, VatReturnRow>,
         navLines: List<VatLine>,
     ): CheckResult {
-        val rebuilt = VatEngine().computePeriod(profile, period, navLines)
+        val rebuilt = engine.computePeriod(profile, period, navLines)
         val details = mutableListOf<Text>()
         for (code in NAV_COVERED_ROWS) {
             val ours = rebuilt.row(code)
@@ -183,12 +184,16 @@ object Reconciliation {
         )
     }
 
-    /** Check 5: row 18 = A60 sheet 04 total, row 92 = A60 sheet 03 total, in thousand forints (2665 útmutató rows 18, 92). */
+    /**
+     * Check 5: rows 12–14 = A60 sheet 02, row 18 = sheet 04, row 92 = sheet 03, in thousand forints (2665
+     * útmutató rows 18, 92; 26A60 útmutató for the acquisition rows).
+     */
     fun a60MatchesRows(result: VatPeriodResult): CheckResult {
         val details = mutableListOf<Text>()
-        for ((row, sheet) in listOf("92" to A60Sheet.SERVICES_SUPPLIED, "18" to A60Sheet.SERVICES_RECEIVED)) {
+        for ((sheet, rows) in VatEngine.A60_ROWS) {
             val total = result.a60.filter { it.sheet == sheet }.map { it.netHuf }.sum(Forint.HUF).toWholeThousandForint()
-            val base = result.row(row).base
+            val base = rows.map { result.row(it).base }.sum(Forint.HUF)
+            val row = rows.joinToString("+")
             if (base.compareTo(total) != 0) {
                 details += Template(
                     "check.A60_VS_ROWS.row",
@@ -202,7 +207,11 @@ object Reconciliation {
                     )
             }
         }
-        return result("A60_VS_ROWS", Template("check.A60_VS_ROWS.title", "Row 18 = A60 sheet 04, row 92 = A60 sheet 03"), details)
+        return result(
+            "A60_VS_ROWS",
+            Template("check.A60_VS_ROWS.title", "Rows 12–14 = A60 sheet 02, row 18 = A60 sheet 04, row 92 = A60 sheet 03"),
+            details,
+        )
     }
 
     /** Check 7: every payable due by [asOf] is paid in the bank, and every tax payment pays a filing. */

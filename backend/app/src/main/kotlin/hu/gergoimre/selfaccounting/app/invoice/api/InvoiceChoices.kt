@@ -28,6 +28,8 @@ object VatTreatmentsByDirection {
             VatTreatment.EU_SERVICE_PURCHASE,
             VatTreatment.NON_EU_SERVICE_PURCHASE,
             VatTreatment.NO_VAT_PURCHASE,
+            VatTreatment.EU_GOODS_PURCHASE,
+            VatTreatment.IMPORT_VAT,
         )
     private val outbound = listOf(VatTreatment.DOMESTIC_SALE, VatTreatment.EU_B2B_SERVICE_SALE, VatTreatment.NON_EU_SERVICE_SALE)
 

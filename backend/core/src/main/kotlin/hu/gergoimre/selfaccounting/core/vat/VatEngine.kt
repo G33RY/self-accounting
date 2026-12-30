@@ -9,6 +9,9 @@ import hu.gergoimre.selfaccounting.core.money.Forint
 import hu.gergoimre.selfaccounting.core.money.toWholeThousandForint
 import hu.gergoimre.selfaccounting.core.profile.TaxpayerProfile
 import hu.gergoimre.selfaccounting.core.profile.VatStatus
+import hu.gergoimre.selfaccounting.core.rules.RuleBook
+import hu.gergoimre.selfaccounting.core.rules.VatRate
+import hu.gergoimre.selfaccounting.core.rules.VatRates
 import hu.gergoimre.selfaccounting.core.time.DateRange
 import java.math.BigDecimal
 import java.time.LocalDate
@@ -33,10 +36,22 @@ enum class VatTreatment {
     /** Service from a third-country supplier, reverse charged under Áfa tv. 140. § a) (rows 27 + 67). */
     NON_EU_SERVICE_PURCHASE,
 
-    /** Purchase with no VAT effect (AAM supplier, foreign VAT charged, private person). */
+    /** Purchase with no VAT effect (AAM supplier, foreign VAT charged, private person, goods imported from outside the EU). */
     NO_VAT_PURCHASE,
 
-    /** EU goods, OSS, domestic reverse charge (142. §), import and every other case: stop and ask. */
+    /**
+     * Goods from a supplier in another member state, an intra-Community acquisition the buyer self-assesses
+     * (Áfa tv. 19. § a)) at the Hungarian rate of the goods: rows 12–14 by rate + 69, A60 sheet 02.
+     */
+    EU_GOODS_PURCHASE,
+
+    /**
+     * Import VAT the customs authority set in its decision (Áfa tv. 155. §), deductible once paid
+     * (120. § c) ca), 127. § (1) c) ca)): row 70. Only the decision carries it, never the foreign seller's invoice.
+     */
+    IMPORT_VAT,
+
+    /** OSS, domestic reverse charge (142. §), self-assessed import (156. §) and every other case: stop and ask. */
     UNSUPPORTED,
     ;
 
@@ -47,7 +62,8 @@ enum class VatTreatment {
     val outbound: Boolean get() = this == UNSUPPORTED || this !in PURCHASES
 
     private companion object {
-        val PURCHASES = setOf(DOMESTIC_PURCHASE, EU_SERVICE_PURCHASE, NON_EU_SERVICE_PURCHASE, NO_VAT_PURCHASE)
+        val PURCHASES =
+            setOf(DOMESTIC_PURCHASE, EU_SERVICE_PURCHASE, NON_EU_SERVICE_PURCHASE, NO_VAT_PURCHASE, EU_GOODS_PURCHASE, IMPORT_VAT)
     }
 }
 
@@ -96,6 +112,8 @@ data class VatReturnRow(
 enum class A60Sheet(
     val code: String,
 ) {
+    /** Intra-Community acquisitions of goods; the 26A60 guide maps the 2665 acquisition rows to it. */
+    GOODS_ACQUIRED("02"),
     SERVICES_SUPPLIED("03"),
     SERVICES_RECEIVED("04"),
 }
@@ -137,7 +155,10 @@ data class VatPeriodResult(
  * carrying the claim forward is always allowed (Áfa tv. 153/A. §), so the engine puts any negative
  * balance in row 86.
  */
-class VatEngine {
+class VatEngine(
+    /** The rate rows (05–07, 64–66) of the period's year come from here. */
+    private val ruleBook: RuleBook,
+) {
     fun computePeriod(
         profile: TaxpayerProfile,
         period: DateRange,
@@ -161,7 +182,14 @@ class VatEngine {
         issues += lineIssues(inPeriod, profile.hasEuVatNumberOn(end), range)
 
         val exempt = status == VatStatus.SMALL_BUSINESS_EXEMPT
-        val rows = rowsOf(inPeriod, exempt, issues).toMutableMap()
+        val year = period.start.year
+        val rates = if (ruleBook.has(year)) ruleBook.forYear(year).vatRates.value else null
+        if (rates == null) {
+            issues +=
+                Template("issue.RULES_MISSING.vatPeriod", "No rule book for {year}: the VAT rate rows of {from}..{to} cannot be filled")
+                    .issue(blocking = true, range + ("year" to year))
+        }
+        val rows = rowsOf(inPeriod, exempt, rates, issues).toMutableMap()
         val balance = addTotalRows(rows, carriedForwardClaim)
         val payable = if (balance.isPositive) balance else Forint.ZERO
         val carryForward = if (balance.isNegative) -balance else Forint.ZERO
@@ -247,6 +275,7 @@ class VatEngine {
     private fun rowsOf(
         inPeriod: List<VatLine>,
         exempt: Boolean,
+        rates: VatRates?,
         issues: MutableList<Issue>,
     ): Map<String, VatReturnRow> {
         val acc = RowAccumulator()
@@ -257,7 +286,7 @@ class VatEngine {
             }
             when (line.treatment) {
                 VatTreatment.DOMESTIC_SALE -> {
-                    domesticSale(line, exempt, acc, issues)
+                    domesticSale(line, exempt, rates, acc, issues)
                 }
 
                 VatTreatment.EU_B2B_SERVICE_SALE -> {
@@ -269,16 +298,13 @@ class VatEngine {
                     acc.add("91", line.netHuf, Forint.ZERO)
                 }
 
-                VatTreatment.DOMESTIC_PURCHASE -> {
-                    if (!exempt) {
-                        acc.add(domesticPurchaseRow(line.rate, line.id, issues), line.netHuf, line.vatHuf * line.deductibleShare)
-                    }
-                }
-
-                VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.NON_EU_SERVICE_PURCHASE -> {
-                    val tax = line.netHuf * line.rate
-                    acc.add(if (line.treatment == VatTreatment.EU_SERVICE_PURCHASE) "18" else "27", line.netHuf, tax)
-                    if (!exempt) acc.add("67", line.netHuf, tax * line.deductibleShare)
+                VatTreatment.DOMESTIC_PURCHASE,
+                VatTreatment.EU_SERVICE_PURCHASE,
+                VatTreatment.NON_EU_SERVICE_PURCHASE,
+                VatTreatment.EU_GOODS_PURCHASE,
+                VatTreatment.IMPORT_VAT,
+                -> {
+                    purchase(line, exempt, rates, acc, issues)
                 }
 
                 VatTreatment.NO_VAT_PURCHASE, VatTreatment.UNSUPPORTED -> {
@@ -289,19 +315,82 @@ class VatEngine {
         return acc.rounded()
     }
 
+    /** A purchase with a row in the return; an AAM taxpayer deducts nothing (rows 64–70 stay empty). */
+    private fun purchase(
+        line: VatLine,
+        exempt: Boolean,
+        rates: VatRates?,
+        acc: RowAccumulator,
+        issues: MutableList<Issue>,
+    ) {
+        when (line.treatment) {
+            VatTreatment.DOMESTIC_PURCHASE -> {
+                if (!exempt) {
+                    acc.add(rateRow(line, rates, VatRate::purchaseRow, issues), line.netHuf, line.vatHuf * line.deductibleShare)
+                }
+            }
+
+            VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.NON_EU_SERVICE_PURCHASE -> {
+                val tax = line.netHuf * line.rate
+                acc.add(if (line.treatment == VatTreatment.EU_SERVICE_PURCHASE) "18" else "27", line.netHuf, tax)
+                if (!exempt) acc.add("67", line.netHuf, tax * line.deductibleShare)
+            }
+
+            VatTreatment.EU_GOODS_PURCHASE -> {
+                goodsAcquisition(line, exempt, rates, acc, issues)
+            }
+
+            VatTreatment.IMPORT_VAT -> {
+                // Customs already collected the tax; only its deduction is in the return.
+                if (!exempt) acc.add(IMPORT_VAT_ROW, line.netHuf, line.vatHuf * line.deductibleShare)
+            }
+
+            else -> {
+                error("${line.treatment} is not a purchase with a row")
+            }
+        }
+    }
+
     private fun domesticSale(
         line: VatLine,
         exempt: Boolean,
+        rates: VatRates?,
         acc: RowAccumulator,
         issues: MutableList<Issue>,
     ) {
         if (!exempt) {
-            acc.add(domesticSaleRow(line.rate, line.id, issues), line.netHuf, line.vatHuf)
+            acc.add(rateRow(line, rates, VatRate::saleRow, issues), line.netHuf, line.vatHuf)
         } else if (!line.vatHuf.isZero) {
             issues +=
                 Template("issue.AAM_INVOICE_WITH_VAT", "Line {line} charges VAT while the taxpayer has the small business VAT exemption")
                     .issue(blocking = true, "line" to line.id)
         }
+    }
+
+    /**
+     * Self-assessed at the Hungarian rate of the goods (Áfa tv. 82. §), payable in the rate's acquisition
+     * row and deductible in row 69 (120. § b)). A small business exempt buyer may be outside the
+     * acquisition rules below 10 000 euros a year (20. § (1) d) db), (2)), which this app does not track.
+     */
+    private fun goodsAcquisition(
+        line: VatLine,
+        exempt: Boolean,
+        rates: VatRates?,
+        acc: RowAccumulator,
+        issues: MutableList<Issue>,
+    ) {
+        if (exempt) {
+            issues +=
+                Template(
+                    "issue.EU_GOODS_WHILE_EXEMPT",
+                    "Line {line} is goods from another member state while the taxpayer has the small business VAT exemption " +
+                        "(VAT Act § 20 (1) d), 10 000 euro limit): this app does not file it",
+                ).issue(blocking = true, "line" to line.id)
+            return
+        }
+        val tax = line.netHuf * line.rate
+        acc.add(rateRow(line, rates, VatRate::acquisitionRow, issues), line.netHuf, tax)
+        acc.add(GOODS_ACQUISITION_DEDUCTION_ROW, line.netHuf, tax * line.deductibleShare)
     }
 
     /** Adds rows 36, 76 and 82–86 and returns the balance of row 83. */
@@ -350,15 +439,24 @@ class VatEngine {
 
     private fun a60Lines(lines: List<VatLine>): List<A60Line> =
         lines
-            .filter { it.treatment == VatTreatment.EU_B2B_SERVICE_SALE || it.treatment == VatTreatment.EU_SERVICE_PURCHASE }
+            .filter { it.treatment in EU_TREATMENTS }
             .filterNot { it.counterpartyEuVatNumber.isNullOrBlank() }
-            .groupBy {
-                val sheet = if (it.treatment == VatTreatment.EU_B2B_SERVICE_SALE) A60Sheet.SERVICES_SUPPLIED else A60Sheet.SERVICES_RECEIVED
-                sheet to it.counterpartyEuVatNumber!!.replace(" ", "").uppercase()
-            }.map { (key, group) -> A60Line(key.first, key.second, group.map { it.netHuf }.sum(Forint.HUF)) }
-            .sortedWith(compareBy({ it.sheet }, { it.euVatNumber }))
+            .groupBy { a60Sheet(it.treatment) to it.counterpartyEuVatNumber!!.replace(" ", "").uppercase() }
+            .map { (key, group) ->
+                A60Line(key.first, key.second, group.map { it.netHuf }.sum(Forint.HUF))
+            }.sortedWith(compareBy({ it.sheet }, { it.euVatNumber }))
 
-    /** Row 92 must equal the A60 sheet 03 total and row 18 the sheet 04 total, both rounded to thousands. */
+    private fun a60Sheet(treatment: VatTreatment): A60Sheet =
+        when (treatment) {
+            VatTreatment.EU_B2B_SERVICE_SALE -> A60Sheet.SERVICES_SUPPLIED
+            VatTreatment.EU_GOODS_PURCHASE -> A60Sheet.GOODS_ACQUIRED
+            else -> A60Sheet.SERVICES_RECEIVED
+        }
+
+    /**
+     * Row 92 must equal the A60 sheet 03 total, row 18 the sheet 04 total and rows 12–14 the sheet 02
+     * total, each rounded to thousands.
+     */
     private fun checkRow92MatchesA60(
         rows: Map<String, VatReturnRow>,
         a60: List<A60Line>,
@@ -370,9 +468,8 @@ class VatEngine {
                 .map { it.netHuf }
                 .sum(Forint.HUF)
                 .toWholeThousandForint()
-        val pairs = listOf("92" to A60Sheet.SERVICES_SUPPLIED, "18" to A60Sheet.SERVICES_RECEIVED)
-        for ((row, sheet) in pairs) {
-            val rowBase = rows[row]?.base ?: Forint.ZERO
+        for ((sheet, sheetRows) in A60_ROWS) {
+            val rowBase = sheetRows.mapNotNull { rows[it]?.base }.sum(Forint.HUF)
             if (rowBase.compareTo(total(sheet)) != 0) {
                 issues +=
                     Template(
@@ -380,7 +477,7 @@ class VatEngine {
                         "Row {row} ({rowBase#thousandHuf}) differs from A60 sheet {sheet} ({sheetTotal#thousandHuf})",
                     ).issue(
                         blocking = true,
-                        "row" to row,
+                        "row" to sheetRows.joinToString("+"),
                         "rowBase" to rowBase.amountInUnitsOf(Forint.THOUSAND),
                         "sheet" to sheet.code,
                         "sheetTotal" to total(sheet).amountInUnitsOf(Forint.THOUSAND),
@@ -389,32 +486,23 @@ class VatEngine {
         }
     }
 
-    private fun domesticSaleRow(
-        rate: BigDecimal,
-        id: String,
-        issues: MutableList<Issue>,
-    ): String = rateRow(rate, mapOf("0.05" to "05", "0.18" to "06", "0.27" to "07"), id, issues)
-
-    private fun domesticPurchaseRow(
-        rate: BigDecimal,
-        id: String,
-        issues: MutableList<Issue>,
-    ): String = rateRow(rate, mapOf("0.05" to "64", "0.18" to "65", "0.27" to "66"), id, issues)
-
+    /** The row of [line]'s rate in the year's [rates]; a rate the year does not have blocks (no rates: the period already blocks). */
     private fun rateRow(
-        rate: BigDecimal,
-        rows: Map<String, String>,
-        id: String,
+        line: VatLine,
+        rates: VatRates?,
+        row: (VatRate) -> String,
         issues: MutableList<Issue>,
     ): String {
-        val key = rows.keys.firstOrNull { BigDecimal(it).compareTo(rate) == 0 }
-        if (key == null) {
-            issues +=
-                Template("issue.VAT_RATE_UNSUPPORTED.line", "Line {line} has VAT rate {rate}")
-                    .issue(blocking = true, "line" to id, "rate" to rate)
-            return "UNSUPPORTED_RATE"
+        val rate = rates?.of(line.rate)
+        if (rate == null) {
+            if (rates != null) {
+                issues +=
+                    Template("issue.VAT_RATE_UNSUPPORTED.line", "Line {line} has VAT rate {rate}")
+                        .issue(blocking = true, "line" to line.id, "rate" to line.rate)
+            }
+            return UNSUPPORTED_RATE
         }
-        return rows.getValue(key)
+        return row(rate)
     }
 
     /** Sums lines per row at full precision and rounds each row once, as the form expects. */
@@ -432,7 +520,7 @@ class VatEngine {
         }
 
         fun rounded(): Map<String, VatReturnRow> =
-            base.keys.filter { it != "UNSUPPORTED_RATE" }.associateWith {
+            base.keys.filter { it != UNSUPPORTED_RATE }.associateWith {
                 VatReturnRow(it, base.getValue(it).toWholeThousandForint(), tax.getValue(it).toWholeThousandForint())
             }
     }
@@ -443,12 +531,29 @@ class VatEngine {
     ): List<LocalDate> = generateSequence(from) { it.plusDays(1) }.takeWhile { !it.isAfter(to) }.toList()
 
     companion object {
-        private val EU_TREATMENTS = setOf(VatTreatment.EU_B2B_SERVICE_SALE, VatTreatment.EU_SERVICE_PURCHASE)
+        /** The accumulator key of lines whose rate has no row; never written to the return. */
+        private const val UNSUPPORTED_RATE = "UNSUPPORTED_RATE"
+        private val EU_TREATMENTS =
+            setOf(VatTreatment.EU_B2B_SERVICE_SALE, VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.EU_GOODS_PURCHASE)
+
+        /** The return rows each A60 sheet must add up to; a row only some years have is simply absent. */
+        val A60_ROWS: Map<A60Sheet, List<String>> =
+            mapOf(
+                A60Sheet.GOODS_ACQUIRED to listOf("12", "13", "14"),
+                A60Sheet.SERVICES_SUPPLIED to listOf("92"),
+                A60Sheet.SERVICES_RECEIVED to listOf("18"),
+            )
+
+        /** Deductible tax of an intra-Community acquisition of goods (2665 row 69, eÁFA MD69). */
+        private const val GOODS_ACQUISITION_DEDUCTION_ROW = "69"
+
+        /** Deductible import VAT the customs authority set (2665 row 70, eÁFA MD70: "kivetéssel"). */
+        private const val IMPORT_VAT_ROW = "70"
 
         /** Input VAT deducted earlier and added back (Áfa tv. 153/C. § (1) a); research_notes/storno-modositas.md). */
         private const val DEDUCTION_REVERSAL_ROW = "31"
-        private val PAYABLE_ROWS = listOf("05", "06", "07", "18", "27", DEDUCTION_REVERSAL_ROW, "35")
-        private val DEDUCTIBLE_ROWS = listOf("64", "65", "66", "67")
+        private val PAYABLE_ROWS = listOf("05", "06", "07", "12", "13", "14", "18", "27", DEDUCTION_REVERSAL_ROW, "35")
+        private val DEDUCTIBLE_ROWS = listOf("64", "65", "66", "67", GOODS_ACQUISITION_DEDUCTION_ROW, IMPORT_VAT_ROW)
         private val ALWAYS_SHOWN = setOf("36", "76", "83", "84", "86")
     }
 }

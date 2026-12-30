@@ -268,6 +268,8 @@ const showPeriod = computed(
 )
 /** What the supply date waits for: the panel asks the owner for it, beside its field. */
 const supplyQuestion = computed(() => supply.value?.missing ?? null)
+/** A customs decision bills no supply: its date is the decision's or the payment day's, so "what it bills" is not asked. */
+const customsDecision = computed(() => supply.value?.rule === 'CUSTOMS_DECISION' || supplyQuestion.value === 'IMPORT_VAT_PAID')
 /** The basics date the supply date waits for, asked in the supply panel rather than among the basics. */
 const askedDate = computed(() => {
   if (supplyQuestion.value === 'DUE_DATE') return 'paymentDueDate' as const
@@ -757,7 +759,7 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
 
             <section v-if="supply" class="panel panel-pad stack" aria-labelledby="supply-title">
               <h2 id="supply-title">{{ t('invoice.supply.title') }}</h2>
-              <p v-if="showBilling" class="muted">{{ t('invoice.supply.intro') }}</p>
+              <p v-if="showBilling && !customsDecision && !supply?.acquisitionTaxPoint" class="muted">{{ t('invoice.supply.intro') }}</p>
               <!-- The server works the date out from the saved invoice: an unsaved change makes its words stale. -->
               <p v-if="dirty" role="status" aria-live="polite">{{ t('invoice.supply.onSave') }}</p>
               <div v-else :class="supply.blocking ? 'notice notice-warning stack-sm' : 'stack-sm'" role="status" aria-live="polite">
@@ -766,6 +768,9 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
                   <span>{{ supply.date ? formatDate(supply.date) : t('invoice.supply.unknown') }}</span>
                 </p>
                 <p class="muted">{{ serverText(supply.message) }}</p>
+                <p v-if="supply.acquisitionTaxPoint" class="small" data-acquisition-tax-point>
+                  {{ t('invoice.supply.acquisitionTaxPoint', { date: formatDate(supply.acquisitionTaxPoint) }) }}
+                </p>
                 <p v-if="supplyOpen" id="confirm-supply-open" class="small">{{ t('invoice.supply.confirmOpen') }}</p>
                 <p v-if="supply.dueOnIssue" class="small" data-due-on-issue>
                   {{ t('invoice.supply.dueOnIssue') }}
@@ -795,7 +800,7 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
                 <ReviewField v-if="askedDate" :id="headerId(askedDate)" v-slot="f" size="short" :label="t(`invoice.fields.${askedDate}`)" :review="headerReview(askedDate)" :usual-source="usualSource" @take-nav="takeNav(askedDate)">
                   <DateInput :id="f.id" v-model="form.header[askedDate]" :describedby="f.describedby" :invalid="f.invalid" />
                 </ReviewField>
-                <ReviewField :id="headerId('billingKind')" v-slot="f" :label="t('invoice.fields.billingKind')" :review="headerReview('billingKind')" :usual-source="usualSource" @take-nav="takeNav('billingKind')">
+                <ReviewField v-if="!customsDecision" :id="headerId('billingKind')" v-slot="f" :label="t('invoice.fields.billingKind')" :review="headerReview('billingKind')" :usual-source="usualSource" @take-nav="takeNav('billingKind')">
                   <FormSelect :id="f.id" v-model="form.header.billingKind" :options="billingOptions" :describedby="f.describedby" :invalid="f.invalid" />
                 </ReviewField>
                 <template v-if="showPeriod">

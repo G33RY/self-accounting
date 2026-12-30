@@ -132,6 +132,16 @@ describe('arithmetic hints', () => {
     expect(codes).toEqual(['lines.0.vatAmount:lineVat', 'lines.0.grossAmount:lineGross', 'vatAmount:vatTotal'])
   })
 
+  it('does not ask for VAT on an EU goods line, whose rate is the one the buyer self-assesses at', () => {
+    const form = formFromInvoice(invoiceFixture(), 'en')
+    form.lines[0]!.vatTreatment = 'EU_GOODS_PURCHASE'
+    form.lines[0]!.vatAmount = '0'
+    form.lines[0]!.grossAmount = form.lines[0]!.netAmount
+    form.header.vatAmount = '0'
+    form.header.grossAmount = form.header.netAmount
+    expect(arithmeticHints(form, 'en')).toEqual([])
+  })
+
   it('reports what the sum should be', () => {
     const form = formFromInvoice(invoiceFixture(), 'en')
     form.header.grossAmount = '13000'

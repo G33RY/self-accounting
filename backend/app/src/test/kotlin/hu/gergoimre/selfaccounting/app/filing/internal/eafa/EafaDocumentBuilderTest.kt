@@ -233,6 +233,49 @@ class EafaDocumentBuilderTest {
         build(filer = soleTrader.copy(taxId = "")).issues.map { it.code } shouldContain "EAFA_A60_TAX_ID_MISSING"
     }
 
+    /** One 27% EU goods acquisition of 100 000 Ft from [euSale]'s supplier, as the engine stores it. */
+    private val goodsReturn =
+        approved(
+            rows =
+                mapOf(
+                    "14" to (100L to 27L),
+                    "69" to (100L to 27L),
+                    "36" to (100L to 27L),
+                    "76" to (100L to 27L),
+                    "82" to (0L to 0L),
+                    "83" to (0L to 0L),
+                    "84" to (0L to 0L),
+                    "86" to (0L to 0L),
+                ),
+            a60 = listOf(A60LineSnapshot(A60Sheet.GOODS_ACQUIRED, "DE123456789", BigDecimal(100_000))),
+        )
+    private val goodsLine = line("$euSale/1", VatTreatment.EU_GOODS_PURCHASE, 100_000, euVat = "DE 123456789")
+
+    @Test
+    fun `an EU goods acquisition at 27 percent is coded MP14 MD69, payable in row 14 and deductible in row 69`() {
+        // Spec 2.4 codes a 27% intra-Community acquisition (of a car) "MP14 MD69". The A60 that goes with it
+        // blocks the submission (next test), so the coding is checked on its own.
+        EafaCases.coding(goodsLine, hasDomesticTaxNumber = false) shouldBe
+            EafaCases.Coded.As(EafaCoding("MP14 MD69", payableRow = "14", deductibleRow = "69"))
+        EafaCases.coding(goodsLine.copy(rate = BigDecimal("0.18")), hasDomesticTaxNumber = false) shouldBe EafaCases.Coded.NoRow
+    }
+
+    @Test
+    fun `an A60 with goods acquired blocks its NAV submission, which does not build the goods list`() {
+        val draft = build(goodsReturn, listOf(goodsLine))
+
+        draft.a60.shouldBeNull()
+        draft.issues.map { it.code } shouldContain "EAFA_A60_GOODS_UNSUPPORTED"
+        draft.issues.single { it.code == "EAFA_A60_GOODS_UNSUPPORTED" }.blocking shouldBe true
+    }
+
+    @Test
+    fun `import VAT from a customs decision has no row in the table and blocks`() {
+        val customs = line("$phone/1", VatTreatment.IMPORT_VAT, 100_000, 27_000)
+
+        build(vatLines = lines + customs).issues.map { it.code } shouldContain "EAFA_NO_TABLE_ROW"
+    }
+
     @Test
     fun `a small business exempt return has no row in the table`() {
         build(approved(status = VatStatus.SMALL_BUSINESS_EXEMPT)).issues.map { it.code } shouldContain "EAFA_EXEMPT_STATUS"

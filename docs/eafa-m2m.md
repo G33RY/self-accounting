@@ -122,6 +122,8 @@ Hiányzó jog esetén a válasz `FORBIDDEN` (HTTP 403; spec 207., 209. o.), `QUE
 | 4 | Bejövő nem uniós szolgáltatás | `OTHER` + `thirdStateTaxId`, ha tároljuk | `MP27 MD67` (katalógus 112; NAV-mintában nincs) | `PAYABLE` + `DEDUCTIBLE` | 27 + 67 (katalógus 112) | – |
 | 5 | Bejövő belföldi számla 27% | `DOMESTIC` + törzsszám + név | `MD66` (spec 68. o.; katalógus 156) | `DEDUCTIBLE` | 66 (katalógus 156) | – |
 | 6 | Bejövő számla alanyi adómentes (AAM) szállítótól | `DOMESTIC` + törzsszám (spec 57. o.) | `KL V00`, vagy a számla kihagyható (spec 67. o.; katalógus 193) | `DEDUCTIBLE`, 0 levonható | – | – |
+| 7 | Közösségen belüli termékbeszerzés 27% (Áfa tv. 19. § a)) | `OTHER` + `communityVatNumber` + név | `MP14 MD69` (spec 2.4, személyautó-példa; MPnn/MDnn = nn. sor, eVAT Readme) | `PAYABLE` és `DEDUCTIBLE`, alap + 27% | 14 + 69 | 02 – az A60 termékbeszerzési listáját a rendszer nem állítja össze, ezért ilyen A60-nál a beküldés blokkol (`EAFA_A60_GOODS_UNSUPPORTED`) |
+| 8 | Import áfa vámhatározatból (Áfa tv. 155. §) | – | `MD70` volna, de a spec nem írja le a határozat partneradatait: nincs sora, blokkol (`EAFA_NO_TABLE_ROW`) | – | 70 (kézi kitöltés az útmutatóval) | – |
 
 Megjegyzések az esetekhez:
 

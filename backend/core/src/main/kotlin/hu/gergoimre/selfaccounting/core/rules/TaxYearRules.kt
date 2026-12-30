@@ -32,6 +32,27 @@ data class AnykTemplate(
     val fieldIds: String,
 )
 
+/**
+ * One Hungarian VAT rate and the '65 return rows filled at it: a domestic sale ([saleRow]), a domestic
+ * purchase ([purchaseRow]) and the tax payable on an intra-Community acquisition of goods ([acquisitionRow]).
+ */
+data class VatRate(
+    val rate: BigDecimal,
+    val saleRow: String,
+    val purchaseRow: String,
+    val acquisitionRow: String,
+)
+
+/** The Hungarian VAT rates of one year; [general] is the rate of Áfa tv. 82. § (1) and one of [rates]. */
+data class VatRates(
+    val general: BigDecimal,
+    val rates: List<VatRate>,
+) {
+    fun of(rate: BigDecimal): VatRate? = rates.firstOrNull { it.rate.compareTo(rate) == 0 }
+
+    fun isKnown(rate: BigDecimal): Boolean = of(rate) != null
+}
+
 /** NAV collection accounts (befizetési számlák). */
 data class NavAccounts(
     val personalIncomeTax: String,
@@ -121,6 +142,7 @@ data class TaxYearRules(
     val personalIncomeTaxRate: Sourced<BigDecimal>,
     val socialSecurityContributionRate: Sourced<BigDecimal>,
     val socialContributionTaxRate: Sourced<BigDecimal>,
+    val vatRates: Sourced<VatRates>,
     /** Alanyi adómentesség upper limit for domestic supplies (Áfa tv. 188. § (2)). */
     val vatSmallBusinessExemptionThreshold: Sourced<Money>,
     /** Yearly net VAT payable at or above which filing becomes monthly (Art. 2. melléklet I. B) 3.1). */
@@ -181,6 +203,7 @@ data class TaxYearRules(
             check("personalIncomeTaxRate", personalIncomeTaxRate)
             check("socialSecurityContributionRate", socialSecurityContributionRate)
             check("socialContributionTaxRate", socialContributionTaxRate)
+            check("vatRates", vatRates)
             check("vatSmallBusinessExemptionThreshold", vatSmallBusinessExemptionThreshold)
             check("vatMonthlyFilingThreshold", vatMonthlyFilingThreshold)
             check("vatAnnualFilingLimits", vatAnnualFilingLimits)
