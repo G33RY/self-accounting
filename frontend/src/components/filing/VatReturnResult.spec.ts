@@ -75,3 +75,22 @@ describe('VatReturnResult, line 31', () => {
     })
   }
 })
+
+// Goods acquired from another member state go on the A60's sheet 02 (26A60 guide).
+describe('VatReturnResult, A60 sheet of goods acquired', () => {
+  afterEach(() => setLocale('en'))
+
+  for (const [language, label] of [
+    ['en', '02 · goods acquired'],
+    ['hu', '02 · Közösségen belüli termékbeszerzés'],
+  ] as const) {
+    it(`names the sheet, not its code (${language})`, () => {
+      setLocale(language, { remember: false })
+      const a60 = [{ sheet: 'GOODS_ACQUIRED', euVatNumber: 'DE123456789', netHuf: 365670 }]
+      const w = mount(VatReturnResult, { props: { result: { form: '2665', a60Form: '26A60', vat: { rows: {}, a60 } } } })
+
+      expect(w.text()).toContain(label)
+      expect(w.text()).not.toContain('GOODS_ACQUIRED')
+    })
+  }
+})
