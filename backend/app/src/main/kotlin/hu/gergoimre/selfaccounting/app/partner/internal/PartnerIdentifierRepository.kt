@@ -11,7 +11,9 @@ import hu.gergoimre.selfaccounting.core.partner.IdentifierKind
 import hu.gergoimre.selfaccounting.core.partner.PartnerIdentifier
 import org.jooq.DSLContext
 import org.jooq.impl.DSL
+import org.springframework.dao.DuplicateKeyException
 import org.springframework.stereotype.Repository
+import java.sql.SQLException
 import java.time.Clock
 import java.time.LocalDate
 import java.util.UUID
@@ -138,4 +140,21 @@ class PartnerIdentifierRepository(
             firstSeen = r.firstSeen,
             lastSeen = r.lastSeen,
         )
+
+    companion object {
+        /** The unique index that lets one partner only hold a tax number or EU VAT number. */
+        private const val STRONG_IDENTIFIER_INDEX = "partner_identifier_strong_uq"
+
+        /** SQLSTATE unique_violation. */
+        private const val UNIQUE_VIOLATION = "23505"
+
+        /**
+         * Whether [failure] is another partner holding the strong identifier this write tried to give:
+         * a unique violation whose message names the index (Postgres quotes it in every language).
+         */
+        fun isStrongIdentifierTaken(failure: DuplicateKeyException): Boolean =
+            generateSequence<Throwable>(failure) { it.cause }
+                .filterIsInstance<SQLException>()
+                .any { it.sqlState == UNIQUE_VIOLATION && it.message.orEmpty().contains("\"$STRONG_IDENTIFIER_INDEX\"") }
+    }
 }
