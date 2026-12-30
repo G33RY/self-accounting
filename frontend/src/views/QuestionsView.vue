@@ -15,7 +15,9 @@ import { subjectLink } from '@/lib/subjects'
 import { toast } from '@/lib/toast'
 
 const open = useResource(() => unwrap(api.GET('/api/v1/questions', { params: { query: { status: 'OPEN' } } })))
-const answered = useResource(() => unwrap(api.GET('/api/v1/questions', { params: { query: { status: 'ANSWERED' } } })), { immediate: false })
+/** Read with the page: the "Answered earlier" heading shows only when something is under it. */
+const answered = useResource(() => unwrap(api.GET('/api/v1/questions', { params: { query: { status: 'ANSWERED' } } })))
+const answeredList = computed(() => answered.data.value ?? [])
 
 /** Per question: the option being sent, and the error of the last attempt. */
 const sending = ref<Record<string, string | undefined>>({})
@@ -66,6 +68,7 @@ async function answer(q: Question, value: string, label: string) {
     revenueOutcome.value = null
     if (q.kind === 'BANK_CATEGORY' && value === 'REVENUE' && q.subjectType === 'bank_transaction' && q.subjectId) void readRevenueOutcome(q.subjectId)
     void refreshInbox()
+    void answered.reload()
     // Keep keyboard users in place: focus the next question, or the heading when none is left.
     await nextTick()
     const cards = list.value?.querySelectorAll<HTMLElement>('[data-question-title]') ?? []
@@ -79,9 +82,6 @@ async function answer(q: Question, value: string, label: string) {
   }
 }
 
-function toggleAnswered(event: Event) {
-  if ((event.target as HTMLDetailsElement).open && !answered.data.value) void answered.reload()
-}
 </script>
 
 <template>
@@ -163,18 +163,12 @@ function toggleAnswered(event: Event) {
       </div>
     </AsyncState>
 
-    <details class="answered" @toggle="toggleAnswered">
+    <!-- A list that failed to load keeps its heading, so its error and retry show. -->
+    <details v-if="answeredList.length || answered.error.value" class="answered">
       <summary>{{ t('questions.answeredTitle') }}</summary>
-      <AsyncState
-        :loading="answered.loading.value"
-        :error="answered.error.value"
-        :has-data="!!answered.data.value"
-        :empty="(answered.data.value ?? []).length === 0"
-        @retry="answered.reload"
-      >
-        <template #empty><p class="muted small pad">{{ t('questions.answeredEmpty') }}</p></template>
+      <AsyncState :loading="answered.loading.value" :error="answered.error.value" :has-data="!!answered.data.value" @retry="answered.reload">
         <ul class="rows panel">
-          <li v-for="q in answered.data.value" :key="q.id" class="answered-row">
+          <li v-for="q in answeredList" :key="q.id" class="answered-row">
             <p>{{ serverText(q.text.message) }}</p>
             <p class="small secondary">
               {{ t('questions.answer') }} <strong>{{ serverText(q.options.find((o) => o.value === q.answer)?.label.message ?? q.answer ?? '') }}</strong>
