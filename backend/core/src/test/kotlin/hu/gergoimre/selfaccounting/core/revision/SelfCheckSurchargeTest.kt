@@ -206,7 +206,12 @@ class SelfCheckSurchargeTest {
      */
     @Test
     fun `the built-in rule book charges a repeated self-check one and a half times`() {
-        SelfCheckSurcharge.compute(builtIn, builtInInput(repeated = true)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe
+        SelfCheckSurcharge
+            .compute(
+                builtIn,
+                builtInInput(repeated = true),
+            ).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
+            .amount shouldBe
             Forint.of(68_000)
     }
 
@@ -218,7 +223,12 @@ class SelfCheckSurchargeTest {
     @Test
     fun `the built-in rule book rounds the surcharge to a thousand forints, five hundred up`() {
         listOf(3_700_000L to 17_000L, 3_300_000L to 15_000L, 3_200_000L to 14_000L, 1_000_000L to 5_000L).forEach { (amount, expected) ->
-            SelfCheckSurcharge.compute(builtIn, builtInInput(amount = amount)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe
+            SelfCheckSurcharge
+                .compute(
+                    builtIn,
+                    builtInInput(amount = amount),
+                ).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>()
+                .amount shouldBe
                 Forint.of(expected)
         }
     }
@@ -234,8 +244,14 @@ class SelfCheckSurchargeTest {
     /** The base rate after the last day the rule book knows is never guessed: the self-check waits for it. */
     @Test
     fun `the built-in rule book does not guess the base rate after the last day it knows`() {
-        val pastKnown = builtIn.baseRates.value.knownUntil.plusDays(1)
-        SelfCheckSurcharge.compute(builtIn, builtInInput(selfCheckDate = pastKnown)).shouldBeInstanceOf<SelfCheckSurcharge.Result.RateUnknown>()
+        val pastKnown =
+            builtIn.baseRates.value.knownUntil
+                .plusDays(1)
+        SelfCheckSurcharge
+            .compute(
+                builtIn,
+                builtInInput(selfCheckDate = pastKnown),
+            ).shouldBeInstanceOf<SelfCheckSurcharge.Result.RateUnknown>()
     }
 
     /** Which days count comes from NAV's form guide and calculator, not the statute, so the rule is provisional. */
