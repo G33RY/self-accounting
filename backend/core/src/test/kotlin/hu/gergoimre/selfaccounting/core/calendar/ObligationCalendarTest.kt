@@ -63,6 +63,15 @@ class ObligationCalendarTest {
     }
 
     @Test
+    fun `the A60's condition names goods acquired from another member state as well as services`() {
+        // A60 sheet 02 lists intra-Community acquisitions of goods; the condition must not say services only.
+        val condition = ObligationCondition.EU_TRADE_IN_PERIOD.description
+
+        condition.english shouldContain "goods acquired from another member state"
+        condition.hu() shouldContain "Közösségen belüli termékbeszerzés"
+    }
+
+    @Test
     fun `2027 deadlines rely on the unpublished 2027 swap decree, so they are provisional`() {
         val vat = calendar.between(owner, d("2027-01-01"), d("2027-01-31")).single(ObligationKind.VAT_RETURN, "2026-12-01")
 
