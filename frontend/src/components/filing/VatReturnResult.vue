@@ -77,6 +77,7 @@ function sheetLabel(sheet: string): string {
       <h3 id="a60-title">{{ t('filings.vat.a60Title', { form: a60Form ?? 'A60' }) }}</h3>
       <div class="table-wrap">
         <table class="table stacks a60">
+          <caption class="small secondary">{{ t('filings.vat.a60Unit') }}</caption>
           <thead>
             <tr>
               <th scope="col">{{ t('filings.vat.sheet') }}</th>
