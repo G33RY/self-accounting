@@ -156,6 +156,7 @@ export const en = {
   supply: {
     title: 'Supply date',
     intro: 'The invoice goes in the VAT return of the month its supply date falls in. For a foreign supplier, that date depends on what the invoice bills.',
+    acquisitionTaxPoint: 'The VAT on goods from another EU country is due on {date}: the invoice’s issue date, but no later than the 15th of the month after the supply (VAT Act § 63 (1)). That day decides their VAT return.',
     date: 'Supply date for VAT',
     unknown: 'Not known yet',
     ask: {
@@ -540,6 +541,7 @@ export const hu: Catalog<typeof en> = {
   supply: {
     title: 'Teljesítés napja az áfában',
     intro: 'A számla abba az áfabevallásba tartozik, amelybe a teljesítés napja esik. Külföldi szállítónál ez attól függ, mit számláz a számla.',
+    acquisitionTaxPoint: 'A másik uniós országból vett termék ÁFÁ-ja {date} napján esedékes: a számla kiállításának napján, de legkésőbb a teljesítést követő hónap 15-én (Áfa tv. 63. § (1)). Ez a nap dönti el, melyik áfabevallásba tartozik.',
     date: 'Teljesítés napja',
     unknown: 'Még nem ismert',
     ask: {

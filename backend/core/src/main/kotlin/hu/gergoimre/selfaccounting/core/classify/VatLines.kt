@@ -32,8 +32,13 @@ object VatLines {
      * the invoice certifying the supply is issued, but no later than the 15th day of the month after the
      * supply. It is also the day of its exchange rate (80. § (1) a)).
      */
-    fun goodsAcquisitionTaxPoint(invoice: InvoiceFacts): LocalDate =
-        minOf(invoice.issueDate, invoice.taxPointDate.plusMonths(1).withDayOfMonth(ACQUISITION_DAY_OF_NEXT_MONTH))
+    fun goodsAcquisitionTaxPoint(invoice: InvoiceFacts): LocalDate = goodsAcquisitionTaxPoint(invoice.issueDate, invoice.taxPointDate)
+
+    /** [goodsAcquisitionTaxPoint] of goods supplied on [supplied] and invoiced on [issued]. */
+    fun goodsAcquisitionTaxPoint(
+        issued: LocalDate,
+        supplied: LocalDate,
+    ): LocalDate = minOf(issued, supplied.plusMonths(1).withDayOfMonth(ACQUISITION_DAY_OF_NEXT_MONTH))
 
     private const val ACQUISITION_DAY_OF_NEXT_MONTH = 15
 

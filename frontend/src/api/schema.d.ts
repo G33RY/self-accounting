@@ -3282,6 +3282,11 @@ export interface components {
         };
         /** @description The invoice's supply date (teljesítés) and the rule that gave it, or why it cannot be determined */
         SupplyDate: {
+            /**
+             * Format: date
+             * @description For an invoice with goods acquired from another member state: the day their VAT is due, the issue date but at the latest the 15th of the month after the supply (Áfa tv. 63. § (1)); it decides their VAT return
+             */
+            acquisitionTaxPoint?: string | null;
             /** @description True when it cannot be determined: every return the invoice may belong to waits for it */
             blocking: boolean;
             /**

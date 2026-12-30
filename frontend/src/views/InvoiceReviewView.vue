@@ -749,7 +749,7 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
 
             <section v-if="supply" class="panel panel-pad stack" aria-labelledby="supply-title">
               <h2 id="supply-title">{{ t('invoice.supply.title') }}</h2>
-              <p v-if="showBilling" class="muted">{{ t('invoice.supply.intro') }}</p>
+              <p v-if="showBilling && !customsDecision" class="muted">{{ t('invoice.supply.intro') }}</p>
               <!-- The server works the date out from the saved invoice: an unsaved change makes its words stale. -->
               <p v-if="dirty" role="status" aria-live="polite">{{ t('invoice.supply.onSave') }}</p>
               <div v-else :class="supply.blocking ? 'notice notice-warning stack-sm' : 'stack-sm'" role="status" aria-live="polite">
@@ -758,6 +758,9 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
                   <span>{{ supply.date ? formatDate(supply.date) : t('invoice.supply.unknown') }}</span>
                 </p>
                 <p class="muted">{{ serverText(supply.message) }}</p>
+                <p v-if="supply.acquisitionTaxPoint" class="small" data-acquisition-tax-point>
+                  {{ t('invoice.supply.acquisitionTaxPoint', { date: formatDate(supply.acquisitionTaxPoint) }) }}
+                </p>
                 <p v-if="supplyOpen" id="confirm-supply-open" class="small">{{ t('invoice.supply.confirmOpen') }}</p>
                 <p v-if="supply.dueOnIssue" class="small" data-due-on-issue>
                   {{ t('invoice.supply.dueOnIssue') }}
