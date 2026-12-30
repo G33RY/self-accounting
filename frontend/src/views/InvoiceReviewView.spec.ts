@@ -259,6 +259,15 @@ describe('InvoiceReviewView supply date', () => {
     expect(w!.text()).toContain('The period cannot end before it starts: check both days.')
   })
 
+  it('asks a customs decision for the day its import VAT was paid, not what it bills', async () => {
+    await open({ ...blocked(), supplyDate: { ...blocked().supplyDate!, missing: 'IMPORT_VAT_PAID' } })
+
+    const panel = w!.find('[aria-labelledby="supply-title"]')
+    expect(panel.find('#supply-question').text()).toBe('On which day did you pay the import VAT?')
+    expect(panel.find('#f-paidDate').exists()).toBe(true)
+    expect(panel.find('#f-billingKind').exists()).toBe(false)
+  })
+
   it('asks the one question the supply date waits for, beside its field', async () => {
     await open({ ...blocked(), supplyDate: { ...blocked().supplyDate!, missing: 'KIND' } })
 
