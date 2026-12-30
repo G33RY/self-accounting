@@ -213,6 +213,80 @@ class FilingLifecycleIT : IntegrationTest() {
         filing.payableHuf!!.amount.compareTo(bd(35_000)) shouldBe 0
     }
 
+    // The owner's words: the "blocked return" alert "stays after the return is no longer blocked". Close it when the cause goes.
+    @Test
+    fun `a blocked return's alert closes once a new version is no longer blocked`() {
+        invoices.importFromSource(
+            TestInvoices.sale(
+                "E-2026-11",
+                "2026-11-03",
+                120_000,
+                32_400,
+                customerCountry = null,
+                customerTaxNumber = null,
+                customerStatus = null,
+            ),
+            "test",
+        )
+        filings.refreshAll()
+        val blocked = current(FilingKind.VAT_RETURN, november)
+        count("alert", "code = 'FILING_BLOCKED' and subject_id = '${blocked.id}' and acked_at is null") shouldBe 1
+
+        val question =
+            jdbc
+                .sql("select id from question where kind = 'SUPPLIER_VAT_TREATMENT' and status = 'OPEN'")
+                .query(UUID::class.java)
+                .single()
+        mockMvc
+            .post("/api/v1/questions/$question/answer") {
+                idempotencyKey()
+                contentType = MediaType.APPLICATION_JSON
+                content = """{"answer":"DOMESTIC_SALE"}"""
+            }.andExpect { status { isOk() } }
+        settle()
+        filings.refreshAll()
+
+        current(FilingKind.VAT_RETURN, november).state shouldBe FilingState.AWAITING_APPROVAL
+        count("alert", "code = 'FILING_BLOCKED' and acked_at is null") shouldBe 0
+    }
+
+    @Test
+    fun `a blocked return blocked again by a new version keeps one open alert, the new version's`() {
+        invoices.importFromSource(
+            TestInvoices.sale(
+                "E-2026-11",
+                "2026-11-03",
+                120_000,
+                32_400,
+                customerCountry = null,
+                customerTaxNumber = null,
+                customerStatus = null,
+            ),
+            "test",
+        )
+        filings.refreshAll()
+        invoices.importFromSource(
+            TestInvoices.sale(
+                "E-2026-12",
+                "2026-11-20",
+                10_000,
+                2_700,
+                customerCountry = null,
+                customerTaxNumber = null,
+                customerStatus = null,
+            ),
+            "test",
+        )
+        filings.refreshAll()
+
+        val again = current(FilingKind.VAT_RETURN, november)
+        again.state shouldBe FilingState.BLOCKED
+        jdbc
+            .sql("select subject_id from alert where code = 'FILING_BLOCKED' and acked_at is null")
+            .query(UUID::class.java)
+            .list() shouldBe listOf(again.id.value)
+    }
+
     @Test
     fun `recomputing with unchanged inputs creates no new version`() {
         val before = count("filing")

@@ -115,6 +115,8 @@ class FilingRefresher(
                     announcements.withdraw(latest)
                     selfRevision(revised, next, if (c.blocked) null else revisionChecks.check(revised, c), causes)
                 } else {
+                    // The blocked version's alert is about that version: a new one is announced on its own.
+                    if (latest.state == FilingState.BLOCKED) announcements.withdraw(latest)
                     announcements.announce(next)
                     change(next, null)
                 }
