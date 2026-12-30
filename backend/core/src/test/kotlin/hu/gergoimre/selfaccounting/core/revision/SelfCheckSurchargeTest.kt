@@ -200,11 +200,14 @@ class SelfCheckSurchargeTest {
             Forint.of(45_000)
     }
 
-    /** Art. 212. § (1a): a repeated self-check of the same return costs one and a half times as much. */
+    /**
+     * Art. 212. § (1a): a repeated self-check of the same return costs one and a half times as much,
+     * before rounding: 45,000 Ft × 1.5 = 67,500 Ft, rounded to a thousand with 500 up = 68,000 Ft.
+     */
     @Test
     fun `the built-in rule book charges a repeated self-check one and a half times`() {
         SelfCheckSurcharge.compute(builtIn, builtInInput(repeated = true)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe
-            Forint.of(67_500)
+            Forint.of(68_000)
     }
 
     /**
