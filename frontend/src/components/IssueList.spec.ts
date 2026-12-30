@@ -90,7 +90,7 @@ describe('IssueList, an invoice without a date', () => {
 
   for (const [language, title] of [
     ['en', 'Invoice EX-2031-0007 from Example Supplier Kft has no issue date, so its period is unknown.'],
-    ['hu', 'A(z) EX-2031-0007 számlán (Example Supplier Kft) nincs kiállítási dátum, így nem tudni, melyik időszakba tartozik.'],
+    ['hu', 'EX-2031-0007 számla (Example Supplier Kft): nincs kiállítási dátum, így nem tudni, melyik időszakba tartozik.'],
   ] as const) {
     it(`names the invoice by its number and partner, and links to it (${language})`, () => {
       setLocale(language, { remember: false })
