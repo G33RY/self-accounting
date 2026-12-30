@@ -49,6 +49,20 @@ class CoreInvoicesTest {
         }
     }
 
+    @Test
+    fun `an invoice without an issue date blocks and names its number and partner`() {
+        val result = core.facts(foreignUsage().copy(issueDate = null))
+
+        result.facts.shouldBeNull()
+        result.issues.single().let {
+            it.code shouldBe "INVOICE_DATE_MISSING"
+            it.blocking shouldBe true
+            it.params["number"] shouldBe "INV-0042"
+            it.params["partner"] shouldBe "Example Cloud Ltd"
+            it.message shouldBe "Invoice INV-0042 from Example Cloud Ltd: no issue date."
+        }
+    }
+
     /** An invented Irish cloud provider's usage invoice for March, issued 2 April and due 16 April. */
     private fun foreignUsage() =
         storedPurchase().copy(

@@ -75,3 +75,30 @@ describe('IssueList, the missing tax number', () => {
     expect(hu).not.toContain('indítsd újra')
   })
 })
+
+describe('IssueList, an invoice without a date', () => {
+  /** An invented invoice with no issue date, as the server sends its blocking issue. */
+  const undated = [
+    {
+      code: 'INVOICE_DATE_MISSING',
+      key: 'INVOICE_DATE_MISSING',
+      params: { invoiceId: '0190a4b2-7c00-7000-8000-000000000301', number: 'EX-2031-0007', partner: 'Example Supplier Kft' },
+      message: 'Invoice EX-2031-0007 from Example Supplier Kft: no issue date.',
+      blocking: true,
+    },
+  ] as unknown as Issue[]
+
+  for (const [language, title] of [
+    ['en', 'Invoice EX-2031-0007 from Example Supplier Kft has no issue date, so its period is unknown.'],
+    ['hu', 'A(z) EX-2031-0007 számlán (Example Supplier Kft) nincs kiállítási dátum, így nem tudni, melyik időszakba tartozik.'],
+  ] as const) {
+    it(`names the invoice by its number and partner, and links to it (${language})`, () => {
+      setLocale(language, { remember: false })
+      const w = mount(IssueList, { props: { issues: undated }, global: { stubs: { RouterLink: { props: ['to'], template: '<a :href="to"><slot /></a>' } } } })
+
+      expect(w.find('.title').text()).toBe(`${language === 'en' ? 'Blocker' : 'Akadály'}: ${title}`)
+      expect(w.find('.invoices a').attributes('href')).toContain('0190a4b2-7c00-7000-8000-000000000301')
+      expect(w.text()).not.toMatch(/\b0190a4b2/)
+    })
+  }
+})
