@@ -3,6 +3,7 @@ package hu.gergoimre.selfaccounting.core.revision
 import hu.gergoimre.selfaccounting.core.money.Forint
 import hu.gergoimre.selfaccounting.core.rules.BaseRateSegment
 import hu.gergoimre.selfaccounting.core.rules.BaseRates
+import hu.gergoimre.selfaccounting.core.rules.Certainty
 import hu.gergoimre.selfaccounting.core.rules.DailyRateRule
 import hu.gergoimre.selfaccounting.core.rules.DayCountRule
 import hu.gergoimre.selfaccounting.core.rules.RuleBook
@@ -10,7 +11,7 @@ import hu.gergoimre.selfaccounting.core.rules.SelfCheckSurchargeRule
 import hu.gergoimre.selfaccounting.core.rules.Sourced
 import hu.gergoimre.selfaccounting.core.rules.SurchargeExemption
 import hu.gergoimre.selfaccounting.core.rules.SurchargeLimits
-import io.kotest.matchers.nulls.shouldBeNull
+import io.kotest.matchers.nulls.shouldNotBeNull
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.types.shouldBeInstanceOf
 import org.junit.jupiter.api.Test
@@ -20,7 +21,7 @@ import java.time.LocalDate
 
 /**
  * The self-check surcharge calculator with INVENTED rule values, apart from the worked example built from
- * the statute's steps. The rule stays unset in [RuleBook.DEFAULT] until the owner confirms its values.
+ * the statute's steps, and the tests of the rule [RuleBook.DEFAULT] holds (confirmed by the owner, 2026-12-30).
  *
  * A secondary source's example (BDO): 4,000,000 Ft × 1 day × 0.015% (base rate 5.75%) + 4,000,000 Ft ×
  * 51 days × 0.015% (base rate 5.50%) = 31,200 Ft. One daily rate for both base rates is what the
@@ -183,8 +184,64 @@ class SelfCheckSurchargeTest {
         result.amount shouldBe Forint.of(45_000)
     }
 
+    private val builtIn get() = RuleBook.DEFAULT.selfCheckSurcharge.shouldNotBeNull()
+
+    private fun builtInInput(
+        amount: Long = 10_000_000,
+        selfCheckDate: LocalDate = LocalDate.of(2026, 9, 19),
+        repeated: Boolean = false,
+        originalSubmitted: LocalDate? = null,
+    ) = SelfCheckSurcharge.Input(Forint.of(amount), LocalDate.of(2026, 8, 20), selfCheckDate, repeated, false, originalSubmitted)
+
+    /** The worked example above, now with the rule the app files with: 30 days × 10,000,000 Ft × 0.015%. */
     @Test
-    fun `the built-in rule book leaves the surcharge rule unset until the statute is read`() {
-        RuleBook.DEFAULT.selfCheckSurcharge.shouldBeNull()
+    fun `the built-in rule book charges the statute's surcharge`() {
+        SelfCheckSurcharge.compute(builtIn, builtInInput()).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe
+            Forint.of(45_000)
+    }
+
+    /** Art. 212. § (1a): a repeated self-check of the same return costs one and a half times as much. */
+    @Test
+    fun `the built-in rule book charges a repeated self-check one and a half times`() {
+        SelfCheckSurcharge.compute(builtIn, builtInInput(repeated = true)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe
+            Forint.of(67_500)
+    }
+
+    /**
+     * Rounded to 1,000 Ft, 499 Ft down and 500 Ft up (NAV 2665 kitöltési útmutató; Art. 2. melléklet I. A) 1.):
+     * 3,700,000 Ft × 30 days × 0.015% = 16,650 Ft → 17,000 Ft; 3,300,000 Ft → 14,850 Ft → 15,000 Ft;
+     * 3,200,000 Ft → 14,400 Ft → 14,000 Ft; 1,000,000 Ft → 4,500 Ft → 5,000 Ft.
+     */
+    @Test
+    fun `the built-in rule book rounds the surcharge to a thousand forints, five hundred up`() {
+        listOf(3_700_000L to 17_000L, 3_300_000L to 15_000L, 3_200_000L to 14_000L, 1_000_000L to 5_000L).forEach { (amount, expected) ->
+            SelfCheckSurcharge.compute(builtIn, builtInInput(amount = amount)).shouldBeInstanceOf<SelfCheckSurcharge.Result.Due>().amount shouldBe
+                Forint.of(expected)
+        }
+    }
+
+    /** Art. 211. § (3) c): an eÁFA return self-checked within 15 days of its filing owes no surcharge. */
+    @Test
+    fun `the built-in rule book owes nothing for an eAFA self-check within fifteen days of the filing`() {
+        SelfCheckSurcharge
+            .compute(builtIn, builtInInput(selfCheckDate = LocalDate.of(2026, 8, 24), originalSubmitted = LocalDate.of(2026, 8, 10)))
+            .shouldBeInstanceOf<SelfCheckSurcharge.Result.Exempt>()
+    }
+
+    /** The base rate after the last day the rule book knows is never guessed: the self-check waits for it. */
+    @Test
+    fun `the built-in rule book does not guess the base rate after the last day it knows`() {
+        val pastKnown = builtIn.baseRates.value.knownUntil.plusDays(1)
+        SelfCheckSurcharge.compute(builtIn, builtInInput(selfCheckDate = pastKnown)).shouldBeInstanceOf<SelfCheckSurcharge.Result.RateUnknown>()
+    }
+
+    /** Which days count comes from NAV's form guide and calculator, not the statute, so the rule is provisional. */
+    @Test
+    fun `the built-in rule's day count is provisional and the statute's figures are confirmed`() {
+        builtIn.dayCount.certainty shouldBe Certainty.PROVISIONAL
+        listOf(builtIn.baseRates, builtIn.dailyRate, builtIn.repeatMultiplier, builtIn.limits, builtIn.exemptions).forEach {
+            it.certainty shouldBe Certainty.CONFIRMED
+        }
+        builtIn.isProvisional shouldBe true
     }
 }
