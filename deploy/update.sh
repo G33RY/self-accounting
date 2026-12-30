@@ -44,8 +44,9 @@ command -v curl >/dev/null || die "curl is required (apt install curl)"
 current_tag=$(cat "$STATE/current-tag" 2>/dev/null || true)
 previous_tag=$(cat "$STATE/previous-tag" 2>/dev/null || true)
 
-# The address the host's cloudflared forwards the app's hostname to.
-APP_URL=http://127.0.0.1:8090/api/v1/health
+# The address the host's cloudflared forwards the app's hostname to (APP_HOST_PORT only for
+# deploy/test/update-test.sh, as in docker-compose.yml).
+APP_URL=http://127.0.0.1:${APP_HOST_PORT:-8090}/api/v1/health
 
 # HTTP status of the app on the published loopback port, as cloudflared reaches it. The health
 # status is public: 200 once the app is up and its checks pass, 503 while one fails.

@@ -122,7 +122,8 @@ services:
 
   app:
     image: accounting-app:${APP_IMAGE_TAG:?APP_IMAGE_TAG is not set; deploy with update.sh}
-    platform: linux/amd64
+    # APP_PLATFORM only for deploy/test/update-test.sh, which tests an image built for its own machine.
+    platform: ${APP_PLATFORM:-linux/amd64}
     pull_policy: never
     <<: *hardening
     cap_drop: [ALL]
@@ -146,7 +147,8 @@ services:
       # deploy/test/update-test.sh, whose Docker daemon cannot see this directory.
       - ${APP_CONFIG_DIR:-./config}:/config:ro
     ports:
-      - "127.0.0.1:8090:8080"
+      # APP_HOST_PORT only for deploy/test/update-test.sh, which runs next to other stacks on one machine.
+      - "127.0.0.1:${APP_HOST_PORT:-8090}:8080"
     networks: [backend, egress]
     healthcheck:
       # Actuator's readiness on its loopback-only management port: no token needed, status only.
@@ -170,7 +172,8 @@ services:
   # or start-up job (such as the owner-decisions seed) starts. The profile keeps `up` from starting it.
   migrate:
     image: accounting-app:${APP_IMAGE_TAG:?APP_IMAGE_TAG is not set; deploy with update.sh}
-    platform: linux/amd64
+    # APP_PLATFORM only for deploy/test/update-test.sh, which tests an image built for its own machine.
+    platform: ${APP_PLATFORM:-linux/amd64}
     pull_policy: never
     profiles: [migrate]
     <<: *hardening
