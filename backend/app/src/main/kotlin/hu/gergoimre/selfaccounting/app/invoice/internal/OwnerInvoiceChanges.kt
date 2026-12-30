@@ -104,7 +104,9 @@ class OwnerInvoiceChanges(
         val blocking =
             checkNotNull(
                 tx.execute {
-                    val invoice = repo.existing(id)
+                    // Without a version to name (the Telegram button) the write must not carry back a
+                    // copy read before another write: the row is held from the read until the save.
+                    val invoice = if (ifMatch == null) repo.lockedExisting(id) else repo.existing(id)
                     ifMatch?.check(invoice.version)
                     val (confirmed, blocking) = edits.confirmed(invoice, overrideReason, actor)
                     if (ifMatch == null) repo.save(confirmed, withLines = false) else repo.saveAt(confirmed, withLines = false)
