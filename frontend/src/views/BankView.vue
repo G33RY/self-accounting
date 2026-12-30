@@ -103,6 +103,23 @@ watch(
   },
 )
 
+function onFileChosen(event: Event) {
+  importFile.value = (event.target as HTMLInputElement).files?.[0] ?? null
+  if (importFile.value) fileError.value = null
+}
+
+/** Shown at the file field, which gets the focus, so every press without a file visibly answers. */
+const fileError = ref<string | null>(null)
+
+function submitImport() {
+  if (importAccount.value && !importFile.value) {
+    fileError.value = t('bank.import.needFile')
+    fileInput.value?.focus()
+    return
+  }
+  void runImport.run()
+}
+
 const runImport = useAction(async () => {
   if (!importAccount.value) throw new Error(t('bank.import.needAccount'))
   if (!importFile.value) throw new Error(t('bank.import.needFile'))
@@ -227,28 +244,30 @@ function cancelEdit(id: string) {
         <section class="panel panel-pad stack" aria-labelledby="import-title">
           <h2 id="import-title">{{ t('bank.import.title') }}</h2>
           <AsyncState :loading="accounts.loading.value" :error="accounts.error.value" :has-data="!!accounts.data.value" :skeleton-rows="1" @retry="accounts.reload">
-            <form class="stack" novalidate @submit.prevent="runImport.run()">
+            <form class="stack" novalidate @submit.prevent="submitImport">
               <div class="form-grid">
                 <FormField id="import-account" :label="t('bank.import.account')" size="full">
                   <template #default="f">
                     <FormSelect :id="f.id" v-model="importAccount" :options="importAccountOptions" :placeholder="t('bank.choose')" :describedby="f.describedby" />
                   </template>
                 </FormField>
-                <FormField id="import-file" :label="t('bank.import.file')" :hint="fileHint" size="full">
+                <FormField id="import-file" :label="t('bank.import.file')" :hint="fileHint" :error="fileError ?? undefined" size="full">
                   <template #badge>
                     <InfoTip :text="t('bank.import.fileInfo')" :label="t('common.moreInfo', { label: t('bank.import.file') })" />
                   </template>
                   <template #default="f">
                     <!-- The native picker stays the focusable control (it announces the chosen file); the frame only looks like an input. -->
-                    <div class="input filepick" @click="fileInput?.click()">
+                    <div class="input filepick" :aria-invalid="f.invalid || undefined" @click="fileInput?.click()">
                       <input
                         :id="f.id"
                         ref="fileInput"
                         type="file"
                         accept=".csv,text/csv"
                         class="sr-only"
+                        :aria-invalid="f.invalid || undefined"
+                        :aria-describedby="f.describedby"
                         @click.stop
-                        @change="importFile = ($event.target as HTMLInputElement).files?.[0] ?? null"
+                        @change="onFileChosen"
                       />
                       <span class="filepick-name" :class="{ muted: !importFile }" aria-hidden="true">{{ importFile?.name ?? t('bank.import.noFile') }}</span>
                       <span class="filepick-btn" aria-hidden="true">{{ t('bank.import.pick') }}</span>
