@@ -1,6 +1,7 @@
 import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { setLocale } from '@/i18n'
+import { formatDateTime } from '@/lib/format'
 import { testId } from '@/test/ids'
 
 const get = vi.fn()
@@ -352,5 +353,55 @@ describe('Settings › eÁFA connection', () => {
 
     expect(calls('/api/v1/job-runs')).toBe(before.runs + 1)
     expect(calls('/api/v1/audit-log')).toBe(before.log + 1)
+  })
+})
+
+describe('Settings › MNB base rate', () => {
+  beforeEach(() => {
+    get.mockReset()
+    post.mockReset()
+  })
+  afterEach(() => setLocale('en', { remember: false }))
+
+  const checked = { ...health, baseRate: { rate: 0.0525, since: '2027-01-27', checkedAt: '2027-02-10T09:00:00Z' } }
+  const baseRateRow = (w: Wrapper) => {
+    const terms = w.find('#system').findAll('dt')
+    const i = terms.findIndex((dt) => dt.text() === 'MNB base rate' || dt.text() === 'MNB-\u2060alapkamat')
+    return w.find('#system').findAll('dd')[i]!
+  }
+
+  it('shows the current base rate, since when it is in force and when it was last checked, and runs the check now', async () => {
+    serve({ health: checked })
+    const w = await render()
+
+    expect(baseRateRow(w).text()).toContain(`5.25% since 27 January 2027 · checked ${formatDateTime('2027-02-10T09:00:00Z')}`)
+    post.mockReturnValue(Promise.resolve({ data: { runId: testId(9) }, response: new Response() }))
+    const others = get.getMockImplementation()!
+    get.mockImplementation((path: string) =>
+      path === '/api/v1/job-runs/{id}' ? { data: run({ id: testId(9), job: 'mnb-base-rate', trigger: 'MANUAL' }) } : others(path),
+    )
+    const button = baseRateRow(w).find('button')
+    expect(button.text()).toBe('Run now')
+    await button.trigger('click')
+    await flushPromises()
+
+    expect(post).toHaveBeenCalledWith('/api/v1/jobs/{name}/run', { params: { path: { name: 'mnb-base-rate' } } })
+    expect(get.mock.calls.filter(([path]) => path === '/api/v1/operations/health')).toHaveLength(2)
+  })
+
+  it('says it in Hungarian', async () => {
+    setLocale('hu', { remember: false })
+    serve({ health: checked })
+    const w = await render()
+
+    expect(baseRateRow(w).text()).toContain(`5,25% (2027. január 27. óta) · ellenőrizve: ${formatDateTime('2027-02-10T09:00:00Z')}`)
+    expect(baseRateRow(w).find('button').text()).toBe('Indítás most')
+  })
+
+  it("says the rule book's rate has not been checked at MNB yet", async () => {
+    serve({ health: { ...health, baseRate: { rate: 0.055, since: '2026-08-26', checkedAt: null } } })
+    const w = await render()
+
+    expect(baseRateRow(w).text()).toContain('5.5% since 26 August 2026 · not checked at MNB yet')
   })
 })

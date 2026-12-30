@@ -291,6 +291,16 @@ the file.
   month, at most 24 months back, under the MNB client's timeout; a date MNB did not answer is asked
   again after an hour). On start the same fill runs in the background from the earliest such date, as
   the `mnb-rates-backfill` job. `FX_RATE_MISSING` is left only when MNB fails or has no rate.
+- **MNB base rate.** The self-check surcharge (Art. 212. § (1)) uses the central bank base rate in
+  force on each day. The rule book's confirmed history (`SelfCheckSurchargeRules`) is the floor; the
+  `mnb-base-rate` job extends it with MNB's base-rate service (`alapkamat.asmx`, every rate since the
+  floor begins; a rate takes effect the day after its decree's publication date). An answer that
+  agrees with every confirmed day and leaves no gap is stored (`base_rate`) and makes the rate known
+  up to the day of the check (`BaseRateService`). Any other answer is not used: the history stays as
+  it was, a `MNB_BASE_RATE_REJECTED` alert says which day disagrees or is missing, and a self-check
+  needing a later day stays blocked with `EAFA_SURCHARGE_RATE_UNKNOWN`. MNB not answering fails the
+  run, which is retried like the other MNB jobs. Settings › System shows the current rate, since when
+  it is in force and the last check, with Run now.
 - **Invoices in forints.** An invoice's stored forint amounts (lines, net, VAT, gross) are what its
   VAT return counts, through the one rule in core (`FxConverter.vatForints`): forints printed on a
   line win, else the MNB rate of the Áfa tv. 80. § (1) day the supply-date rule sets (a periodic
@@ -686,7 +696,7 @@ tampered cursor, or one reused with other filters, is `400 paging.invalid_cursor
 | Endpoint | Purpose |
 | --- | --- |
 | `GET /api/v1/health` | Public: `{"status":"UP"}` (200) or `{"status":"DOWN"}` (503), never cached, nothing else. |
-| `GET /api/v1/operations/health` | The owner's details: status, database, last NAV sync and MNB fetch, the Telegram poller, jobs that gave up or missed a run, undelivered events. A stopped poller or a failed job is shown here; it does not turn the status DOWN. |
+| `GET /api/v1/operations/health` | The owner's details: status, database, last NAV sync and MNB fetch, the MNB base rate (`baseRate`: rate, since, last check), the Telegram poller, jobs that gave up or missed a run, undelivered events. A stopped poller or a failed job is shown here; it does not turn the status DOWN. |
 | `GET /api/v1/dashboard` | Upcoming obligations, open questions, alerts, review counts, year-to-date revenue, reserve. |
 | `GET /api/v1/obligations?from&to` | Core calendar obligations with their key, done state and reason, and filing. |
 | `POST /api/v1/obligations/done \| undone` | Mark an obligation done by hand (`{"key","reason"}`) or undo it. |
@@ -786,6 +796,7 @@ program error.
 | 04:45 daily | `event-publications-prune`: completed event publications older than 30 days. | 3 × from 5 min |
 | 05:30 daily | `storage-integrity`: up to 500 documents' stored objects still exist. | 3 × from 10 min |
 | 06:00 daily | `nav-sync`: NAV invoice sync (35-day windows, outbound and inbound), resuming where it stopped. Any NAV error fails the run. NAV refusing for the technical user's missing right (`FORBIDDEN`) also keeps one `NAV_INVOICE_QUERY_FORBIDDEN` alert open, which names the right to give ("Számlák lekérdezése"), until a sync fetches again. | 3 × from 5 min |
+| 06:15 daily | `mnb-base-rate`: the MNB base rate for the self-check surcharge (see *MNB base rate*); an answer that contradicts the rule book or leaves a gap is not used and raises `MNB_BASE_RATE_REJECTED`, with no retry. | 3 × from 10 min |
 | 07:00 daily, and on request | `filings-refresh`: recompute filings (VAT, contributions, HIPA), then the shadow comparison. | 3 × from 2 min |
 | 07:15 daily | `tax-payment-matching`: match tax debits to filings, then the shadow comparison. | 3 × from 2 min |
 | 08:00 daily, and on request | `signals`: alerts (deadlines 7, 3, 1, 0 days before and once when overdue; thresholds; reserve; missing statements; uncategorised items; supply dates missing). | 3 × from 5 min |
