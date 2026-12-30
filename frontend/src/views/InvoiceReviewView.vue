@@ -326,6 +326,13 @@ function focusField(id: string) {
 }
 
 const failedChecks = computed(() => review.value?.problems ?? null)
+/** An empty draft (a document no details were read from yet): no check failing means nothing was checked. */
+const nothingFilledIn = computed(() => {
+  const i = inv.value
+  if (!i) return false
+  const details = [i.invoiceNumber, i.issueDate, i.deliveryDate, i.supplierName, i.supplierTaxNumber, i.customerName, i.customerTaxNumber, i.netAmount, i.vatAmount, i.grossAmount]
+  return details.every((d) => d == null || d === '') && !i.lines.length
+})
 /** What the other checks noticed (e.g. a matching bank payment); passed checks are not listed. */
 const findings = computed(() => (review.value?.findings ?? []).filter((c) => c.level === 'INFO' || c.level === 'WARNING'))
 const blocking = computed(() => (failedChecks.value ?? []).filter((c) => c.blocking))
@@ -661,6 +668,7 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
               <button v-if="!overrideOpen" type="button" class="link-button" :disabled="pending" @click="openOverride">{{ t('invoice.actions.overrideInline') }}</button>
             </p>
           </section>
+          <p v-else-if="failedChecks && nothingFilledIn" class="small secondary">{{ t('invoice.checks.nothingFilledIn') }}</p>
           <p v-else-if="failedChecks" class="small success-text row">
             <CircleCheck :size="16" aria-hidden="true" />
             {{ t('invoice.checks.allPassed') }}

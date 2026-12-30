@@ -656,3 +656,41 @@ describe('InvoiceReviewView classification', () => {
     expect(box?.text()).toContain('The supplier is new: is it a business expense?')
   })
 })
+
+// The owner's words: an empty draft "says 'All checks passed'. That is misleading: say plainly that there is nothing in it yet."
+describe('InvoiceReviewView an empty draft', () => {
+  afterEach(() => setLocale('en'))
+
+  const empty = () =>
+    invoiceDetailFixture({
+      verification: 'MANUAL',
+      invoiceNumber: null,
+      supplierName: null,
+      supplierTaxNumber: null,
+      currency: null,
+      issueDate: null,
+      netAmount: null,
+      vatAmount: null,
+      grossAmount: null,
+      lines: [],
+      checks: [],
+    })
+
+  it('says there is nothing in it yet, not that every check passed', async () => {
+    await open(empty())
+    expect(w!.text()).not.toContain('All checks passed.')
+    expect(w!.text()).toContain('Nothing is filled in yet, so there is nothing to check. Enter the invoice’s details from the document, then save.')
+  })
+
+  it('says the same in Hungarian', async () => {
+    setLocale('hu')
+    await open(empty())
+    expect(w!.text()).not.toContain('Minden ellenőrzés rendben.')
+    expect(w!.text()).toContain('Még semmi nincs kitöltve, így nincs mit ellenőrizni. Írd be a számla adatait a bizonylatról, majd mentsd.')
+  })
+
+  it('still says every check passed once the invoice has details and nothing failed', async () => {
+    await open(invoiceDetailFixture({ checks: [] }))
+    expect(w!.text()).toContain('All checks passed.')
+  })
+})

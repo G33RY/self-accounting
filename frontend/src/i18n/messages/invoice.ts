@@ -48,6 +48,7 @@ export const en = {
     blocking: 'Must fix',
     warning: 'Check',
     allPassed: 'All checks passed.',
+    nothingFilledIn: 'Nothing is filled in yet, so there is nothing to check. Enter the invoice’s details from the document, then save.',
     invoiceLevel: 'Whole invoice',
   },
   nav: {
@@ -423,6 +424,7 @@ export const hu: Catalog<typeof en> = {
     blocking: 'Javítandó',
     warning: 'Nézd meg',
     allPassed: 'Minden ellenőrzés rendben.',
+    nothingFilledIn: 'Még semmi nincs kitöltve, így nincs mit ellenőrizni. Írd be a számla adatait a bizonylatról, majd mentsd.',
     invoiceLevel: 'Az egész számla',
   },
   nav: {
