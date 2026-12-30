@@ -49,6 +49,21 @@ class InvoiceChecksTest {
     }
 
     @Test
+    fun `an EU goods line without the Hungarian rate of its goods blocks on its rate field`() {
+        // The supplier's invoice has no rate; the acquisition is self-assessed at the goods' Hungarian rate (Áfa tv. 82. §).
+        val goods = storedLine("10000", "0").copy(vatRate = null, vatTreatment = VatTreatment.EU_GOODS_PURCHASE)
+
+        val check =
+            InvoiceChecks
+                .run(storedPurchase().copy(vatAmount = bd(0), grossAmount = bd(10_000), lines = listOf(goods)), ctx)
+                .single { it.failed }
+
+        check.code shouldBe "ACQUISITION_RATE_MISSING"
+        check.field shouldBe "lines[0].vatRate"
+        check.level shouldBe CheckLevel.BLOCKING
+    }
+
+    @Test
     fun `the line field of a line check is 0-based`() {
         val check =
             InvoiceChecks
