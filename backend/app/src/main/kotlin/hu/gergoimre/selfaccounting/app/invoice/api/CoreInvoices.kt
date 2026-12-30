@@ -143,7 +143,9 @@ class CoreInvoices(
 
     private fun header(invoice: Invoice): Read<Header> {
         val ref = invoiceRef(invoice)
-        val issueDate = invoice.issueDate ?: return Read.Blocked(issue("INVOICE_DATE_MISSING", blocking = true, ref + ("partner" to (partnerName(invoice) ?: "–"))))
+        val issueDate =
+            invoice.issueDate
+                ?: return Read.Blocked(issue("INVOICE_DATE_MISSING", blocking = true, ref + ("partner" to (partnerName(invoice) ?: "–"))))
         val linePoints = invoice.lines.mapNotNull { it.taxPoint }.distinct()
         if (linePoints.size > 1) {
             return Read.Blocked(
