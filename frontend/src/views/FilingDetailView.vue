@@ -10,7 +10,6 @@ import AsyncState from '@/components/AsyncState.vue'
 import CopyField from '@/components/CopyField.vue'
 import InfoTip from '@/components/InfoTip.vue'
 import IssueList from '@/components/IssueList.vue'
-import IssueSummary from '@/components/IssueSummary.vue'
 import Money from '@/components/Money.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import StatusChip from '@/components/StatusChip.vue'
@@ -91,6 +90,8 @@ const title = computed(() =>
     : t('common.routes.filing'),
 )
 const blockingCount = computed(() => f.value?.issues.filter((i) => i.blocking).length ?? 0)
+/** A blocking issue leaves the return without figures (also an accountant's period the app cannot compute): none is shown. */
+const uncomputed = computed(() => !!f.value && (!showsPayable(f.value.state) || blockingCount.value > 0))
 // Nothing to mark as paid when the filing has no payable amount.
 const canPay = computed(
   () => !!f.value && ['APPROVED', 'SUBMITTED', 'ACCEPTED'].includes(f.value.state) && !f.value.paidAt && (toNumber(f.value.payableHuf) ?? 0) > 0,
@@ -340,7 +341,8 @@ async function onAdvanceRecalculated() {
 
           <section aria-labelledby="rows-title" class="panel panel-pad stack">
             <h2 id="rows-title">{{ t('filings.detail.rowsTitle') }}</h2>
-            <VatReturnResult v-if="f.kind === 'VAT_RETURN'" :result="f.result" />
+            <p v-if="uncomputed" class="small secondary">{{ t('filings.detail.rowsBlocked') }}</p>
+            <VatReturnResult v-else-if="f.kind === 'VAT_RETURN'" :result="f.result" />
             <ContributionsResult v-else-if="f.kind === 'CONTRIBUTIONS_2658'" :result="f.result" />
             <HipaResult v-else-if="f.kind === 'HIPA'" :result="f.result" />
           </section>
@@ -348,7 +350,7 @@ async function onAdvanceRecalculated() {
           <section v-if="inputs.all.length" class="panel" aria-labelledby="inputs-title" data-inputs>
             <div class="panel-pad stack-sm inputs-head">
               <h2 id="inputs-title">{{ t('filings.detail.inputs.title') }}</h2>
-              <p v-if="inputs.unverified.length" class="notice notice-warning" data-unverified-warning>
+              <p v-if="inputs.unverified.length && !uncomputed" class="notice notice-warning" data-unverified-warning>
                 <TriangleAlert :size="18" aria-hidden="true" />
                 <span>{{ tn('filings.detail.inputs.unverified', inputs.unverified.length) }}</span>
               </p>
@@ -398,10 +400,7 @@ async function onAdvanceRecalculated() {
         <aside class="side stack-lg" :aria-label="t('filings.detail.sideLabel')">
           <section id="payment" class="panel panel-pad stack" aria-labelledby="payment-title">
             <h2 id="payment-title" tabindex="-1">{{ t('filings.detail.payment.title') }}</h2>
-            <template v-if="!showsPayable(f.state)">
-              <p>{{ tn('filings.detail.payment.blocked', blockingCount) }}</p>
-              <IssueSummary :issues="f.issues.filter((i) => i.blocking)" />
-            </template>
+            <p v-if="uncomputed">{{ tn('filings.detail.payment.blocked', blockingCount) }}</p>
             <template v-else>
             <p class="payable"><Money :value="f.payableHuf" /></p>
             <p v-if="f.paidAt" class="notice notice-success">
