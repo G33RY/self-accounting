@@ -154,6 +154,7 @@ app:
     eafa-base-url: ${EAFA_BASE_URL:}
   mnb:
     url: http://www.mnb.hu/arfolyamok.asmx
+    base-rate-url: http://www.mnb.hu/alapkamat.asmx
     currencies: [EUR, USD, GBP, CHF, CZK, PLN, SEK, DKK, NOK, RON, JPY, CAD, AUD]
   paging:
     cursor-key: ${APP_CURSOR_KEY:}

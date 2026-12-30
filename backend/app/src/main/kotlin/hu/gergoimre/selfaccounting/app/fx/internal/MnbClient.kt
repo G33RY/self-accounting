@@ -1,6 +1,7 @@
 package hu.gergoimre.selfaccounting.app.fx.internal
 
 import hu.gergoimre.selfaccounting.app.platform.config.AppProperties
+import hu.gergoimre.selfaccounting.core.rules.BaseRateSegment
 import org.springframework.boot.restclient.RestClientCustomizer
 import org.springframework.http.MediaType
 import org.springframework.http.client.JdkClientHttpRequestFactory
@@ -33,7 +34,7 @@ class MnbException(
 ) : RuntimeException(message, cause)
 
 /**
- * MNB exchange-rate web service (SOAP 1.1, plain HTTP only). The result element holds a second XML
+ * MNB's exchange-rate and base-rate web services (SOAP 1.1, plain HTTP only). The result element holds a second XML
  * document as escaped text, and rates use a decimal comma.
  */
 @Component
@@ -61,29 +62,80 @@ class MnbClient(
             |<soap:Body><web:GetExchangeRates><web:startDate>$from</web:startDate><web:endDate>$to</web:endDate>
             |<web:currencyNames>${currencies.joinToString(",")}</web:currencyNames></web:GetExchangeRates></soap:Body></soap:Envelope>
             """.trimMargin()
-        val response =
-            try {
-                client
-                    .post()
-                    .uri(config.url)
-                    .contentType(MediaType("text", "xml", Charsets.UTF_8))
-                    .header("SOAPAction", "\"http://www.mnb.hu/webservices/MNBArfolyamServiceSoap/GetExchangeRates\"")
-                    .body(envelope)
-                    .retrieve()
-                    .body(String::class.java)
-            } catch (e: RestClientException) {
-                throw MnbException("MNB request failed: ${e.message}", e)
-            } ?: throw MnbException("MNB returned no body")
-        return parseResponse(response)
+        return parseResponse(post(config.url, "MNBArfolyamServiceSoap/GetExchangeRates", envelope))
     }
+
+    /**
+     * MNB's base-rate changes published between [from] and [to], from its base-rate web service
+     * (http://www.mnb.hu/alapkamat.asmx, WSDL: http://www.mnb.hu/alapkamat.asmx?WSDL).
+     */
+    fun getBaseRates(
+        from: LocalDate,
+        to: LocalDate,
+    ): List<BaseRateSegment> {
+        val envelope =
+            """<?xml version="1.0" encoding="utf-8"?>
+            |<soap:Envelope xmlns:soap="http://schemas.xmlsoap.org/soap/envelope/" xmlns:web="http://www.mnb.hu/webservices/">
+            |<soap:Body><web:GetCentralBankBaseRate><web:startDate>$from</web:startDate><web:endDate>$to</web:endDate>
+            |</web:GetCentralBankBaseRate></soap:Body></soap:Envelope>
+            """.trimMargin()
+        return parseBaseRates(post(config.baseRateUrl, "MNBAlapkamatServiceSoap/GetCentralBankBaseRate", envelope))
+    }
+
+    private fun post(
+        url: String,
+        action: String,
+        envelope: String,
+    ): String =
+        try {
+            client
+                .post()
+                .uri(url)
+                .contentType(MediaType("text", "xml", Charsets.UTF_8))
+                .header("SOAPAction", "\"http://www.mnb.hu/webservices/$action\"")
+                .body(envelope)
+                .retrieve()
+                .body(String::class.java)
+        } catch (e: RestClientException) {
+            throw MnbException("MNB request failed: ${e.message}", e)
+        } ?: throw MnbException("MNB returned no body")
 
     companion object {
         private val CONNECT_TIMEOUT: Duration = Duration.ofSeconds(10)
+        private const val NAMESPACE = "http://www.mnb.hu/webservices/"
+
+        /**
+         * The rates of MNB's base-rate answer, oldest first. Each `BaseRate` carries the day its MNB decree
+         * was published; the decree takes effect the next day (e.g. 17/2026. (VI. 23.) MNB rendelet: 6,00%
+         * from 2026-06-24, the date MNB's table https://www.mnb.hu/Jegybanki_alapkamat_alakulasa shows).
+         * The merge with the rule book's confirmed history checks this reading on every fetch.
+         */
+        fun parseBaseRates(soap: String): List<BaseRateSegment> {
+            val result =
+                parseXml(soap).getElementsByTagNameNS(NAMESPACE, "GetCentralBankBaseRateResult").item(0)
+                    ?: throw MnbException("No GetCentralBankBaseRateResult in the MNB response")
+            val inner = result.textContent.trim()
+            if (inner.isEmpty()) return emptyList()
+            val rates = parseXml(inner).getElementsByTagName("BaseRate")
+            return (0 until rates.length).map { i -> baseRate(rates.item(i) as Element) }.sortedBy { it.from }
+        }
+
+        private fun baseRate(rate: Element): BaseRateSegment {
+            val published =
+                try {
+                    LocalDate.parse(rate.getAttribute("publicationDate"))
+                } catch (e: DateTimeParseException) {
+                    throw MnbException("Bad MNB base-rate date '${rate.getAttribute("publicationDate")}'", e)
+                }
+            val text = rate.textContent.trim().replace(',', '.')
+            val percent = text.toBigDecimalOrNull() ?: throw MnbException("Bad base rate '$text' published on $published")
+            return BaseRateSegment(published.plusDays(1), percent.movePointLeft(2))
+        }
 
         fun parseResponse(soap: String): List<MnbRate> {
             val outer = parseXml(soap)
             val result =
-                outer.getElementsByTagNameNS("http://www.mnb.hu/webservices/", "GetExchangeRatesResult").item(0)
+                outer.getElementsByTagNameNS(NAMESPACE, "GetExchangeRatesResult").item(0)
                     ?: throw MnbException("No GetExchangeRatesResult in the MNB response")
             val inner = result.textContent.trim()
             if (inner.isEmpty()) return emptyList()
