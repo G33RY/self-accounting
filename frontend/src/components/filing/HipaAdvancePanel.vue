@@ -9,7 +9,7 @@ import AmountInput from '@/components/form/AmountInput.vue'
 import FormField from '@/components/form/FormField.vue'
 import { locale, t } from '@/i18n'
 import { useAction, useResource } from '@/lib/async'
-import { amountInput, hufMoney, parseAmount } from '@/lib/format'
+import { amountInput, formatHuf, hufMoney, parseAmount } from '@/lib/format'
 import { startJob } from '@/lib/jobs'
 import { toast } from '@/lib/toast'
 
@@ -62,6 +62,7 @@ const save = useAction(async () => {
     <AsyncState :loading="advance.loading.value" :error="advance.error.value" :has-data="!!advance.data.value" :skeleton-rows="1" @retry="advance.reload">
       <form v-if="advance.data.value" class="stack" novalidate @submit.prevent="save.run()">
         <p v-if="!advance.data.value.amountHuf" class="small secondary">{{ t('filings.hipaAdvance.none') }}</p>
+        <p v-else class="small" data-hipa-recorded>{{ t('filings.hipaAdvance.recorded', { amount: formatHuf(advance.data.value.amountHuf) }) }}</p>
         <div class="form-grid">
           <FormField id="hipa-advance-amount" :label="t('filings.hipaAdvance.amount')" :error="error ?? undefined">
             <template #default="f">
