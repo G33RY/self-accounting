@@ -87,6 +87,7 @@ async function page(f: Record<string, unknown>) {
         FilingGuide: true,
         VatReturnResult: true,
         ContributionsResult: true,
+        HipaResult: { template: '<div data-hipa-result />' },
         ShadowCompare: true,
         ApprovePanel: true,
         HipaAdvancePanel: {
@@ -379,5 +380,21 @@ describe('FilingDetailView, the HIPA advance', () => {
     await w.find('[data-stub-recalculated]').trigger('click')
     await flushPromises()
     expect(replace).toHaveBeenCalledWith(`/filings/${testId(8)}`)
+  })
+})
+
+// The owner's request (2026-12-30): no raw JSON on the return page.
+describe('FilingDetailView, the return’s figures', () => {
+  beforeEach(() => {
+    get.mockReset()
+  })
+
+  it('shows the HIPA return’s figures, and no raw calculation on any return', async () => {
+    const hipa = await page(filing({ kind: 'HIPA', periodStart: '2026-01-01', periodEnd: '2026-12-31', result: { form: '26HIPAK' } }))
+    expect(hipa.find('[data-hipa-result]').exists()).toBe(true)
+    for (const w of [hipa, await page(filing())]) {
+      expect(w.text()).not.toContain('JSON')
+      expect(w.find('pre').exists()).toBe(false)
+    }
   })
 })

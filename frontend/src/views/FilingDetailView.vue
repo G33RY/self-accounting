@@ -18,6 +18,7 @@ import ApprovePanel from '@/components/filing/ApprovePanel.vue'
 import ContributionsResult from '@/components/filing/ContributionsResult.vue'
 import FilingGuide from '@/components/filing/FilingGuide.vue'
 import HipaAdvancePanel from '@/components/filing/HipaAdvancePanel.vue'
+import HipaResult from '@/components/filing/HipaResult.vue'
 import NavSubmissionPanel from '@/components/filing/NavSubmissionPanel.vue'
 import ShadowCompare from '@/components/filing/ShadowCompare.vue'
 import VatCarryForward from '@/components/filing/VatCarryForward.vue'
@@ -341,10 +342,7 @@ async function onAdvanceRecalculated() {
             <h2 id="rows-title">{{ t('filings.detail.rowsTitle') }}</h2>
             <VatReturnResult v-if="f.kind === 'VAT_RETURN'" :result="f.result" />
             <ContributionsResult v-else-if="f.kind === 'CONTRIBUTIONS_2658'" :result="f.result" />
-            <details>
-              <summary class="small">{{ t('filings.detail.raw') }}</summary>
-              <pre class="raw">{{ JSON.stringify(f.result, null, 2) }}</pre>
-            </details>
+            <HipaResult v-else-if="f.kind === 'HIPA'" :result="f.result" />
           </section>
 
           <section v-if="inputs.all.length" class="panel" aria-labelledby="inputs-title" data-inputs>
@@ -688,16 +686,6 @@ async function onAdvanceRecalculated() {
   flex-direction: column;
   align-items: flex-end;
   gap: var(--s-1);
-}
-
-.raw {
-  margin: var(--s-2) 0 0;
-  padding: var(--s-3);
-  border-radius: var(--r-2);
-  background: var(--surface-2);
-  font-size: var(--t-xs);
-  max-height: 24rem;
-  overflow: auto;
 }
 
 details summary {
