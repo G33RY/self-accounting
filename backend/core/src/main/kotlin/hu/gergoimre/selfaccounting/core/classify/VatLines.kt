@@ -20,6 +20,7 @@ data class VatLineBuild(
 object VatLines {
     private val SELF_ASSESSED = setOf(VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.NON_EU_SERVICE_PURCHASE)
     private val EU_TREATMENTS = setOf(VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.EU_B2B_SERVICE_SALE)
+    private val DOMESTIC = setOf(VatTreatment.DOMESTIC_SALE, VatTreatment.DOMESTIC_PURCHASE)
 
     /**
      * One line from forint amounts the caller already converted. Reverse-charged services get the
@@ -37,9 +38,19 @@ object VatLines {
         val itemFacts = facts.items.first { it.id == item.itemId }
         val rate =
             when (item.treatment) {
-                VatTreatment.DOMESTIC_SALE, VatTreatment.DOMESTIC_PURCHASE -> itemFacts.vatPercentage ?: BigDecimal.ZERO
-                in SELF_ASSESSED -> HungarianVatRates.general.value
-                else -> BigDecimal.ZERO
+                VatTreatment.DOMESTIC_SALE, VatTreatment.DOMESTIC_PURCHASE -> {
+                    checkNotNull(
+                        itemFacts.vatPercentage,
+                    ) { "a domestic line needs its rate" }
+                }
+
+                in SELF_ASSESSED -> {
+                    HungarianVatRates.general.value
+                }
+
+                else -> {
+                    BigDecimal.ZERO
+                }
             }
         return VatLine(
             id = "${facts.id}/${item.itemId}",
@@ -48,9 +59,7 @@ object VatLines {
             netHuf = netHuf,
             rate = rate,
             vatHuf =
-                if (item.treatment == VatTreatment.DOMESTIC_SALE ||
-                    item.treatment == VatTreatment.DOMESTIC_PURCHASE
-                ) {
+                if (item.treatment in DOMESTIC) {
                     vatHuf
                 } else {
                     Forint.ZERO
@@ -85,7 +94,8 @@ object VatLines {
      * Converts and builds every line of [invoice]. Forint amounts printed on the invoice (Áfa tv. 172. §)
      * are used for domestic lines, because deductible VAT cannot exceed the VAT on the invoice
      * (127. § (4)); a different result from our own conversion is reported. Lines of foreign
-     * suppliers are converted with the taxpayer's 80. § rate.
+     * suppliers are converted with the taxpayer's 80. § rate. A domestic line without a VAT rate (the
+     * owner's answer made it domestic) blocks: its VAT cannot go in any rate's row.
      */
     fun convert(
         invoice: ClassifiedInvoice,
@@ -97,6 +107,19 @@ object VatLines {
         val lines =
             invoice.items.mapNotNull { item ->
                 val itemFacts = invoice.facts.items.first { it.id == item.itemId }
+                if (item.treatment in DOMESTIC && itemFacts.vatPercentage == null) {
+                    issues +=
+                        Template(
+                            "issue.VAT_RATE_MISSING.domestic",
+                            "Invoice {invoice} item {item} ({partner}) is domestic, but has no VAT rate: complete the invoice data",
+                        ).issue(
+                            blocking = true,
+                            "invoice" to invoice.facts.number,
+                            "item" to item.itemId,
+                            "partner" to invoice.facts.partnerName,
+                        )
+                    return@mapNotNull null
+                }
                 when (val forints = fx.vatForints(invoice.facts, itemFacts)) {
                     is ItemForints.Missing -> {
                         issues +=

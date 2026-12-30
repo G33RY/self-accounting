@@ -8,6 +8,14 @@
     "subject_type": "profile_version"
   },
   {
+    "action": "ALERT_ACK",
+    "actor": "system",
+    "details": {
+      "reason": "obsolete"
+    },
+    "subject_type": "alert"
+  },
+  {
     "action": "INVOICE_IMPORTED",
     "actor": "test",
     "details": {

@@ -262,6 +262,10 @@ object InvoiceFields {
         return header + lines
     }
 
+    /**
+     * An owner's edit covers the lines as a whole and stays on a field set back: a value equal to what
+     * NAV (else Claude) gave is still theirs, so only what the owner really changed reads as the owner's.
+     */
     private fun entry(
         value: String?,
         source: FieldSource?,
@@ -270,7 +274,14 @@ object InvoiceFields {
         claude: String?,
     ): FieldProvenance {
         val original = nav ?: claude
-        return FieldProvenance(value, source, confidence.takeIf { source == FieldSource.CLAUDE }, original.takeIf { it != value }, nav)
+        val shown =
+            when {
+                source != FieldSource.OWNER || value == null -> source
+                value == nav -> FieldSource.NAV
+                nav == null && value == claude -> FieldSource.CLAUDE
+                else -> source
+            }
+        return FieldProvenance(value, shown, confidence.takeIf { source == FieldSource.CLAUDE }, original.takeIf { it != value }, nav)
     }
 
     /** The stored `rate|net|vat|gross; ...` form of the lines, back to one list of parts per line. */

@@ -163,4 +163,20 @@ class InvoiceChecksTest {
         checks.single { it.code == "NAV_VALUE_USED" }.field shouldBe "grossAmount"
         checks.single { it.code == "DIFFERS_FROM_NAV" }.field shouldBe "invoiceNumber"
     }
+
+    // The owner's words: "after the owner overrides a value it still says 'NAV's value is used'".
+    @Test
+    fun `a value the owner set is theirs, so no note compares the reading with NAV for it`() {
+        val checks =
+            InvoiceChecks.run(
+                storedPurchase().copy(
+                    navValues = mapOf("grossAmount" to "12700", "invoiceNumber" to "H-1"),
+                    claudeValues = mapOf("grossAmount" to "12070", "invoiceNumber" to "H-7"),
+                    fieldSources = mapOf("grossAmount" to FieldSource.OWNER, "invoiceNumber" to FieldSource.OWNER),
+                ),
+                ctx,
+            )
+
+        checks.filter { it.code == "NAV_VALUE_USED" || it.code == "DIFFERS_FROM_NAV" }.shouldBeEmpty()
+    }
 }

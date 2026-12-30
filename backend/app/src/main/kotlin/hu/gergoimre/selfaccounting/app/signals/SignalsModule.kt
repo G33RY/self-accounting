@@ -18,6 +18,7 @@ import org.springframework.modulith.ApplicationModule
         "platform",
         "profile::api",
         "profile::events",
+        "settings::events",
     ],
 )
 class SignalsModule

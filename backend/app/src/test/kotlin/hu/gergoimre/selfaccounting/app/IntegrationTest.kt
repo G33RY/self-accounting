@@ -224,9 +224,12 @@ open class IntegrationTest {
         const val OWNER_PASSWORD = "owner-secret"
         const val APP_PASSWORD = "app-secret"
 
+        /** Production's Postgres (deploy/docker-compose.yml); PostgresImageTest keeps them equal. */
+        const val POSTGRES_IMAGE = "postgres:18-alpine3.25"
+
         @JvmStatic
         val postgres: PostgreSQLContainer =
-            PostgreSQLContainer("postgres:17-alpine")
+            PostgreSQLContainer(POSTGRES_IMAGE)
                 .withCopyFileToContainer(
                     MountableFile.forHostPath(System.getProperty("db.rolesScript"), EXECUTABLE),
                     "/docker-entrypoint-initdb.d/10-roles.sh",

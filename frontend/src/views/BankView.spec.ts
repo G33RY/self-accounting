@@ -105,6 +105,20 @@ describe('BankView', () => {
     expect(w!.find('.result').text()).toContain('1 Oct – 26 Dec')
   })
 
+  // The owner's words: "pressing Import on the Bank page with no file chosen does nothing visible".
+  it('says to choose the file when Import is pressed without one, at the file field', async () => {
+    await open()
+    await chooseAccount('BinX e-pénz')
+
+    await w!.findAll('button').find((b) => b.text() === 'Import')!.trigger('click')
+    await flushPromises()
+
+    expect(postForm).not.toHaveBeenCalled()
+    expect(w!.find('#import-file-err').text()).toBe('Choose the CSV file.')
+    expect(w!.find('#import-file').attributes('aria-invalid')).toBe('true')
+    expect(document.activeElement).toBe(w!.find('#import-file').element)
+  })
+
   it('names the file the chosen account’s bank expects', async () => {
     await open()
 

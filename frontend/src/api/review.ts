@@ -1,6 +1,6 @@
 import { t } from '@/i18n'
 import { isId } from '@/lib/ids'
-import { fromApiString } from '@/lib/invoice-form'
+import { fieldLabel, fromApiString } from '@/lib/invoice-form'
 import { api, unwrap } from './client'
 import { ifMatch } from './etag'
 import { allPages, MAX_PAGE_SIZE } from './paging'
@@ -69,7 +69,7 @@ export function reviewOf(invoice: InvoiceDetail): InvoiceReview {
     provenance[field] = entry
   }
   const checks = withoutRepeats(invoice, invoice.checks.map(check)).map(supplyPointer)
-  return { verification: invoice.verification, provenance, checks, problems: oncePerSupplyDate(checks), findings: invoice.findings.map(check) }
+  return { verification: invoice.verification, provenance, checks, problems: oncePerLinesTotal(oncePerSupplyDate(checks)), findings: invoice.findings.map(check) }
 }
 
 /**
@@ -87,6 +87,21 @@ function oncePerSupplyDate(checks: Check[]): Check[] {
 }
 
 const SUPPLY_DATE_UNKNOWN = 'SUPPLY_DATE_UNKNOWN'
+
+/**
+ * Lines that do not add up put a check on each total they miss (net, VAT, gross), each shown under
+ * its total; the problems list says it once, naming those totals.
+ */
+function oncePerLinesTotal(checks: Check[]): Check[] {
+  const totals = checks.filter((c) => c.code === LINES_DO_NOT_ADD_UP)
+  const first = totals[0]
+  if (!first || totals.length < 2) return checks
+  const fields = totals.map((c) => fieldLabel(c.field!)).join(', ')
+  const one: Check = { ...first, field: 'lines', message: t('invoice.checks.linesDoNotAddUp', { fields }) }
+  return checks.flatMap((c) => (c === first ? [one] : c.code === LINES_DO_NOT_ADD_UP ? [] : [c]))
+}
+
+const LINES_DO_NOT_ADD_UP = 'LINES_DO_NOT_ADD_UP'
 
 /**
  * An inexact storno's figures are in the storno box on the same page (InvoiceChainNotice): its

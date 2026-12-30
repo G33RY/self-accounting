@@ -145,11 +145,14 @@ const goodsOptions = computed<SelectOption[]>(() => [
   ...GOODS_OR_SERVICES.map((g) => ({ value: g, label: t(`invoice.goods.${g}`) })),
 ])
 
-/** The source most fields of this invoice came from: only fields from elsewhere get a badge. */
+/**
+ * The source most fields of this invoice came from: only fields from elsewhere get a badge. An
+ * invoice entered by hand keeps its document's source (upload, e-mail), so its verification tells.
+ */
 const usualSource = computed(() => {
   const source = inv.value?.source
   if (source === 'NAV') return 'NAV' as const
-  if (source === 'MANUAL') return 'OWNER' as const
+  if (source === 'MANUAL' || verification.value === 'MANUAL') return 'OWNER' as const
   return 'CLAUDE' as const
 })
 /** "Needs review" says the same as the AI badge while the invoice is unchecked; shown only otherwise. */
@@ -164,6 +167,14 @@ function hintText(h: ArithmeticHint): string {
   return t(`invoice.hints.${h.code}` as MessageKey, { expected: money(h.expected), actual: money(h.actual) })
 }
 
+/** The server's check that says what a live hint says, for the values as saved. */
+const CHECK_OF_HINT: Partial<Record<ArithmeticHint['code'], string>> = {
+  lineVat: 'LINE_VAT_NOT_RATE_TIMES_NET',
+  netTotal: 'LINES_DO_NOT_ADD_UP',
+  vatTotal: 'LINES_DO_NOT_ADD_UP',
+  grossTotal: 'NET_PLUS_VAT_NOT_GROSS',
+}
+
 function checksAt(path: string | null): Check[] {
   return path ? (review.value?.checks ?? []).filter((c) => c.field === path) : []
 }
@@ -175,7 +186,8 @@ function fieldReview(saved: string | null, current: string): FieldReview {
   const out: FieldReview = {
     provenance,
     checks: checksAt(saved),
-    hints: hints.value.filter((h) => h.field === current).map(hintText),
+    // A failed check already says it under the field; the hint would repeat it.
+    hints: hints.value.filter((h) => h.field === current && !checksAt(saved).some((c) => c.code === CHECK_OF_HINT[h.code])).map(hintText),
     error: errors.value[current],
   }
   if (provenance?.nav !== undefined && saved && !sameValue(provenance.nav, value)) out.nav = displayValue(saved, provenance.nav, currency.value)
@@ -326,6 +338,13 @@ function focusField(id: string) {
 }
 
 const failedChecks = computed(() => review.value?.problems ?? null)
+/** An empty draft (a document no details were read from yet): no check failing means nothing was checked. */
+const nothingFilledIn = computed(() => {
+  const i = inv.value
+  if (!i) return false
+  const details = [i.invoiceNumber, i.issueDate, i.deliveryDate, i.supplierName, i.supplierTaxNumber, i.customerName, i.customerTaxNumber, i.netAmount, i.vatAmount, i.grossAmount]
+  return details.every((d) => d == null || d === '') && !i.lines.length
+})
 /** What the other checks noticed (e.g. a matching bank payment); passed checks are not listed. */
 const findings = computed(() => (review.value?.findings ?? []).filter((c) => c.level === 'INFO' || c.level === 'WARNING'))
 const blocking = computed(() => (failedChecks.value ?? []).filter((c) => c.blocking))
@@ -527,6 +546,7 @@ const barStatus = computed<{ tone: 'danger' | 'warning' | 'success' | 'muted'; t
   if (!inv.value || dirty.value) return null
   const failed = failedChecks.value ?? []
   if (failed.length) return { tone: blocking.value.length ? 'danger' : 'warning', text: tn('invoice.checks.failedCount', failed.length), toChecks: true }
+  if (nothingFilledIn.value) return { tone: 'muted', text: t('invoice.actions.emptyStatus'), toChecks: false }
   if (needsConfirm.value) return { tone: 'success', text: t('invoice.actions.ready'), toChecks: false }
   return inv.value.status === 'CONFIRMED' ? { tone: 'muted', text: t('invoice.actions.confirmedStatus'), toChecks: false } : null
 })
@@ -657,10 +677,14 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
               </li>
             </ul>
             <p v-if="needsConfirm && blocking.length" id="confirm-blocked" class="small blocked">
-              {{ blocking.length === 1 ? t('invoice.actions.blockedReasonOne') : t('invoice.actions.blockedReason') }}
-              <button v-if="!overrideOpen" type="button" class="link-button" :disabled="pending" @click="openOverride">{{ t('invoice.actions.overrideInline') }}</button>
+              <template v-if="overrideOpen">{{ blocking.length === 1 ? t('invoice.actions.blockedReasonOneOverriding') : t('invoice.actions.blockedReasonOverriding') }}</template>
+              <template v-else>
+                {{ blocking.length === 1 ? t('invoice.actions.blockedReasonOne') : t('invoice.actions.blockedReason') }}
+                <button type="button" class="link-button" :disabled="pending" @click="openOverride">{{ t('invoice.actions.overrideInline') }}</button>
+              </template>
             </p>
           </section>
+          <p v-else-if="failedChecks && nothingFilledIn" class="small secondary">{{ t('invoice.checks.nothingFilledIn') }}</p>
           <p v-else-if="failedChecks" class="small success-text row">
             <CircleCheck :size="16" aria-hidden="true" />
             {{ t('invoice.checks.allPassed') }}

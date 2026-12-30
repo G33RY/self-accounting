@@ -656,3 +656,145 @@ describe('InvoiceReviewView classification', () => {
     expect(box?.text()).toContain('The supplier is new: is it a business expense?')
   })
 })
+
+// The owner's words: an empty draft "says 'All checks passed'. That is misleading: say plainly that there is nothing in it yet."
+describe('InvoiceReviewView an empty draft', () => {
+  afterEach(() => setLocale('en'))
+
+  const empty = () =>
+    invoiceDetailFixture({
+      verification: 'MANUAL',
+      invoiceNumber: null,
+      supplierName: null,
+      supplierTaxNumber: null,
+      currency: null,
+      issueDate: null,
+      netAmount: null,
+      vatAmount: null,
+      grossAmount: null,
+      lines: [],
+      checks: [],
+    })
+
+  it('says there is nothing in it yet, not that every check passed', async () => {
+    await open(empty())
+    expect(w!.text()).not.toContain('All checks passed.')
+    expect(w!.text()).toContain('Nothing is filled in yet, so there is nothing to check. Enter the invoice’s details from the document, then save.')
+  })
+
+  it('says the same in Hungarian', async () => {
+    setLocale('hu')
+    await open(empty())
+    expect(w!.text()).not.toContain('Minden ellenőrzés rendben.')
+    expect(w!.text()).toContain('Még semmi nincs kitöltve, így nincs mit ellenőrizni. Írd be a számla adatait a bizonylatról, majd mentsd.')
+  })
+
+  // Found in the browser review: the same empty draft's action bar said "Ready to confirm".
+  it('does not call the empty draft ready to confirm', async () => {
+    await open(empty())
+    expect(w!.find('.bar-status').text()).toBe('Nothing filled in yet')
+    setLocale('hu')
+    await flushPromises()
+    expect(w!.find('.bar-status').text()).toBe('Még semmi nincs kitöltve')
+  })
+
+  it('still says every check passed once the invoice has details and nothing failed', async () => {
+    await open(invoiceDetailFixture({ checks: [] }))
+    expect(w!.text()).toContain('All checks passed.')
+  })
+})
+
+// The owner's words: the "Manual" tag "shows where it shouldn't".
+describe('InvoiceReviewView source tags on an invoice entered by hand', () => {
+  const typed = (value: string) => ({ value, source: 'OWNER', confidence: null, originalValue: null, navValue: null })
+
+  it('tags no field "Manual" when the owner typed the whole invoice', async () => {
+    await open(
+      invoiceDetailFixture({
+        source: 'UPLOAD',
+        verification: 'MANUAL',
+        provenance: { invoiceNumber: typed('A-1'), supplierName: typed('Supplier Kft.'), grossAmount: typed('12700') },
+      } as Partial<InvoiceDetail>),
+    )
+    expect(w!.findAll('.src [aria-hidden="true"]').map((s) => s.text())).toEqual([])
+  })
+
+  it('still tags a field the owner corrected on an invoice read by AI', async () => {
+    await open(invoiceDetailFixture({ provenance: { invoiceNumber: typed('A-1') } } as Partial<InvoiceDetail>))
+    expect(w!.findAll('.src [aria-hidden="true"]').map((s) => s.text())).toEqual(['Manual'])
+  })
+})
+
+// The owner's words: a dangling sentence "Fix these before confirming, or" with nothing after it.
+describe('InvoiceReviewView confirming despite a blocking check', () => {
+  afterEach(() => setLocale('en'))
+
+  const blocked = () =>
+    invoiceDetailFixture({
+      checks: [{ field: 'invoiceNumber', code: 'EXAMPLE_BLOCKER', level: 'BLOCKING', blocking: true, key: 'k', params: {}, message: 'Example blocker.' }],
+    })
+
+  async function openOverride() {
+    await open(blocked())
+    await w!.find('#confirm-blocked button').trigger('click')
+    await flushPromises()
+    return w!.find('#confirm-blocked').text()
+  }
+
+  it('finishes the sentence once the reason form is open', async () => {
+    expect(await openOverride()).toBe('Fix this before confirming, or give your reason below to confirm anyway.')
+  })
+
+  it('finishes it in Hungarian too', async () => {
+    setLocale('hu')
+    expect(await openOverride()).toBe('Jóváhagyás előtt javítsd, vagy add meg lent az indoklást, és hagyd jóvá így.')
+  })
+})
+
+// The owner's words: "the lines-mismatch message shown three times (show it once)".
+describe('InvoiceReviewView lines that do not add up to the totals', () => {
+  afterEach(() => setLocale('en'))
+
+  const mismatch = (field: string, header: string, lines: string) => ({
+    field,
+    code: 'LINES_DO_NOT_ADD_UP',
+    level: 'BLOCKING',
+    blocking: true,
+    key: 'check.invoice.LINES_DO_NOT_ADD_UP',
+    params: {},
+    message: `The lines add up to ${lines}, but the invoice total (${field}) is ${header}.`,
+  })
+  // An invented invoice of HUF 14,000 + 27% whose second line is gone: every total is off.
+  const oneLineGone = () =>
+    invoiceDetailFixture({
+      netAmount: '14000',
+      vatAmount: '3780',
+      grossAmount: '17780',
+      checks: [mismatch('netAmount', 'HUF 14,000', 'HUF 10,000'), mismatch('vatAmount', 'HUF 3,780', 'HUF 2,700'), mismatch('grossAmount', 'HUF 17,780', 'HUF 12,700')],
+    } as Partial<InvoiceDetail>)
+
+  it('lists the mismatch once among the problems, naming the totals it affects', async () => {
+    await open(oneLineGone())
+    expect(w!.findAll('.check-list li').map((li) => li.text())).toEqual([
+      'Must fix: Lines · The lines do not add up to these totals: Net, VAT, Gross. Each shows the difference under it.',
+    ])
+  })
+
+  it('says it in Hungarian too', async () => {
+    setLocale('hu')
+    await open(oneLineGone())
+    expect(w!.find('.check-list li').text()).toContain('A sorok összege nem egyezik ezekkel a végösszegekkel: ')
+  })
+
+  it('shows the mismatch once under each total, not again as a hint', async () => {
+    await open(oneLineGone())
+    for (const field of ['netAmount', 'vatAmount', 'grossAmount']) {
+      expect(w!.findAll(`#f-${field}-checks li, #f-${field}-hints li`).map((li) => li.text())).toHaveLength(1)
+    }
+  })
+
+  it('keeps one mismatch as the check says it', async () => {
+    await open(invoiceDetailFixture({ netAmount: '14000', grossAmount: '16700', checks: [mismatch('netAmount', 'HUF 14,000', 'HUF 10,000')] } as Partial<InvoiceDetail>))
+    expect(w!.findAll('.check-list li').map((li) => li.text())).toEqual(['Must fix: Net · The lines add up to HUF 10,000, but the invoice total (netAmount) is HUF 14,000.'])
+  })
+})

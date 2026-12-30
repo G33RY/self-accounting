@@ -10,6 +10,8 @@ import hu.gergoimre.selfaccounting.app.document.api.IncomingFile
 import hu.gergoimre.selfaccounting.app.filing.api.FilingState
 import hu.gergoimre.selfaccounting.app.filing.api.NavDocument
 import hu.gergoimre.selfaccounting.app.filing.api.NavSubmissionState
+import hu.gergoimre.selfaccounting.app.filing.events.FilingFiguresChange
+import hu.gergoimre.selfaccounting.app.filing.internal.FilingFigures
 import hu.gergoimre.selfaccounting.app.filing.internal.FilingRepository
 import hu.gergoimre.selfaccounting.app.filing.internal.existing
 import hu.gergoimre.selfaccounting.app.platform.common.Actor
@@ -27,6 +29,7 @@ import org.springframework.transaction.support.TransactionTemplate
 class EafaFiled(
     private val repo: EafaSubmissionRepository,
     private val filings: FilingRepository,
+    private val figures: FilingFigures,
     private val documents: DocumentService,
     private val notices: EafaNotices,
     private val audit: AuditLog,
@@ -90,6 +93,7 @@ class EafaFiled(
         val filing = filings.existing(row.filingId)
         if (!filings.submit(filing.id, setOf(FilingState.APPROVED), checkNotNull(row.processingId), receipt)) return
         filing.revisesFilingId?.let { filings.setState(it, FilingState.SUPERSEDED) }
+        figures.changed(FilingFiguresChange.SUBMITTED)
     }
 
     companion object {

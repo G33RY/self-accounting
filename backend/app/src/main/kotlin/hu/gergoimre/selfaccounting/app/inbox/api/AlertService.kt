@@ -176,6 +176,20 @@ class AlertService(
         return ids.size
     }
 
+    /**
+     * Closes the open alerts of [topic], the start of their dedupe keys, whose cause [isGone] says has
+     * ended: for alerts raised once per event, such as a deadline reminder once the return is filed.
+     * The dedupe key is freed, so the alert can come again if its cause does. Returns how many closed.
+     */
+    fun retireGone(
+        topic: String,
+        isGone: (dedupeKey: String) -> Boolean,
+    ): Int =
+        tx.execute {
+            val gone = alerts.open(topic).filter { isGone(it.dedupeKey) }.map { it.id }
+            alerts.retire(gone, Actor.SYSTEM).onEach(::recordObsolete).size
+        }
+
     private fun recordObsolete(
         id: AlertId,
         actor: String = Actor.SYSTEM,

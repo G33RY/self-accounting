@@ -5,7 +5,7 @@
 	"scripts": {
 		"build": "cf build",
 		"deploy": "cf deploy",
-		"check": "cf workers types && vp check",
+		"check": "cf workers types && vp check && vp test run",
 		"format": "vp fmt",
 		"test": "cf workers types && vp test run",
 		"typecheck": "cf workers types && vp check --no-fmt --no-lint"

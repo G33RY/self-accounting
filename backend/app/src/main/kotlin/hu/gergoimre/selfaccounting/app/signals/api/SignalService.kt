@@ -97,9 +97,11 @@ class SignalService(
     /**
      * Raises every signal as an alert; returns how many were new. An event's signal is raised once
      * per dedupe key. A [Signal.current] one is a state: its open alert follows it
-     * ([AlertService.follow]), news by [Signal.isNewsAgainst], and closes once the signal is gone.
+     * ([AlertService.follow]), news by [Signal.isNewsAgainst], and closes once the signal is gone. A
+     * deadline's reminders close once its obligation is done.
      */
     fun raise(): Int {
+        closeDoneDeadlines()
         val (states, events) = signals().partition { it.current }
         val raised = events.count { s -> alerts.raise(s.code, severity(s), text(s), dedupeKey(s.dedupeKey)) != null }
         val followed =
@@ -109,6 +111,15 @@ class SignalService(
                 alerts.follow(dedupeKey("$code:"), draft) { open -> s?.isNewsAgainst(open.params) ?: true } != null
             }
         return raised + followed
+    }
+
+    /** Closes the reminders of obligations done since they were raised: filed, marked done, or the accountant's. */
+    private fun closeDoneDeadlines() {
+        val profile = profiles.current()?.profile ?: return
+        val done = inputs.doneObligations(profile, LocalDate.now(clock))
+        alerts.retireGone(dedupeKey(Signals.DEADLINE_KEY_PREFIX)) { key ->
+            Signals.deadlineObligation(key.removePrefix(dedupeKey(""))) in done
+        }
     }
 
     /** [s] as an alert: one about a single invoice links to it, and [Signal.details] go under its text. */

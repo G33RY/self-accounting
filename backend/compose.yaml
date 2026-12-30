@@ -3,6 +3,8 @@
 #   docker compose up -d codegen     the throwaway database jOOQ code generation migrates and reads
 # Both have production's roles (../deploy/db-init/10-roles.sh, with local passwords), created when
 # the volume is first made: a volume from before the roles needs `docker compose down -v`.
+# The image is production's (PostgresImageTest). Postgres 18 keeps its data under /var/lib/postgresql/18,
+# so the volume is mounted one level up; a volume made by Postgres 17 needs `docker compose down -v` once.
 # Integration tests start their own (Testcontainers).
 name: self-accounting
 
@@ -12,7 +14,7 @@ x-roles: &roles
 
 services:
   db:
-    image: postgres:17-alpine
+    image: postgres:18-alpine3.25
     environment:
       <<: *roles
       POSTGRES_DB: konyveles
@@ -21,7 +23,7 @@ services:
     ports:
       - "127.0.0.1:${DB_PORT:-5432}:5432"
     volumes:
-      - db-data:/var/lib/postgresql/data
+      - db-data:/var/lib/postgresql
       - ../deploy/db-init:/docker-entrypoint-initdb.d:ro
     healthcheck:
       test: ["CMD-SHELL", "pg_isready -U konyveles -d konyveles"]
@@ -30,7 +32,7 @@ services:
 
   # No volume: every codegen run starts from an empty schema.
   codegen:
-    image: postgres:17-alpine
+    image: postgres:18-alpine3.25
     environment:
       <<: *roles
       POSTGRES_DB: codegen

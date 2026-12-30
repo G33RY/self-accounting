@@ -312,6 +312,29 @@ class EafaSubmissionIT : IntegrationTest() {
         }
     }
 
+    // The owner's words: the "overdue" alert "stays after the return was filed". Close it when the cause goes.
+    @Test
+    fun `a return paid and then filed through eÁFA closes its overdue alert`() {
+        val id = readyNovember()
+        val overdue = "dedupe_key like 'signal:DEADLINE:VAT_RETURN:2026-11-01..2026-11-30:%' and acked_at is null"
+        // The deadline is for the return and its payment: paid but not filed, it is still overdue.
+        mockMvc
+            .post("/api/v1/filings/$id/mark-paid") {
+                idempotencyKey()
+                ifMatch(mockMvc.currentETag("/api/v1/filings/$id"))
+                contentType = MediaType.APPLICATION_JSON
+                content = "{}"
+            }.andExpect { status { isOk() } }
+        settle()
+        count("alert", overdue) shouldBe 1
+
+        submit(id).andExpect { status { isOk() } }
+        untilState(id, NavSubmissionState.SUBMITTED)
+        settle()
+
+        count("alert", overdue) shouldBe 0
+    }
+
     // --- acceptance check 7 -------------------------------------------------------------------
 
     @Test
