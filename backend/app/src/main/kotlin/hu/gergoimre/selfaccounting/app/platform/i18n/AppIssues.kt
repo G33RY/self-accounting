@@ -41,6 +41,7 @@ object IssueAggregation {
             "INVOICE_UNCLASSIFIED" to "issue.INVOICE_UNCLASSIFIED.many",
             "CREDIT_UNREVIEWED" to "issue.CREDIT_UNREVIEWED.many",
             "FX_RATE_MISSING" to "issue.FX_RATE_MISSING.many",
+            "ASSET_UNDECIDED_GOODS" to "issue.ASSET_UNDECIDED_GOODS.many",
         )
     private const val REPEATED = "issue.REPEATED"
 

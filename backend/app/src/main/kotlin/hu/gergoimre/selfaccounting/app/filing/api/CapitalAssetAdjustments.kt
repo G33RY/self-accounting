@@ -1,16 +1,17 @@
 package hu.gergoimre.selfaccounting.app.filing.api
 
 import hu.gergoimre.platform.core.money.Money
+import hu.gergoimre.selfaccounting.app.asset.api.AssetId
 import hu.gergoimre.selfaccounting.app.audit.api.AuditAction
 import hu.gergoimre.selfaccounting.app.audit.api.AuditLog
 import hu.gergoimre.selfaccounting.app.filing.events.FilingFiguresChange
+import hu.gergoimre.selfaccounting.app.filing.internal.AskedQuestion
 import hu.gergoimre.selfaccounting.app.filing.internal.CapitalAssetAnswerKey
 import hu.gergoimre.selfaccounting.app.filing.internal.CapitalAssetAnswerRepository
 import hu.gergoimre.selfaccounting.app.filing.internal.CapitalAssetQuestions
 import hu.gergoimre.selfaccounting.app.filing.internal.FilingFigures
 import hu.gergoimre.selfaccounting.app.filing.internal.FilingJobs
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
-import hu.gergoimre.selfaccounting.app.invoice.api.Invoices
 import hu.gergoimre.selfaccounting.app.platform.common.exception
 import hu.gergoimre.selfaccounting.app.platform.common.requireHuf
 import hu.gergoimre.selfaccounting.app.platform.i18n.Catalog
@@ -68,24 +69,40 @@ data class AssetPurchase(
     val description: String?,
     @field:Schema(description = "The tax point the purchase's VAT was deducted at; null while the line is not in a return")
     val taxPoint: LocalDate?,
-    @field:Schema(description = "The owner's mark; null for a purchase not marked as an asset")
+    @field:Schema(description = "The asset of the asset library the line is in; null for a purchase in no asset")
+    val assetId: AssetId?,
+    val assetName: String?,
+    @field:Schema(description = "The asset's kind; null for a purchase in no asset")
     val capitalAsset: CapitalAssetKind?,
     val inUseFrom: YearMonth?,
-    val deductedVatHuf: Money,
+    @field:Schema(description = "In HUF; null while it cannot be worked out, with the reason in deductedVatUnknown")
+    val deductedVatHuf: Money?,
+    val deductedVatUnknown: String?,
+)
+
+/** The asset a sale question is about. */
+data class QuestionAsset(
+    val id: AssetId,
+    val name: String,
+    val kind: CapitalAssetKind,
+    val inUseFrom: YearMonth,
 )
 
 /**
  * A question a VAT return waits for: leaving the VAT scheme ([schemeExitDate], the first day of the exemption) or
- * selling a marked asset ([sale]), with the purchases it may concern and the owner's answer.
+ * selling an asset of the library ([asset], on [sale]), with the purchases it may concern and the owner's answer.
  */
 data class CapitalAssetQuestion(
     val kind: CapitalAssetQuestionKind,
     val schemeExitDate: LocalDate?,
     val lastDayInScheme: LocalDate?,
     val sale: AssetSaleLine?,
+    val asset: QuestionAsset?,
     val purchases: List<AssetPurchase>,
     val answer: CapitalAssetAnswer?,
-    @field:Schema(description = "The ETag of the answer: send it back as `If-Match`, 0 while unanswered")
+    @field:Schema(description = "The answer given to the question as it was before it changed; the owner answers again")
+    val previousAnswer: CapitalAssetAnswer?,
+    @field:Schema(description = "The ETag of the answer: send it back as `If-Match`, 0 while never answered")
     val version: Int,
 )
 
@@ -97,7 +114,6 @@ class CapitalAssetAdjustments(
     private val filings: FilingService,
     private val profiles: ProfileService,
     private val inputs: FilingInputs,
-    private val invoices: Invoices,
     private val audit: AuditLog,
     private val tx: TransactionTemplate,
     private val figures: FilingFigures,
@@ -118,31 +134,29 @@ class CapitalAssetAdjustments(
         answer: CapitalAssetAnswer,
         actor: String,
         ifMatch: IfMatch,
-    ): CapitalAssetAnswerState {
-        requireValid(answer)
-        val profile = profiles.current()?.profile ?: throw FilingError.PROFILE_MISSING.exception()
-        if (exitDate !in VatSchemeExits.of(profile)) {
-            throw FilingError.CAPITAL_ASSET_QUESTION_NOT_FOUND.exception("question" to exitDate)
-        }
-        return record(CapitalAssetAnswerKey.SchemeExit(exitDate), answer, actor, ifMatch)
-    }
+    ): CapitalAssetAnswerState = answer(CapitalAssetAnswerKey.SchemeExit(exitDate), exitDate, answer, actor, ifMatch)
 
-    /** Answers the question of the asset sold on line [lineNo] of [invoiceId], only while it is at the version shown. */
+    /** Answers the question of selling [assetId] on [saleInvoiceId], only while it is at the version shown. */
     fun answerAssetSale(
-        invoiceId: InvoiceId,
-        lineNo: Int,
+        assetId: AssetId,
+        saleInvoiceId: InvoiceId,
+        answer: CapitalAssetAnswer,
+        actor: String,
+        ifMatch: IfMatch,
+    ): CapitalAssetAnswerState =
+        answer(CapitalAssetAnswerKey.AssetSale(assetId, saleInvoiceId), "$assetId/$saleInvoiceId", answer, actor, ifMatch)
+
+    private fun answer(
+        key: CapitalAssetAnswerKey,
+        named: Any,
         answer: CapitalAssetAnswer,
         actor: String,
         ifMatch: IfMatch,
     ): CapitalAssetAnswerState {
         requireValid(answer)
-        invoices
-            .find(invoiceId)
-            ?.lines
-            ?.firstOrNull { it.lineNo == lineNo }
-            ?.soldAssetInvoiceId
-            ?: throw FilingError.CAPITAL_ASSET_QUESTION_NOT_FOUND.exception("question" to "$invoiceId/$lineNo")
-        return record(CapitalAssetAnswerKey.AssetSale(invoiceId, lineNo), answer, actor, ifMatch)
+        val profile = profiles.current()?.profile ?: throw FilingError.PROFILE_MISSING.exception()
+        val asked = questions.asked(profile, key) ?: throw FilingError.CAPITAL_ASSET_QUESTION_NOT_FOUND.exception("question" to named)
+        return record(asked, answer, actor, ifMatch)
     }
 
     private fun requireValid(answer: CapitalAssetAnswer) {
@@ -160,23 +174,23 @@ class CapitalAssetAdjustments(
     }
 
     private fun record(
-        key: CapitalAssetAnswerKey,
+        asked: AskedQuestion,
         answer: CapitalAssetAnswer,
         actor: String,
         ifMatch: IfMatch,
     ): CapitalAssetAnswerState =
         checkNotNull(
             tx.execute {
-                val previous = answers.find(key)
+                val previous = answers.find(asked.key)?.state
                 val version = previous?.version ?: CapitalAssetAnswerState.NONE_RECORDED
                 ifMatch.check(version)
-                if (!answers.record(key, answer, version)) IfMatch.lostRace(version)
+                if (!answers.record(asked.key, answer, asked.hash, version)) IfMatch.lostRace(version)
                 audit.record(
                     actor,
                     AuditAction.CAPITAL_ASSET_ADJUSTMENT_SET,
                     "filing",
                     null,
-                    key.details() + mapOf("answer" to answer, "previous" to previous?.answer),
+                    asked.key.details() + mapOf("answer" to answer, "previous" to previous?.answer),
                 )
                 figures.changed(FilingFiguresChange.CAPITAL_ASSET_ADJUSTMENT)
                 // The return waiting for the answer was computed without it: recompute now, not at the daily refresh.

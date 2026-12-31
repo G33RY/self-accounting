@@ -78,4 +78,11 @@ class AuditLog(
         val rows = entries.page(cursor, size)
         return PageResponse(labels.entries(rows.items), rows.nextCursor)
     }
+
+    /** The newest [limit] entries about one subject, newest first, in words: a page's change history. */
+    fun ofSubject(
+        subjectType: String,
+        subjectId: Identifier,
+        limit: Int,
+    ): List<AuditEntry> = labels.entries(entries.ofSubject(subjectType, subjectId.value, limit))
 }

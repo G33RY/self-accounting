@@ -29,6 +29,7 @@ class OwnerInvoiceChanges(
     private val edits: InvoiceEdits,
     private val classifier: InvoiceClassifier,
     private val followUps: InvoiceChangeFollowUps,
+    private val assetLinks: InvoiceAssetLinks,
     private val review: InvoiceReview,
     private val questions: QuestionService,
     private val alerts: AlertService,
@@ -55,6 +56,7 @@ class OwnerInvoiceChanges(
                     edits.corrected(current, patch).also {
                         // A changed date can convert the lines again, without the owner touching them.
                         repo.saveAt(it.invoice, withLines = patch.lines != null || it.invoice.lines != current.lines)
+                        assetLinks.settled(current.lines, it.invoice)
                         partnerChanged = classifier.choosePartner(repo.existing(id), patch.partner, actor)
                     }
                 },
@@ -85,7 +87,7 @@ class OwnerInvoiceChanges(
         if (!humanClassified && updated.classificationStatus != ClassificationStatus.CONFIRMED) classifier.classify(id)
         val changed =
             correction.changes.isNotEmpty() || patch.status != null || humanClassified || partnerChanged ||
-                correction.assetMarksChanged
+                correction.assetLinksChanged
         val impact = if (changed) followUps.afterChange(id, actor) else emptyList()
         return InvoiceUpdate(repo.existing(id), impact)
     }
@@ -158,6 +160,7 @@ class OwnerInvoiceChanges(
                     edits.reread(current, reading, fields).also {
                         // A newly read billing kind can convert the lines again, without the lines being taken.
                         repo.saveAt(it.invoice, withLines = InvoiceFields.LINES in it.taken || it.invoice.lines != current.lines)
+                        assetLinks.recordLost(id, current.lines, it.invoice.lines)
                     }
                 },
             )

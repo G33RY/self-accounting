@@ -16,14 +16,12 @@ import hu.gergoimre.selfaccounting.core.classify.BillingKind
 import hu.gergoimre.selfaccounting.core.classify.SupplyDate
 import hu.gergoimre.selfaccounting.core.classify.SupplyDateGap
 import hu.gergoimre.selfaccounting.core.classify.SupplyKind
-import hu.gergoimre.selfaccounting.core.vat.CapitalAssetKind
 import hu.gergoimre.selfaccounting.core.vat.VatTreatment
 import io.swagger.v3.oas.annotations.media.Schema
 import org.springframework.modulith.events.ApplicationModuleListener
 import org.springframework.stereotype.Service
 import java.math.BigDecimal
 import java.time.LocalDate
-import java.time.YearMonth
 import java.util.UUID
 
 data class LinePatch(
@@ -44,12 +42,12 @@ data class LinePatch(
     val domesticReverseCharge: Boolean? = null,
     val supplyKind: SupplyKind? = null,
     val advance: Boolean? = null,
-    /** On a purchase line: the owner's capital asset mark (Áfa tv. 135–136. §), given with [capitalAssetInUseFrom]. */
-    val capitalAsset: CapitalAssetKind? = null,
-    /** The month the marked asset was first put to its intended use. */
-    val capitalAssetInUseFrom: YearMonth? = null,
-    /** On a sale line: the purchase invoice of the asset this line sells. */
-    val soldAssetInvoiceId: UUID? = null,
+    /** On a purchase line: the asset it bought or upgraded. Send back what the invoice shows; a new link is made in the asset library. */
+    val assetId: UUID? = null,
+    /** On a sale line: the asset it sells. */
+    val soldAssetId: UUID? = null,
+    /** On a goods purchase line: the owner says it is no asset. */
+    val notAsset: Boolean? = null,
 )
 
 /** A null field leaves the stored value unchanged; [lines], when given, replaces all lines. */

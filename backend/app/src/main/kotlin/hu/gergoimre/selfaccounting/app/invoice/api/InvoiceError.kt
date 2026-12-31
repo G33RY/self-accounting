@@ -10,11 +10,9 @@ enum class InvoiceError(
     override val code: String,
     override val status: Int,
 ) : ErrorType {
-    BAD_CAPITAL_ASSET("error.invoice.badCapitalAsset", 400),
     BAD_CURRENCY("error.invoice.badCurrency", 400),
     BAD_DEDUCTIBLE_SHARE("error.invoice.badDeductibleShare", 400),
     BAD_FX_RATE_SOURCE("error.invoice.badFxRateSource", 400),
-    BAD_SOLD_ASSET("error.invoice.badSoldAsset", 400),
     BLOCKING_CHECKS("error.invoice.blockingChecks", 409),
     BY_HAND_FILING_DOCUMENT("error.invoice.byHandFilingDocument", 409),
     CANCELLED("error.invoice.cancelled", 409),

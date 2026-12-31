@@ -25,6 +25,7 @@ class NavLines(
     private val forints: InvoiceForints,
     private val classifier: InvoiceClassifier,
     private val corrections: InvoiceImpactAssessor,
+    private val assetLinks: InvoiceAssetLinks,
     private val audit: AuditLog,
     private val tx: TransactionTemplate,
 ) {
@@ -41,6 +42,7 @@ class NavLines(
         val taken = takenOver(invoice, nav) ?: return false
         tx.executeWithoutResult {
             repo.save(forints.of(taken), withLines = true)
+            assetLinks.recordLost(invoice.id, invoice.lines, taken.lines)
             audit.record(
                 actor,
                 AuditAction.INVOICE_LINES_FROM_NAV,
@@ -72,20 +74,18 @@ class NavLines(
             if (InvoiceFields.string(invoice.lines) == InvoiceFields.string(nav)) return null
             val ownerClassified = invoice.classificationStatus == ClassificationStatus.CONFIRMED
             val unmatched = invoice.lines.filter { ownerClassified }.toMutableList()
-            val lines =
+            val classified =
                 nav.map { line ->
-                    val same = unmatched.firstOrNull { sameFigures(it, line) } ?: return@map line
+                    val same = unmatched.firstOrNull { InvoiceFields.sameFigures(it, line) } ?: return@map line
                     unmatched.remove(same)
                     line.copy(
                         vatTreatment = same.vatTreatment,
                         deductibleShare = same.deductibleShare,
                         taxPoint = same.taxPoint,
                         treatmentBasis = same.treatmentBasis,
-                        capitalAsset = same.capitalAsset,
-                        capitalAssetInUseFrom = same.capitalAssetInUseFrom,
-                        soldAssetInvoiceId = same.soldAssetInvoiceId,
                     )
                 }
+            val lines = AssetLinkCarry.carried(invoice.lines, classified)
             val stillClassified = ownerClassified && lines.all { it.vatTreatment != null }
             return invoice.copy(
                 lines = lines,
@@ -98,10 +98,5 @@ class NavLines(
 
         /** The owner typed [invoice]'s lines: they stay whatever NAV reports. */
         fun ownerTyped(invoice: Invoice) = invoice.fieldSources[InvoiceFields.LINES] == FieldSource.OWNER
-
-        private fun sameFigures(
-            a: InvoiceLine,
-            b: InvoiceLine,
-        ) = InvoiceFields.string(listOf(a)) == InvoiceFields.string(listOf(b))
     }
 }

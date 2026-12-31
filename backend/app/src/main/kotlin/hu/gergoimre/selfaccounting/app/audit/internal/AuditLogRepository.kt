@@ -71,6 +71,19 @@ class AuditLogRepository(
         return pages.page(rows, pageSize, filters) { mapOf(ID to it.id.toString()) }
     }
 
+    /** The newest [limit] entries about one subject, newest first. */
+    fun ofSubject(
+        subjectType: String,
+        subjectId: UUID,
+        limit: Int,
+    ): List<AuditRow> =
+        dsl
+            .selectFrom(AUDIT_LOG)
+            .where(AUDIT_LOG.SUBJECT_TYPE.eq(subjectType).and(AUDIT_LOG.SUBJECT_ID.eq(subjectId)))
+            .orderBy(AUDIT_LOG.ID.desc())
+            .limit(limit)
+            .fetch(::map)
+
     /** Rows after the cursor's; a signed cursor of another list decodes too, so its key is checked. */
     private fun afterRow(position: Map<String, String>) =
         position[ID]?.let { runCatching { UUID.fromString(it) }.getOrNull() }?.let(AUDIT_LOG.ID::lt)

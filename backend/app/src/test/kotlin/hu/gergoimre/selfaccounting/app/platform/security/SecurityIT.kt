@@ -109,7 +109,11 @@ class SecurityIT : IntegrationTest() {
                 contentType = MediaType.APPLICATION_JSON
                 content = "{}"
             }.andExpect { status { isForbidden() } }
-        anonymous.delete("/api/v1/assets/$asset") { header(HttpHeaders.AUTHORIZATION, serviceToken()) }.andExpect { status { isForbidden() } }
+        anonymous
+            .delete(
+                "/api/v1/assets/$asset",
+            ) { header(HttpHeaders.AUTHORIZATION, serviceToken()) }
+            .andExpect { status { isForbidden() } }
     }
 
     @Test

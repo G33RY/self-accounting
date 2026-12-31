@@ -1,6 +1,7 @@
 package hu.gergoimre.selfaccounting.app
 
 import hu.gergoimre.platform.security.authz.PermissionSet
+import hu.gergoimre.selfaccounting.app.asset.api.AssetPermission
 import hu.gergoimre.selfaccounting.app.audit.api.AuditPermission
 import hu.gergoimre.selfaccounting.app.bank.api.BankPermission
 import hu.gergoimre.selfaccounting.app.calendar.api.CalendarPermission
@@ -49,6 +50,7 @@ class AllPermissions {
                 IntakePermission.entries,
                 ReferencePermission.entries,
                 PartnerPermission.entries,
+                AssetPermission.entries,
             ).flatten(),
         )
 }

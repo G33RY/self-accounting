@@ -83,6 +83,7 @@ class FilingCalculator(
     private val props: AppProperties,
     private val json: Json,
     private val capitalAssets: CapitalAssetQuestions,
+    private val assetIssues: AssetReturnIssues,
 ) {
     private val hipaEngine = HipaEngine(ruleBook)
 
@@ -152,6 +153,7 @@ class FilingCalculator(
         issues += vatInputs.issues
         val assets = capitalAssets.of(profile, period.start, period.end, vatInputs.lines)
         issues += assets.issues
+        issues += assetIssues.of(vatInputs)
         val engine =
             vatEngine.computePeriod(
                 profile,

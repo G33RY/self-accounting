@@ -1,6 +1,7 @@
 package hu.gergoimre.selfaccounting.app.filing.web
 
 import hu.gergoimre.platform.security.authz.HasAuthority
+import hu.gergoimre.selfaccounting.app.asset.api.AssetId
 import hu.gergoimre.selfaccounting.app.filing.api.CapitalAssetAdjustments
 import hu.gergoimre.selfaccounting.app.filing.api.CapitalAssetAnswer
 import hu.gergoimre.selfaccounting.app.filing.api.CapitalAssetAnswerState
@@ -29,7 +30,7 @@ import java.util.UUID
 class CapitalAssetAdjustmentController(
     private val adjustments: CapitalAssetAdjustments,
 ) {
-    @Operation(summary = "The capital asset questions a VAT return waits for: leaving the VAT scheme, or selling a marked asset")
+    @Operation(summary = "The capital asset questions a VAT return waits for: leaving the VAT scheme, or selling an asset of the library")
     @HasAuthority(FilingAuthorities.READ)
     @GetMapping("/{id}/capital-asset-adjustments")
     fun questions(
@@ -45,16 +46,16 @@ class CapitalAssetAdjustmentController(
         ifMatch: IfMatch,
     ): ResponseEntity<CapitalAssetAnswerState> = versioned(adjustments.answerSchemeExit(exitDate, answer, Actor.current(), ifMatch))
 
-    @Operation(summary = "Answer the question of the asset sold on line lineNo of sale invoice invoiceId")
+    @Operation(summary = "Answer the question of selling asset assetId on sale invoice saleInvoiceId")
     @HasAuthority(FilingAuthorities.WRITE)
-    @PutMapping("/capital-asset-adjustments/sales/{invoiceId}/{lineNo}")
+    @PutMapping("/capital-asset-adjustments/sales/{assetId}/{saleInvoiceId}")
     fun answerAssetSale(
-        @PathVariable invoiceId: UUID,
-        @PathVariable lineNo: Int,
+        @PathVariable assetId: UUID,
+        @PathVariable saleInvoiceId: UUID,
         @RequestBody answer: CapitalAssetAnswer,
         ifMatch: IfMatch,
     ): ResponseEntity<CapitalAssetAnswerState> =
-        versioned(adjustments.answerAssetSale(InvoiceId(invoiceId), lineNo, answer, Actor.current(), ifMatch))
+        versioned(adjustments.answerAssetSale(AssetId(assetId), InvoiceId(saleInvoiceId), answer, Actor.current(), ifMatch))
 }
 
 private fun versioned(state: CapitalAssetAnswerState) = versioned(state, state.version)

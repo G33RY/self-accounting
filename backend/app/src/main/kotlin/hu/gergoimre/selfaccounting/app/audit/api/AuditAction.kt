@@ -6,6 +6,7 @@ package hu.gergoimre.selfaccounting.app.audit.api
  */
 enum class AuditAction {
     ALERT_ACK,
+    ASSET_CHANGED,
     BANK_DECISION,
     BANK_IMPORT,
     BANK_TRANSACTION_PATCH,

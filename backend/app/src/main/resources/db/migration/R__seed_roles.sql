@@ -40,4 +40,6 @@ insert into role_permissions (role_name, authority) values
     ('owner', 'accounting:reference:read'),
     ('owner', 'accounting:partner:read'),
     ('owner', 'accounting:partner:write'),
+    ('owner', 'accounting:asset:read'),
+    ('owner', 'accounting:asset:write'),
     ('intake-edge', 'accounting:intake:submit');

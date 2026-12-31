@@ -38,7 +38,7 @@ object VatSchemeExits {
 }
 
 /**
- * What the owner marked a purchase line as, and for how many months from the month it was first put to its
+ * What kind of asset the owner recorded, and for how many months from the month it was first put to its
  * intended use ("rendeltetésszerű használatbavétel") a change in its use can still adjust the VAT deducted on it
  * (Áfa tv. 135. §). PROPERTY's 240 months and their start are NAV's (Adózási kérdés 2023/8, nav.gov.hu); ASSET's
  * 60 months rest on secondary sources only: no official text of 135. § could be read yet.
@@ -50,9 +50,12 @@ enum class CapitalAssetKind(
     PROPERTY(240),
     ;
 
+    /** The last month of the adjustment period of an asset first used in [inUseFrom]. */
+    fun lastAdjustmentMonth(inUseFrom: YearMonth): YearMonth = inUseFrom.plusMonths(adjustmentMonths - 1)
+
     /** Whether [month] is still inside the adjustment period of an asset first used in [inUseFrom]. */
     fun inAdjustmentPeriod(
         inUseFrom: YearMonth,
         month: YearMonth,
-    ): Boolean = month < inUseFrom.plusMonths(adjustmentMonths)
+    ): Boolean = month <= lastAdjustmentMonth(inUseFrom)
 }
