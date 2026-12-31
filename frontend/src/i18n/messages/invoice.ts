@@ -310,6 +310,7 @@ export const en = {
     PAID: 'Paid',
     PART_PAID: 'Part paid, {amount} unpaid',
     UNPAID: 'Unpaid',
+    paidNotMatched: 'Paid, not matched yet',
   },
   impact: {
     title: 'Effect on tax returns',
@@ -696,6 +697,7 @@ export const hu: Catalog<typeof en> = {
     PAID: 'Kifizetve',
     PART_PAID: 'Részben fizetve, {amount} kifizetetlen',
     UNPAID: 'Kifizetetlen',
+    paidNotMatched: 'Fizetve, még nincs párosítva',
   },
   impact: {
     title: 'Hatás a bevallásokra',
