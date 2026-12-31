@@ -65,6 +65,7 @@ It is self-hosted and single-owner: one person, one server, their own data.
 - **2658** contributions and SZJA advance, and **HIPA** (local business tax)
 - A checklist for the **annual SZJA** return
 - The flat-rate revenue limit, and how much to **set aside** right now
+- An **asset library**: the VAT register of capital assets, with rows 35, 75 and 77 of the 2665
 
 ### ✅ Asks once, never guesses
 

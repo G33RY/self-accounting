@@ -32,6 +32,8 @@ upper module implements:
 | `ForeignCurrencyDates` | fx | invoice, bank |
 | `InvoicesFromDocuments` | document | invoice |
 | `SubmittedFilings` | profile | filing |
+| `AssetLines`, `AssetLinkWriter` | asset | invoice (`InvoiceAssetLines`, `InvoiceAssetLinks`) |
+| `AssetDeductions` | asset | filing (`AssetVat`) |
 | `NavSyncStatus`, `MnbFetchStatus` | nav, fx | their own internal repositories (read by operations) |
 
 Queries are jOOQ, only in a module's `internal/*Repository` classes (and in `platform`); a module
@@ -446,7 +448,8 @@ The full design, the coding of each case and NAV's sources are in `docs/eafa-m2m
   (NAV `FINISHED`) or `ABORTED`. Before upload the analytics summed per return row must equal the
   approved rows, and the A60 the approved A60 lines; a difference, an uncovered case or a missing
   header field is `BLOCKED` with the issues, and nothing is uploaded. A checked return lapses at NAV
-  after 30 days: a warning 5 days before, then `EXPIRED`.
+  after 30 days: a warning 5 days before, then `EXPIRED`. A return with a capital asset row (35, 75
+  or 77) is not sent through eÁFA (`EAFA_CAPITAL_ASSET_ADJUSTMENT`): it is filed with the ÁNYK file.
 - **Submitting, only on the owner's command.** `POST /api/v1/filings/{id}/nav-submission/submit` with
   `{"confirm":"SUBMIT"}`, `If-Match` and an idempotency key (authority `accounting:filing:nav-submit`,
   owner only), or Telegram's "Submit to NAV…" button, which only sends the summary with a single-use
@@ -608,6 +611,49 @@ value it already has changes nothing and is not logged.
   that agree become one partner, rows whose decisions differ stay separate partners, an alias
   becomes another name of its target's partner. The old table is not read afterwards.
 
+## Asset library
+
+The asset library (the `asset` module; "Eszköznyilvántartás" in Hungarian) is the VAT register of
+capital assets: what each asset is made of, the VAT it deducted, and until when a change in its use
+can still adjust that VAT (Áfa tv. 135–136. §). It holds no serial number, warranty or location: only
+what the VAT return needs.
+
+- **An asset** has a name (1–200 characters), a kind, the month it was first put to use and, once
+  disposed of, the day. `PROPERTY` is adjustable for 240 months from that month (NAV Adózási kérdés
+  2023/8); `ASSET` for 60 months, a length for which no official source was found.
+- **Its lines.** A purchase invoice line becomes an asset (`POST /assets` with the line), or joins one
+  as an upgrade (`POST /assets/{id}/lines`). The link lives on the invoice line (`asset_id`), so it is
+  carried through every invoice edit and NAV re-read like the line's other fields; each link change
+  moves the invoice's version on, so a page opened before gets `409` instead of wiping it. A line can
+  instead be marked `notAsset`. A sale line names the asset it sells (`soldAssetId`): the asset is
+  then `SOLD`, derived from that live link and never stored; the sale invoice being cancelled makes
+  it `IN_USE` again.
+- **Deducted VAT** comes from the filing module (`AssetDeductions`): in forints, or unknown with its
+  reason (the invoice not reviewed yet, or another blocking issue), never 0. A line of a cancelled or
+  reversed invoice counts for nothing (`LINE_CANCELLED`).
+- **Lost links.** A NAV re-read whose lines no longer hold a linked line records it in
+  `asset_lost_link`; `ASSET_LINK_LOST` blocks the return until the owner links the right line or
+  dismisses it on the asset's page.
+- **Deleting** is for an asset entered by mistake: its lines are unlinked through the invoice change
+  path. Once a sale names it or its sale question was answered it is `409`.
+- **The VAT return.** Row 77 (of row 76) holds the base and deducted VAT of the period's lines that
+  are in an asset. A purchase storno of a later period goes to row 31; one in the same period takes
+  row 77 line by line, else `ASSET_CHAIN_UNMAPPED` blocks. A goods purchase line in no asset and not
+  marked `notAsset` gives the non-blocking `ASSET_UNDECIDED_GOODS` ("row 77 may be incomplete").
+- **Questions the owner answers.** Selling an asset inside its adjustment period, and leaving the VAT
+  scheme, block the return with `CAPITAL_ASSET_ADJUSTMENT_UNANSWERED` until answered: no adjustment,
+  VAT to pay back (row 35, base and tax) or a further deduction (row 75, tax). The app never works the
+  amount out. A sale answer is kept per asset and sale invoice. Each answer stores a hash of what its
+  question showed; when the question changes (an asset created, edited or relinked), it is asked
+  again, with the old answer shown.
+- **Not built (known limits):** one asset per sale line; an upgrade line shares its asset's
+  first month of use; disposing of an asset asks no VAT question; row 35 does not take the base of
+  non-taxable sales.
+
+Permissions are `accounting:asset:read` and `accounting:asset:write`. Every change is in the audit
+log (`assetEvent`: created, changed with its fields before → after, deleted, line added or removed,
+lost link dismissed).
+
 ## Owner decisions seed
 
 The owner's recorded decisions (suppliers' VAT treatment and supply kind, bank counterparties'
@@ -723,6 +769,11 @@ tampered cursor, or one reused with other filters, is `400 paging.invalid_cursor
 | `GET /api/v1/filings/{id}/guide`, `GET /api/v1/filings/{id}/anyk-xml`, `GET /api/v1/filings/annual-income-tax/{year}/guide` | Filing by hand. |
 | `GET /api/v1/filings/{id}/payment-matches`, `POST /api/v1/filings/match-payments` | Bank debits matched to a filing's payment lines; start the `tax-payment-matching` job now (`202 {runId}`). |
 | `GET, PUT /api/v1/filings/hipa-advance/{year}` | The HIPA advance paid for a year (`{"amountHuf"}`). |
+| `GET /api/v1/filings/{id}/capital-asset-adjustments` | The return's capital asset questions, each with its answer, a changed question's previous answer and the answer's version. |
+| `PUT /api/v1/filings/capital-asset-adjustments/{exitDate}`, `PUT .../sales/{assetId}/{saleInvoiceId}` | Answer leaving the VAT scheme or selling an asset (`{adjustment, baseHuf, taxHuf}`), with `If-Match`; the returns are worked out again. |
+| `GET /api/v1/assets`, `POST /api/v1/assets` | The asset library; a new asset from a purchase line (`{invoiceId, lineNo, name, kind, inUseFrom}`). |
+| `GET, PATCH, DELETE /api/v1/assets/{id}`, `GET .../history` | An asset; the owner's name, kind, first month of use or disposal (`If-Match`); deleting one entered by mistake; its audit trail. |
+| `POST /api/v1/assets/{id}/lines`, `DELETE .../lines/{invoiceId}/{lineNo}`, `DELETE .../lost-links/{invoiceId}` | Add or take off a purchase line; dismiss a lost link. |
 | `GET /api/v1/filings/shadow`, `GET /api/v1/filings/{id}/shadow` | The shadow phase and each accountant's return compared with the app's. |
 | `GET, PUT /api/v1/filings/{id}/accountant-figures`, `POST /api/v1/filings/{id}/accountant-figures/document` | What the accountant filed: typed (`{figures, submissionRef}`), or the accountant's return read by Claude (multipart `file`). |
 | `GET /api/v1/questions`, `POST /api/v1/questions/{id}/answer` | Questions to the owner. |
