@@ -33,6 +33,111 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/assets": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Every asset, oldest in use first, with its lines, deducted VAT and adjustment period */
+        get: operations["list_2"];
+        put?: never;
+        /** Make an asset of a purchase line that is in no other asset */
+        post: operations["create_1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** One asset */
+        get: operations["get_4"];
+        put?: never;
+        post?: never;
+        /** Delete an asset entered by mistake, until a sale names it */
+        delete: operations["delete"];
+        options?: never;
+        head?: never;
+        /** Rename, re-date, re-kind or dispose of an asset, from the version shown */
+        patch: operations["patch_3"];
+        trace?: never;
+    };
+    "/api/v1/assets/{id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The asset's changes, newest first */
+        get: operations["history_1"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{id}/lines": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Add a further purchase line to an asset, such as an upgrade */
+        post: operations["addLine"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{id}/lines/{invoiceId}/{lineNo}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Take a line off an asset */
+        delete: operations["removeLine"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/assets/{id}/lost-links/{invoiceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Settle a link a NAV re-read lost on an invoice, without linking a line again */
+        delete: operations["dismissLostLink"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/audit-log": {
         parameters: {
             query?: never;
@@ -201,7 +306,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_5"];
+        get: operations["get_6"];
         put?: never;
         post?: never;
         delete?: never;
@@ -233,7 +338,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_4"];
+        get: operations["list_5"];
         put?: never;
         post?: never;
         delete?: never;
@@ -249,7 +354,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["get_4"];
+        get: operations["get_5"];
         put?: never;
         post?: never;
         delete?: never;
@@ -320,6 +425,23 @@ export interface paths {
         get?: never;
         put?: never;
         post: operations["approve"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/filings/{id}/capital-asset-adjustments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** The capital asset questions a VAT return waits for: leaving the VAT scheme, or selling an asset of the library */
+        get: operations["questions_1"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -560,6 +682,40 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/filings/capital-asset-adjustments/{exitDate}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Answer the question of leaving the VAT scheme on exitDate, the first day of the exemption */
+        put: operations["answerSchemeExit"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/v1/filings/capital-asset-adjustments/sales/{assetId}/{saleInvoiceId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Answer the question of selling asset assetId on sale invoice saleInvoiceId */
+        put: operations["answerAssetSale"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/filings/hipa-advance/{year}": {
         parameters: {
             query?: never;
@@ -635,7 +791,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_3"];
+        get: operations["list_4"];
         put?: never;
         post?: never;
         delete?: never;
@@ -701,7 +857,7 @@ export interface paths {
             path?: never;
             cookie?: never;
         };
-        get: operations["list_2"];
+        get: operations["list_3"];
         put?: never;
         post?: never;
         delete?: never;
@@ -1398,6 +1554,138 @@ export interface components {
         ApproveRequest: {
             confirmation?: string | null;
         };
+        AssetCreate: {
+            /** @description The month it was first put to its intended use, as yyyy-MM */
+            inUseFrom?: string | null;
+            /** Format: uuid */
+            invoiceId?: string | null;
+            /** @enum {string|null} */
+            kind?: "ASSET" | "PROPERTY" | null;
+            /** Format: int32 */
+            lineNo?: number | null;
+            name?: string | null;
+        };
+        AssetLineAdd: {
+            /** Format: uuid */
+            invoiceId?: string | null;
+            /** Format: int32 */
+            lineNo?: number | null;
+        };
+        /** @description A link a NAV re-read could not carry to any of NAV's lines of the invoice */
+        AssetLostLink: {
+            /** @enum {string} */
+            direction: "PURCHASE" | "SALE";
+            /** Format: uuid */
+            invoiceId: string;
+            invoiceNumber?: string | null;
+            /** Format: date-time */
+            recordedAt: string;
+        };
+        AssetPatch: {
+            disposed?: boolean | null;
+            /** Format: date */
+            disposedOn?: string | null;
+            inUseFrom?: string | null;
+            /** @enum {string|null} */
+            kind?: "ASSET" | "PROPERTY" | null;
+            name?: string | null;
+        };
+        AssetPurchase: {
+            /**
+             * Format: uuid
+             * @description The asset of the asset library the line is in; null for a purchase in no asset
+             */
+            assetId?: string | null;
+            assetName?: string | null;
+            /**
+             * @description The asset's kind; null for a purchase in no asset
+             * @enum {string|null}
+             */
+            capitalAsset?: "ASSET" | "PROPERTY" | null;
+            /** @description In HUF; null while it cannot be worked out, with the reason in deductedVatUnknown */
+            deductedVatHuf?: components["schemas"]["Money"] | null;
+            deductedVatUnknown?: string | null;
+            description?: string | null;
+            inUseFrom?: string | null;
+            /** Format: uuid */
+            invoiceId: string;
+            invoiceNumber?: string | null;
+            /** Format: int32 */
+            lineNo: number;
+            partnerName?: string | null;
+            /**
+             * Format: date
+             * @description The tax point the purchase's VAT was deducted at; null while the line is not in a return
+             */
+            taxPoint?: string | null;
+        };
+        /** @description A purchase line an asset is made of, with the VAT it deducted in its own return */
+        AssetPurchaseLine: {
+            /** @description In HUF; null while it cannot be worked out, with the reason in deductedVatUnknown */
+            deductedVatHuf?: components["schemas"]["Money"] | null;
+            /** @description The issue code that keeps the VAT unknown (e.g. INVOICE_NOT_REVIEWED), or LINE_CANCELLED */
+            deductedVatUnknown?: string | null;
+            description?: string | null;
+            /** Format: uuid */
+            invoiceId: string;
+            invoiceNumber?: string | null;
+            /** Format: date */
+            issueDate?: string | null;
+            /** Format: int32 */
+            lineNo: number;
+            /** @description False when the invoice is cancelled or reversed by a confirmed storno */
+            live: boolean;
+            partnerName?: string | null;
+        };
+        /** @description The sale line that sells an asset */
+        AssetSale: {
+            description?: string | null;
+            /** Format: uuid */
+            invoiceId: string;
+            invoiceNumber?: string | null;
+            /** Format: date */
+            issueDate?: string | null;
+            /** Format: int32 */
+            lineNo: number;
+            partnerName?: string | null;
+        };
+        AssetSaleLine: {
+            description?: string | null;
+            /** Format: uuid */
+            invoiceId: string;
+            invoiceNumber?: string | null;
+            /** Format: int32 */
+            lineNo: number;
+            /** Format: date */
+            taxPoint: string;
+        };
+        AssetView: {
+            /** @description The last month a change in the asset's use can still adjust its VAT (Áfa tv. 135. §) */
+            adjustmentPeriodEnd: string;
+            /** @description The VAT its live purchase lines deducted, in HUF; null while one of them is unknown */
+            deductedVatHuf?: components["schemas"]["Money"] | null;
+            deductedVatUnknown?: string | null;
+            /** Format: date */
+            disposedOn?: string | null;
+            /** Format: uuid */
+            id: string;
+            inUseFrom: string;
+            /** @enum {string} */
+            kind: "ASSET" | "PROPERTY";
+            lostLinks: components["schemas"]["AssetLostLink"][];
+            name: string;
+            /** @description No purchase line of the asset stands: each is cancelled, reversed, unlinked or lost */
+            noLivePurchaseLine: boolean;
+            purchases: components["schemas"]["AssetPurchaseLine"][];
+            sale?: components["schemas"]["AssetSale"] | null;
+            /** @enum {string} */
+            status: "IN_USE" | "SOLD" | "DISPOSED";
+            /**
+             * Format: int32
+             * @description The ETag: send it back as `If-Match` to change the asset
+             */
+            version: number;
+        };
         AuditDetailLine: {
             /** @description The stored detail this line shows (e.g. reason), as in details */
             detail: string;
@@ -1519,6 +1807,38 @@ export interface components {
             documentId: string;
             /** Format: uuid */
             invoiceId: string;
+        };
+        CapitalAssetAnswer: {
+            /** @enum {string} */
+            adjustment: "NONE" | "PAYABLE" | "EXTRA_DEDUCTION";
+            /** @description In HUF, above zero; given for PAYABLE only (row 35's base) */
+            baseHuf?: components["schemas"]["Money"] | null;
+            /** @description In HUF, above zero; given for PAYABLE (row 35's tax) and EXTRA_DEDUCTION (row 75) */
+            taxHuf?: components["schemas"]["Money"] | null;
+        };
+        CapitalAssetAnswerState: {
+            answer?: components["schemas"]["CapitalAssetAnswer"] | null;
+            /** Format: int32 */
+            version: number;
+        };
+        CapitalAssetQuestion: {
+            answer?: components["schemas"]["CapitalAssetAnswer"] | null;
+            asset?: components["schemas"]["QuestionAsset"] | null;
+            /** @enum {string} */
+            kind: "SCHEME_EXIT" | "ASSET_SALE";
+            /** Format: date */
+            lastDayInScheme?: string | null;
+            /** @description The answer given to the question as it was before it changed; the owner answers again */
+            previousAnswer?: components["schemas"]["CapitalAssetAnswer"] | null;
+            purchases: components["schemas"]["AssetPurchase"][];
+            sale?: components["schemas"]["AssetSaleLine"] | null;
+            /** Format: date */
+            schemeExitDate?: string | null;
+            /**
+             * Format: int32
+             * @description The ETag of the answer: send it back as `If-Match`, 0 while never answered
+             */
+            version: number;
         };
         CashPayment: {
             amount: components["schemas"]["Money"];
@@ -2282,6 +2602,8 @@ export interface components {
         };
         InvoiceLine: {
             advance: boolean;
+            /** Format: uuid */
+            assetId?: string | null;
             deductibleShare: number;
             description?: string | null;
             domesticReverseCharge: boolean;
@@ -2293,6 +2615,9 @@ export interface components {
             /** Format: decimal */
             netAmount?: string | null;
             netHuf?: components["schemas"]["Money"] | null;
+            notAsset: boolean;
+            /** Format: uuid */
+            soldAssetId?: string | null;
             /** @enum {string|null} */
             supplyKind?: "SERVICE" | "GOODS" | "UNKNOWN" | null;
             /** Format: date */
@@ -2499,6 +2824,8 @@ export interface components {
         };
         LinePatch: {
             advance?: boolean | null;
+            /** Format: uuid */
+            assetId?: string | null;
             deductibleShare?: number | null;
             description?: string | null;
             domesticReverseCharge?: boolean | null;
@@ -2507,6 +2834,9 @@ export interface components {
             /** Format: decimal */
             netAmount?: string | null;
             netHuf?: components["schemas"]["Money"] | null;
+            notAsset?: boolean | null;
+            /** Format: uuid */
+            soldAssetId?: string | null;
             /** @enum {string|null} */
             supplyKind?: "SERVICE" | "GOODS" | "UNKNOWN" | null;
             /** Format: date */
@@ -3056,6 +3386,14 @@ export interface components {
             subjectType?: string | null;
             text: components["schemas"]["Text"];
         };
+        QuestionAsset: {
+            /** Format: uuid */
+            id: string;
+            inUseFrom: string;
+            /** @enum {string} */
+            kind: "ASSET" | "PROPERTY";
+            name: string;
+        };
         QuestionOption: {
             label: components["schemas"]["Text"];
             value: string;
@@ -3537,6 +3875,216 @@ export interface operations {
             };
         };
     };
+    list_2: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssetView"][];
+                };
+            };
+        };
+    };
+    create_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetCreate"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssetView"];
+                };
+            };
+        };
+    };
+    get_4: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssetView"];
+                };
+            };
+        };
+    };
+    delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    patch_3: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The ETag of the version this write is based on; 409 when it is stale, 428 when missing */
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetPatch"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssetView"];
+                };
+            };
+        };
+    };
+    history_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AuditEntry"][];
+                };
+            };
+        };
+    };
+    addLine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["AssetLineAdd"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssetView"];
+                };
+            };
+        };
+    };
+    removeLine: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                invoiceId: string;
+                lineNo: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssetView"];
+                };
+            };
+        };
+    };
+    dismissLostLink: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                invoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["AssetView"];
+                };
+            };
+        };
+    };
     auditLog: {
         parameters: {
             query?: {
@@ -3820,7 +4368,7 @@ export interface operations {
             };
         };
     };
-    get_5: {
+    get_6: {
         parameters: {
             query?: never;
             header?: never;
@@ -3864,7 +4412,7 @@ export interface operations {
             };
         };
     };
-    list_4: {
+    list_5: {
         parameters: {
             query?: {
                 includeSuperseded?: boolean;
@@ -3887,7 +4435,7 @@ export interface operations {
             };
         };
     };
-    get_4: {
+    get_5: {
         parameters: {
             query?: never;
             header?: never;
@@ -4036,6 +4584,28 @@ export interface operations {
                 };
                 content: {
                     "*/*": components["schemas"]["Filing"];
+                };
+            };
+        };
+    };
+    questions_1: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CapitalAssetQuestion"][];
                 };
             };
         };
@@ -4397,6 +4967,65 @@ export interface operations {
             };
         };
     };
+    answerSchemeExit: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The ETag of the version this write is based on; 409 when it is stale, 428 when missing */
+                "If-Match": string;
+            };
+            path: {
+                exitDate: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CapitalAssetAnswer"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CapitalAssetAnswerState"];
+                };
+            };
+        };
+    };
+    answerAssetSale: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The ETag of the version this write is based on; 409 when it is stale, 428 when missing */
+                "If-Match": string;
+            };
+            path: {
+                assetId: string;
+                saleInvoiceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CapitalAssetAnswer"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["CapitalAssetAnswerState"];
+                };
+            };
+        };
+    };
     hipaAdvance: {
         parameters: {
             query?: never;
@@ -4508,7 +5137,7 @@ export interface operations {
             };
         };
     };
-    list_3: {
+    list_4: {
         parameters: {
             query: {
                 currency?: string;
@@ -4597,7 +5226,7 @@ export interface operations {
             };
         };
     };
-    list_2: {
+    list_3: {
         parameters: {
             query?: {
                 cursor?: string;
