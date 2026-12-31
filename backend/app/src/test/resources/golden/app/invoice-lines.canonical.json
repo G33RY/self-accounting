@@ -1,6 +1,7 @@
 [
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -11,6 +12,8 @@
     "line_no": 1,
     "net_amount": 365000,
     "net_huf": 365000,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -29,6 +32,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -39,6 +43,8 @@
     "line_no": 1,
     "net_amount": 7149,
     "net_huf": 7149,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -57,6 +63,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -67,6 +74,8 @@
     "line_no": 1,
     "net_amount": 1002.42,
     "net_huf": 390071.6946,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -85,6 +94,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -95,6 +105,8 @@
     "line_no": 1,
     "net_amount": 26.78,
     "net_huf": 10434.0236,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -113,6 +125,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -123,6 +136,8 @@
     "line_no": 1,
     "net_amount": 402500,
     "net_huf": 402500,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -141,6 +156,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -151,6 +167,8 @@
     "line_no": 1,
     "net_amount": 7250,
     "net_huf": 7250,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -169,6 +187,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -179,6 +198,8 @@
     "line_no": 1,
     "net_amount": 1019.49,
     "net_huf": 398926.4370,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -197,6 +218,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -207,6 +229,8 @@
     "line_no": 1,
     "net_amount": 27.91,
     "net_huf": 10747.3037,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -225,6 +249,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -235,6 +260,8 @@
     "line_no": 1,
     "net_amount": 440000,
     "net_huf": 440000,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -253,6 +280,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -263,6 +291,8 @@
     "line_no": 1,
     "net_amount": 7351,
     "net_huf": 7351,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -281,6 +311,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -291,6 +322,8 @@
     "line_no": 1,
     "net_amount": 1036.56,
     "net_huf": 400817.0208,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -309,6 +342,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -319,6 +353,8 @@
     "line_no": 1,
     "net_amount": 28.04,
     "net_huf": 10858.2096,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -337,6 +373,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -347,6 +384,8 @@
     "line_no": 1,
     "net_amount": 477500,
     "net_huf": 477500,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -365,6 +404,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -375,6 +415,8 @@
     "line_no": 1,
     "net_amount": 7452,
     "net_huf": 7452,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -393,6 +435,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -403,6 +446,8 @@
     "line_no": 1,
     "net_amount": 1053.63,
     "net_huf": 409556.5173,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -421,6 +466,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -431,6 +477,8 @@
     "line_no": 1,
     "net_amount": 29.17,
     "net_huf": 11359.0897,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -449,6 +497,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -459,6 +508,8 @@
     "line_no": 1,
     "net_amount": 515000,
     "net_huf": 515000,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -477,6 +528,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -487,6 +539,8 @@
     "line_no": 1,
     "net_amount": 7553,
     "net_huf": 7553,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -505,6 +559,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -515,6 +570,8 @@
     "line_no": 1,
     "net_amount": 1070.70,
     "net_huf": 418590.1650,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -533,6 +590,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -543,6 +601,8 @@
     "line_no": 1,
     "net_amount": 30.30,
     "net_huf": 11862.7530,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -561,6 +621,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -571,6 +632,8 @@
     "line_no": 1,
     "net_amount": 552500,
     "net_huf": 552500,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -589,6 +652,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -599,6 +663,8 @@
     "line_no": 1,
     "net_amount": 7654,
     "net_huf": 7654,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -617,6 +683,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -627,6 +694,8 @@
     "line_no": 1,
     "net_amount": 1087.77,
     "net_huf": 420238.1841,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {
@@ -645,6 +714,7 @@
   },
   {
     "advance": false,
+    "asset_id": null,
     "deductible_share": 1,
     "description": null,
     "domestic_reverse_charge": false,
@@ -655,6 +725,8 @@
     "line_no": 1,
     "net_amount": 31.43,
     "net_huf": 12157.7526,
+    "not_asset": false,
+    "sold_asset_id": null,
     "supply_kind": null,
     "tax_point": null,
     "treatment_basis": {

@@ -81,7 +81,7 @@ class AssetController(
     @DeleteMapping("/{id}")
     fun delete(
         @PathVariable id: UUID,
-    ): ResponseEntity<Void> {
+    ): ResponseEntity<Unit> {
         library.delete(AssetId(id), Actor.current())
         return ResponseEntity.noContent().build()
     }

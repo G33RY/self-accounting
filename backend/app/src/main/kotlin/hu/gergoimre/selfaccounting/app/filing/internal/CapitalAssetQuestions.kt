@@ -16,6 +16,7 @@ import hu.gergoimre.selfaccounting.app.filing.api.CapitalAssetQuestion
 import hu.gergoimre.selfaccounting.app.filing.api.CapitalAssetQuestionKind
 import hu.gergoimre.selfaccounting.app.filing.api.FilingInputs
 import hu.gergoimre.selfaccounting.app.filing.api.QuestionAsset
+import hu.gergoimre.selfaccounting.app.filing.api.VatInputs
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
 import hu.gergoimre.selfaccounting.app.invoice.api.Invoices
 import hu.gergoimre.selfaccounting.app.platform.common.Json
@@ -27,7 +28,6 @@ import hu.gergoimre.selfaccounting.core.profile.TaxpayerProfile
 import hu.gergoimre.selfaccounting.core.time.DateRange
 import hu.gergoimre.selfaccounting.core.vat.CapitalAssetAdjustment
 import hu.gergoimre.selfaccounting.core.vat.CapitalAssetKind
-import hu.gergoimre.selfaccounting.core.vat.VatLine
 import hu.gergoimre.selfaccounting.core.vat.VatLineKind
 import hu.gergoimre.selfaccounting.core.vat.VatSchemeExits
 import org.springframework.stereotype.Component
@@ -67,14 +67,18 @@ class CapitalAssetQuestions(
     private val assets: AssetRecords,
     private val assetLines: AssetLines,
     private val assetVat: AssetVat,
+    private val returnIssues: AssetReturnIssues,
     private val json: Json,
 ) {
-    /** The questions whose return is the one for [start]..[end], whose VAT lines are [lines]. */
+    /**
+     * The questions whose return is the one for [start]..[end], whose VAT inputs are [vat], with the asset register's
+     * other issues for that return ([AssetReturnIssues]).
+     */
     fun of(
         profile: TaxpayerProfile,
         start: LocalDate,
         end: LocalDate,
-        lines: List<VatLine>,
+        vat: VatInputs,
     ): CapitalAssetFindings {
         val register = register()
         val issues = mutableListOf<Issue>()
@@ -93,10 +97,13 @@ class CapitalAssetQuestions(
                     )
             }
         }
-        val supplies = lines.filter { it.kind == VatLineKind.SUPPLY }.associateBy { it.id }
-        for (sale in register.liveSales) {
-            val saleVat = supplies[inputs.vatLineId(InvoiceId(sale.ref.invoiceId), sale.ref.lineNo)] ?: continue
-            val question = sale(sale, saleVat.taxPoint, register) ?: continue
+        val supplies = vat.lines.filter { it.kind == VatLineKind.SUPPLY }.associateBy { it.id }
+        val sales =
+            register.liveSales.mapNotNull { sale ->
+                val saleVat = supplies[inputs.vatLineId(InvoiceId(sale.ref.invoiceId), sale.ref.lineNo)]
+                saleVat?.let { sale(sale, it.taxPoint, register) }?.let { sale to it }
+            }
+        for ((sale, question) in sales) {
             asked += question
             if (question.question.answer == null) {
                 val ref =
@@ -114,7 +121,7 @@ class CapitalAssetQuestions(
         val extra = answered.filter { it.adjustment == CapitalAssetAdjustmentKind.EXTRA_DEDUCTION }
         return CapitalAssetFindings(
             asked.map { it.question },
-            issues,
+            issues + returnIssues.of(vat),
             payable.takeIf { it.isNotEmpty() }?.let { answers ->
                 CapitalAssetAdjustment(
                     answers.map { checkNotNull(it.baseHuf) { "a payable answer without a base" } }.sum(Forint.HUF),

@@ -330,6 +330,8 @@ class AuditLabels(
         val WORDS =
             mapOf(
                 "category" to "audit.value.category.",
+                "assetEvent" to "audit.value.assetEvent.",
+                "assetKind" to "audit.value.assetKind.",
                 "taxType" to "tax.",
                 "payment" to "tax.",
                 "vatTreatment" to "vatTreatment.",

@@ -2,7 +2,6 @@ package hu.gergoimre.selfaccounting.app.invoice.internal
 
 import hu.gergoimre.selfaccounting.app.asset.api.AssetId
 import hu.gergoimre.selfaccounting.app.asset.api.AssetLinkDirection
-import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceFields
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceLine
 
 /**
@@ -18,7 +17,7 @@ object AssetLinkCarry {
     ): List<InvoiceLine> {
         val unmatched = before.filter { it.assetId != null || it.soldAssetId != null || it.notAsset }.toMutableList()
         return after.map { line ->
-            val same = unmatched.firstOrNull { InvoiceFields.sameFigures(it, line) } ?: return@map line
+            val same = unmatched.firstOrNull { NavLines.sameFigures(it, line) } ?: return@map line
             unmatched.remove(same)
             line.copy(assetId = same.assetId, soldAssetId = same.soldAssetId, notAsset = same.notAsset)
         }

@@ -2,6 +2,7 @@ package hu.gergoimre.selfaccounting.app.invoice
 
 import hu.gergoimre.selfaccounting.app.ModuleTest
 import hu.gergoimre.selfaccounting.app.TestInvoices
+import hu.gergoimre.selfaccounting.app.asset.api.AssetDeductions
 import hu.gergoimre.selfaccounting.app.document.api.FilingsOfDocuments
 import hu.gergoimre.selfaccounting.app.inbox.api.QuestionId
 import hu.gergoimre.selfaccounting.app.inbox.api.QuestionKind
@@ -27,6 +28,7 @@ import java.util.UUID
 @ApplicationModuleTest(ApplicationModuleTest.BootstrapMode.ALL_DEPENDENCIES)
 @MockitoBean(
     types = [
+        AssetDeductions::class,
         FilingsOfDocuments::class,
         InvoiceImpactAssessor::class,
         InvoicePayments::class,

@@ -124,8 +124,8 @@ class CapitalAssetAdjustments(
         val filing = filings.get(id)
         if (filing.kind != FilingKind.VAT_RETURN) return emptyList()
         val profile = profiles.current()?.profile ?: throw FilingError.PROFILE_MISSING.exception()
-        val lines = inputs.vatLines(filing.periodStart, filing.periodEnd).lines
-        return questions.of(profile, filing.periodStart, filing.periodEnd, lines).questions
+        val vat = inputs.vatLines(filing.periodStart, filing.periodEnd)
+        return questions.of(profile, filing.periodStart, filing.periodEnd, vat).questions
     }
 
     /** Answers the question of leaving the VAT scheme on [exitDate], only while it is at the version the page showed. */

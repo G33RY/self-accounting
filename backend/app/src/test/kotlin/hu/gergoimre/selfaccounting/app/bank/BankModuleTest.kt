@@ -2,6 +2,7 @@ package hu.gergoimre.selfaccounting.app.bank
 
 import hu.gergoimre.platform.web.etag.ETagSupport
 import hu.gergoimre.selfaccounting.app.ModuleTest
+import hu.gergoimre.selfaccounting.app.asset.api.AssetDeductions
 import hu.gergoimre.selfaccounting.app.bank.api.BankAccounts
 import hu.gergoimre.selfaccounting.app.bank.api.BankTransactionId
 import hu.gergoimre.selfaccounting.app.bank.api.BankTransactionPatch
@@ -36,6 +37,7 @@ import java.util.UUID
 @ApplicationModuleTest(ApplicationModuleTest.BootstrapMode.ALL_DEPENDENCIES)
 @MockitoBean(
     types = [
+        AssetDeductions::class,
         CreditInvoices::class,
         FilingsOfDocuments::class,
         InvoiceImpactAssessor::class,

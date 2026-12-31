@@ -168,7 +168,8 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
         answer("2026-12-01", """{"adjustment":"EXTRA_DEDUCTION"}""").andExpect { status { isBadRequest() } }
         answer(
             "2026-12-01",
-            """{"adjustment":"EXTRA_DEDUCTION","baseHuf":{"amount":"80000","currency":"HUF"},"taxHuf":{"amount":"12000","currency":"HUF"}}""",
+            """{"adjustment":"EXTRA_DEDUCTION","baseHuf":{"amount":"80000","currency":"HUF"},""" +
+                """"taxHuf":{"amount":"12000","currency":"HUF"}}""",
         ).andExpect { status { isBadRequest() } }
         count("capital_asset_adjustment_answer", "true") shouldBe 0
     }

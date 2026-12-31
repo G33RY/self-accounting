@@ -32,7 +32,6 @@ class NavInvoiceMerges(
     private val classifier: InvoiceClassifier,
     private val forints: InvoiceForints,
     private val navLines: NavLines,
-    private val assetLinks: InvoiceAssetLinks,
     private val questions: QuestionService,
     private val alerts: AlertService,
     private val audit: AuditLog,
@@ -133,10 +132,7 @@ class NavInvoiceMerges(
                         existing.fieldSources + fromNav.filter { after[it] != null }.associateWith { FieldSource.NAV },
                 ),
             )
-        tx.executeWithoutResult {
-            repo.save(withSources, withLines = true)
-            assetLinks.recordLost(existing.id, existing.lines, withSources.lines)
-        }
+        tx.executeWithoutResult { navLines.saved(existing, withSources) }
         if (covered) questions.cancelOpen("invoice", existing.id, QuestionKind.MANUAL_ENTRY)
         audit.record(
             actor,

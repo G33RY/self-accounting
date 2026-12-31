@@ -51,7 +51,10 @@ class InvoiceEdits(
         val humanClassified: Boolean,
         /** The owner changed a line's asset link or "no asset" mark, which no field diff shows. */
         val assetLinksChanged: Boolean,
-    )
+    ) {
+        /** Whether the returns may change: a field, a hand classification or an asset link. */
+        val changed: Boolean get() = changes.isNotEmpty() || humanClassified || assetLinksChanged
+    }
 
     /** [current] with [patch] applied, refused as [InvoiceService.patch] says. */
     fun corrected(
@@ -74,7 +77,7 @@ class InvoiceEdits(
                 )
         }
         updated = withDedupeKey(updated, current)
-        assetLinks.check(current, updated)
+        assetLinks.applied(current, updated)
 
         val changes = InvoiceFields.diff(InvoiceFields.values(current), InvoiceFields.values(updated))
         val held = InvoiceFields.values(current)
@@ -270,7 +273,10 @@ class InvoiceEdits(
         val changes: Map<String, Map<String, String?>>,
     )
 
-    /** [current] with [reading]'s values taken, as [InvoiceService.applyReading] says. */
+    /**
+     * [current] with [reading]'s values taken, as [InvoiceService.applyReading] says. Run in the transaction that
+     * saves the result: the asset links the read lines could not carry are recorded as lost there.
+     */
     fun reread(
         current: Invoice,
         reading: InvoiceData,
@@ -306,6 +312,7 @@ class InvoiceEdits(
                 forints.of(withReading.copy(fieldSources = current.fieldSources + taken.associateWith { FieldSource.CLAUDE })),
                 current,
             )
+        assetLinks.recordLost(current.id, current.lines, updated.lines)
         return Rereading(updated, taken, skipped, InvoiceFields.diff(now, InvoiceFields.values(updated)))
     }
 

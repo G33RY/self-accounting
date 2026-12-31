@@ -86,8 +86,6 @@ class AssetIT : IntegrationTest() {
 
     private fun asset(id: String) = mockMvc.get("/api/v1/assets/$id")
 
-    private fun assetJson(id: String) = asset(id).andReturn().response.contentAsString
-
     private fun patchAsset(
         id: String,
         body: String,

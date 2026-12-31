@@ -25,28 +25,60 @@ class InvoiceAssetLinks(
     private val records: AssetRecords,
     private val assetLines: InvoiceAssetLines,
 ) {
-    /** Refuses the links of [after] the rules do not allow; [before] is the invoice as stored, whose links stand. */
-    fun check(
+    /**
+     * Refuses the links of [after] the rules do not allow, and settles the links a NAV re-read lost that [after]
+     * links again. [before] is the invoice as stored, whose links stand. Run in the transaction that saves [after].
+     */
+    fun applied(
         before: Invoice,
         after: Invoice,
     ) {
-        for (line in after.lines) {
-            val no = "line" to line.lineNo
-            when {
-                line.notAsset && (line.assetId != null || line.soldAssetId != null) -> throw AssetError.LINE_NOT_ASSET.exception(no)
-                line.assetId != null && line.soldAssetId != null -> throw AssetError.LINE_TAKEN.exception(no)
-                line.assetId != null && after.direction != InvoiceDirection.INBOUND -> throw AssetError.PURCHASE_LINE_ONLY.exception(no)
-                line.soldAssetId != null && after.direction != InvoiceDirection.OUTBOUND -> throw AssetError.SALE_LINE_ONLY.exception(no)
-            }
+        check(before, after)
+        (AssetLinkCarry.links(after.lines) - AssetLinkCarry.links(before.lines)).forEach { (assetId, _) ->
+            records.relinked(assetId, after.id.value)
         }
-        after.lines
+    }
+
+    private fun check(
+        before: Invoice,
+        after: Invoice,
+    ) {
+        val refused = after.lines.firstNotNullOfOrNull { refusal(it, after.direction) } ?: soldTwice(after) ?: unknownOrSold(before, after)
+        refused?.let { (error, lineNo) -> throw error.exception("line" to lineNo) }
+    }
+
+    /** What a line's links break on their own: "not an asset" with a link, both links, or a link on the wrong side. */
+    private fun refusal(
+        line: InvoiceLine,
+        direction: InvoiceDirection,
+    ): Pair<AssetError, Int>? {
+        val error =
+            when {
+                line.notAsset && (line.assetId != null || line.soldAssetId != null) -> AssetError.LINE_NOT_ASSET
+                line.assetId != null && line.soldAssetId != null -> AssetError.LINE_TAKEN
+                line.assetId != null && direction != InvoiceDirection.INBOUND -> AssetError.PURCHASE_LINE_ONLY
+                line.soldAssetId != null && direction != InvoiceDirection.OUTBOUND -> AssetError.SALE_LINE_ONLY
+                else -> null
+            }
+        return error?.let { it to line.lineNo }
+    }
+
+    /** Two lines of one sale selling the same asset. */
+    private fun soldTwice(invoice: Invoice): Pair<AssetError, Int>? =
+        invoice.lines
             .filter { it.soldAssetId != null }
             .groupBy { it.soldAssetId }
             .values
             .firstOrNull { it.size > 1 }
-            ?.let { throw AssetError.ALREADY_SOLD.exception("line" to it.last().lineNo) }
+            ?.let { AssetError.ALREADY_SOLD to it.last().lineNo }
+
+    /** A new link naming an asset that does not exist, or one another live sale already sells. */
+    private fun unknownOrSold(
+        before: Invoice,
+        after: Invoice,
+    ): Pair<AssetError, Int>? {
         val added = AssetLinkCarry.links(after.lines) - AssetLinkCarry.links(before.lines)
-        if (added.isEmpty()) return
+        if (added.isEmpty()) return null
         val ids = added.map { it.first }.toSet()
         val known = records.findAll(ids).map { it.id }.toSet()
         val soldElsewhere =
@@ -55,20 +87,14 @@ class InvoiceAssetLinks(
                 .filter { it.direction == AssetLinkDirection.SALE && it.live && it.ref.invoiceId != after.id.value }
                 .map { it.assetId }
                 .toSet()
-        for ((assetId, direction) in added) {
-            val no = "line" to lineNaming(after.lines, assetId, direction)
-            if (assetId !in known) throw AssetError.UNKNOWN.exception(no)
-            if (assetId in soldElsewhere) throw AssetError.ALREADY_SOLD.exception(no)
-        }
-    }
-
-    /** The owner linked lines of [after] again: the links a NAV re-read lost on it are settled. */
-    fun settled(
-        before: List<InvoiceLine>,
-        after: Invoice,
-    ) {
-        (AssetLinkCarry.links(after.lines) - AssetLinkCarry.links(before)).forEach { (assetId, _) ->
-            records.relinked(assetId, after.id.value)
+        return added.firstNotNullOfOrNull { (assetId, direction) ->
+            val error =
+                when (assetId) {
+                    !in known -> AssetError.UNKNOWN
+                    in soldElsewhere -> AssetError.ALREADY_SOLD
+                    else -> null
+                }
+            error?.let { it to lineNaming(after.lines, assetId, direction) }
         }
     }
 
@@ -110,10 +136,9 @@ class InvoiceAssetLinkWriter(
         val linked =
             if (direction == AssetLinkDirection.PURCHASE) line.copy(assetId = assetId) else line.copy(soldAssetId = assetId)
         val updated = invoice.copy(lines = invoice.lines.map { if (it.lineNo == line.lineNo) linked else it })
-        rules.check(invoice, updated)
+        rules.applied(invoice, updated)
         // The lines differ, so the version moves on: a page opened before cannot write the link away.
         repo.save(updated, withLines = true)
-        rules.settled(invoice.lines, updated)
     }
 
     override fun unlink(

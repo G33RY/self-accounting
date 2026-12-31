@@ -41,8 +41,7 @@ class NavLines(
     ): Boolean {
         val taken = takenOver(invoice, nav) ?: return false
         tx.executeWithoutResult {
-            repo.save(forints.of(taken), withLines = true)
-            assetLinks.recordLost(invoice.id, invoice.lines, taken.lines)
+            saved(invoice, forints.of(taken))
             audit.record(
                 actor,
                 AuditAction.INVOICE_LINES_FROM_NAV,
@@ -55,6 +54,18 @@ class NavLines(
         return true
     }
 
+    /**
+     * Saves [after], whose lines NAV's replaced those of [before], recording each asset link the new lines could not
+     * carry as lost (it waits for the owner). Run in a transaction.
+     */
+    fun saved(
+        before: Invoice,
+        after: Invoice,
+    ) {
+        repo.save(after, withLines = true)
+        assetLinks.recordLost(before.id, before.lines, after.lines)
+    }
+
     /** What follows from [invoice]'s new NAV data: its partner link and treatments, then the returns (a filed one is alerted). */
     fun recompute(
         invoice: Invoice,
@@ -65,6 +76,12 @@ class NavLines(
     }
 
     companion object {
+        /** [a] and [b] carry the same figures: rate, net, VAT and gross, as [InvoiceFields.string] writes a line. */
+        fun sameFigures(
+            a: InvoiceLine,
+            b: InvoiceLine,
+        ): Boolean = InvoiceFields.string(listOf(a)) == InvoiceFields.string(listOf(b))
+
         /** [invoice] with [nav] as its lines, or null when its lines stay: the owner typed them, or they are NAV's already. */
         fun takenOver(
             invoice: Invoice,
@@ -76,7 +93,7 @@ class NavLines(
             val unmatched = invoice.lines.filter { ownerClassified }.toMutableList()
             val classified =
                 nav.map { line ->
-                    val same = unmatched.firstOrNull { InvoiceFields.sameFigures(it, line) } ?: return@map line
+                    val same = unmatched.firstOrNull { sameFigures(it, line) } ?: return@map line
                     unmatched.remove(same)
                     line.copy(
                         vatTreatment = same.vatTreatment,

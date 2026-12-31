@@ -198,12 +198,6 @@ object InvoiceFields {
             }
         }
 
-    /** [a] and [b] carry the same figures: rate, net, VAT and gross, as [string] writes a line. */
-    fun sameFigures(
-        a: InvoiceLine,
-        b: InvoiceLine,
-    ): Boolean = string(listOf(a)) == string(listOf(b))
-
     /** [invoice] with the named fields taken from [from]; the HUF amounts follow in the caller. */
     fun take(
         invoice: Invoice,
