@@ -176,7 +176,8 @@ class AssetNavIT : IntegrationTest() {
         mockMvc.delete("/api/v1/assets/$bag/lost-links/$id").andExpect { status { isOk() } }
         settle()
         storedVat("2026-11-01") shouldNotContain "ASSET_LINK_LOST"
-        count("audit_log", "action = 'ASSET_CHANGED'") shouldBe 3
+        // Two assets created, and one lost link dismissed.
+        count("audit_log", "subject_type = 'asset'") shouldBe 3
     }
 
     @Test

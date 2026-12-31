@@ -225,7 +225,8 @@ class AssetIT : IntegrationTest() {
         create(laptopId, key = key).andExpect { status { isCreated() } }
         count("asset", "true") shouldBe 1
         create(laptopId, name = "Another").andExpect { status { isBadRequest() } }
-        count("audit_log", "action = 'ASSET_CHANGED'") shouldBe 1
+        // The asset's history holds one entry: it was created once, the repeated request made nothing new.
+        count("audit_log", "subject_type = 'asset'") shouldBe 1
     }
 
     @Test
@@ -373,10 +374,11 @@ class AssetIT : IntegrationTest() {
         setLine(saleId, saleLine(",\"soldAssetId\":\"$id\"")).andExpect { status { isOk() } }
         patchAsset(id, """{"disposed":true,"disposedOn":"2026-12-05"}""", version = 5).andExpect { status { isBadRequest() } }
 
-        count("audit_log", "action = 'ASSET_CHANGED'") shouldBe 5
+        // Created, re-dated, disposed of, disposal taken back, and sold by the sale line; the refused changes wrote nothing.
+        count("audit_log", "subject_type = 'asset'") shouldBe 6
         mockMvc.get("/api/v1/assets/$id/history").andExpect {
             status { isOk() }
-            jsonPath("$.length()") { value(5) }
+            jsonPath("$.length()") { value(6) }
         }
     }
 

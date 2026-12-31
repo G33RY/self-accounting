@@ -217,4 +217,129 @@ class AssetHistoryIT : IntegrationTest() {
         titles(assetHistory(id)).first() shouldBe "Invoice line taken off the asset"
         titles(invoiceHistory(invoiceId)) shouldContain "Line taken off an asset"
     }
+    /** Sets invoice [id]'s lines as the owner would on the invoice page. */
+    private fun setLines(
+        id: String,
+        lines: String,
+        status: String? = null,
+    ) = mockMvc
+        .patch("/api/v1/invoices/$id") {
+            ifMatch(mockMvc.currentETag("/api/v1/invoices/$id"))
+            contentType = MediaType.APPLICATION_JSON
+            content =
+                """{"billingKind":"ONE_OFF","lines":[$lines],${status?.let { "\"status\":\"$it\"," } ?: ""}""" +
+                """"reason":"the owner sets the lines as the paper document shows"}"""
+        }.andExpect { status { isOk() } }
+        .also { settle() }
+
+    private fun purchaseLine(
+        description: String,
+        extra: String = "",
+    ) = """{"description":"$description","vatRate":0.27,"netAmount":"200000","vatAmount":"54000","grossAmount":"254000",""" +
+        """"vatTreatment":"DOMESTIC_PURCHASE"$extra}"""
+
+    private fun saleLine(extra: String = "") =
+        """{"description":"Used laptop","vatRate":0.27,"netAmount":"150000","vatAmount":"40500","grossAmount":"190500",""" +
+            """"vatTreatment":"DOMESTIC_SALE"$extra}"""
+
+    private fun count(where: String): Int = jdbc.sql("select count(*) from audit_log where $where").query(Int::class.java).single()
+
+    private fun invoiceVersion(id: String): Int = JsonPath.read(mockMvc.get("/api/v1/invoices/$id").andReturn().response.contentAsString, "$.version")
+
+    // Two lines of one asset on one invoice count as two: dropping one of them is a change, renumbering them is not.
+    @Test
+    fun `dropping one of two lines of the same asset on one invoice says so, renumbering them does not`() {
+        val invoiceId = purchase("LAP-0077")
+        setLines(invoiceId, purchaseLine("Laptop") + "," + purchaseLine("Docking station"))
+        val id = create(invoiceId)
+        mockMvc
+            .post("/api/v1/assets/$id/lines") {
+                idempotencyKey()
+                contentType = MediaType.APPLICATION_JSON
+                content = """{"invoiceId":"$invoiceId","lineNo":2}"""
+            }.andExpect { status { isOk() } }
+        settle()
+        val before = titles(assetHistory(id)).size
+
+        setLines(invoiceId, purchaseLine("Docking station", ",\"assetId\":\"$id\"") + "," + purchaseLine("Laptop", ",\"assetId\":\"$id\""))
+        titles(assetHistory(id)).size shouldBe before
+
+        setLines(invoiceId, purchaseLine("Laptop", ",\"assetId\":\"$id\""))
+        titles(assetHistory(id)).first() shouldBe "Invoice line taken off the asset"
+        titles(assetHistory(id)).size shouldBe before + 1
+        titles(invoiceHistory(invoiceId)) shouldContain "Line taken off an asset"
+    }
+
+    // The owner's decision of 2026-12-31: "Keep the asset's name" in the invoice's history once the asset is deleted.
+    @Test
+    fun `an invoice's history still names an asset deleted since`() {
+        val invoiceId = purchase("LAP-0077")
+        val id = create(invoiceId)
+
+        mockMvc.delete("/api/v1/assets/$id").andExpect { status { isNoContent() } }
+        settle()
+
+        val history = invoiceHistory(invoiceId)
+        titles(history).first() shouldBe "Line taken off an asset"
+        details(history, 0) shouldContainExactlyInAnyOrder listOf("Line: 1", "Asset: Laptop (no longer exists)")
+    }
+
+    // Deleting an asset takes it off a cancelled sale's line too: that line no longer sells it, it was never in it.
+    @Test
+    fun `deleting an asset a cancelled sale named says the sale line no longer sells it`() {
+        val id = create(purchase("LAP-0077"))
+        val saleId = sale()
+        setLines(saleId, saleLine(",\"soldAssetId\":\"$id\""), status = "CANCELLED")
+
+        mockMvc.delete("/api/v1/assets/$id").andExpect { status { isNoContent() } }
+        settle()
+
+        titles(invoiceHistory(saleId)).first() shouldBe "Line no longer sells an asset"
+    }
+
+    @Test
+    fun `an asset patch that changes nothing writes nothing`() {
+        val id = create(purchase("LAP-0077"))
+
+        patchAsset(id, """{"name":"Laptop"}""")
+
+        titles(assetHistory(id)) shouldBe listOf("Asset created from an invoice line")
+    }
+
+    @Test
+    fun `a line mark is refused on a page opened before, on a line that does not exist and against the rules`() {
+        val saleId = sale()
+        val stale = mockMvc.currentETag("/api/v1/invoices/$saleId")
+        mark(saleId, """{"notAsset":true}""").andExpect { status { isOk() } }
+
+        mockMvc
+            .put("/api/v1/invoices/$saleId/lines/1/asset-mark") {
+                ifMatch(stale)
+                contentType = MediaType.APPLICATION_JSON
+                content = """{"notAsset":false}"""
+            }.andExpect { status { isConflict() } }
+        mockMvc
+            .put("/api/v1/invoices/$saleId/lines/9/asset-mark") {
+                ifMatch(mockMvc.currentETag("/api/v1/invoices/$saleId"))
+                contentType = MediaType.APPLICATION_JSON
+                content = """{"notAsset":true}"""
+            }.andExpect { status { isNotFound() } }
+        val id = create(purchase("LAP-0077"))
+        mark(saleId, """{"soldAssetId":"$id","notAsset":true}""").andExpect {
+            status { isBadRequest() }
+            jsonPath("$.params.line") { value(1) }
+        }
+    }
+
+    @Test
+    fun `the same line mark twice moves the version on once and writes one entry`() {
+        val id = purchase("CAB-0001")
+        val version = invoiceVersion(id)
+
+        mark(id, """{"notAsset":true}""").andExpect { status { isOk() } }
+        mark(id, """{"notAsset":true}""").andExpect { status { isOk() } }
+
+        invoiceVersion(id) shouldBe version + 1
+        count("action = 'INVOICE_LINE_NOT_ASSET' and subject_id = '$id'") shouldBe 1
+    }
 }
