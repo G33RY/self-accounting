@@ -126,7 +126,7 @@ class AssetIT : IntegrationTest() {
                 idempotencyKey()
                 ifMatch(mockMvc.currentETag("/api/v1/invoices/$stornoId"))
                 contentType = MediaType.APPLICATION_JSON
-                content = """{"overrideReason":"the storno reverses the invoice in full"}"""
+                content = """{"override":true,"reason":"the storno reverses the invoice in full"}"""
             }.andExpect { status { isOk() } }
 
     private fun vatFilingId(periodStart: String): UUID =
