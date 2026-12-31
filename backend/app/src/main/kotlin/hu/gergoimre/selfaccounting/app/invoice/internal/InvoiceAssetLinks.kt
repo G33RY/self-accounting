@@ -6,6 +6,7 @@ import hu.gergoimre.selfaccounting.app.asset.api.AssetLineRef
 import hu.gergoimre.selfaccounting.app.asset.api.AssetLinkDirection
 import hu.gergoimre.selfaccounting.app.asset.api.AssetLinkWriter
 import hu.gergoimre.selfaccounting.app.asset.api.AssetRecords
+import hu.gergoimre.selfaccounting.app.audit.api.AuditLog
 import hu.gergoimre.selfaccounting.app.invoice.api.Invoice
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceDirection
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
@@ -38,6 +39,19 @@ class InvoiceAssetLinks(
             records.relinked(assetId, after.id.value)
         }
     }
+
+    /** The history entries, on the invoice and on each asset, of the owner changing [before]'s links to [after]'s. */
+    fun history(
+        before: Invoice,
+        after: Invoice,
+    ): List<AssetLinkEntry> {
+        val ids = (AssetLinkCarry.links(before.lines) + AssetLinkCarry.links(after.lines)).map { it.first }.toSet()
+        if (ids.isEmpty()) return emptyList()
+        return InvoiceAssetHistory.changed(after.id, before.lines, after.lines, names(ids))
+    }
+
+    /** The name of each of [ids] that exists. */
+    fun names(ids: Set<AssetId>): Map<AssetId, String> = records.findAll(ids).associate { it.id to it.name }
 
     private fun check(
         before: Invoice,
@@ -117,17 +131,22 @@ class InvoiceAssetLinks(
             .lineNo
 }
 
-/** Writes asset links on single invoice lines for the asset library, by the rules of [InvoiceAssetLinks]. */
+/**
+ * Writes asset links on single invoice lines for the asset library, by the rules of [InvoiceAssetLinks]. The asset
+ * library writes the asset's history entry; this writes the invoice's.
+ */
 @Component
 class InvoiceAssetLinkWriter(
     private val repo: Invoices,
     private val rules: InvoiceAssetLinks,
     private val followUps: InvoiceChangeFollowUps,
+    private val audit: AuditLog,
 ) : AssetLinkWriter {
     override fun link(
         assetId: AssetId,
         ref: AssetLineRef,
         direction: AssetLinkDirection,
+        actor: String,
     ) {
         val (invoice, line) = locked(ref)
         val no = "line" to line.lineNo
@@ -139,20 +158,41 @@ class InvoiceAssetLinkWriter(
         rules.applied(invoice, updated)
         // The lines differ, so the version moves on: a page opened before cannot write the link away.
         repo.save(updated, withLines = true)
+        recordOnInvoice(invoice, line.lineNo, assetId, direction, linked = true, actor)
     }
 
+    /** Takes [assetId] off line [ref], on whichever side the line names it. */
     override fun unlink(
         assetId: AssetId,
         ref: AssetLineRef,
+        actor: String,
     ) {
         val (invoice, line) = locked(ref)
-        if (line.assetId != assetId && line.soldAssetId != assetId) throw AssetError.LINE_NOT_LINKED.exception("line" to line.lineNo)
+        val direction =
+            when (assetId) {
+                line.assetId -> AssetLinkDirection.PURCHASE
+                line.soldAssetId -> AssetLinkDirection.SALE
+                else -> throw AssetError.LINE_NOT_LINKED.exception("line" to line.lineNo)
+            }
         val unlinked =
             line.copy(
                 assetId = line.assetId.takeIf { it != assetId },
                 soldAssetId = line.soldAssetId.takeIf { it != assetId },
             )
         repo.save(invoice.copy(lines = invoice.lines.map { if (it.lineNo == line.lineNo) unlinked else it }), withLines = true)
+        recordOnInvoice(invoice, line.lineNo, assetId, direction, linked = false, actor)
+    }
+
+    private fun recordOnInvoice(
+        invoice: Invoice,
+        lineNo: Int,
+        assetId: AssetId,
+        direction: AssetLinkDirection,
+        linked: Boolean,
+        actor: String,
+    ) {
+        val name = rules.names(setOf(assetId))[assetId]
+        InvoiceAssetHistory.onInvoice(invoice.id, lineNo, assetId, name, direction, linked).record(audit, actor)
     }
 
     override fun changed(

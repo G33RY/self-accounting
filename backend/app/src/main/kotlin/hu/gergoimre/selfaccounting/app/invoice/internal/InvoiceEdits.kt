@@ -51,6 +51,8 @@ class InvoiceEdits(
         val humanClassified: Boolean,
         /** The owner changed a line's asset link or "no asset" mark, which no field diff shows. */
         val assetLinksChanged: Boolean,
+        /** What the changed asset links say in the invoice's history and in each asset's. */
+        val assetHistory: List<AssetLinkEntry>,
     ) {
         /** Whether the returns may change: a field, a hand classification or an asset link. */
         val changed: Boolean get() = changes.isNotEmpty() || humanClassified || assetLinksChanged
@@ -89,7 +91,8 @@ class InvoiceEdits(
         }
         updated = updated.copy(fieldSources = current.fieldSources + changes.keys.associateWith { FieldSource.OWNER })
         val assetLinksChanged = lines != null && assetMarks(current.lines) != assetMarks(updated.lines)
-        return Correction(updated, changes, navChanged, reason, humanClassified, assetLinksChanged)
+        val assetHistory = if (assetLinksChanged) assetLinks.history(current, updated) else emptyList()
+        return Correction(updated, changes, navChanged, reason, humanClassified, assetLinksChanged, assetHistory)
     }
 
     /** Confirming goes through its own action, a currency is an ISO 4217 code and the rate source one of [FxRateSource]. */

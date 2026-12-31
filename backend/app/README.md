@@ -627,7 +627,11 @@ what the VAT return needs.
   moves the invoice's version on, so a page opened before gets `409` instead of wiping it. A line can
   instead be marked `notAsset`. A sale line names the asset it sells (`soldAssetId`): the asset is
   then `SOLD`, derived from that live link and never stored; the sale invoice being cancelled makes
-  it `IN_USE` again.
+  it `IN_USE` again. The invoice page sets these two marks with
+  `PUT /invoices/{id}/lines/{lineNo}/asset-mark` (`If-Match`; body `soldAssetId`, `notAsset`, a field
+  left out is cleared), which changes only that line: the invoice's classification and other lines
+  stay as they are. A mark that changes nothing writes nothing; an unknown line is `404`
+  `LINE_NOT_FOUND`, a mark against the rules `400` naming the line.
 - **Deducted VAT** comes from the filing module (`AssetDeductions`): in forints, or unknown with its
   reason (the invoice not reviewed yet, or another blocking issue), never 0. A line of a cancelled or
   reversed invoice counts for nothing (`LINE_CANCELLED`).
@@ -639,7 +643,7 @@ what the VAT return needs.
 - **The VAT return.** Row 77 (of row 76) holds the base and deducted VAT of the period's lines that
   are in an asset. A purchase storno of a later period goes to row 31; one in the same period takes
   row 77 line by line, else `ASSET_CHAIN_UNMAPPED` blocks. A goods purchase line in no asset and not
-  marked `notAsset` gives the non-blocking `ASSET_UNDECIDED_GOODS` ("row 77 may be incomplete").
+  marked `notAsset` gives the non-blocking `ASSET_UNDECIDED_GOODS` ("line 77 may be incomplete").
 - **Questions the owner answers.** Selling an asset inside its adjustment period, and leaving the VAT
   scheme, block the return with `CAPITAL_ASSET_ADJUSTMENT_UNANSWERED` until answered: no adjustment,
   VAT to pay back (row 35, base and tax) or a further deduction (row 75, tax). The app never works the
@@ -651,8 +655,15 @@ what the VAT return needs.
   non-taxable sales.
 
 Permissions are `accounting:asset:read` and `accounting:asset:write`. Every change is in the audit
-log (`assetEvent`: created, changed with its fields before → after, deleted, line added or removed,
-lost link dismissed).
+log under an action of its own, on both sides: the asset's history (`ASSET_CREATED`, `ASSET_CHANGED`
+with its fields before → after, `ASSET_DISPOSED`, `ASSET_DISPOSAL_TAKEN_BACK`, `ASSET_LINE_ADDED`,
+`ASSET_LINE_REMOVED`, `ASSET_SOLD`, `ASSET_SALE_UNLINKED`, `ASSET_LOST_LINK_DISMISSED`,
+`ASSET_DELETED`) and the invoice's (`INVOICE_LINE_IN_ASSET`, `INVOICE_LINE_OUT_OF_ASSET`,
+`INVOICE_LINE_SELLS_ASSET`, `INVOICE_LINE_SALE_UNLINKED`, `INVOICE_LINE_NOT_ASSET`,
+`INVOICE_LINE_NOT_ASSET_UNDONE`), each naming the line and the asset. An invoice entry keeps the
+asset's name, so its history still names an asset deleted since. A correction compares each asset's
+lines as line numbers, so renumbering lines writes nothing. A change that changes nothing writes
+nothing and recalculates no return.
 
 ## Owner decisions seed
 

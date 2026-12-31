@@ -34,7 +34,8 @@ interface AssetLines {
 
 /**
  * Writes the links of invoice lines to assets, implemented by the invoice module. [link] and [unlink] write in the
- * caller's transaction and move the invoice's version on; [changed] then works out the returns again.
+ * caller's transaction, move the invoice's version on and say so in the invoice's history as done by [actor];
+ * [changed] then works out the returns again.
  */
 interface AssetLinkWriter {
     /**
@@ -45,12 +46,14 @@ interface AssetLinkWriter {
         assetId: AssetId,
         ref: AssetLineRef,
         direction: AssetLinkDirection,
+        actor: String,
     )
 
     /** Takes [assetId] off line [ref]; refused when the line does not name it. */
     fun unlink(
         assetId: AssetId,
         ref: AssetLineRef,
+        actor: String,
     )
 
     /** Assets of [invoiceIds] changed: their returns are worked out again (a filed one gets a revising version). */

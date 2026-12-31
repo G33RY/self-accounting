@@ -80,7 +80,14 @@ class AssetHistoryIT : IntegrationTest() {
         id: String,
         body: String,
     ) {
-        val version: Int = JsonPath.read(mockMvc.get("/api/v1/assets/$id").andReturn().response.contentAsString, "$.version")
+        val version: Int =
+            JsonPath.read(
+                mockMvc
+                    .get("/api/v1/assets/$id")
+                    .andReturn()
+                    .response.contentAsString,
+                "$.version",
+            )
         mockMvc
             .patch("/api/v1/assets/$id") {
                 ifMatch(ETagSupport.toETag(version))
@@ -101,7 +108,13 @@ class AssetHistoryIT : IntegrationTest() {
             content = body
         }.also { settle() }
 
-    private fun assetHistory(id: String): String = mockMvc.get("/api/v1/assets/$id/history").andExpect { status { isOk() } }.andReturn().response.contentAsString
+    private fun assetHistory(id: String): String =
+        mockMvc
+            .get("/api/v1/assets/$id/history")
+            .andExpect {
+                status { isOk() }
+            }.andReturn()
+            .response.contentAsString
 
     private fun invoiceHistory(id: String): String =
         mockMvc
@@ -169,14 +182,22 @@ class AssetHistoryIT : IntegrationTest() {
     @Test
     fun `marking a line not an asset changes nothing else on the invoice and says so in its history`() {
         val id = purchase("CAB-0001")
-        val before = mockMvc.get("/api/v1/invoices/$id").andReturn().response.contentAsString
+        val before =
+            mockMvc
+                .get("/api/v1/invoices/$id")
+                .andReturn()
+                .response.contentAsString
 
         mark(id, """{"notAsset":true}""").andExpect {
             status { isOk() }
             jsonPath("$.lines[0].notAsset") { value(true) }
         }
 
-        val after = mockMvc.get("/api/v1/invoices/$id").andReturn().response.contentAsString
+        val after =
+            mockMvc
+                .get("/api/v1/invoices/$id")
+                .andReturn()
+                .response.contentAsString
         JsonPath.read<String>(after, "$.classificationStatus") shouldBe JsonPath.read(before, "$.classificationStatus")
         JsonPath.read<Any?>(after, "$.lines[0].treatmentBasis") shouldBe JsonPath.read(before, "$.lines[0].treatmentBasis")
         val history = invoiceHistory(id)
@@ -217,6 +238,7 @@ class AssetHistoryIT : IntegrationTest() {
         titles(assetHistory(id)).first() shouldBe "Invoice line taken off the asset"
         titles(invoiceHistory(invoiceId)) shouldContain "Line taken off an asset"
     }
+
     /** Sets invoice [id]'s lines as the owner would on the invoice page. */
     private fun setLines(
         id: String,
@@ -244,7 +266,14 @@ class AssetHistoryIT : IntegrationTest() {
 
     private fun count(where: String): Int = jdbc.sql("select count(*) from audit_log where $where").query(Int::class.java).single()
 
-    private fun invoiceVersion(id: String): Int = JsonPath.read(mockMvc.get("/api/v1/invoices/$id").andReturn().response.contentAsString, "$.version")
+    private fun invoiceVersion(id: String): Int =
+        JsonPath.read(
+            mockMvc
+                .get("/api/v1/invoices/$id")
+                .andReturn()
+                .response.contentAsString,
+            "$.version",
+        )
 
     // Two lines of one asset on one invoice count as two: dropping one of them is a change, renumbering them is not.
     @Test

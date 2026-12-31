@@ -21,6 +21,7 @@ import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceError
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceFields
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceFilter
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
+import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceLineAssetMark
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceList
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoicePatch
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceService
@@ -46,6 +47,7 @@ import org.springframework.web.bind.annotation.GetMapping
 import org.springframework.web.bind.annotation.PatchMapping
 import org.springframework.web.bind.annotation.PathVariable
 import org.springframework.web.bind.annotation.PostMapping
+import org.springframework.web.bind.annotation.PutMapping
 import org.springframework.web.bind.annotation.RequestBody
 import org.springframework.web.bind.annotation.RequestMapping
 import org.springframework.web.bind.annotation.RequestParam
@@ -133,6 +135,23 @@ class InvoiceController(
         ifMatch: IfMatch,
     ): ResponseEntity<InvoiceDetail> =
         invoices.patch(InvoiceId(id), patch, Actor.current(), ifMatch).let {
+            versioned(details.of(it.invoice, it.filingImpact), it.invoice.version)
+        }
+
+    @Operation(
+        summary =
+            "Set one line's asset mark: the asset a sale line sells, or that the line is no asset. Changes nothing else on " +
+                "the invoice; the returns are recomputed at once.",
+    )
+    @HasAuthority(InvoiceAuthorities.WRITE)
+    @PutMapping("/{id}/lines/{lineNo}/asset-mark")
+    fun markAsset(
+        @PathVariable id: UUID,
+        @PathVariable lineNo: Int,
+        @RequestBody mark: InvoiceLineAssetMark,
+        ifMatch: IfMatch,
+    ): ResponseEntity<InvoiceDetail> =
+        invoices.markAsset(InvoiceId(id), lineNo, mark, Actor.current(), ifMatch).let {
             versioned(details.of(it.invoice, it.filingImpact), it.invoice.version)
         }
 

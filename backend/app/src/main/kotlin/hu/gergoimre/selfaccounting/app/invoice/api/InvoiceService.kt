@@ -6,6 +6,7 @@ import hu.gergoimre.selfaccounting.app.document.api.DocumentId
 import hu.gergoimre.selfaccounting.app.document.api.IncomingFile
 import hu.gergoimre.selfaccounting.app.inbox.events.QuestionAnswered
 import hu.gergoimre.selfaccounting.app.invoice.internal.DocumentInvoiceDrafts
+import hu.gergoimre.selfaccounting.app.invoice.internal.InvoiceAssetMarks
 import hu.gergoimre.selfaccounting.app.invoice.internal.InvoiceClassifier
 import hu.gergoimre.selfaccounting.app.invoice.internal.NavInvoiceImports
 import hu.gergoimre.selfaccounting.app.invoice.internal.OwnerInvoiceChanges
@@ -122,6 +123,7 @@ class InvoiceService(
     private val navImports: NavInvoiceImports,
     private val changes: OwnerInvoiceChanges,
     private val core: CoreInvoices,
+    private val assetMarks: InvoiceAssetMarks,
 ) {
     fun get(id: InvoiceId): Invoice = repo.existing(id)
 
@@ -181,6 +183,15 @@ class InvoiceService(
         actor: String,
         ifMatch: IfMatch,
     ): InvoiceUpdate = changes.patch(id, patch, actor, ifMatch)
+
+    /** Sets one line's asset mark (the asset a sale line sells, or "not an asset"), changing nothing else on the invoice. */
+    fun markAsset(
+        id: InvoiceId,
+        lineNo: Int,
+        mark: InvoiceLineAssetMark,
+        actor: String,
+        ifMatch: IfMatch,
+    ): InvoiceUpdate = assetMarks.mark(id, lineNo, mark, actor, ifMatch)
 
     /**
      * The owner confirms the invoice's data. Refused while a BLOCKING check fails, unless

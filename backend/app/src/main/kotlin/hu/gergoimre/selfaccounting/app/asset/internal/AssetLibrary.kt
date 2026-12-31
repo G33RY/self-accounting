@@ -1,5 +1,6 @@
 package hu.gergoimre.selfaccounting.app.asset.internal
 
+import hu.gergoimre.selfaccounting.app.asset.api.ASSET_AUDIT_SUBJECT
 import hu.gergoimre.selfaccounting.app.asset.api.Asset
 import hu.gergoimre.selfaccounting.app.asset.api.AssetCreate
 import hu.gergoimre.selfaccounting.app.asset.api.AssetDeductions
@@ -45,7 +46,7 @@ class AssetLibrary(
     fun get(id: AssetId): AssetView = views.of(listOf(existing(id))).single()
 
     /** The asset's changes, newest first. */
-    fun history(id: AssetId): List<AuditEntry> = audit.ofSubject(SUBJECT, existing(id).id, HISTORY_LIMIT)
+    fun history(id: AssetId): List<AuditEntry> = audit.ofSubject(ASSET_AUDIT_SUBJECT, existing(id).id, HISTORY_LIMIT)
 
     /** A new asset made of line [AssetCreate.lineNo] of purchase [AssetCreate.invoiceId]. */
     fun create(
@@ -65,43 +66,55 @@ class AssetLibrary(
             )
         tx.executeWithoutResult {
             repository.insert(asset)
-            links.link(asset.id, ref, AssetLinkDirection.PURCHASE)
-            audit.record(actor, AuditAction.ASSET_CHANGED, SUBJECT, asset.id, fields(asset) + event("CREATED", ref))
+            links.link(asset.id, ref, AssetLinkDirection.PURCHASE, actor)
+            record(actor, AuditAction.ASSET_CREATED, asset.id, fields(asset) + line(ref))
         }
         links.changed(listOf(ref.invoiceId), actor)
         return get(asset.id)
     }
 
-    /** Renames, re-dates, re-kinds or disposes of asset [id], only while it is at the version the owner saw. */
+    /**
+     * Renames, re-dates, re-kinds or disposes of asset [id], only while it is at the version the owner saw. A patch
+     * that changes nothing writes nothing.
+     */
     fun patch(
         id: AssetId,
         patch: AssetPatch,
         actor: String,
         ifMatch: IfMatch,
     ): AssetView {
-        tx.executeWithoutResult {
-            val current = existing(id)
-            ifMatch.check(current.version)
-            val disposedOn =
-                when (patch.disposed) {
-                    true -> patch.disposedOn ?: throw AssetError.DISPOSED_ON_REQUIRED.exception()
-                    false -> null
-                    null -> current.disposedOn
-                }
-            if (patch.disposed == true && sold(id)) throw AssetError.SOLD_NOT_DISPOSABLE.exception("id" to id)
-            val updated =
-                current.copy(
-                    name = patch.name?.let(::validName) ?: current.name,
-                    kind = patch.kind ?: current.kind,
-                    inUseFrom = patch.inUseFrom ?: current.inUseFrom,
-                    disposedOn = disposedOn,
-                )
-            if (!repository.update(updated, current.version)) IfMatch.lostRace(current.version)
-            val details = mapOf(ASSET_EVENT to "CHANGED", "changes" to changes(current, updated))
-            audit.record(actor, AuditAction.ASSET_CHANGED, SUBJECT, id, details)
-        }
-        links.changed(invoicesOf(id), actor)
+        val changed = tx.execute { patched(id, patch, actor, ifMatch) } == true
+        if (changed) links.changed(invoicesOf(id), actor)
         return get(id)
+    }
+
+    /** Writes [patch] on asset [id] in the caller's transaction; false when it changes nothing. */
+    private fun patched(
+        id: AssetId,
+        patch: AssetPatch,
+        actor: String,
+        ifMatch: IfMatch,
+    ): Boolean {
+        val current = existing(id)
+        ifMatch.check(current.version)
+        val disposedOn =
+            when (patch.disposed) {
+                true -> patch.disposedOn ?: throw AssetError.DISPOSED_ON_REQUIRED.exception()
+                false -> null
+                null -> current.disposedOn
+            }
+        if (patch.disposed == true && sold(id)) throw AssetError.SOLD_NOT_DISPOSABLE.exception("id" to id)
+        val updated =
+            current.copy(
+                name = patch.name?.let(::validName) ?: current.name,
+                kind = patch.kind ?: current.kind,
+                inUseFrom = patch.inUseFrom ?: current.inUseFrom,
+                disposedOn = disposedOn,
+            )
+        if (updated == current) return false
+        if (!repository.update(updated, current.version)) IfMatch.lostRace(current.version)
+        record(actor, patchAction(current, updated), id, mapOf("changes" to changes(current, updated)))
+        return true
     }
 
     /** Deletes an asset entered by mistake; refused once a live sale names it or the owner answered its sale's question. */
@@ -117,9 +130,9 @@ class AssetLibrary(
                     if (named.any { line -> line.direction == AssetLinkDirection.SALE && line.live } || deductions.saleAnswered(id)) {
                         throw AssetError.IN_USE.exception("id" to id)
                     }
-                    named.forEach { line -> links.unlink(id, line.ref) }
+                    named.forEach { line -> links.unlink(id, line.ref, actor) }
                     repository.delete(id)
-                    audit.record(actor, AuditAction.ASSET_CHANGED, SUBJECT, id, fields(asset) + mapOf(ASSET_EVENT to "DELETED"))
+                    record(actor, AuditAction.ASSET_DELETED, id, fields(asset))
                     named.map { line -> line.ref.invoiceId }.distinct()
                 },
             ) { "the transaction returned nothing" }
@@ -135,8 +148,8 @@ class AssetLibrary(
         val ref = ref(request.invoiceId, request.lineNo)
         tx.executeWithoutResult {
             existing(id)
-            links.link(id, ref, AssetLinkDirection.PURCHASE)
-            audit.record(actor, AuditAction.ASSET_CHANGED, SUBJECT, id, event("LINE_ADDED", ref))
+            links.link(id, ref, AssetLinkDirection.PURCHASE, actor)
+            record(actor, AuditAction.ASSET_LINE_ADDED, id, line(ref))
         }
         links.changed(listOf(ref.invoiceId), actor)
         return get(id)
@@ -150,8 +163,8 @@ class AssetLibrary(
     ): AssetView {
         tx.executeWithoutResult {
             existing(id)
-            links.unlink(id, ref)
-            audit.record(actor, AuditAction.ASSET_CHANGED, SUBJECT, id, event("LINE_REMOVED", ref))
+            links.unlink(id, ref, actor)
+            record(actor, AuditAction.ASSET_LINE_REMOVED, id, line(ref))
         }
         links.changed(listOf(ref.invoiceId), actor)
         return get(id)
@@ -168,8 +181,7 @@ class AssetLibrary(
             if (repository.clearLost(id, invoiceId) == 0) {
                 throw AssetError.LOST_LINK_NOT_FOUND.exception("id" to id, "invoiceId" to invoiceId)
             }
-            val details = mapOf(ASSET_EVENT to "LOST_LINK_DISMISSED", "invoiceId" to invoiceId)
-            audit.record(actor, AuditAction.ASSET_CHANGED, SUBJECT, id, details)
+            record(actor, AuditAction.ASSET_LOST_LINK_DISMISSED, id, mapOf("invoiceId" to invoiceId))
         }
         links.changed(listOf(invoiceId), actor)
         return get(id)
@@ -211,15 +223,28 @@ class AssetLibrary(
             .mapValues { (field, value) -> mapOf("before" to old[field], "after" to value) }
     }
 
-    private fun event(
-        event: String,
-        ref: AssetLineRef,
-    ): Map<String, Any?> = mapOf(ASSET_EVENT to event, "invoiceId" to ref.invoiceId, "line" to ref.lineNo)
+    private fun line(ref: AssetLineRef): Map<String, Any?> = mapOf("invoiceId" to ref.invoiceId, "line" to ref.lineNo)
+
+    private fun record(
+        actor: String,
+        action: AuditAction,
+        id: AssetId,
+        details: Map<String, Any?>,
+    ) = audit.record(actor, action, ASSET_AUDIT_SUBJECT, id, details)
 
     private companion object {
-        const val SUBJECT = "asset"
-        const val ASSET_EVENT = "assetEvent"
         const val HISTORY_LIMIT = 200
         const val MAX_NAME = 200
     }
 }
+
+/** Setting the disposal day and clearing it are changes of their own; anything else changes the details. */
+private fun patchAction(
+    before: Asset,
+    after: Asset,
+): AuditAction =
+    when {
+        before.disposedOn == null && after.disposedOn != null -> AuditAction.ASSET_DISPOSED
+        before.disposedOn != null && after.disposedOn == null -> AuditAction.ASSET_DISPOSAL_TAKEN_BACK
+        else -> AuditAction.ASSET_CHANGED
+    }
