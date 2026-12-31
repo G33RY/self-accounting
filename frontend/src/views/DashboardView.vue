@@ -354,6 +354,7 @@ function reloadAll() {
                       <div class="row-main">
                         <div class="row-title">{{ obligationTitle(u.obligation) }}</div>
                         <div class="row-meta">
+                          {{ formatPeriod(u.obligation.period.start, u.obligation.period.end ?? u.obligation.period.start) }} ·
                           {{ formatDeadlineDay(u.obligation.deadline, today) }}
                           <template v-if="u.obligation.provisional"> · {{ t('dashboard.deadlines.provisional') }}</template>
                         </div>

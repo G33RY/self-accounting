@@ -278,9 +278,22 @@ describe('DashboardView › Next deadlines', () => {
   }
 
   it('a deadline that has passed and is not done says it is overdue and names the deadline day, in English and Hungarian', async () => {
-    expect(await deadlineMeta()).toBe('overdue, the deadline was 6\u00A0April\u00A02031')
+    expect(await deadlineMeta()).toBe('March 2031 · overdue, the deadline was 6\u00A0April\u00A02031')
     setLocale('hu', { remember: false })
-    expect(await deadlineMeta()).toBe('lejárt, a határidő 2031.\u00A0április\u00A06. volt')
+    expect(await deadlineMeta()).toBe('2031. március · lejárt, a határidő 2031.\u00A0április\u00A06. volt')
+  })
+
+  // Each year has its own form (RuleBook: 2665 for 2026, 2765 for 2027): two VAT rows of a year's turn carry two codes, and say which period each is.
+  it('names the period of each return, so two years\' forms are not taken for one return', async () => {
+    const december = { ...overdue, key: 'vat-2031-12', obligation: { ...overdue.obligation, formCode: '3165', deadline: '2032-01-20', period: { start: '2031-12-01', end: '2031-12-31' } } }
+    const january = { ...overdue, key: 'vat-2032-01', obligation: { ...overdue.obligation, formCode: '3265', deadline: '2032-02-20', period: { start: '2032-01-01', end: '2032-01-31' } } }
+    serve(health({}), [], { ...dashboard, upcoming: [december, january] } as unknown as Dashboard)
+    const w = mount(DashboardView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    await flushPromises()
+
+    const rows = w.findAll('.deadline').map((r) => `${r.find('.row-title').text()} | ${r.find('.row-meta').text()}`)
+    expect(rows[0]).toMatch(/\(form\u00A03165\) \| December 2031 · /)
+    expect(rows[1]).toMatch(/\(form\u00A03265\) \| January 2032 · /)
   })
 })
 

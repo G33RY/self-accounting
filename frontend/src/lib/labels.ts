@@ -186,8 +186,11 @@ function withForm(name: string, form: string | null | undefined): string {
   return form ? t('common.withForm', { name, form }) : name
 }
 
-/** The kinds this app prepares a return for (FilingKind.obligation on the server); the rest are done outside it. */
-const PREPARED_HERE: ReadonlySet<Obligation['kind']> = new Set(['VAT_RETURN', 'CONTRIBUTIONS_RETURN', 'LOCAL_BUSINESS_TAX_RETURN'])
+/**
+ * The kinds this app prepares a return for (FilingKind.obligation on the server), and the A60, which goes in
+ * the VAT return and is done with it (ObligationService.euStatementDone); the rest are done outside it.
+ */
+const PREPARED_HERE: ReadonlySet<Obligation['kind']> = new Set(['VAT_RETURN', 'EU_RECAPITULATIVE_STATEMENT', 'CONTRIBUTIONS_RETURN', 'LOCAL_BUSINESS_TAX_RETURN'])
 
 export function preparedHere(kind: Obligation['kind']): boolean {
   return PREPARED_HERE.has(kind)

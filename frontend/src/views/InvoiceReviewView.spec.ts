@@ -635,6 +635,21 @@ describe('InvoiceReviewView payment', () => {
 
     expect(w!.find('.payment-state').text()).toBe('Kifizetve')
   })
+
+  // "Kifizetve" ("paid") read as a state next to a payment figure; the field is the day it was paid.
+  it('names the paid date field as the day of payment in Hungarian, not as a state', async () => {
+    setLocale('hu', { remember: false })
+    // An invented prepayment, whose supply date is the day it was paid, so the billing fields show.
+    await open(
+      invoiceDetailFixture({
+        status: 'CONFIRMED',
+        paidDate: '2031-03-14',
+        supplyDate: { date: '2031-03-14', rule: 'PREPAYMENT', blocking: false, dueOnIssue: false, message: '' },
+      }),
+    )
+
+    expect(w!.find(`label[for="f-paidDate"]`).text()).toBe('Kifizetés napja')
+  })
 })
 
 describe('InvoiceReviewView correcting what NAV holds', () => {

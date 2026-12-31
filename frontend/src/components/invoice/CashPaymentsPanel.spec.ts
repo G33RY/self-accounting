@@ -153,11 +153,24 @@ describe('recording a cash payment', () => {
     expect(plain(w!.text())).toContain('Payments can be counted on this invoice once the problems listed above are fixed.')
   })
 
+  // The figure counts bank credits and cash recorded here, not the paid date on the invoice: next to a filled
+  // "Paid on" it must not say the invoice is unpaid, only that no payment covers it yet.
+  it('says what no recorded payment covers of an invoice marked paid, without calling it unpaid, in English and Hungarian', () => {
+    open(sale())
+    const label = () => plain(w!.findAll('.cash-figures dt').at(-1)!.text())
+
+    expect(label()).toBe('Not matched to a payment yet')
+    w!.unmount()
+    setLocale('hu')
+    open(sale())
+    expect(label()).toBe('Még nincs fizetéshez párosítva')
+  })
+
   it('says the invoice is paid in full with nothing still unpaid', () => {
     open(sale({ paidInCash: { amount: '254000', currency: 'HUF' }, open: { amount: '0', currency: 'HUF' } }))
 
     const unpaid = w!.findAll('.cash-figures > div').at(2)!
-    expect(plain(unpaid.find('dt').text())).toBe('Still unpaid')
+    expect(plain(unpaid.find('dt').text())).toBe('Not matched to a payment yet')
     expect(plain(unpaid.find('dd').text())).toBe('HUF 0')
     expect(plain(w!.find('[data-cash-paid-in-full]').text())).toBe('Paid in full.')
   })
@@ -270,7 +283,7 @@ describe('the Payments block of a purchase', () => {
 
     expect(figures().exists()).toBe(true)
     expect(plain(figures().find('h2').text())).toBe('Payments')
-    expect(pairs(open(paid))).toEqual(['Paid by bank: HUF 17,536', 'Still unpaid: HUF 0'])
+    expect(pairs(open(paid))).toEqual(['Paid by bank: HUF 17,536', 'Not matched to a payment yet: HUF 0'])
     expect(figures().find('[data-cash-paid-in-full]').text()).toBe('Paid in full.')
     expect(figures().find('[data-cash-record]').exists()).toBe(false)
 
@@ -282,7 +295,7 @@ describe('the Payments block of a purchase', () => {
   it('shows what is still unpaid of a purchase the bank rows pay in part, and nothing to record in cash', () => {
     const part = open(purchase({ status: 'PART_PAID', byBank: huf('8310'), inCash: huf('0'), unpaid: huf('9226') }))
 
-    expect(pairs(part)).toEqual(['Paid by bank: HUF 8,310', 'Still unpaid: HUF 9,226'])
+    expect(pairs(part)).toEqual(['Paid by bank: HUF 8,310', 'Not matched to a payment yet: HUF 9,226'])
     expect(part.find('[data-cash-paid-in-full]').exists()).toBe(false)
     expect(part.find('[data-cash-record]').exists()).toBe(false)
   })
