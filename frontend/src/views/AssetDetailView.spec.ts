@@ -65,7 +65,7 @@ async function opened() {
 
 const button = (label: string | RegExp) => {
   const found = w!.findAll('button').find((b) => (typeof label === 'string' ? b.text() === label : label.test(b.text())))
-  if (!found) throw new Error(`no button ${label}: ${w!.findAll('button').map((b) => b.text())}`)
+  if (!found) throw new Error(`no button ${label}: ${w!.findAll('button').map((b) => b.text()).join(', ')}`)
   return found
 }
 
@@ -91,7 +91,10 @@ describe('AssetDetailView', () => {
     })
     await opened()
 
-    const links = w!.findAllComponents(RouterLinkStub).filter((l) => String(l.props('to')).startsWith('/documents/invoice/'))
+    const links = w!.findAllComponents(RouterLinkStub).filter((l) => {
+      const to: unknown = l.props('to')
+      return typeof to === 'string' && to.startsWith('/documents/invoice/')
+    })
     expect(links.map((l) => [l.props('to'), l.text()])).toEqual([
       [`/documents/invoice/${testId(41)}`, 'LAP-0077'],
       [`/documents/invoice/${testId(42)}`, 'RAM-0003'],

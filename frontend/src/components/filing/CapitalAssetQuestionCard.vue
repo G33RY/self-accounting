@@ -27,7 +27,7 @@ const KINDS: CapitalAssetAdjustmentKind[] = ['NONE', 'PAYABLE', 'EXTRA_DEDUCTION
 const id = useId()
 const q = computed(() => props.question)
 const editing = ref(!q.value.answer)
-const form = reactive({ adjustment: '' as CapitalAssetAdjustmentKind | '', base: '', tax: '' })
+const form = reactive<{ adjustment: CapitalAssetAdjustmentKind | ''; base: string; tax: string }>({ adjustment: '', base: '', tax: '' })
 const errors = reactive<{ adjustment?: string; base?: string; tax?: string }>({})
 
 const prompt = computed(() => {

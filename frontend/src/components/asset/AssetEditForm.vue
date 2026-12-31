@@ -15,7 +15,7 @@ const props = defineProps<{ asset: AssetView }>()
 const emit = defineEmits<{ saved: [asset: AssetView]; cancel: []; reload: [] }>()
 
 const KINDS: AssetKind[] = ['ASSET', 'PROPERTY']
-const form = reactive({ name: props.asset.name, kind: props.asset.kind as string, inUseFrom: props.asset.inUseFrom })
+const form = reactive<{ name: string; kind: string; inUseFrom: string }>({ name: props.asset.name, kind: props.asset.kind, inUseFrom: props.asset.inUseFrom })
 const kinds = computed(() => KINDS.map((k) => ({ value: k, label: t(`assets.kind.${k}`) })))
 const monthError = computed(() => (form.inUseFrom ? null : t('assets.month.invalid')))
 

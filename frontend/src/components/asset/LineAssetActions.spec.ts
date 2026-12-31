@@ -50,7 +50,7 @@ function mounted(line: InvoiceLine | null, options: { purchase?: boolean; disabl
 
 const button = (label: string) => {
   const found = w!.findAll('button').find((b) => b.text() === label)
-  if (!found) throw new Error(`no button ${label}: ${w!.findAll('button').map((b) => b.text())}`)
+  if (!found) throw new Error(`no button ${label}: ${w!.findAll('button').map((b) => b.text()).join(', ')}`)
   return found
 }
 const hasButton = (label: string) => w!.findAll('button').some((b) => b.text() === label)
