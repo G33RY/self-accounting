@@ -9,15 +9,16 @@ import java.math.BigDecimal
 import java.time.LocalDate
 
 /**
- * MNB's base-rate service answer (alapkamat.asmx, GetCentralBankBaseRate): the format of the service's
- * WSDL and published answers, newest first, with the rates of MNB's base-rate table
- * (https://www.mnb.hu/Jegybanki_alapkamat_alakulasa) for 2024-09 to 2026-12.
+ * MNB's base-rate service answer (alapkamat.asmx, GetCentralBankBaseRate), as the service gave it on 2026-12-31
+ * for 2024-09-01 to 2026-12-30, newest first. Each rate is in force from the day the MNB decree setting it
+ * takes effect, e.g. 2/2026. (II. 24.) MNB rendelet: 6,25% from 2026-02-25
+ * (https://njt.jog.gov.hu/jogszabaly/2026-2-20-2C).
  */
 class MnbBaseRateParserTest {
     private val recorded = javaClass.getResource("/mnb/get-central-bank-base-rate-2024-09-01_2026-12-30.xml")!!.readText()
 
     @Test
-    fun `each published rate takes effect the day after its decree is published, as a fraction`() {
+    fun `each rate is in force from the day MNB dates it, the day its decree takes effect, as a fraction`() {
         val rates = MnbClient.parseBaseRates(recorded).map { it.from to it.rate.stripTrailingZeros() }
 
         rates shouldBe
@@ -44,7 +45,7 @@ class MnbBaseRateParserTest {
     @Test
     fun `a malformed rate or date is an error, not a zero`() {
         shouldThrow<MnbException> { MnbClient.parseBaseRates(recorded.replace("5,75", "n/a")) }
-        shouldThrow<MnbException> { MnbClient.parseBaseRates(recorded.replace("2026-07-21", "21/07/2026")) }
+        shouldThrow<MnbException> { MnbClient.parseBaseRates(recorded.replace("2026-07-22", "22/07/2026")) }
     }
 
     @Test
