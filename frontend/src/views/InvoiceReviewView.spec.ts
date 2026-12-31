@@ -864,7 +864,6 @@ describe('InvoiceReviewView lines that do not add up to the totals', () => {
 describe('InvoiceReviewView lines in the asset library', () => {
   afterEach(() => {
     assets = []
-    put.mockReset()
   })
 
   const removeButton = (n: number) => w!.findAll('button').find((b) => (b.attributes('aria-label') ?? b.text()) === `Remove line ${n}`)!
@@ -872,8 +871,8 @@ describe('InvoiceReviewView lines in the asset library', () => {
   // A mark sent as a whole-invoice correction confirmed the invoice's classification and rewrote every line's basis.
   it('marks a saved purchase line not an asset at once through its own route, sending nothing else of the invoice', async () => {
     const inv = invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'USB cable' })] })
-    put.mockResolvedValue({ data: inv })
     await open(inv)
+    put.mockResolvedValue({ data: inv })
 
     await w!.findAll('button').find((b) => b.text() === 'Not an asset')!.trigger('click')
     await flushPromises()
