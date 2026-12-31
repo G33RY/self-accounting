@@ -29,6 +29,11 @@ export function deleteAsset(id: string): Promise<unknown> {
   return unwrap(api.DELETE('/api/v1/assets/{id}', { params: { path: { id } } }))
 }
 
+/** Adds a further purchase line (an upgrade) to an asset. */
+export function addAssetLine(id: string, invoiceId: string, lineNo: number): Promise<AssetView> {
+  return unwrap(api.POST('/api/v1/assets/{id}/lines', { params: { path: { id } }, body: { invoiceId, lineNo } }))
+}
+
 export function removeAssetLine(id: string, invoiceId: string, lineNo: number): Promise<AssetView> {
   return unwrap(api.DELETE('/api/v1/assets/{id}/lines/{invoiceId}/{lineNo}', { params: { path: { id, invoiceId, lineNo } } }))
 }

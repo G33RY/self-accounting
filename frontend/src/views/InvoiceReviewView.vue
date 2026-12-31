@@ -5,6 +5,7 @@ import { onBeforeRouteLeave } from 'vue-router'
 import { CircleAlert, CircleCheck, FileText, Plus, Save, ShieldAlert, Trash2, TriangleAlert } from '@lucide/vue'
 import { api, ApiError, unwrap } from '@/api/client'
 import { ifMatch } from '@/api/etag'
+import { listAssets } from '@/api/assets'
 import { confirmInvoice, NAV_NEEDS_REASON, reviewOf, saveInvoice, type Check } from '@/api/review'
 import type { AcceptedProposal, FilingImpact, InvoiceDetail } from '@/api/types'
 import ActionMenu, { type MenuAction } from '@/components/ActionMenu.vue'
@@ -21,6 +22,7 @@ import PageHeader from '@/components/PageHeader.vue'
 import PaymentState from '@/components/invoice/PaymentState.vue'
 import StatusChip from '@/components/StatusChip.vue'
 import CashPaymentsPanel from '@/components/invoice/CashPaymentsPanel.vue'
+import LineAssetActions from '@/components/asset/LineAssetActions.vue'
 import DocumentPreview from '@/components/invoice/DocumentPreview.vue'
 import InvoiceChainNotice from '@/components/invoice/InvoiceChainNotice.vue'
 import InvoiceHistory from '@/components/invoice/InvoiceHistory.vue'
@@ -58,6 +60,7 @@ import {
   type InvoiceForm,
   type LineField,
   type LineForm,
+  type LineLinks,
 } from '@/lib/invoice-form'
 import { classificationStatus, directionLabel, invoiceStatus, vatTreatment } from '@/lib/labels'
 import { paths } from '@/lib/paths'
@@ -375,6 +378,38 @@ const impactPanel = ref<HTMLElement>()
 
 function focusFirstError() {
   requestAnimationFrame(() => document.querySelector<HTMLElement>('.review [aria-invalid="true"]')?.focus())
+}
+
+// ---- the asset library: a saved line's asset, its "not an asset" mark, the asset a sale line sells ----------
+const assets = useResource(listAssets)
+const purchaseMonth = computed(() => (inv.value?.deliveryDate ?? inv.value?.issueDate ?? '').slice(0, 7))
+const savedLine = (line: LineForm) => (line.origIndex === null ? null : (inv.value?.lines[line.origIndex] ?? null))
+
+/** A link saves at once. The form has no unsaved changes then, so the patch resends every line as saved plus the link. */
+function linkSaver(line: LineForm) {
+  return async (links: Partial<LineLinks>) => {
+    const v = inv.value!
+    const before = { ...line.links }
+    Object.assign(line.links, links)
+    try {
+      const result = buildPatch(form, v, locale.value)
+      errors.value = result.errors
+      if (!result.patch) {
+        focusFirstError()
+        throw new Error(t('invoice.actions.fixFields'))
+      }
+      await applyResult(await saveInvoice(v, result.patch))
+    } catch (e) {
+      line.links = before
+      throw e
+    }
+    void assets.reload()
+  }
+}
+
+function onAssetCreated() {
+  void invoice.reload()
+  void assets.reload()
 }
 
 async function applyResult(result: InvoiceDetail) {
@@ -1041,6 +1076,16 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
                   </ReviewField>
                   <MoreToggle :expanded="isOpen(`line-${line.key}`)" :hidden="hiddenCount(`line-${line.key}`)" @toggle="toggleGroup(`line-${line.key}`)" />
                 </div>
+                <LineAssetActions
+                  :invoice-id="inv.id"
+                  :line="savedLine(line)"
+                  :purchase="inv.direction === 'INBOUND'"
+                  :purchase-month="purchaseMonth"
+                  :assets="assets.data.value ?? []"
+                  :disabled="dirty"
+                  :save-links="linkSaver(line)"
+                  @created="onAssetCreated"
+                />
                 <div>
                   <button type="button" class="btn btn-sm btn-ghost danger-text" @click="onRemoveLine(i)">
                     <Trash2 :size="16" aria-hidden="true" />

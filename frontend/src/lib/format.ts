@@ -368,6 +368,11 @@ export function formatMonth(yearMonth: string): string {
   return formatters().monthYear.format(parseDay(`${yearMonth}-01`))
 }
 
+/** [formatMonth] kept on one line inside a sentence, as [formatDateInSentence] keeps a day. */
+export function formatMonthInSentence(yearMonth: string): string {
+  return keepWhole(formatMonth(yearMonth))
+}
+
 /** "2026-07" → "July" / "július", where the year is already on screen. */
 export function formatMonthName(yearMonth: string): string {
   return formatters().monthOnly.format(parseDay(`${yearMonth}-01`))
