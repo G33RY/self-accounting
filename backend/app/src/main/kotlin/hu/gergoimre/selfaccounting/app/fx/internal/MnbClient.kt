@@ -66,7 +66,7 @@ class MnbClient(
     }
 
     /**
-     * MNB's base-rate changes published between [from] and [to], from its base-rate web service
+     * MNB's base-rate changes taking effect between [from] and [to], from its base-rate web service
      * (http://www.mnb.hu/alapkamat.asmx, WSDL: http://www.mnb.hu/alapkamat.asmx?WSDL).
      */
     fun getBaseRates(
@@ -105,9 +105,9 @@ class MnbClient(
         private const val NAMESPACE = "http://www.mnb.hu/webservices/"
 
         /**
-         * The rates of MNB's base-rate answer, oldest first. Each `BaseRate` carries the day its MNB decree
-         * was published; the decree takes effect the next day (e.g. 17/2026. (VI. 23.) MNB rendelet: 6,00%
-         * from 2026-06-24, the date MNB's table https://www.mnb.hu/Jegybanki_alapkamat_alakulasa shows).
+         * The rates of MNB's base-rate answer, oldest first. Despite its name, a `BaseRate`'s `publicationDate`
+         * is the day the rate takes effect, the day after its MNB decree's date (the service's answer of
+         * 2026-12-31: 6,25% on 2026-02-25, set by 2/2026. (II. 24.) MNB rendelet from 2026-02-25).
          * The merge with the rule book's confirmed history checks this reading on every fetch.
          */
         fun parseBaseRates(soap: String): List<BaseRateSegment> {
@@ -121,15 +121,15 @@ class MnbClient(
         }
 
         private fun baseRate(rate: Element): BaseRateSegment {
-            val published =
+            val inForceFrom =
                 try {
                     LocalDate.parse(rate.getAttribute("publicationDate"))
                 } catch (e: DateTimeParseException) {
                     throw MnbException("Bad MNB base-rate date '${rate.getAttribute("publicationDate")}'", e)
                 }
             val text = rate.textContent.trim().replace(',', '.')
-            val percent = text.toBigDecimalOrNull() ?: throw MnbException("Bad base rate '$text' published on $published")
-            return BaseRateSegment(published.plusDays(1), percent.movePointLeft(2))
+            val percent = text.toBigDecimalOrNull() ?: throw MnbException("Bad base rate '$text' in force from $inForceFrom")
+            return BaseRateSegment(inForceFrom, percent.movePointLeft(2))
         }
 
         fun parseResponse(soap: String): List<MnbRate> {
