@@ -1,10 +1,12 @@
 package hu.gergoimre.selfaccounting.app.filing
 
+import com.jayway.jsonpath.JsonPath
 import hu.gergoimre.platform.web.etag.ETagSupport
 import hu.gergoimre.selfaccounting.app.IntegrationTest
 import hu.gergoimre.selfaccounting.app.TestInvoices
 import hu.gergoimre.selfaccounting.app.TestProfiles
 import hu.gergoimre.selfaccounting.app.currentETag
+import hu.gergoimre.selfaccounting.app.idempotencyKey
 import hu.gergoimre.selfaccounting.app.ifMatch
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceService
 import io.kotest.matchers.shouldBe
@@ -13,8 +15,10 @@ import io.kotest.matchers.string.shouldNotContain
 import org.junit.jupiter.api.Test
 import org.springframework.beans.factory.annotation.Autowired
 import org.springframework.http.MediaType
+import org.springframework.test.web.servlet.delete
 import org.springframework.test.web.servlet.get
 import org.springframework.test.web.servlet.patch
+import org.springframework.test.web.servlet.post
 import org.springframework.test.web.servlet.put
 import java.util.UUID
 
@@ -22,8 +26,8 @@ import java.util.UUID
  * Leaving the VAT scheme for the small business exemption (Áfa tv. XIII. fejezet), or selling a capital
  * asset within its adjustment period, may owe back part of the input VAT deducted on it (Áfa tv.
  * 135–136. §), on row 35 of the return. The app asks the owner and files only their answer. The owner
- * marks a purchase line as an asset (or property) and a sale line as the sale of a purchase. Every
- * document here is invented.
+ * keeps the assets in the asset library, each made of purchase lines, and a sale line names the asset
+ * it sells. Every document here is invented.
  */
 class CapitalAssetAdjustmentIT : IntegrationTest() {
     @Autowired
@@ -206,79 +210,157 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
         }
     }
 
-    // ---- Selling an asset the owner marked (the owner's decision of 2026-12-30: "Mark it on the invoice").
+    // ---- Leaving the VAT scheme with assets in the library, and selling one (the owner's decisions of 2026-12-30 and
+    // 2026-12-31: "Ask a blocking question in those two cases", "a full asset library").
 
     private val standardSince2021 = TestProfiles.json(start = "2021-01-01")
 
-    /** Imports [source] and sets its one line as the owner would on the invoice page; returns its id. */
-    private fun stored(
-        source: hu.gergoimre.selfaccounting.app.invoice.api.SourceInvoice,
-        line: String,
-    ): String {
+    /** Imports [source]; returns its id. */
+    private fun imported(source: hu.gergoimre.selfaccounting.app.invoice.api.SourceInvoice): String {
         invoices.importFromSource(source, "test")
-        val id =
-            jdbc
-                .sql("select id from invoice where invoice_number = :n")
-                .param("n", source.invoiceNumber)
-                .query(UUID::class.java)
-                .single()
-                .toString()
-        setLine(id, line).andExpect { status { isOk() } }
         settle()
+        return jdbc
+            .sql("select id from invoice where invoice_number = :n")
+            .param("n", source.invoiceNumber)
+            .query(UUID::class.java)
+            .single()
+            .toString()
+    }
+
+    /** Makes an asset of line 1 of [invoiceId]; returns the asset's id. */
+    private fun asset(
+        invoiceId: String,
+        kind: String,
+        inUseFrom: String,
+        name: String = "Laptop",
+    ): String {
+        val body =
+            mockMvc
+                .post("/api/v1/assets") {
+                    idempotencyKey()
+                    contentType = MediaType.APPLICATION_JSON
+                    content = """{"invoiceId":"$invoiceId","lineNo":1,"name":"$name","kind":"$kind","inUseFrom":"$inUseFrom"}"""
+                }.andExpect { status { isCreated() } }
+                .andReturn()
+                .response.contentAsString
+        settle()
+        return JsonPath.read(body, "$.id")
+    }
+
+    private fun changeAsset(
+        id: String,
+        body: String,
+    ) {
+        mockMvc
+            .patch("/api/v1/assets/$id") {
+                ifMatch(mockMvc.currentETag("/api/v1/assets/$id"))
+                contentType = MediaType.APPLICATION_JSON
+                content = body
+            }.andExpect { status { isOk() } }
+        settle()
+    }
+
+    /** A laptop delivered on [delivery], in the library as [kind] from [inUseFrom] (the delivery's month by default). */
+    private fun laptop(
+        delivery: String,
+        kind: String = "ASSET",
+        inUseFrom: String = delivery.take(7),
+    ): String {
+        val purchase = imported(TestInvoices.purchase("LAP-0077", delivery, 400_000, 108_000, supplier = "Example Computers Kft"))
+        return asset(purchase, kind, inUseFrom)
+    }
+
+    /** Sale invoice [number] of 12 November 2026, its line naming [assetId] as the asset it sells. */
+    private fun sale(
+        assetId: String,
+        number: String = "SALE-0042",
+    ): String {
+        val id = imported(TestInvoices.sale(number, "2026-11-12", 150_000, 40_500))
+        setSaleLine(id, assetId)
         return id
     }
 
-    private fun setLine(
-        id: String,
-        line: String,
-    ) = mockMvc.patch("/api/v1/invoices/$id") {
-        ifMatch(mockMvc.currentETag("/api/v1/invoices/$id"))
-        contentType = MediaType.APPLICATION_JSON
-        content = """{"billingKind":"ONE_OFF","lines":[$line],"reason":"the owner sets the line as the paper document shows"}"""
+    private fun setSaleLine(
+        saleId: String,
+        assetId: String,
+        status: String? = null,
+    ) {
+        mockMvc
+            .patch("/api/v1/invoices/$saleId") {
+                ifMatch(mockMvc.currentETag("/api/v1/invoices/$saleId"))
+                contentType = MediaType.APPLICATION_JSON
+                content =
+                    """{"billingKind":"ONE_OFF","lines":[{"description":"Used laptop","vatRate":0.27,"netAmount":"150000",""" +
+                    """"vatAmount":"40500","grossAmount":"190500","vatTreatment":"DOMESTIC_SALE","soldAssetId":"$assetId"}],""" +
+                    """${status?.let { "\"status\":\"$it\"," } ?: ""}"reason":"the owner sets the line as the paper document shows"}"""
+            }.andExpect { status { isOk() } }
+        settle()
     }
 
-    private fun laptopLine(
-        mark: String?,
-        inUseFrom: String? = null,
-    ) = """{"description":"Laptop","vatRate":0.27,"netAmount":"400000","vatAmount":"108000","grossAmount":"508000",""" +
-        """"vatTreatment":"DOMESTIC_PURCHASE"${mark?.let { ",\"capitalAsset\":\"$it\"" } ?: ""}""" +
-        """${inUseFrom?.let { ",\"capitalAssetInUseFrom\":\"$it\"" } ?: ""}}"""
-
-    private fun saleLine(purchaseId: String?) =
-        """{"description":"Used laptop","vatRate":0.27,"netAmount":"150000","vatAmount":"40500","grossAmount":"190500",""" +
-            """"vatTreatment":"DOMESTIC_SALE"${purchaseId?.let { ",\"soldAssetInvoiceId\":\"$it\"" } ?: ""}}"""
-
-    /** A laptop delivered on [delivery], marked [mark] and in use from [inUseFrom] (the delivery's month by default). */
-    private fun laptop(
-        delivery: String,
-        mark: String?,
-        inUseFrom: String? = mark?.let { delivery.take(7) },
-    ) = stored(
-        TestInvoices.purchase("LAP-0077", delivery, 400_000, 108_000, supplier = "Example Computers Kft"),
-        laptopLine(mark, inUseFrom),
-    )
-
-    private fun sale(purchaseId: String?) = stored(TestInvoices.sale("SALE-0042", "2026-11-12", 150_000, 40_500), saleLine(purchaseId))
-
     private fun answerSale(
+        assetId: String,
         saleId: String,
         body: String,
-    ) = mockMvc.put("/api/v1/filings/capital-asset-adjustments/sales/$saleId/1") {
-        ifMatch(ETagSupport.toETag(0))
+        version: Int = 0,
+    ) = mockMvc.put("/api/v1/filings/capital-asset-adjustments/sales/$assetId/$saleId") {
+        ifMatch(ETagSupport.toETag(version))
         contentType = MediaType.APPLICATION_JSON
         content = body
     }
 
     @Test
-    fun `selling an asset within 60 months of buying it blocks the sale's return until the owner answers, naming the asset`() {
+    fun `leaving the VAT scheme lists the library's assets still in their period first, then other recent purchases`() {
+        saveProfile(leavingOnFirstDecember)
+        laptopBoughtInOctober()
+        val laptopId = laptop("2026-07-10")
+        val disposed = asset(imported(TestInvoices.purchase("CHR-0001", "2026-08-03", 80_000, 21_600)), "ASSET", "2026-08", "Chair")
+        changeAsset(disposed, """{"disposed":true,"disposedOn":"2026-09-30"}""")
+
+        questions("2026-11-01").andExpect {
+            jsonPath("$[0].purchases.length()") { value(2) }
+            jsonPath("$[0].purchases[0].assetId") { value(laptopId) }
+            jsonPath("$[0].purchases[0].assetName") { value("Laptop") }
+            jsonPath("$[0].purchases[0].capitalAsset") { value("ASSET") }
+            jsonPath("$[0].purchases[0].inUseFrom") { value("2026-07") }
+            jsonPath("$[0].purchases[1].invoiceNumber") { value("LAP-2026-0077") }
+            jsonPath("$[0].purchases[1].assetId") { value(null) }
+        }
+    }
+
+    @Test
+    fun `an answer is asked again when what the question showed changes`() {
+        saveProfile(leavingOnFirstDecember)
+        laptopBoughtInOctober()
+        answer("2026-12-01", """{"adjustment":"NONE"}""").andExpect { status { isOk() } }
+        settle()
+        storedVat("2026-11-01") shouldNotContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
+
+        laptop("2026-07-10")
+
+        storedVat("2026-11-01") shouldContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
+        questions("2026-11-01").andExpect {
+            jsonPath("$[0].answer") { value(null) }
+            jsonPath("$[0].previousAnswer.adjustment") { value("NONE") }
+            jsonPath("$[0].version") { value(1) }
+        }
+        answer("2026-12-01", """{"adjustment":"NONE"}""", version = 1).andExpect { status { isOk() } }
+        settle()
+        storedVat("2026-11-01") shouldNotContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
+    }
+
+    @Test
+    fun `selling an asset within 60 months of its first use blocks the sale's return until the owner answers, naming the asset`() {
         saveProfile(TestProfiles.json())
-        val laptopId = laptop("2026-07-10", "ASSET")
+        val laptopId = laptop("2026-07-10")
         val saleId = sale(laptopId)
 
         storedVat("2026-11-01") shouldContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
         questions("2026-11-01").andExpect {
             jsonPath("$.length()") { value(1) }
             jsonPath("$[0].kind") { value("ASSET_SALE") }
+            jsonPath("$[0].asset.id") { value(laptopId) }
+            jsonPath("$[0].asset.name") { value("Laptop") }
+            jsonPath("$[0].sale.invoiceId") { value(saleId) }
             jsonPath("$[0].sale.invoiceNumber") { value("SALE-0042") }
             jsonPath("$[0].sale.lineNo") { value(1) }
             jsonPath("$[0].sale.taxPoint") { value("2026-11-12") }
@@ -290,47 +372,65 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
             jsonPath("$[0].answer") { value(null) }
         }
 
-        answerSale(saleId, """{"adjustment":"NONE"}""").andExpect {
+        answerSale(laptopId, UUID.randomUUID().toString(), """{"adjustment":"NONE"}""").andExpect { status { isNotFound() } }
+        answerSale(laptopId, saleId, """{"adjustment":"NONE"}""").andExpect {
             status { isOk() }
             jsonPath("$.answer.adjustment") { value("NONE") }
             jsonPath("$.version") { value(1) }
         }
         settle()
         storedVat("2026-11-01") shouldNotContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
+        mockMvc.delete("/api/v1/assets/$laptopId").andExpect { status { isConflict() } }
     }
 
     @Test
-    fun `an asset sold 60 months or more after it was bought raises no question, property not before 240 months`() {
+    fun `an answer to a sale that was cancelled is not reused for the corrected sale`() {
+        saveProfile(TestProfiles.json())
+        val laptopId = laptop("2026-07-10")
+        val saleId = sale(laptopId)
+        answerSale(laptopId, saleId, """{"adjustment":"NONE"}""").andExpect { status { isOk() } }
+        setSaleLine(saleId, laptopId, status = "CANCELLED")
+
+        sale(laptopId, "SALE-0043")
+
+        storedVat("2026-11-01") shouldContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
+        questions("2026-11-01").andExpect {
+            jsonPath("$.length()") { value(1) }
+            jsonPath("$[0].sale.invoiceNumber") { value("SALE-0043") }
+            jsonPath("$[0].answer") { value(null) }
+        }
+    }
+
+    @Test
+    fun `an asset sold 60 months or more after its first use raises no question, property not before 240 months`() {
         saveProfile(standardSince2021)
-        val laptopId = laptop("2021-05-10", "ASSET")
+        val laptopId = laptop("2021-05-10")
         sale(laptopId)
 
         storedVat("2026-11-01") shouldNotContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
         questions("2026-11-01").andExpect { jsonPath("$.length()") { value(0) } }
 
-        setLine(laptopId, laptopLine("PROPERTY", "2021-05")).andExpect { status { isOk() } }
-        settle()
+        changeAsset(laptopId, """{"kind":"PROPERTY"}""")
         storedVat("2026-11-01") shouldContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
     }
 
     @Test
     fun `the 60 months count from the month the asset was first put to use, not from its purchase`() {
         saveProfile(standardSince2021)
-        val laptopId = laptop("2021-05-10", "ASSET", inUseFrom = "2022-01")
+        val laptopId = laptop("2021-05-10", inUseFrom = "2022-01")
         sale(laptopId)
 
         storedVat("2026-11-01") shouldContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
 
-        setLine(laptopId, laptopLine("ASSET", "2021-11")).andExpect { status { isOk() } }
-        settle()
+        changeAsset(laptopId, """{"inUseFrom":"2021-11"}""")
         storedVat("2026-11-01") shouldNotContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
     }
 
     // 2665 kitöltési útmutató, 77. sor (p. 73): the VAT in row 76 on tárgyi eszköz purchases, with its base, shown separately.
     @Test
-    fun `the VAT deducted on a purchase marked as an asset is shown on row 77 with its base, in the purchase's return`() {
+    fun `the VAT deducted on a purchase in the asset library is shown on row 77 with its base, in the purchase's return`() {
         saveProfile(TestProfiles.json())
-        laptop("2026-07-10", "ASSET")
+        laptop("2026-07-10")
 
         mockMvc.get("/api/v1/filings/${vatFilingId("2026-07-01")}").andExpect {
             jsonPath("$.result.vat.rows.66.tax") { value(108) }
@@ -338,36 +438,5 @@ class CapitalAssetAdjustmentIT : IntegrationTest() {
             jsonPath("$.result.vat.rows.77.tax") { value(108) }
             jsonPath("$.result.vat.rows.76.tax") { value(108) }
         }
-    }
-
-    @Test
-    fun `a sale linked to a purchase with no asset line blocks until the asset line is marked`() {
-        saveProfile(TestProfiles.json())
-        val laptopId = laptop("2026-07-10", null)
-        sale(laptopId)
-
-        storedVat("2026-11-01") shouldContain "CAPITAL_ASSET_SALE_NO_ASSET"
-
-        setLine(laptopId, laptopLine("ASSET", "2026-07")).andExpect { status { isOk() } }
-        settle()
-        val november = storedVat("2026-11-01")
-        november shouldNotContain "CAPITAL_ASSET_SALE_NO_ASSET"
-        november shouldContain "CAPITAL_ASSET_ADJUSTMENT_UNANSWERED"
-    }
-
-    @Test
-    fun `an asset mark belongs on a purchase line, and a sale line links to a purchase`() {
-        saveProfile(TestProfiles.json())
-        val laptopId = laptop("2026-07-10", "ASSET")
-        val saleId = sale(null)
-
-        setLine(saleId, saleLine(null).replace("}", ",\"capitalAsset\":\"ASSET\"}")).andExpect { status { isBadRequest() } }
-        setLine(laptopId, laptopLine("ASSET").replace("}", ",\"soldAssetInvoiceId\":\"$saleId\"}"))
-            .andExpect { status { isBadRequest() } }
-        setLine(saleId, saleLine(saleId)).andExpect { status { isBadRequest() } }
-        setLine(saleId, saleLine(UUID.randomUUID().toString())).andExpect { status { isBadRequest() } }
-        setLine(saleId, saleLine(laptopId)).andExpect { status { isOk() } }
-        setLine(laptopId, laptopLine("ASSET", null)).andExpect { status { isBadRequest() } }
-        setLine(laptopId, laptopLine(null, "2026-07")).andExpect { status { isBadRequest() } }
     }
 }
