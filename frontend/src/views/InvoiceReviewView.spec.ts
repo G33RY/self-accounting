@@ -636,6 +636,19 @@ describe('InvoiceReviewView payment', () => {
     expect(w!.find('.payment-state').text()).toBe('Kifizetve')
   })
 
+  // The owner (2026-12-31): “Yes, show "Paid, not matched yet" on invoices with a Paid on date and no match.”
+  it('says an invoice with a paid date but no matched payment is paid, not matched yet', async () => {
+    await open(invoiceDetailFixture({ status: 'CONFIRMED', paidDate: '2026-11-20', payment: { status: 'UNPAID', unpaid: huf('12700'), byBank: huf('0'), inCash: huf('0') } }))
+
+    expect(w!.find('.payment-state').text()).toBe('Paid, not matched yet')
+  })
+
+  it('keeps an invoice with no paid date and no matched payment unpaid', async () => {
+    await open(invoiceDetailFixture({ status: 'CONFIRMED', paidDate: null, payment: { status: 'UNPAID', unpaid: huf('12700'), byBank: huf('0'), inCash: huf('0') } }))
+
+    expect(w!.find('.payment-state').text()).toBe('Unpaid')
+  })
+
   // "Kifizetve" ("paid") read as a state next to a payment figure; the field is the day it was paid.
   it('names the paid date field as the day of payment in Hungarian, not as a state', async () => {
     setLocale('hu', { remember: false })
