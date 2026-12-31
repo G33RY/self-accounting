@@ -98,6 +98,8 @@ object Form2665 {
             // Deducted VAT a storno takes back (Áfa tv. 153/C. § (1)); the guide (2026, p.60) names column c
             // and the "számlakorrekcióval érintett adó" field ("a"), which holds all of it here, and no base.
             row("31", "01-01", "0B", 'C', Prefill.BY_HAND, base = false).copy(taxAlso = Cell("a", "0B0001C0031AA")),
+            // The owner's Áfa tv. 135–136. § correction owed back, with its base (the guide, 35. sor).
+            row("35", "01-01", "0B", 'C', Prefill.BY_HAND),
             row("36", "01-01", "0B", 'C', Prefill.COMPUTED),
             row("64", "01-02", "0C", 'C', Prefill.FROM_ONLINE_SZAMLA),
             row("65", "01-02", "0C", 'C', Prefill.FROM_ONLINE_SZAMLA),
@@ -107,7 +109,11 @@ object Form2665 {
             // decision. Row 70's "a" field is import VAT assigned by another importer (sheet 2665A-03): not filled.
             row("69", "01-02", "0C", 'C', Prefill.BY_HAND),
             row("70", "01-02", "0C", 'C', Prefill.BY_HAND),
+            // The owner's extra deduction on a capital asset, without a base (the guide, 75. sor).
+            row("75", "01-03", "0D", 'C', Prefill.BY_HAND, base = false),
             row("76", "01-03", "0D", 'C', Prefill.COMPUTED),
+            // Of row 76, the VAT deducted on purchases marked as a capital asset, with its base (the guide, 77. sor).
+            row("77", "01-03", "0D", 'C', Prefill.BY_HAND),
             row("82", "01-03", "0D", 'D', Prefill.COMPUTED, base = false),
             row("83", "01-03", "0D", 'D', Prefill.COMPUTED, base = false),
             row("84", "01-03", "0D", 'D', Prefill.COMPUTED, base = false),

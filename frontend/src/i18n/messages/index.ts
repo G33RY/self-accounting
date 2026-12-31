@@ -1,5 +1,6 @@
 import type { Catalog } from '../catalog'
 import * as alerts from './alerts'
+import * as assets from './assets'
 import * as bank from './bank'
 import * as calendar from './calendar'
 import * as common from './common'
@@ -30,6 +31,7 @@ export const en = {
   upload: upload.en,
   invoice: invoice.en,
   partners: partners.en,
+  assets: assets.en,
   bank: bank.en,
   calendar: calendar.en,
   alerts: alerts.en,
@@ -50,6 +52,7 @@ export const hu: Catalog<typeof en> = {
   upload: upload.hu,
   invoice: invoice.hu,
   partners: partners.hu,
+  assets: assets.hu,
   bank: bank.hu,
   calendar: calendar.hu,
   alerts: alerts.hu,

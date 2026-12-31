@@ -72,11 +72,29 @@ export const GOODS_OR_SERVICES = ['SERVICES', 'GOODS', 'MIXED'] as const
 /** What an invoice bills, which decides a foreign supplier's supply date (Áfa tv. 55–59. §). */
 export const BILLING_KINDS = ['ONE_OFF', 'PERIODIC', 'PREPAYMENT'] as const
 
+/** A line's place in the asset library, set by the line's asset actions, never typed: a save sends it back unchanged. */
+export interface LineLinks {
+  assetId: string | null
+  soldAssetId: string | null
+  notAsset: boolean
+}
+
 export interface LineForm extends Record<LineField, string> {
   /** Stable identity for rendering; survives adding and removing lines. */
   key: number
   /** This line's index in the saved invoice, or null for a line added here. */
   origIndex: number | null
+  links: LineLinks
+}
+
+const NO_LINKS: LineLinks = { assetId: null, soldAssetId: null, notAsset: false }
+
+export function linksOf(line: InvoiceLine | null | undefined): LineLinks {
+  return line ? { assetId: line.assetId ?? null, soldAssetId: line.soldAssetId ?? null, notAsset: line.notAsset } : { ...NO_LINKS }
+}
+
+function sameLinks(a: LineLinks, b: LineLinks): boolean {
+  return a.assetId === b.assetId && a.soldAssetId === b.soldAssetId && a.notAsset === b.notAsset
 }
 
 export interface InvoiceForm {
@@ -151,7 +169,7 @@ export function fromInput(field: string, text: string, lang: Locale): ApiValue {
 let nextKey = 1
 
 function lineForm(line: InvoiceLine | null, origIndex: number | null, lang: Locale): LineForm {
-  const form = { key: nextKey++, origIndex } as LineForm
+  const form = { key: nextKey++, origIndex, links: linksOf(line) } as LineForm
   for (const name of LINE_FIELDS) form[name] = line ? toInput(name, line[name], lang) : ''
   if (!line) form.deductibleShare = '100'
   return form
@@ -325,11 +343,17 @@ export function buildPatch(form: InvoiceForm, inv: Invoice, lang: Locale, option
       out.vatHuf = null
     }
     if (options.requireTreatment && !line.vatTreatment) errors[`lines.${i}.vatTreatment`] = t('invoice.errors.treatmentNeeded')
+    Object.assign(out, line.links)
     return out as LinePatch
   })
   const linesChanged =
     form.lines.length !== inv.lines.length ||
-    form.lines.some((line, i) => line.origIndex !== i || LINE_FIELDS.some((name) => !sameValue(fromInput(name, line[name], lang), plain(inv.lines[i]?.[name]))))
+    form.lines.some(
+      (line, i) =>
+        line.origIndex !== i ||
+        !sameLinks(line.links, linksOf(inv.lines[i])) ||
+        LINE_FIELDS.some((name) => !sameValue(fromInput(name, line[name], lang), plain(inv.lines[i]?.[name]))),
+    )
   if (linesChanged) {
     patch.lines = lines
     changed = true

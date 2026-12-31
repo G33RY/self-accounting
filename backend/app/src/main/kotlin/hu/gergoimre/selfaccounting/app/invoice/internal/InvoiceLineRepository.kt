@@ -1,5 +1,6 @@
 package hu.gergoimre.selfaccounting.app.invoice.internal
 
+import hu.gergoimre.selfaccounting.app.asset.api.AssetId
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceLine
 import hu.gergoimre.selfaccounting.app.platform.common.Ids
@@ -53,10 +54,24 @@ class InvoiceLineRepository(
                 .set(INVOICE_VAT_LINE.ADVANCE, line.advance)
                 .set(INVOICE_VAT_LINE.HUF_PRINTED, line.hufPrinted)
                 .set(INVOICE_VAT_LINE.TREATMENT_BASIS, line.treatmentBasis?.let { JSONB.valueOf(json.write(it)) })
+                .set(INVOICE_VAT_LINE.ASSET_ID, line.assetId?.value)
+                .set(INVOICE_VAT_LINE.SOLD_ASSET_ID, line.soldAssetId?.value)
+                .set(INVOICE_VAT_LINE.NOT_ASSET, line.notAsset)
                 .set(INVOICE_VAT_LINE.CREATED_AT, now)
                 .set(INVOICE_VAT_LINE.UPDATED_AT, now)
                 .execute()
         }
+    }
+
+    /** The lines that name one of [assetIds], bought with or selling it: the invoice, the line number and the link. */
+    fun naming(assetIds: Collection<AssetId>): List<Pair<InvoiceId, InvoiceLine>> {
+        if (assetIds.isEmpty()) return emptyList()
+        val ids = assetIds.map { it.value }
+        return dsl
+            .selectFrom(INVOICE_VAT_LINE)
+            .where(INVOICE_VAT_LINE.ASSET_ID.`in`(ids).or(INVOICE_VAT_LINE.SOLD_ASSET_ID.`in`(ids)))
+            .orderBy(INVOICE_VAT_LINE.INVOICE_ID, INVOICE_VAT_LINE.LINE_NO)
+            .fetch { InvoiceId(checkNotNull(it.invoiceId) { "invoice_id is null" }) to map(it) }
     }
 
     /** The lines of [invoiceId] in line order. */
@@ -87,5 +102,8 @@ class InvoiceLineRepository(
             advance = checkNotNull(r.advance) { "advance is null" },
             hufPrinted = checkNotNull(r.hufPrinted) { "huf_printed is null" },
             treatmentBasis = r.treatmentBasis?.let { json.read(it.data(), Text::class.java) },
+            assetId = r.assetId?.let(::AssetId),
+            soldAssetId = r.soldAssetId?.let(::AssetId),
+            notAsset = checkNotNull(r.notAsset) { "not_asset is null" },
         )
 }

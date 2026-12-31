@@ -24,6 +24,15 @@ describe('the phone navigation', () => {
 
   it('lists every section the bottom bar leaves out on the More page, tax returns first', () => {
     const w = mount(MoreView, { global: { stubs } })
-    expect(targets(w, 'nav')).toEqual(['/filings', '/bank', '/calendar', '/alerts', '/settings'])
+    expect(targets(w, 'nav')).toEqual(['/filings', '/assets', '/bank', '/calendar', '/alerts', '/settings'])
+  })
+})
+
+describe('the sidebar', () => {
+  it('lists the Asset library right after Partners', () => {
+    const w = mount(AppNav, { global: { stubs } })
+    const sidebar = targets(w, '.sidebar')
+    expect(sidebar.slice(sidebar.indexOf('/partners'), sidebar.indexOf('/partners') + 2)).toEqual(['/partners', '/assets'])
+    expect(w.find('.sidebar').text()).toContain('Asset library')
   })
 })

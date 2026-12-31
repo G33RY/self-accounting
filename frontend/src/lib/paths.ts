@@ -26,6 +26,9 @@ export const paths = {
   share: '/share',
   partners: '/partners',
   partner: (id: string) => `/partners/${id}`,
+  /** The asset library, the VAT register of capital assets. */
+  assets: '/assets',
+  asset: (id: string) => `/assets/${id}`,
   bank: '/bank',
   /** The bank page with one row's editor open, e.g. to link a credit to its invoice. */
   bankTransaction: (id: string) => `/bank?tx=${id}`,

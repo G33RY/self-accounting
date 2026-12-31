@@ -132,7 +132,7 @@ class NavInvoiceMerges(
                         existing.fieldSources + fromNav.filter { after[it] != null }.associateWith { FieldSource.NAV },
                 ),
             )
-        tx.executeWithoutResult { repo.save(withSources, withLines = true) }
+        tx.executeWithoutResult { navLines.saved(existing, withSources) }
         if (covered) questions.cancelOpen("invoice", existing.id, QuestionKind.MANUAL_ENTRY)
         audit.record(
             actor,
@@ -185,7 +185,7 @@ class NavInvoiceMerges(
             customerVatStatus = nav.customerVatStatus,
             periodicSettlement = nav.periodicSettlement,
             sourceIssues = nav.sourceIssues,
-            lines = if (NavLines.ownerTyped(existing)) existing.lines else nav.lines,
+            lines = if (NavLines.ownerTyped(existing)) existing.lines else AssetLinkCarry.carried(existing.lines, nav.lines),
             navValues = nav.navValues,
             verification = if (verifiedBy != null) Verification.NAV_VERIFIED else existing.verification,
             verifiedAt = if (verifiedBy != null) OffsetDateTime.now(clock) else existing.verifiedAt,

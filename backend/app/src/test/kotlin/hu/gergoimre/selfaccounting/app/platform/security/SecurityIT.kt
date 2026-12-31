@@ -19,8 +19,11 @@ import org.springframework.http.HttpHeaders
 import org.springframework.http.HttpMethod
 import org.springframework.http.MediaType
 import org.springframework.test.util.ReflectionTestUtils
+import org.springframework.test.web.servlet.delete
 import org.springframework.test.web.servlet.get
+import org.springframework.test.web.servlet.patch
 import org.springframework.test.web.servlet.post
+import org.springframework.test.web.servlet.put
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders
 import org.springframework.web.bind.annotation.RequestMethod
 import org.springframework.web.servlet.mvc.method.annotation.RequestMappingHandlerMapping
@@ -87,6 +90,38 @@ class SecurityIT : IntegrationTest() {
             }.andExpect { status { isAccepted() } }
         anonymous.get("/api/v1/dashboard") { header(HttpHeaders.AUTHORIZATION, serviceToken()) }.andExpect { status { isForbidden() } }
         anonymous.get("/api/v1/invoices") { header(HttpHeaders.AUTHORIZATION, serviceToken()) }.andExpect { status { isForbidden() } }
+    }
+
+    @Test
+    fun `the asset library needs the asset authorities, which the e-mail Worker's token does not hold`() {
+        val asset = UUID.randomUUID()
+        anonymous.get("/api/v1/assets") { header(HttpHeaders.AUTHORIZATION, serviceToken()) }.andExpect { status { isForbidden() } }
+        anonymous.get("/api/v1/assets/$asset") { header(HttpHeaders.AUTHORIZATION, serviceToken()) }.andExpect { status { isForbidden() } }
+        anonymous
+            .post("/api/v1/assets") {
+                header(HttpHeaders.AUTHORIZATION, serviceToken())
+                idempotencyKey()
+                contentType = MediaType.APPLICATION_JSON
+                content = "{}"
+            }.andExpect { status { isForbidden() } }
+        anonymous
+            .patch("/api/v1/assets/$asset") {
+                header(HttpHeaders.AUTHORIZATION, serviceToken())
+                contentType = MediaType.APPLICATION_JSON
+                content = "{}"
+            }.andExpect { status { isForbidden() } }
+        anonymous
+            .delete(
+                "/api/v1/assets/$asset",
+            ) { header(HttpHeaders.AUTHORIZATION, serviceToken()) }
+            .andExpect { status { isForbidden() } }
+        // A line's asset mark changes an invoice: it needs the invoice write authority, as a correction does.
+        anonymous
+            .put("/api/v1/invoices/${UUID.randomUUID()}/lines/1/asset-mark") {
+                header(HttpHeaders.AUTHORIZATION, serviceToken())
+                contentType = MediaType.APPLICATION_JSON
+                content = "{}"
+            }.andExpect { status { isForbidden() } }
     }
 
     @Test

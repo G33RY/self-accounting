@@ -14,6 +14,7 @@ import Money from '@/components/Money.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import StatusChip from '@/components/StatusChip.vue'
 import ApprovePanel from '@/components/filing/ApprovePanel.vue'
+import CapitalAssetPanel from '@/components/filing/CapitalAssetPanel.vue'
 import ContributionsResult from '@/components/filing/ContributionsResult.vue'
 import FilingGuide from '@/components/filing/FilingGuide.vue'
 import HipaAdvancePanel from '@/components/filing/HipaAdvancePanel.vue'
@@ -259,8 +260,11 @@ const router = useRouter()
 /** The HIPA advance is asked on the yearly HIPA return it belongs to, while that return can still change. */
 const hipaYear = computed(() => (f.value?.kind === 'HIPA' && f.value.state !== 'SUPERSEDED' && f.value.state !== 'EXTERNAL' ? Number(f.value.periodStart.slice(0, 4)) : null))
 
-/** A recorded advance makes a new version of the return: open it, or reload when nothing changed. */
-async function onAdvanceRecalculated() {
+/** The capital asset questions are asked on a VAT return while it can still change. */
+const assetQuestions = computed(() => f.value?.kind === 'VAT_RETURN' && f.value.state !== 'SUPERSEDED' && f.value.state !== 'EXTERNAL')
+
+/** A recorded advance or capital asset answer makes a new version of the return: open it, or reload when nothing changed. */
+async function onRecalculated() {
   await versions.reload()
   const all = versions.data.value ?? []
   const newest = [...all].sort((a, b) => b.version - a.version)[0]
@@ -321,7 +325,8 @@ async function onAdvanceRecalculated() {
             <IssueList :issues="f.issues" />
           </section>
 
-          <HipaAdvancePanel v-if="hipaYear !== null" :key="hipaYear" :year="hipaYear" @recalculated="onAdvanceRecalculated" />
+          <HipaAdvancePanel v-if="hipaYear !== null" :key="hipaYear" :year="hipaYear" @recalculated="onRecalculated" />
+          <CapitalAssetPanel v-if="assetQuestions" :key="f.id" :filing-id="f.id" @recalculated="onRecalculated" />
 
           <div v-if="f.provisionalInputs.length && f.state !== 'AWAITING_APPROVAL'" class="notice notice-warning">
             <TriangleAlert :size="18" aria-hidden="true" />

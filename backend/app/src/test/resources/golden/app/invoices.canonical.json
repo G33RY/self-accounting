@@ -80,6 +80,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -91,6 +92,8 @@
             "amount": "11862.7530",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -473,6 +476,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -484,6 +488,8 @@
             "amount": "12157.7526",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -866,6 +872,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -877,6 +884,8 @@
             "amount": "10434.0236",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -1259,6 +1268,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -1270,6 +1280,8 @@
             "amount": "10747.3037",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -1652,6 +1664,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -1663,6 +1676,8 @@
             "amount": "10858.2096",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -2045,6 +2060,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -2056,6 +2072,8 @@
             "amount": "11359.0897",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -2455,6 +2473,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -2466,6 +2485,8 @@
             "amount": "515000",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -2868,6 +2889,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -2879,6 +2901,8 @@
             "amount": "552500",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -3281,6 +3305,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -3292,6 +3317,8 @@
             "amount": "365000",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -3694,6 +3721,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -3705,6 +3733,8 @@
             "amount": "402500",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -4107,6 +4137,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -4118,6 +4149,8 @@
             "amount": "440000",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -4520,6 +4553,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -4531,6 +4565,8 @@
             "amount": "477500",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -4918,6 +4954,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -4929,6 +4966,8 @@
             "amount": "418590.1650",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -5313,6 +5352,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -5324,6 +5364,8 @@
             "amount": "420238.1841",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -5708,6 +5750,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -5719,6 +5762,8 @@
             "amount": "390071.6946",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -6103,6 +6148,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -6114,6 +6160,8 @@
             "amount": "398926.4370",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -6498,6 +6546,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -6509,6 +6558,8 @@
             "amount": "400817.0208",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -6893,6 +6944,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -6904,6 +6956,8 @@
             "amount": "409556.5173",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -7273,6 +7327,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -7284,6 +7339,8 @@
             "amount": "7553",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -7653,6 +7710,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -7664,6 +7722,8 @@
             "amount": "7654",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -8033,6 +8093,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -8044,6 +8105,8 @@
             "amount": "7149",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -8413,6 +8476,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -8424,6 +8488,8 @@
             "amount": "7250",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -8793,6 +8859,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -8804,6 +8871,8 @@
             "amount": "7351",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {
@@ -9173,6 +9242,7 @@
       "lines": [
         {
           "advance": false,
+          "assetId": null,
           "deductibleShare": 1,
           "description": null,
           "domesticReverseCharge": false,
@@ -9184,6 +9254,8 @@
             "amount": "7452",
             "currency": "HUF"
           },
+          "notAsset": false,
+          "soldAssetId": null,
           "supplyKind": null,
           "taxPoint": null,
           "treatmentBasis": {

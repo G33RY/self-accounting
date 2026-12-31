@@ -150,6 +150,13 @@ export function saveInvoice(invoice: Based, patch: InvoicePatch): Promise<Invoic
   return unwrap(api.PATCH('/api/v1/invoices/{id}', { params: { path: { id: invoice.id }, header: ifMatch(invoice.version) }, body: patch }))
 }
 
+/** Sets one saved line's asset mark (the asset a sale line sells, or "not an asset"); nothing else on the invoice changes. */
+export function markInvoiceLine(invoice: Based, lineNo: number, mark: { soldAssetId: string | null; notAsset: boolean }): Promise<InvoiceDetail> {
+  return unwrap(
+    api.PUT('/api/v1/invoices/{id}/lines/{lineNo}/asset-mark', { params: { path: { id: invoice.id, lineNo }, header: ifMatch(invoice.version) }, body: mark }),
+  )
+}
+
 /** Confirms the invoice; `reason` confirms it although a blocking check fails, and is kept in the log. */
 export function confirmInvoice(invoice: Based, reason?: string): Promise<InvoiceDetail> {
   const body = reason === undefined ? { override: false } : { override: true, reason }

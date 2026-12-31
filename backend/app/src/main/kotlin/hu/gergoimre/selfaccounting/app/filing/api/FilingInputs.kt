@@ -4,6 +4,7 @@ import hu.gergoimre.platform.core.money.Money
 import hu.gergoimre.platform.core.money.sum
 import hu.gergoimre.selfaccounting.app.bank.api.BankTransactionService
 import hu.gergoimre.selfaccounting.app.bank.api.StoredBankTransaction
+import hu.gergoimre.selfaccounting.app.filing.internal.AssetStornoLines
 import hu.gergoimre.selfaccounting.app.filing.internal.PurchaseStornoVat
 import hu.gergoimre.selfaccounting.app.filing.internal.StornoVat
 import hu.gergoimre.selfaccounting.app.fx.api.FxRateService
@@ -131,7 +132,16 @@ class FilingInputs(
             if (chain != null) issues += chains.issues(invoice, chain)
             when (placed) {
                 StornoVat.OwnLines -> {
-                    lines += own.lines
+                    val reversed =
+                        if (correction ==
+                            null
+                        ) {
+                            null
+                        } else {
+                            AssetStornoLines.of(invoice, chain?.base, own.lines) { vatLineId(invoice.id, it) }
+                        }
+                    lines += reversed?.lines ?: own.lines
+                    issues += reversed?.issues.orEmpty()
                 }
 
                 is StornoVat.Reversal -> {
@@ -147,6 +157,14 @@ class FilingInputs(
     fun original(invoice: Invoice): InvoiceVat {
         val decisions = partnerDecisions.memory()
         return original(invoice, fxConverter(), decisions)
+    }
+
+    /** [original] of each of [list], with one rate table and one partner memory for all. */
+    fun original(list: List<Invoice>): Map<InvoiceId, InvoiceVat> {
+        if (list.isEmpty()) return emptyMap()
+        val decisions = partnerDecisions.memory()
+        val converter = fxConverter()
+        return list.associate { it.id to original(it, converter, decisions) }
     }
 
     private fun original(
@@ -184,9 +202,12 @@ class FilingInputs(
         val decided = ci.copy(items = ci.items.filter { !it.needsDecision })
         val build = core.vatLines(decided, converter, decisions)
         issues += build.issues.map { it.forInvoice(invoice.id) }
-        // A share the owner set on a line wins over the partner-wide one.
-        val shareByLine = invoice.lines.associate { "${ci.facts.id}/${it.lineNo}" to it.deductibleShare }
-        val lines = build.lines.map { line -> shareByLine[line.id]?.let { line.copy(deductibleShare = it) } ?: line }
+        // A share the owner set on a line wins over the partner-wide one; a line in the asset register shows on row 77.
+        val byLine = invoice.lines.associateBy { "${ci.facts.id}/${it.lineNo}" }
+        val lines =
+            build.lines.map { line ->
+                byLine[line.id]?.let { line.copy(deductibleShare = it.deductibleShare, capitalAsset = it.assetId != null) } ?: line
+            }
         return InvoiceVat(lines, issues)
     }
 
@@ -320,6 +341,12 @@ class FilingInputs(
     }
 
     fun factsId(id: InvoiceId) = "invoice:$id"
+
+    /** The id of the VAT line of line [lineNo] of invoice [id], as core builds it from [factsId]. */
+    fun vatLineId(
+        id: InvoiceId,
+        lineNo: Int,
+    ) = "${factsId(id)}/$lineNo"
 
     /**
      * Core's matcher on the revenue credits not linked by hand, with the credits the owner linked to

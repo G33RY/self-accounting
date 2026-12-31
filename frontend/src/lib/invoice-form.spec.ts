@@ -119,6 +119,46 @@ describe('the review form', () => {
   })
 })
 
+describe('a line in the asset library', () => {
+  const ASSET = '0190a0b0-0000-7000-8000-000000000001'
+  const SOLD = '0190a0b0-0000-7000-8000-000000000002'
+
+  it('keeps its asset link, sale link and "not an asset" mark when the owner edits another field', () => {
+    const inv = invoiceFixture({
+      lines: [
+        lineFixture({ lineNo: 1, description: 'Laptop', assetId: ASSET }),
+        lineFixture({ lineNo: 2, description: 'Cable', notAsset: true }),
+        lineFixture({ lineNo: 3, description: 'Old printer', soldAssetId: SOLD }),
+      ],
+    })
+    const form = formFromInvoice(inv, 'en')
+    form.lines[0]!.description = 'Laptop, 14 inch'
+    const lines = buildPatch(form, inv, 'en').patch?.lines
+    expect(lines?.map((l) => [l.description, l.assetId, l.soldAssetId, l.notAsset])).toEqual([
+      ['Laptop, 14 inch', ASSET, null, false],
+      ['Cable', null, null, true],
+      ['Old printer', null, SOLD, false],
+    ])
+  })
+
+  it('keeps a line\'s link when the line above it is removed', () => {
+    const inv = invoiceFixture({ lines: [lineFixture({ lineNo: 1, description: 'Cable' }), lineFixture({ lineNo: 2, description: 'Laptop', assetId: ASSET })] })
+    const form = formFromInvoice(inv, 'en')
+    form.lines.splice(0, 1)
+    expect(buildPatch(form, inv, 'en').patch?.lines?.map((l) => [l.description, l.assetId])).toEqual([['Laptop', ASSET]])
+  })
+
+  it('saves a changed link alone, and a new line in no asset', () => {
+    const inv = invoiceFixture()
+    const form = formFromInvoice(inv, 'en')
+    expect(buildPatch(form, inv, 'en').changed).toBe(false)
+    form.lines[0]!.links.notAsset = true
+    expect(buildPatch(form, inv, 'en').patch?.lines?.[0]?.notAsset).toBe(true)
+    addLine(form, 'en')
+    expect(buildPatch(form, inv, 'en').patch?.lines?.[1]).toMatchObject({ assetId: null, soldAssetId: null, notAsset: false })
+  })
+})
+
 describe('arithmetic hints', () => {
   it('stays quiet when the sums add up, within a forint of rounding', () => {
     const form = formFromInvoice(invoiceFixture({ grossAmount: '12701' }), 'en')

@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { computed, type Component } from 'vue'
 import { useRoute } from 'vue-router'
-import { Bell, CalendarDays, FileStack, FileText, Inbox, Landmark, LayoutDashboard, Menu, Settings, Users } from '@lucide/vue'
+import { Bell, CalendarDays, FileStack, FileText, Inbox, Landmark, LayoutDashboard, Menu, Package, Settings, Users } from '@lucide/vue'
 import { t, tn } from '@/i18n'
 import { inboxCounts } from '@/lib/inbox'
 import { paths } from '@/lib/paths'
@@ -31,6 +31,7 @@ const items = computed<Item[]>(() => [
   { section: 'filings', to: paths.filings, label: t('common.nav.filings'), icon: FileText },
   { section: 'documents', to: paths.documents, label: t('common.nav.documents'), icon: FileStack },
   { section: 'partners', to: paths.partners, label: t('common.nav.partners'), icon: Users },
+  { section: 'assets', to: paths.assets, label: t('common.nav.assets'), icon: Package },
   { section: 'bank', to: paths.bank, label: t('common.nav.bank'), icon: Landmark },
   { section: 'calendar', to: paths.calendar, label: t('common.nav.calendar'), icon: CalendarDays },
   {

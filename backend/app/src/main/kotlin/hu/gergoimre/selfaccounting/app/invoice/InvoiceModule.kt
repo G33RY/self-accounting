@@ -5,6 +5,7 @@ import org.springframework.modulith.ApplicationModule
 /** The invoice module and what it may use (docs/spring-platform-adoption.md §2.1). */
 @ApplicationModule(
     allowedDependencies = [
+        "asset::api",
         "audit::api",
         "document::api",
         "fx::api",

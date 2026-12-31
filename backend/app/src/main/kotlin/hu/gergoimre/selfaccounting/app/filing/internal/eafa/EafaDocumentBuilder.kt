@@ -102,6 +102,15 @@ object EafaDocumentBuilder {
         issues += source.inputIssues.filter { it.blocking }
         if (approved.vat.vatStatus == VatStatus.SMALL_BUSINESS_EXEMPT) issues += issue("EAFA_EXEMPT_STATUS", blocking = true)
         issues += invoiceSetIssues(approved.inputInvoiceIds, source.currentInvoiceIds)
+        val assetRows =
+            CAPITAL_ASSET_ROWS.filter { code ->
+                approved.vat.rows[code]?.let { it.base.signum() != 0 || it.tax.signum() != 0 } ==
+                    true
+            }
+        if (assetRows.isNotEmpty()) {
+            issues +=
+                issue("EAFA_CAPITAL_ASSET_ADJUSTMENT", blocking = true, "rows" to assetRows.joinToString(", "))
+        }
         val coded = codedLines(source, issues)
         val items = coded.map { it.toItem() }
         issues += rowIssues(coded, approved.vat)
@@ -276,6 +285,12 @@ object EafaDocumentBuilder {
         )
     }
 
+    /**
+     * Rows 35, 75 and 77 rest on the owner's own answers and asset marks (Áfa tv. 135–136. §), and no official NAV
+     * table confirmed their eÁFA codes: such a return is filed by hand.
+     */
+    private val CAPITAL_ASSET_ROWS = listOf("35", "75", "77")
+
     /** Lines whose tax the buyer computes at the line's rate: reverse-charged services and EU goods acquisitions. */
     private val REVERSE_CHARGED =
         setOf(VatTreatment.EU_SERVICE_PURCHASE, VatTreatment.NON_EU_SERVICE_PURCHASE, VatTreatment.EU_GOODS_PURCHASE)
@@ -325,7 +340,7 @@ object EafaDocumentBuilder {
             line.coding.deductibleRow?.let { add(it, line.net, line.deducted) }
             line.coding.otherRows.forEach { add(it, line.net, Forint.ZERO) }
         }
-        val rows = (EafaCases.CODED_ROWS + vat.rows.keys.filter { it !in EafaCases.TOTAL_ROWS }).sorted()
+        val rows = (EafaCases.CODED_ROWS + vat.rows.keys.filter { it !in EafaCases.TOTAL_ROWS && it !in CAPITAL_ASSET_ROWS }).sorted()
         return rows.mapNotNull { code ->
             val ourBase = thousands(base[code].orEmpty().sum(Forint.HUF))
             val ourTax = thousands(tax[code].orEmpty().sum(Forint.HUF))

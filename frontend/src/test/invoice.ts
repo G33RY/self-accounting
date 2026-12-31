@@ -14,6 +14,7 @@ export function lineFixture(overrides: Partial<InvoiceLine> = {}): InvoiceLine {
     domesticReverseCharge: false,
     advance: false,
     hufPrinted: false,
+    notAsset: false,
     ...overrides,
   }
 }

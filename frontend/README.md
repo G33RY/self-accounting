@@ -67,7 +67,7 @@ as the detail.
 ## Addresses
 
 Pages have English paths (`/filings`, `/documents`, `/documents/invoice/:id`, `/documents/file/:id`,
-`/questions`, `/partners`, `/partners/:id`, `/bank`, `/calendar`, `/alerts`, `/settings`, `/share`), all built in `src/lib/paths.ts`.
+`/questions`, `/partners`, `/partners/:id`, `/assets`, `/assets/:id`, `/bank`, `/calendar`, `/alerts`, `/settings`, `/share`), all built in `src/lib/paths.ts`.
 The first version's Hungarian paths (`/bizonylatok/szamla/:id`, `/bevallasok`, …) and query
 parameters (`?szures=`, `?nezet=`, `?szamla=`) redirect to the new ones, so old Telegram links keep
 working.
@@ -76,7 +76,7 @@ working.
 
 Wide screens have a sidebar with every section. A phone has a bottom bar of five: the four sections
 the owner opens most on a phone, one tap away (Overview, Questions, Documents, Partners), then More,
-which lists the rest (Tax returns first, Bank, Calendar, Alerts, Settings) and the language switch.
+which lists the rest (Tax returns first, Asset library, Bank, Calendar, Alerts, Settings) and the language switch.
 Tax returns are monthly and reached from the Overview and the notifications' links, so they wait
 behind More; a section added later goes to More unless it is used more often on a phone than one
 in the bar. `src/components/AppNav.spec.ts` pins both lists.
@@ -206,6 +206,37 @@ shown. Marking a filing submitted needs NAV's érkeztetési szám and can attach
 (multipart). The yearly SZJA guide is at `/filings/annual-income-tax/:year`, linked from Filings for last year;
 both offer only years the business ran in (the profile's start and end), so Filings has no guide
 until the business's first year has ended.
+
+## Asset library
+
+`/assets` ("Asset library", Hungarian "Eszköznyilvántartás", after Partners in the sidebar) lists the
+VAT register of capital assets, with the All / In use / Sold / Disposed of filter kept in the address.
+Each row shows the kind, the first month of use, the deducted VAT and the status; an unknown VAT reads
+"VAT not known yet", never 0. The empty list says to add the first asset from a purchase invoice
+line. `/assets/:id` shows the facts with the month until which the VAT can be adjusted, each purchase
+line with its invoice link and VAT (or why it is unknown), the sale, lost links (Dismiss) and the
+history in the server's words. Edit, "Mark as disposed of" (or "Take back the disposal") and Delete
+(after a confirmation) write with `If-Match`; a line can be removed from the asset, after a
+confirmation. All calls are in `src/api/assets.ts`.
+
+On the invoice page each saved line has its asset controls (`LineAssetActions`): a purchase line shows
+an "Asset: <name>" chip linking to its asset, or "Make it an asset" (a new asset, its name and month
+prefilled from the line and the delivery date, or an upgrade of an asset in use) and "Not an asset";
+a sale line has the "Sells asset" picker of the assets in use. They save at once, so they wait while
+the form has unsaved changes. "Not an asset" and the sale link save through
+`PUT /api/v1/invoices/{id}/lines/{lineNo}/asset-mark` (`markInvoiceLine` in `src/api/review.ts`), which
+changes only that line; a page opened before another change gets "Reload the latest". The invoice
+`PATCH` still resends every line with its links (`assetId`, `soldAssetId`, `notAsset`): a line edit
+that dropped them would clear them. `src/lib/invoice-form.spec.ts` pins that. Removing a line that is
+in an asset, or sells one, asks first. The invoice's history shows an asset entry's line and asset,
+the asset as a link while it exists.
+
+A VAT return that waits for a capital asset answer (`CAPITAL_ASSET_ADJUSTMENT_UNANSWERED`) shows the
+questions (`CapitalAssetPanel`, `GET /api/v1/filings/{id}/capital-asset-adjustments`): the asset sold or
+the day the VAT scheme ends, the purchases it may concern, and the answer: no adjustment, VAT to pay
+back (row 35, base and tax) or a further deduction (row 75, tax). A question that changed since it was
+answered shows the old answer and asks again. Saving recalculates the returns and opens the new
+version, as the HIPA advance does.
 
 ## The accountant's returns (shadow phase)
 

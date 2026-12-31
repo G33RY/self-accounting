@@ -83,7 +83,7 @@ class OwnerInvoiceChanges(
         if (humanClassified) classifier.rememberTreatment(repo.existing(id), actor)
         if (updated.lines.isNotEmpty() && updated.invoiceNumber != null) questions.cancelOpen("invoice", id, QuestionKind.MANUAL_ENTRY)
         if (!humanClassified && updated.classificationStatus != ClassificationStatus.CONFIRMED) classifier.classify(id)
-        val changed = correction.changes.isNotEmpty() || patch.status != null || humanClassified || partnerChanged
+        val changed = correction.changed || patch.status != null || partnerChanged
         val impact = if (changed) followUps.afterChange(id, actor) else emptyList()
         return InvoiceUpdate(repo.existing(id), impact)
     }
@@ -179,8 +179,9 @@ class OwnerInvoiceChanges(
     }
 
     /**
-     * The log entry of a correction. One that changed nothing would be an "Invoice corrected" entry
-     * with nothing in it; a partner chosen with it has its own entry (INVOICE_PARTNER_CHANGED).
+     * The log entries of a correction, then those of the asset links it changed. One that changed no field would be
+     * an "Invoice corrected" entry with nothing in it; a partner chosen with it has its own entry
+     * (INVOICE_PARTNER_CHANGED).
      */
     private fun recordCorrection(
         id: InvoiceId,
@@ -188,17 +189,19 @@ class OwnerInvoiceChanges(
         status: InvoiceStatus?,
         actor: String,
     ) {
-        if (correction.changes.isEmpty() && status == null && !correction.humanClassified) return
-        audit.record(
-            actor,
-            AuditAction.INVOICE_PATCH,
-            "invoice",
-            id,
-            mapOf(
-                "changes" to correction.changes,
-                "reason" to correction.reason,
-                "statusChange" to status?.name,
-            ),
-        )
+        if (correction.changes.isNotEmpty() || status != null || correction.humanClassified) {
+            audit.record(
+                actor,
+                AuditAction.INVOICE_PATCH,
+                "invoice",
+                id,
+                mapOf(
+                    "changes" to correction.changes,
+                    "reason" to correction.reason,
+                    "statusChange" to status?.name,
+                ),
+            )
+        }
+        correction.assetHistory.forEach { it.record(audit, actor) }
     }
 }

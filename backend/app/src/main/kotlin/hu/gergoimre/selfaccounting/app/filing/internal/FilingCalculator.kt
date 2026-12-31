@@ -1,11 +1,9 @@
 package hu.gergoimre.selfaccounting.app.filing.internal
 
 import hu.gergoimre.platform.core.money.Money
-import hu.gergoimre.selfaccounting.app.bank.api.BankTransactionService
 import hu.gergoimre.selfaccounting.app.filing.api.ComputedFiling
 import hu.gergoimre.selfaccounting.app.filing.api.FilingInputs
 import hu.gergoimre.selfaccounting.app.filing.api.FilingKind
-import hu.gergoimre.selfaccounting.app.filing.api.HipaAdvances
 import hu.gergoimre.selfaccounting.app.filing.api.HipaSnapshot
 import hu.gergoimre.selfaccounting.app.filing.api.Payment
 import hu.gergoimre.selfaccounting.app.filing.api.QuarterSnapshot
@@ -25,7 +23,6 @@ import hu.gergoimre.selfaccounting.core.Issue
 import hu.gergoimre.selfaccounting.core.atalany.AtalanyEngine
 import hu.gergoimre.selfaccounting.core.atalany.AtalanyYearResult
 import hu.gergoimre.selfaccounting.core.atalany.QuarterResult
-import hu.gergoimre.selfaccounting.core.classify.BankCategory
 import hu.gergoimre.selfaccounting.core.classify.TaxType
 import hu.gergoimre.selfaccounting.core.hipa.HipaEngine
 import hu.gergoimre.selfaccounting.core.hipa.HipaInput
@@ -78,10 +75,10 @@ class FilingCalculator(
     private val atalanyEngine: AtalanyEngine,
     private val ruleBook: RuleBook,
     private val deadlines: FilingDeadlines,
-    private val bank: BankTransactionService,
-    private val hipaAdvances: HipaAdvances,
+    private val hipaAdvancePaid: HipaAdvancePaid,
     private val props: AppProperties,
     private val json: Json,
+    private val capitalAssets: CapitalAssetQuestions,
 ) {
     private val hipaEngine = HipaEngine(ruleBook)
 
@@ -149,26 +146,22 @@ class FilingCalculator(
             }
         val vatInputs = inputs.vatLines(period.start, period.end)
         issues += vatInputs.issues
+        val assets = capitalAssets.of(profile, period.start, period.end, vatInputs)
+        issues += assets.issues
         val engine =
             vatEngine.computePeriod(
                 profile,
                 DateRange(period.start, period.end),
                 vatInputs.lines,
                 Money.ofUnits(carry, Forint.THOUSAND, Forint.HUF),
+                capitalAssetAdjustment = assets.payable,
+                capitalAssetExtraDeduction = assets.extraDeduction,
             )
         issues += engine.issues
 
         val deadline = deadline(profile, period)
-        val provisional =
-            vatProvisional(
-                rules,
-                deadline,
-                reversesDeduction =
-                    vatInputs.lines.any {
-                        it.kind ==
-                            VatLineKind.DEDUCTION_REVERSAL
-                    },
-            )
+        val reversesDeduction = vatInputs.lines.any { it.kind == VatLineKind.DEDUCTION_REVERSAL }
+        val provisional = vatProvisional(rules, deadline, reversesDeduction)
         val payableHuf = engine.payable.amount
         val result =
             mapOf(
@@ -186,7 +179,7 @@ class FilingCalculator(
                 "carry" to carry,
                 "periodIssues" to period.issues,
                 "provisional" to provisional,
-            )
+            ) + (if (assets.hashInput.isEmpty()) emptyMap() else mapOf("capitalAssets" to assets.hashInput))
         return computed(
             period,
             issues,
@@ -352,7 +345,7 @@ class FilingCalculator(
         issues += revenue.issues
         val atalany = atalanyEngine.computeYear(profile, year, revenue.items)
         issues += atalany.issues
-        val advancePaid = hipaAdvancePaid(profile, year, issues)
+        val advancePaid = hipaAdvancePaid.of(profile, year, issues)
         val hipa =
             hipaEngine.compute(
                 profile,
@@ -389,35 +382,6 @@ class FilingCalculator(
             deadline?.first,
             Outcome(hipa.returnRequired, result, hashInput, hipa.payable.amount, payments, revenue.invoiceIds),
         )
-    }
-
-    /**
-     * The HIPA advance paid for [year] as the owner recorded it; none in the first year. Unrecorded
-     * otherwise, it blocks the return with the bank's HIPA payments of the year as a hint.
-     */
-    private fun hipaAdvancePaid(
-        profile: TaxpayerProfile,
-        year: Int,
-        issues: MutableList<Issue>,
-    ): BigDecimal {
-        val recorded = hipaAdvances.paid(year)
-        if (recorded != null) return recorded
-        if (profile.businessStart.year == year) return BigDecimal.ZERO
-        val fromBank =
-            bank
-                .bookedUntil(lastDayOf(year))
-                .filter { it.bookedAt.year == year && it.category == BankCategory.TAX_PAYMENT && it.taxType == TaxType.HIPA }
-        issues +=
-            if (fromBank.isEmpty()) {
-                issue("HIPA_ADVANCE_PAID_UNKNOWN", blocking = true, "year" to year, variant = "noBankPayments")
-            } else {
-                val payments =
-                    fromBank.joinToString {
-                        "${it.bookedAt.toLocalDate()} ${it.amount.amount.negate().toPlainString()} ${it.amount.currency.code}"
-                    }
-                issue("HIPA_ADVANCE_PAID_UNKNOWN", blocking = true, "year" to year, "payments" to payments, variant = "bankPayments")
-            }
-        return BigDecimal.ZERO
     }
 
     /** The transfer to the one municipality the HIPA is due to; several block the return. */

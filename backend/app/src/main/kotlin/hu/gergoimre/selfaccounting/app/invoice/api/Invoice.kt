@@ -3,6 +3,7 @@ package hu.gergoimre.selfaccounting.app.invoice.api
 import com.fasterxml.jackson.annotation.JsonFormat
 import com.fasterxml.jackson.annotation.JsonIgnore
 import hu.gergoimre.platform.core.money.Money
+import hu.gergoimre.selfaccounting.app.asset.api.AssetId
 import hu.gergoimre.selfaccounting.app.document.api.DocumentId
 import hu.gergoimre.selfaccounting.app.partner.api.PartnerId
 import hu.gergoimre.selfaccounting.app.partner.api.PostalAddress
@@ -54,6 +55,12 @@ data class InvoiceLine(
     val hufPrinted: Boolean = false,
     /** Why [vatTreatment] is what it is: the classifier's rule or the owner's decision. */
     val treatmentBasis: Text? = null,
+    /** On a purchase line: the asset of the asset register (Áfa tv. 259. § 21.) this line bought or upgraded. */
+    val assetId: AssetId? = null,
+    /** On a sale line: the asset of the asset register this line sells. */
+    val soldAssetId: AssetId? = null,
+    /** On a goods purchase line: the owner said it is no asset, so row 77 does not wait for it. */
+    val notAsset: Boolean = false,
 )
 
 /** One line item of a document and the period it bills, as printed on the line; null days when it prints none (Áfa tv. 58. §). */

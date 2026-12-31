@@ -1,7 +1,8 @@
 import { testId } from '@/test/ids'
 import { flushPromises, mount, RouterLinkStub, type VueWrapper } from '@vue/test-utils'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
-import type { InvoiceDetail, ReferenceLists } from '@/api/types'
+import type { AssetView, InvoiceDetail, ReferenceLists } from '@/api/types'
+import { assetFixture } from '@/test/assets'
 import { invoiceDetailFixture, lineFixture } from '@/test/invoice'
 import { setLocale } from '@/i18n'
 import { formatMoney } from '@/lib/format'
@@ -55,8 +56,12 @@ const reference = {
   settlements: { url: '/api/v1/reference/settlements', edition: 'KSH Helységnévtár', asOf: '2026-01-01', source: 'KSH' },
 } as unknown as ReferenceLists
 
+/** The asset library the page reads for its line chips and pickers; empty unless a test fills it. */
+let assets: AssetView[] = []
+
 function serve(invoice: InvoiceDetail) {
   get.mockImplementation((url: string) => {
+    if (url === '/api/v1/assets') return Promise.resolve({ data: assets })
     if (url === '/api/v1/invoices/{id}') return Promise.resolve({ data: invoice })
     if (url === '/api/v1/reference') return Promise.resolve({ data: reference })
     if (url === '/api/v1/partners') return Promise.resolve({ data: { items: partners, nextCursor: null } })
@@ -881,5 +886,94 @@ describe('InvoiceReviewView lines that do not add up to the totals', () => {
   it('keeps one mismatch as the check says it', async () => {
     await open(invoiceDetailFixture({ netAmount: '14000', grossAmount: '16700', checks: [mismatch('netAmount', 'HUF 14,000', 'HUF 10,000')] } as Partial<InvoiceDetail>))
     expect(w!.findAll('.check-list li').map((li) => li.text())).toEqual(['Must fix: Net · The lines add up to HUF 10,000, but the invoice total (netAmount) is HUF 14,000.'])
+  })
+})
+
+describe('InvoiceReviewView lines in the asset library', () => {
+  afterEach(() => {
+    assets = []
+  })
+
+  const removeButton = (n: number) => w!.findAll('button').find((b) => (b.attributes('aria-label') ?? b.text()) === `Remove line ${n}`)!
+
+  // A mark sent as a whole-invoice correction confirmed the invoice's classification and rewrote every line's basis.
+  it('marks a saved purchase line not an asset at once through its own route, sending nothing else of the invoice', async () => {
+    const inv = invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'USB cable' })] })
+    await open(inv)
+    put.mockResolvedValue({ data: inv })
+
+    await w!.findAll('button').find((b) => b.text() === 'Not an asset')!.trigger('click')
+    await flushPromises()
+
+    expect(patch).not.toHaveBeenCalled()
+    const [url, options] = put.mock.calls.at(-1)!
+    expect(url).toBe('/api/v1/invoices/{id}/lines/{lineNo}/asset-mark')
+    expect(options.params.path).toEqual({ id: inv.id, lineNo: 1 })
+    expect(options.params.header['If-Match']).toBe(`"${inv.version}"`)
+    expect(options.body).toEqual({ soldAssetId: null, notAsset: true })
+  })
+
+  it('asks before removing a line that is in an asset, and keeps it on "no"', async () => {
+    const laptop = assetFixture()
+    assets = [laptop]
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'Laptop', assetId: laptop.id })] }))
+
+    await removeButton(1).trigger('click')
+
+    expect(ask).toHaveBeenCalledWith('Line 1 is in the asset “Work laptop”. Remove it? When you save, it is taken off that asset.')
+    expect(w!.find('input[id$="description"]').exists()).toBe(true)
+    ask.mockRestore()
+  })
+
+  it('removes a line in an asset once the owner says yes', async () => {
+    const laptop = assetFixture()
+    assets = [laptop]
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true)
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'Laptop', assetId: laptop.id })] }))
+
+    await removeButton(1).trigger('click')
+
+    expect(w!.find('input[id$="description"]').exists()).toBe(false)
+    ask.mockRestore()
+  })
+
+  it('removes a line in no asset without asking', async () => {
+    const ask = vi.spyOn(window, 'confirm')
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'USB cable' })] }))
+
+    await removeButton(1).trigger('click')
+
+    expect(ask).not.toHaveBeenCalled()
+    ask.mockRestore()
+  })
+
+  it('shows the asset a line is in, linking to it', async () => {
+    const laptop = assetFixture()
+    assets = [laptop]
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'Laptop', assetId: laptop.id })] }))
+
+    const chip = w!.findAllComponents(RouterLinkStub).find((l) => l.props('to') === `/assets/${laptop.id}`)
+    expect(chip?.text()).toBe('Asset: Work laptop')
+  })
+
+  it('holds the asset actions while the form has unsaved changes', async () => {
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'Laptop' })] }))
+
+    await w!.find('input[id$="description"]').setValue('Laptop, 14 inch')
+    const make = w!.findAll('button').find((b) => b.text() === 'Make it an asset')!
+    expect(make.attributes('disabled')).toBeDefined()
+    expect(w!.text()).toContain('Save or undo your changes first')
+  })
+
+  it("shows the new entry in the invoice's history once a line becomes an asset", async () => {
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'Laptop' })] }))
+    const history = w!.findComponent({ name: 'InvoiceHistory' })
+    const before = history.props('refreshKey')
+
+    w!.findComponent({ name: 'LineAssetActions' }).vm.$emit('created', assetFixture())
+    await flushPromises()
+
+    expect(history.props('refreshKey')).not.toBe(before)
   })
 })

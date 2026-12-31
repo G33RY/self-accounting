@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { Bell, CalendarDays, ChevronRight, FileText, Landmark, Settings } from '@lucide/vue'
+import { Bell, CalendarDays, ChevronRight, FileText, Landmark, Package, Settings } from '@lucide/vue'
 import LanguageSwitch from '@/components/LanguageSwitch.vue'
 import PageHeader from '@/components/PageHeader.vue'
 import { t, tn } from '@/i18n'
@@ -18,6 +18,16 @@ import { paths } from '@/lib/paths'
             <span class="row-main">
               <span class="row-title">{{ t('common.nav.filings') }}</span>
               <span class="row-meta block">{{ t('common.more.filings') }}</span>
+            </span>
+            <ChevronRight :size="18" class="muted" aria-hidden="true" />
+          </RouterLink>
+        </li>
+        <li>
+          <RouterLink :to="paths.assets" class="row-link">
+            <Package :size="20" class="icon" aria-hidden="true" />
+            <span class="row-main">
+              <span class="row-title">{{ t('common.nav.assets') }}</span>
+              <span class="row-meta block">{{ t('common.more.assets') }}</span>
             </span>
             <ChevronRight :size="18" class="muted" aria-hidden="true" />
           </RouterLink>

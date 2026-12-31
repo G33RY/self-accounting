@@ -1,5 +1,6 @@
 package hu.gergoimre.selfaccounting.app.invoice.internal
 
+import hu.gergoimre.selfaccounting.app.asset.api.AssetId
 import hu.gergoimre.selfaccounting.app.invoice.api.CheckLevel
 import hu.gergoimre.selfaccounting.app.invoice.api.ClassificationStatus
 import hu.gergoimre.selfaccounting.app.invoice.api.FieldSource
@@ -7,6 +8,7 @@ import hu.gergoimre.selfaccounting.app.invoice.api.FxRateSource
 import hu.gergoimre.selfaccounting.app.invoice.api.Invoice
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceCheck
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceData
+import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceDirection
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceError
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceFields
 import hu.gergoimre.selfaccounting.app.invoice.api.InvoiceId
@@ -37,6 +39,7 @@ class InvoiceEdits(
     private val repo: Invoices,
     private val review: InvoiceReview,
     private val forints: InvoiceForints,
+    private val assetLinks: InvoiceAssetLinks,
     private val clock: Clock,
 ) {
     /** An owner's correction, checked; nothing is written yet. */
@@ -46,7 +49,14 @@ class InvoiceEdits(
         val navChanged: List<String>,
         val reason: String?,
         val humanClassified: Boolean,
-    )
+        /** The owner changed a line's asset link or "no asset" mark, which no field diff shows. */
+        val assetLinksChanged: Boolean,
+        /** What the changed asset links say in the invoice's history and in each asset's. */
+        val assetHistory: List<AssetLinkEntry>,
+    ) {
+        /** Whether the returns may change: a field, a hand classification or an asset link. */
+        val changed: Boolean get() = changes.isNotEmpty() || humanClassified || assetLinksChanged
+    }
 
     /** [current] with [patch] applied, refused as [InvoiceService.patch] says. */
     fun corrected(
@@ -69,6 +79,7 @@ class InvoiceEdits(
                 )
         }
         updated = withDedupeKey(updated, current)
+        assetLinks.applied(current, updated)
 
         val changes = InvoiceFields.diff(InvoiceFields.values(current), InvoiceFields.values(updated))
         val held = InvoiceFields.values(current)
@@ -79,7 +90,9 @@ class InvoiceEdits(
             throw InvoiceError.NAV_CORRECTION_NEEDS_REASON.exception("fields" to navChanged.map { Catalog.text("field.$it") })
         }
         updated = updated.copy(fieldSources = current.fieldSources + changes.keys.associateWith { FieldSource.OWNER })
-        return Correction(updated, changes, navChanged, reason, humanClassified)
+        val assetLinksChanged = lines != null && assetMarks(current.lines) != assetMarks(updated.lines)
+        val assetHistory = if (assetLinksChanged) assetLinks.history(current, updated) else emptyList()
+        return Correction(updated, changes, navChanged, reason, humanClassified, assetLinksChanged, assetHistory)
     }
 
     /** Confirming goes through its own action, a currency is an ISO 4217 code and the rate source one of [FxRateSource]. */
@@ -108,6 +121,8 @@ class InvoiceEdits(
         if (refusal != null) throw refusal
     }
 
+    private fun assetMarks(lines: List<InvoiceLine>) = lines.map { Triple(it.assetId, it.soldAssetId, it.notAsset) }
+
     /** The owner's lines, numbered from 1; the forint amounts follow in [InvoiceForints]. */
     private fun patchedLines(
         patches: List<LinePatch>,
@@ -134,6 +149,9 @@ class InvoiceEdits(
                     advance = l.advance ?: false,
                     hufPrinted = l.netHuf != null && l.vatHuf != null,
                     treatmentBasis = l.vatTreatment?.let { byHand },
+                    assetId = l.assetId?.let(::AssetId),
+                    soldAssetId = l.soldAssetId?.let(::AssetId),
+                    notAsset = l.notAsset ?: false,
                 )
             }
         if (lines.any { it.deductibleShare < BigDecimal.ZERO || it.deductibleShare > BigDecimal.ONE }) {
@@ -258,7 +276,10 @@ class InvoiceEdits(
         val changes: Map<String, Map<String, String?>>,
     )
 
-    /** [current] with [reading]'s values taken, as [InvoiceService.applyReading] says. */
+    /**
+     * [current] with [reading]'s values taken, as [InvoiceService.applyReading] says. Run in the transaction that
+     * saves the result: the asset links the read lines could not carry are recorded as lost there.
+     */
     fun reread(
         current: Invoice,
         reading: InvoiceData,
@@ -282,7 +303,10 @@ class InvoiceEdits(
         val taking = InvoiceFields.take(current, reading, taken)
         val withReading =
             if (InvoiceFields.LINES in taken) {
-                taking.copy(sourceIssues = ReadingIssues.replaced(current.sourceIssues, reading.sourceIssues))
+                taking.copy(
+                    lines = AssetLinkCarry.carried(current.lines, taking.lines),
+                    sourceIssues = ReadingIssues.replaced(current.sourceIssues, reading.sourceIssues),
+                )
             } else {
                 taking
             }
@@ -291,6 +315,7 @@ class InvoiceEdits(
                 forints.of(withReading.copy(fieldSources = current.fieldSources + taken.associateWith { FieldSource.CLAUDE })),
                 current,
             )
+        assetLinks.recordLost(current.id, current.lines, updated.lines)
         return Rereading(updated, taken, skipped, InvoiceFields.diff(now, InvoiceFields.values(updated)))
     }
 

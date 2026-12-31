@@ -36,7 +36,9 @@ function onInput(event: Event) {
   const input = event.target as HTMLInputElement
   const atEnd = input.selectionStart === input.value.length
   const grew = input.value.length > text.value.length
-  text.value = atEnd && grew ? maskDateInput(input.value, locale.value) : input.value
+  // Only digits and separators are shaped as they are typed: a day in words stays as typed, so the form can say how to write it.
+  const numeric = /^[\d\s./-]*$/.test(input.value)
+  text.value = atEnd && grew && numeric ? maskDateInput(input.value, locale.value) : input.value
   if (text.value !== input.value) input.value = text.value
   const trimmed = text.value.trim()
   emit('update:modelValue', trimmed === '' ? '' : (parseDateInput(trimmed) ?? trimmed))

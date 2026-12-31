@@ -1,5 +1,6 @@
 [
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:1>",
@@ -22,6 +23,7 @@
     "vatHuf": 39825
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "DE123456789",
     "deductibleShare": 1,
     "id": "<id:2>",
@@ -44,6 +46,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:3>",
@@ -66,6 +69,7 @@
     "vatHuf": 1930
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "IE1234567X",
     "deductibleShare": 1,
     "id": "<id:4>",
@@ -88,6 +92,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:5>",
@@ -110,6 +115,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:6>",
@@ -132,6 +138,7 @@
     "vatHuf": 40162
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "DE123456789",
     "deductibleShare": 1,
     "id": "<id:7>",
@@ -154,6 +161,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:8>",
@@ -176,6 +184,7 @@
     "vatHuf": 1957
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "IE1234567X",
     "deductibleShare": 1,
     "id": "<id:9>",
@@ -198,6 +207,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:10>",
@@ -220,6 +230,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:11>",
@@ -242,6 +253,7 @@
     "vatHuf": 40500
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "DE123456789",
     "deductibleShare": 1,
     "id": "<id:12>",
@@ -264,6 +276,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:13>",
@@ -286,6 +299,7 @@
     "vatHuf": 1984
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "IE1234567X",
     "deductibleShare": 1,
     "id": "<id:14>",
@@ -308,6 +322,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:15>",
@@ -330,6 +345,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:16>",
@@ -352,6 +368,7 @@
     "vatHuf": 40837
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "DE123456789",
     "deductibleShare": 1,
     "id": "<id:17>",
@@ -374,6 +391,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:18>",
@@ -396,6 +414,7 @@
     "vatHuf": 2012
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "IE1234567X",
     "deductibleShare": 1,
     "id": "<id:19>",
@@ -418,6 +437,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:20>",
@@ -440,6 +460,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:21>",
@@ -462,6 +483,7 @@
     "vatHuf": 41175
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "DE123456789",
     "deductibleShare": 1,
     "id": "<id:22>",
@@ -484,6 +506,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:23>",
@@ -506,6 +529,7 @@
     "vatHuf": 2039
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "IE1234567X",
     "deductibleShare": 1,
     "id": "<id:24>",
@@ -528,6 +552,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:25>",
@@ -550,6 +575,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:26>",
@@ -572,6 +598,7 @@
     "vatHuf": 41512
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "DE123456789",
     "deductibleShare": 1,
     "id": "<id:27>",
@@ -594,6 +621,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:28>",
@@ -616,6 +644,7 @@
     "vatHuf": 2066
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "IE1234567X",
     "deductibleShare": 1,
     "id": "<id:29>",
@@ -638,6 +667,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:30>",
@@ -660,6 +690,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:31>",
@@ -682,6 +713,7 @@
     "vatHuf": 41850
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "DE123456789",
     "deductibleShare": 1,
     "id": "<id:32>",
@@ -704,6 +736,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:33>",
@@ -726,6 +759,7 @@
     "vatHuf": 2093
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": "IE1234567X",
     "deductibleShare": 1,
     "id": "<id:34>",
@@ -748,6 +782,7 @@
     "vatHuf": 0
   },
   {
+    "capitalAsset": false,
     "counterpartyEuVatNumber": null,
     "deductibleShare": 1,
     "id": "<id:35>",

@@ -66,10 +66,15 @@ class AuditLabels(
             return AuditLink(type, id)
         }
 
+        /** A subject by its name; one that no longer exists by the name the entry kept, if it kept one. */
         fun label(
             type: String,
             ref: String,
-        ): Text = of(type, ref)?.label ?: Catalog.text("audit.subject.gone", "type" to type)
+            keptName: String? = null,
+        ): Text =
+            of(type, ref)?.label
+                ?: keptName?.let { Catalog.text("audit.subject.goneNamed", "name" to it) }
+                ?: Catalog.text("audit.subject.gone", "type" to type)
     }
 
     private fun entry(
@@ -91,7 +96,7 @@ class AuditLabels(
             actionLabel =
                 AuditAction.of(row.action)?.let { Catalog.text("audit.action.${it.name}") } ?: Catalog.text("audit.action.unknown"),
             subjectLabel = subjectLabel(row.subjectType, ref, details, found),
-            detailLines = details.flatMap { (key, value) -> lines(key, value, subject, found) },
+            detailLines = details.flatMap { (key, value) -> lines(key, value, details, subject, found) },
         )
     }
 
@@ -150,12 +155,15 @@ class AuditLabels(
     private fun lines(
         key: String,
         value: Any?,
+        details: Map<String, Any?>,
         subject: AuditSubject?,
         found: Found,
     ): List<AuditDetailLine> {
-        if (key in HIDDEN || isEmpty(value)) return emptyList()
+        // A name kept for a subject the entry names shows in that subject's line, not as a line of its own.
+        val keptName = KEPT_NAMES.any { (reference, name) -> key == name && details[reference] != null }
+        if (key in HIDDEN || isEmpty(value) || keptName) return emptyList()
         if (key == CHANGES) return changes(value).map { AuditDetailLine(it, key) }
-        val words = StoredTexts.of(key, value) ?: words(key, value, subject, found)
+        val words = StoredTexts.of(key, value) ?: words(key, value, details, subject, found)
         val label = "audit.detail.$key"
         val text =
             if (Catalog.has(label)) {
@@ -174,11 +182,13 @@ class AuditLabels(
     private fun words(
         key: String,
         value: Any?,
+        details: Map<String, Any?>,
         subject: AuditSubject?,
         found: Found,
     ): Any {
         REFERENCES[key]?.let { type ->
-            val names = refs(value).map { found.label(type, it) }
+            val keptName = KEPT_NAMES[key]?.let { details[it] as? String }
+            val names = refs(value).map { found.label(type, it, keptName) }
             return if (value is List<*>) names else names.single()
         }
         subject
@@ -313,7 +323,14 @@ class AuditLabels(
                 "toPartnerId" to "partner",
                 "absorbedId" to "partner",
                 "sourcePartnerId" to "partner",
+                "assetId" to "asset",
             )
+
+        /**
+         * References whose subject the owner may delete, and the detail keeping its name: an invoice's history
+         * still names an asset deleted since (the owner's decision of 2026-12-31: "Keep the asset's name").
+         */
+        val KEPT_NAMES = mapOf("assetId" to "assetName")
 
         /** Internal ids, keys and hashes the owner has no use for; a subject's key is already its label. */
         val HIDDEN = setOf(SUBJECT_KEY, "proposalId", "navTransactionId", "sha256", ORIGINAL_NUMBER)
@@ -330,6 +347,7 @@ class AuditLabels(
         val WORDS =
             mapOf(
                 "category" to "audit.value.category.",
+                "assetKind" to "audit.value.assetKind.",
                 "taxType" to "tax.",
                 "payment" to "tax.",
                 "vatTreatment" to "vatTreatment.",

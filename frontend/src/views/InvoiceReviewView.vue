@@ -4,8 +4,9 @@ import { computed, nextTick, onBeforeUnmount, onMounted, reactive, ref, watch, t
 import { onBeforeRouteLeave } from 'vue-router'
 import { CircleAlert, CircleCheck, FileText, Plus, Save, ShieldAlert, Trash2, TriangleAlert } from '@lucide/vue'
 import { api, ApiError, unwrap } from '@/api/client'
-import { ifMatch } from '@/api/etag'
-import { confirmInvoice, NAV_NEEDS_REASON, reviewOf, saveInvoice, type Check } from '@/api/review'
+import { ifMatch, VERSION_MISMATCH } from '@/api/etag'
+import { listAssets } from '@/api/assets'
+import { confirmInvoice, markInvoiceLine, NAV_NEEDS_REASON, reviewOf, saveInvoice, type Check } from '@/api/review'
 import type { AcceptedProposal, FilingImpact, InvoiceDetail } from '@/api/types'
 import ActionMenu, { type MenuAction } from '@/components/ActionMenu.vue'
 import AsyncState from '@/components/AsyncState.vue'
@@ -21,6 +22,7 @@ import PageHeader from '@/components/PageHeader.vue'
 import PaymentState from '@/components/invoice/PaymentState.vue'
 import StatusChip from '@/components/StatusChip.vue'
 import CashPaymentsPanel from '@/components/invoice/CashPaymentsPanel.vue'
+import LineAssetActions from '@/components/asset/LineAssetActions.vue'
 import DocumentPreview from '@/components/invoice/DocumentPreview.vue'
 import InvoiceChainNotice from '@/components/invoice/InvoiceChainNotice.vue'
 import InvoiceHistory from '@/components/invoice/InvoiceHistory.vue'
@@ -58,6 +60,7 @@ import {
   type InvoiceForm,
   type LineField,
   type LineForm,
+  type LineLinks,
 } from '@/lib/invoice-form'
 import { classificationStatus, directionLabel, invoiceStatus, vatTreatment } from '@/lib/labels'
 import { paths } from '@/lib/paths'
@@ -361,6 +364,13 @@ async function onAddLine() {
 const addLineButton = ref<HTMLButtonElement>()
 
 async function onRemoveLine(index: number) {
+  const saved = savedLine(form.lines[index]!)
+  const assetId = saved?.assetId ?? saved?.soldAssetId
+  if (assetId) {
+    const name = assets.data.value?.find((a) => a.id === assetId)?.name ?? ''
+    const ask = saved?.assetId ? 'assets.line.removeAsk' : 'assets.line.removeSoldAsk'
+    if (!window.confirm(t(ask, { n: index + 1, name }))) return
+  }
   form.lines.splice(index, 1)
   toast(t('invoice.lineRemoved', { n: index + 1 }))
   await nextTick()
@@ -375,6 +385,49 @@ const impactPanel = ref<HTMLElement>()
 
 function focusFirstError() {
   requestAnimationFrame(() => document.querySelector<HTMLElement>('.review [aria-invalid="true"]')?.focus())
+}
+
+// ---- the asset library: a saved line's asset, its "not an asset" mark, the asset a sale line sells ----------
+const assets = useResource(listAssets)
+const purchaseMonth = computed(() => (inv.value?.deliveryDate ?? inv.value?.issueDate ?? '').slice(0, 7))
+const savedLine = (line: LineForm) => (line.origIndex === null ? null : (inv.value?.lines[line.origIndex] ?? null))
+
+/** A line's mark saved on a page opened before another change: the owner reloads the invoice first. */
+const markStale = ref(false)
+
+/**
+ * A line's mark ("not an asset", the asset a sale line sells) saves at once through its own route, which changes
+ * only that line: the invoice's classification and other lines stay as they are. The marks wait while the form has
+ * unsaved changes, since the mark moves the invoice's version on.
+ */
+function linkSaver(line: LineForm) {
+  return async (links: Partial<LineLinks>) => {
+    const v = inv.value!
+    const saved = savedLine(line)!
+    const mark = {
+      soldAssetId: links.soldAssetId !== undefined ? links.soldAssetId : (saved.soldAssetId ?? null),
+      notAsset: links.notAsset ?? saved.notAsset ?? false,
+    }
+    markStale.value = false
+    try {
+      await applyResult(await markInvoiceLine(v, saved.lineNo, mark))
+    } catch (e) {
+      markStale.value = (e as { code?: unknown } | null)?.code === VERSION_MISMATCH
+      throw e
+    }
+    void assets.reload()
+  }
+}
+
+function reloadLatest() {
+  markStale.value = false
+  void invoice.reload()
+}
+
+function onAssetCreated() {
+  void invoice.reload()
+  void assets.reload()
+  historyKey.value++
 }
 
 async function applyResult(result: InvoiceDetail) {
@@ -1041,6 +1094,16 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
                   </ReviewField>
                   <MoreToggle :expanded="isOpen(`line-${line.key}`)" :hidden="hiddenCount(`line-${line.key}`)" @toggle="toggleGroup(`line-${line.key}`)" />
                 </div>
+                <LineAssetActions
+                  :invoice-id="inv.id"
+                  :line="savedLine(line)"
+                  :purchase="inv.direction === 'INBOUND'"
+                  :purchase-month="purchaseMonth"
+                  :assets="assets.data.value ?? []"
+                  :disabled="dirty"
+                  :save-links="linkSaver(line)"
+                  @created="onAssetCreated"
+                />
                 <div>
                   <button type="button" class="btn btn-sm btn-ghost danger-text" @click="onRemoveLine(i)">
                     <Trash2 :size="16" aria-hidden="true" />
@@ -1088,7 +1151,7 @@ const LINE_NUMBERS = ['vatRate', 'netAmount', 'vatAmount', 'grossAmount'] as con
 
           <div class="actions" data-bottom-bar role="group" :aria-label="t('invoice.actions.label')">
             <p v-if="save.error.value || confirm.error.value" class="field-error" role="alert">{{ save.error.value ?? confirm.error.value }}</p>
-            <ReloadLatest v-if="save.stale.value || confirm.stale.value" @reload="invoice.reload" />
+            <ReloadLatest v-if="save.stale.value || confirm.stale.value || markStale" @reload="reloadLatest" />
             <p v-if="needsConfirm && nothingToConfirm" id="confirm-empty" class="small secondary">{{ t('invoice.actions.nothingToConfirm') }}</p>
             <div class="action-row">
               <span v-if="dirty" class="xs unsaved" role="status">{{ t('invoice.actions.unsaved') }}</span>

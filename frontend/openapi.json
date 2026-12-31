@@ -331,6 +331,117 @@
         }
       }
     },
+    "/api/v1/filings/capital-asset-adjustments/{exitDate}": {
+      "put": {
+        "tags": [
+          "capital-asset-adjustment-controller"
+        ],
+        "summary": "Answer the question of leaving the VAT scheme on exitDate, the first day of the exemption",
+        "operationId": "answerSchemeExit",
+        "parameters": [
+          {
+            "name": "exitDate",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "date"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The ETag of the version this write is based on; 409 when it is stale, 428 when missing",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CapitalAssetAnswer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapitalAssetAnswerState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/filings/capital-asset-adjustments/sales/{assetId}/{saleInvoiceId}": {
+      "put": {
+        "tags": [
+          "capital-asset-adjustment-controller"
+        ],
+        "summary": "Answer the question of selling asset assetId on sale invoice saleInvoiceId",
+        "operationId": "answerAssetSale",
+        "parameters": [
+          {
+            "name": "assetId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "saleInvoiceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The ETag of the version this write is based on; 409 when it is stale, 428 when missing",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CapitalAssetAnswer"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/CapitalAssetAnswerState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/sync/nav": {
       "post": {
         "tags": [
@@ -1901,6 +2012,101 @@
         }
       }
     },
+    "/api/v1/assets": {
+      "get": {
+        "tags": [
+          "asset-controller"
+        ],
+        "summary": "Every asset, oldest in use first, with its lines, deducted VAT and adjustment period",
+        "operationId": "list_2",
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AssetView"
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      "post": {
+        "tags": [
+          "asset-controller"
+        ],
+        "summary": "Make an asset of a purchase line that is in no other asset",
+        "operationId": "create_1",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assets/{id}/lines": {
+      "post": {
+        "tags": [
+          "asset-controller"
+        ],
+        "summary": "Add a further purchase line to an asset, such as an upgrade",
+        "operationId": "addLine",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetLineAdd"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/alerts/{id}/ack": {
       "post": {
         "tags": [
@@ -2136,6 +2342,111 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/StoredBankTransaction"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assets/{id}": {
+      "get": {
+        "tags": [
+          "asset-controller"
+        ],
+        "summary": "One asset",
+        "operationId": "get_4",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetView"
+                }
+              }
+            }
+          }
+        }
+      },
+      "delete": {
+        "tags": [
+          "asset-controller"
+        ],
+        "summary": "Delete an asset entered by mistake, until a sale names it",
+        "operationId": "delete",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {}
+          }
+        }
+      },
+      "patch": {
+        "tags": [
+          "asset-controller"
+        ],
+        "summary": "Rename, re-date, re-kind or dispose of an asset, from the version shown",
+        "operationId": "patch_3",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The ETag of the version this write is based on; 409 when it is stale, 428 when missing",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AssetPatch"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetView"
                 }
               }
             }
@@ -2557,7 +2868,7 @@
         "tags": [
           "invoice-controller"
         ],
-        "operationId": "list_2",
+        "operationId": "list_3",
         "parameters": [
           {
             "name": "status",
@@ -2754,7 +3065,7 @@
         "tags": [
           "fx-controller"
         ],
-        "operationId": "list_3",
+        "operationId": "list_4",
         "parameters": [
           {
             "name": "currency",
@@ -2805,7 +3116,7 @@
         "tags": [
           "filing-controller"
         ],
-        "operationId": "list_4",
+        "operationId": "list_5",
         "parameters": [
           {
             "name": "kind",
@@ -2852,7 +3163,7 @@
         "tags": [
           "filing-controller"
         ],
-        "operationId": "get_4",
+        "operationId": "get_5",
         "parameters": [
           {
             "name": "id",
@@ -3042,6 +3353,41 @@
         }
       }
     },
+    "/api/v1/filings/{id}/capital-asset-adjustments": {
+      "get": {
+        "tags": [
+          "capital-asset-adjustment-controller"
+        ],
+        "summary": "The capital asset questions a VAT return waits for: leaving the VAT scheme, or selling an asset of the library",
+        "operationId": "questions_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/CapitalAssetQuestion"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/filings/{id}/anyk-xml": {
       "get": {
         "tags": [
@@ -3133,7 +3479,7 @@
         "tags": [
           "document-controller"
         ],
-        "operationId": "get_5",
+        "operationId": "get_6",
         "parameters": [
           {
             "name": "id",
@@ -3426,6 +3772,41 @@
         }
       }
     },
+    "/api/v1/assets/{id}/history": {
+      "get": {
+        "tags": [
+          "asset-controller"
+        ],
+        "summary": "The asset's changes, newest first",
+        "operationId": "history_1",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/AuditEntry"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/api/v1/alerts": {
       "get": {
         "tags": [
@@ -3468,6 +3849,157 @@
               "*/*": {
                 "schema": {
                   "$ref": "#/components/schemas/PageResponseAlert"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assets/{id}/lost-links/{invoiceId}": {
+      "delete": {
+        "tags": [
+          "asset-controller"
+        ],
+        "summary": "Settle a link a NAV re-read lost on an invoice, without linking a line again",
+        "operationId": "dismissLostLink",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "invoiceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/assets/{id}/lines/{invoiceId}/{lineNo}": {
+      "delete": {
+        "tags": [
+          "asset-controller"
+        ],
+        "summary": "Take a line off an asset",
+        "operationId": "removeLine",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "invoiceId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lineNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/AssetView"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/v1/invoices/{id}/lines/{lineNo}/asset-mark": {
+      "put": {
+        "tags": [
+          "invoice-controller"
+        ],
+        "summary": "Set one line's asset mark: the asset a sale line sells, or that the line is no asset. Changes nothing else on the invoice; the returns are recomputed at once.",
+        "operationId": "markAsset",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lineNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The ETag of the version this write is based on; 409 when it is stale, 428 when missing",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceLineAssetMark"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceDetail"
                 }
               }
             }
@@ -4654,6 +5186,66 @@
         "required": [
           "version",
           "year"
+        ]
+      },
+      "CapitalAssetAnswer": {
+        "type": "object",
+        "properties": {
+          "adjustment": {
+            "type": "string",
+            "enum": [
+              "NONE",
+              "PAYABLE",
+              "EXTRA_DEDUCTION"
+            ]
+          },
+          "baseHuf": {
+            "description": "In HUF, above zero; given for PAYABLE only (row 35's base)",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "taxHuf": {
+            "description": "In HUF, above zero; given for PAYABLE (row 35's tax) and EXTRA_DEDUCTION (row 75)",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "adjustment"
+        ]
+      },
+      "CapitalAssetAnswerState": {
+        "type": "object",
+        "properties": {
+          "answer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CapitalAssetAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32"
+          }
+        },
+        "required": [
+          "version"
         ]
       },
       "JobStarted": {
@@ -6552,6 +7144,23 @@
                 "type": "null"
               }
             ]
+          },
+          "assetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "soldAssetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "notAsset": {
+            "type": "boolean"
           }
         },
         "required": [
@@ -6559,7 +7168,8 @@
           "deductibleShare",
           "domesticReverseCharge",
           "hufPrinted",
-          "lineNo"
+          "lineNo",
+          "notAsset"
         ]
       },
       "InvoiceLinePeriod": {
@@ -7872,6 +8482,310 @@
           "status"
         ]
       },
+      "AssetCreate": {
+        "type": "object",
+        "properties": {
+          "invoiceId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "lineNo": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ASSET",
+              "PROPERTY",
+              null
+            ]
+          },
+          "inUseFrom": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The month it was first put to its intended use, as yyyy-MM"
+          }
+        }
+      },
+      "AssetLostLink": {
+        "type": "object",
+        "description": "A link a NAV re-read could not carry to any of NAV's lines of the invoice",
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "invoiceNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "direction": {
+            "type": "string",
+            "enum": [
+              "PURCHASE",
+              "SALE"
+            ]
+          },
+          "recordedAt": {
+            "type": "string",
+            "format": "date-time"
+          }
+        },
+        "required": [
+          "direction",
+          "invoiceId",
+          "recordedAt"
+        ]
+      },
+      "AssetPurchaseLine": {
+        "type": "object",
+        "description": "A purchase line an asset is made of, with the VAT it deducted in its own return",
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "invoiceNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "partnerName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lineNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "issueDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "live": {
+            "type": "boolean",
+            "description": "False when the invoice is cancelled or reversed by a confirmed storno"
+          },
+          "deductedVatHuf": {
+            "description": "In HUF; null while it cannot be worked out, with the reason in deductedVatUnknown",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deductedVatUnknown": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The issue code that keeps the VAT unknown (e.g. INVOICE_NOT_REVIEWED), or LINE_CANCELLED"
+          }
+        },
+        "required": [
+          "invoiceId",
+          "lineNo",
+          "live"
+        ]
+      },
+      "AssetSale": {
+        "type": "object",
+        "description": "The sale line that sells an asset",
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "invoiceNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "partnerName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lineNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "issueDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        },
+        "required": [
+          "invoiceId",
+          "lineNo"
+        ]
+      },
+      "AssetView": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ASSET",
+              "PROPERTY"
+            ]
+          },
+          "inUseFrom": {
+            "type": "string"
+          },
+          "adjustmentPeriodEnd": {
+            "type": "string",
+            "description": "The last month a change in the asset's use can still adjust its VAT (Áfa tv. 135. §)"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "IN_USE",
+              "SOLD",
+              "DISPOSED"
+            ]
+          },
+          "disposedOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "purchases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssetPurchaseLine"
+            }
+          },
+          "deductedVatHuf": {
+            "description": "The VAT its live purchase lines deducted, in HUF; null while one of them is unknown",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deductedVatUnknown": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "noLivePurchaseLine": {
+            "type": "boolean",
+            "description": "No purchase line of the asset stands: each is cancelled, reversed, unlinked or lost"
+          },
+          "sale": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AssetSale"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "lostLinks": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssetLostLink"
+            }
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The ETag: send it back as `If-Match` to change the asset"
+          }
+        },
+        "required": [
+          "adjustmentPeriodEnd",
+          "id",
+          "inUseFrom",
+          "kind",
+          "lostLinks",
+          "name",
+          "noLivePurchaseLine",
+          "purchases",
+          "status",
+          "version"
+        ]
+      },
+      "AssetLineAdd": {
+        "type": "object",
+        "properties": {
+          "invoiceId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "lineNo": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32"
+          }
+        }
+      },
       "Alert": {
         "type": "object",
         "properties": {
@@ -8336,6 +9250,26 @@
               "boolean",
               "null"
             ]
+          },
+          "assetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "soldAssetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid"
+          },
+          "notAsset": {
+            "type": [
+              "boolean",
+              "null"
+            ]
           }
         }
       },
@@ -8658,6 +9592,47 @@
           "type",
           "version"
         ]
+      },
+      "AssetPatch": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "kind": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "enum": [
+              "ASSET",
+              "PROPERTY",
+              null
+            ]
+          },
+          "inUseFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "disposed": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "disposedOn": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        }
       },
       "CostRatios": {
         "type": "object",
@@ -10684,6 +11659,243 @@
           "available"
         ]
       },
+      "AssetPurchase": {
+        "type": "object",
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "invoiceNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "partnerName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lineNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "taxPoint": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "The tax point the purchase's VAT was deducted at; null while the line is not in a return"
+          },
+          "assetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "The asset of the asset library the line is in; null for a purchase in no asset"
+          },
+          "assetName": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "capitalAsset": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The asset's kind; null for a purchase in no asset",
+            "enum": [
+              "ASSET",
+              "PROPERTY",
+              null
+            ]
+          },
+          "inUseFrom": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "deductedVatHuf": {
+            "description": "In HUF; null while it cannot be worked out, with the reason in deductedVatUnknown",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Money"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "deductedVatUnknown": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "invoiceId",
+          "lineNo"
+        ]
+      },
+      "AssetSaleLine": {
+        "type": "object",
+        "properties": {
+          "invoiceId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "invoiceNumber": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "lineNo": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "description": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "taxPoint": {
+            "type": "string",
+            "format": "date"
+          }
+        },
+        "required": [
+          "invoiceId",
+          "lineNo",
+          "taxPoint"
+        ]
+      },
+      "CapitalAssetQuestion": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "SCHEME_EXIT",
+              "ASSET_SALE"
+            ]
+          },
+          "schemeExitDate": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "lastDayInScheme": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "sale": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/AssetSaleLine"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "asset": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/QuestionAsset"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "purchases": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AssetPurchase"
+            }
+          },
+          "answer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CapitalAssetAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "previousAnswer": {
+            "description": "The answer given to the question as it was before it changed; the owner answers again",
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CapitalAssetAnswer"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "version": {
+            "type": "integer",
+            "format": "int32",
+            "description": "The ETag of the answer: send it back as `If-Match`, 0 while never answered"
+          }
+        },
+        "required": [
+          "kind",
+          "purchases",
+          "version"
+        ]
+      },
+      "QuestionAsset": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "name": {
+            "type": "string"
+          },
+          "kind": {
+            "type": "string",
+            "enum": [
+              "ASSET",
+              "PROPERTY"
+            ]
+          },
+          "inUseFrom": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "inUseFrom",
+          "kind",
+          "name"
+        ]
+      },
       "ShadowPhase": {
         "type": "object",
         "properties": {
@@ -11474,6 +12686,24 @@
         "required": [
           "language"
         ]
+      },
+      "InvoiceLineAssetMark": {
+        "type": "object",
+        "description": "One invoice line's asset mark; a field left out is cleared",
+        "properties": {
+          "soldAssetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "For a sale line: the asset it sells; null when it sells none"
+          },
+          "notAsset": {
+            "type": "boolean",
+            "description": "The owner said the line is no asset"
+          }
+        }
       }
     }
   }

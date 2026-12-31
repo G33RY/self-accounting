@@ -20,6 +20,7 @@ import io.kotest.matchers.collections.shouldNotContain
 import io.kotest.matchers.shouldBe
 import io.kotest.matchers.string.shouldContain
 import org.junit.jupiter.api.Test
+import java.math.BigDecimal
 
 class VatEngineTest {
     private val engine = VatEngine(RuleBook.DEFAULT)
@@ -297,6 +298,62 @@ class VatEngineTest {
 
         result.issues.map { it.code } shouldContain "AAM_INVOICE_WITH_VAT"
         result.issues.first { it.code == "AAM_INVOICE_WITH_VAT" }.hu() shouldContain "pedig alanyi adómentes vagy"
+    }
+
+    // 2665 kitöltési útmutató (2026), 35. sor, p. 60: the Áfa tv. 135–136. § correction is a payable item with its base.
+    @Test
+    fun `the owner's capital asset adjustment fills row 35 with its base and tax and adds to the payable total of row 36`() {
+        val result =
+            engine.computePeriod(
+                standard,
+                november,
+                listOf(line("sale", VatTreatment.DOMESTIC_SALE, 100_000, 27_000)),
+                capitalAssetAdjustment = CapitalAssetAdjustment(huf(400_400), huf(108_108)),
+            )
+
+        result.row("35") shouldBe VatReturnRow("35", huf(400_000), huf(108_000))
+        result.row("36") shouldBe VatReturnRow("36", huf(500_000), huf(135_000))
+        result.payable shouldBe huf(135_000)
+        result.isBlocked shouldBe false
+    }
+
+    // 2665 kitöltési útmutató, 75. sor (p. 73): no base for the correction; 76. sor sums rows 63–75.
+    @Test
+    fun `the owner's extra deduction on an asset fills row 75 without a base and adds to the deductible total of row 76`() {
+        val result =
+            engine.computePeriod(
+                standard,
+                november,
+                listOf(line("sale", VatTreatment.DOMESTIC_SALE, 100_000, 27_000)),
+                capitalAssetExtraDeduction = huf(12_000),
+            )
+
+        result.row("75") shouldBe VatReturnRow("75", huf(0), huf(12_000))
+        result.row("76") shouldBe VatReturnRow("76", huf(0), huf(12_000))
+        result.payable shouldBe huf(15_000)
+    }
+
+    // 2665 kitöltési útmutató, 77. sor (p. 73): of row 76, the tax on tárgyi eszköz purchases with its base.
+    @Test
+    fun `a purchase marked as a capital asset is also shown on row 77, which is not added to row 76 again`() {
+        val laptop = line("laptop", VatTreatment.DOMESTIC_PURCHASE, 400_000, 108_000).copy(capitalAsset = true)
+        val phone = line("phone", VatTreatment.DOMESTIC_PURCHASE, 100_000, 27_000).copy(deductibleShare = BigDecimal("0.5"))
+
+        val result = engine.computePeriod(standard, november, listOf(laptop, phone))
+
+        result.row("77") shouldBe VatReturnRow("77", huf(400_000), huf(108_000))
+        result.row("76") shouldBe VatReturnRow("76", huf(500_000), huf(122_000))
+    }
+
+    @Test
+    fun `without an adjustment row 35 stays off the return`() {
+        engine
+            .computePeriod(
+                standard,
+                november,
+                listOf(line("sale", VatTreatment.DOMESTIC_SALE, 100_000, 27_000)),
+            ).rows.keys shouldNotContain
+            "35"
     }
 
     @Test

@@ -115,6 +115,29 @@ class AnykXmlWriterTest {
         xml shouldNotContain "0C0001C0070AA"
     }
 
+    /** Field ids from NAV's `2665_mezoazonositok.xlsx` (2026.01.01): [01_01]B35 and [01_01]C35. */
+    @Test
+    fun `a capital asset adjustment fills row 35 under NAV's field ids`() {
+        val adjusted = result.copy(rows = mapOf(row("35", 80, 22), row("36", 80, 22)))
+
+        val xml = AnykXmlWriter.vat(november.start, november.end!!, adjusted, "H", "12345676142", "8123456789")
+
+        xml shouldContain """<mezo eazon="0B0001C0035BA">80</mezo>"""
+        xml shouldContain """<mezo eazon="0B0001C0035CA">22</mezo>"""
+    }
+
+    @Test
+    fun `an extra deduction fills row 75's tax only and an asset purchase row 77, under NAV's field ids`() {
+        val adjusted = result.copy(rows = mapOf(row("75", 0, 12), row("76", 100, 39), row("77", 100, 27)))
+
+        val xml = AnykXmlWriter.vat(november.start, november.end!!, adjusted, "H", "12345676142", "8123456789")
+
+        xml shouldContain """<mezo eazon="0D0001C0075CA">12</mezo>"""
+        xml shouldNotContain "0D0001C0075BA"
+        xml shouldContain """<mezo eazon="0D0001C0077BA">100</mezo>"""
+        xml shouldContain """<mezo eazon="0D0001C0077CA">27</mezo>"""
+    }
+
     @Test
     fun `the rule book's 2026 template is the one the field ids were taken from`() {
         val inForce =
