@@ -7,12 +7,19 @@ import { has, t } from '@/i18n'
 import { useResource } from '@/lib/async'
 import { formatDateTime, serverText } from '@/lib/format'
 import { displayValue, fieldLabel } from '@/lib/invoice-form'
+import { paths } from '@/lib/paths'
 
-/** The invoice's audit trail, newest first, with each changed field as before → after. */
+/**
+ * The invoice's audit trail, newest first, with each changed field as before → after, and for an asset-link entry
+ * the line and the asset it names (worded by the server; the asset opens while it exists).
+ */
 const props = defineProps<{ invoiceId: string; currency: string | null | undefined; refreshKey: number }>()
 
 const history = useResource(() => invoiceHistory(props.invoiceId))
 watch(() => [props.invoiceId, props.refreshKey], () => void history.reload())
+
+/** The details an asset-link entry shows; the rest of an entry is its changes and reason. */
+const SHOWN_DETAILS = ['line', 'assetId']
 
 const entries = computed(() =>
   (history.data.value ?? [])
@@ -27,6 +34,7 @@ const entries = computed(() =>
         changes,
         // Worded by the server in the reader's language: a reason the app wrote is stored as a catalog text.
         reason: e.detailLines.find((line) => line.detail === 'reason')?.text.message ?? null,
+        details: e.detailLines.filter((line) => SHOWN_DETAILS.includes(line.detail)),
       }
     }),
 )
@@ -35,7 +43,7 @@ const entries = computed(() =>
 <template>
   <AsyncState :loading="history.loading.value" :error="history.error.value" :has-data="!!history.data.value" :empty="!entries.length" @retry="history.reload">
     <ol class="history">
-      <li v-for="{ entry, title, changes, reason } in entries" :key="entry.id">
+      <li v-for="{ entry, title, changes, reason, details } in entries" :key="entry.id">
         <p class="row-between">
           <strong>{{ title }}</strong>
           <span class="xs muted">{{ t('invoice.history.by', { actor: serverText(entry.actorLabel.message), time: formatDateTime(entry.at) }) }}</span>
@@ -53,6 +61,12 @@ const entries = computed(() =>
           </li>
         </ul>
         <p v-if="reason" class="small">{{ serverText(reason) }}</p>
+        <ul v-if="details.length" class="details small">
+          <li v-for="d in details" :key="d.detail">
+            <RouterLink v-if="d.link?.type === 'asset'" :to="paths.asset(d.link.id)">{{ serverText(d.text.message) }}</RouterLink>
+            <template v-else>{{ serverText(d.text.message) }}</template>
+          </li>
+        </ul>
       </li>
     </ol>
     <template #empty>
@@ -77,6 +91,10 @@ const entries = computed(() =>
 .history > li:last-child {
   border-bottom: 0;
   padding-bottom: 0;
+}
+
+.details {
+  list-style: none;
 }
 
 .changes {

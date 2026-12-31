@@ -934,6 +934,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/v1/invoices/{id}/lines/{lineNo}/asset-mark": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Set one line's asset mark: the asset a sale line sells, or that the line is no asset. Changes nothing else on the invoice; the returns are recomputed at once. */
+        put: operations["markAsset"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/v1/invoices/{invoiceId}/proposals/{proposalId}": {
         parameters: {
             query?: never;
@@ -2631,6 +2648,16 @@ export interface components {
             vatRate?: number | null;
             /** @enum {string|null} */
             vatTreatment?: "DOMESTIC_SALE" | "EU_B2B_SERVICE_SALE" | "NON_EU_SERVICE_SALE" | "DOMESTIC_PURCHASE" | "EU_SERVICE_PURCHASE" | "NON_EU_SERVICE_PURCHASE" | "NO_VAT_PURCHASE" | "EU_GOODS_PURCHASE" | "IMPORT_VAT" | "UNSUPPORTED" | null;
+        };
+        /** @description One invoice line's asset mark; a field left out is cleared */
+        InvoiceLineAssetMark: {
+            /** @description The owner said the line is no asset */
+            notAsset?: boolean;
+            /**
+             * Format: uuid
+             * @description For a sale line: the asset it sells; null when it sells none
+             */
+            soldAssetId?: string | null;
         };
         InvoiceLinePeriod: {
             /**
@@ -5382,6 +5409,36 @@ export interface operations {
         requestBody?: {
             content: {
                 "application/json": components["schemas"]["ConfirmRequest"];
+            };
+        };
+        responses: {
+            /** @description OK */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": components["schemas"]["InvoiceDetail"];
+                };
+            };
+        };
+    };
+    markAsset: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description The ETag of the version this write is based on; 409 when it is stale, 428 when missing */
+                "If-Match": string;
+            };
+            path: {
+                id: string;
+                lineNo: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InvoiceLineAssetMark"];
             };
         };
         responses: {

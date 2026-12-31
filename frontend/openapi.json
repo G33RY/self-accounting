@@ -3946,6 +3946,66 @@
           }
         }
       }
+    },
+    "/api/v1/invoices/{id}/lines/{lineNo}/asset-mark": {
+      "put": {
+        "tags": [
+          "invoice-controller"
+        ],
+        "summary": "Set one line's asset mark: the asset a sale line sells, or that the line is no asset. Changes nothing else on the invoice; the returns are recomputed at once.",
+        "operationId": "markAsset",
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "format": "uuid"
+            }
+          },
+          {
+            "name": "lineNo",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer",
+              "format": "int32"
+            }
+          },
+          {
+            "name": "If-Match",
+            "in": "header",
+            "description": "The ETag of the version this write is based on; 409 when it is stale, 428 when missing",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InvoiceLineAssetMark"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "$ref": "#/components/schemas/InvoiceDetail"
+                }
+              }
+            }
+          }
+        }
+      }
     }
   },
   "components": {
@@ -12626,6 +12686,24 @@
         "required": [
           "language"
         ]
+      },
+      "InvoiceLineAssetMark": {
+        "type": "object",
+        "description": "One invoice line's asset mark; a field left out is cleared",
+        "properties": {
+          "soldAssetId": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "uuid",
+            "description": "For a sale line: the asset it sells; null when it sells none"
+          },
+          "notAsset": {
+            "type": "boolean",
+            "description": "The owner said the line is no asset"
+          }
+        }
       }
     }
   }

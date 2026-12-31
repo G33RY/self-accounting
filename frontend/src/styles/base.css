@@ -754,6 +754,8 @@ fieldset {
   font-size: var(--t-sm);
   font-weight: 500;
   color: var(--accent);
+  /* A segment can be a link (the asset filter); it reads as a button, not underlined text. */
+  text-decoration: none;
   cursor: pointer;
   transition: background-color var(--dur) var(--ease-out);
 }

@@ -16,14 +16,14 @@ const history = [
     id: testId(90),
     at: '2026-12-02T09:30:00Z',
     actor: 'owner',
-    action: 'ASSET_CHANGED',
+    action: 'ASSET_CREATED',
     subjectType: 'asset',
     subjectId: testId(40),
-    details: '{}',
+    details: '{"line":1}',
     actorLabel: { key: 'audit.actor.owner', message: 'You' },
-    actionLabel: { key: 'audit.action.ASSET_CHANGED', message: 'Asset changed' },
+    actionLabel: { key: 'audit.action.ASSET_CREATED', message: 'Asset created from an invoice line' },
     subjectLabel: null,
-    detailLines: [{ text: { key: 'audit.detail.assetEvent', message: 'Asset created from an invoice line' }, detail: 'assetEvent', link: null }],
+    detailLines: [{ text: { key: 'audit.detail.line', message: 'Line: 1' }, detail: 'line', link: null }],
   },
 ]
 const patch = vi.fn()
@@ -109,8 +109,8 @@ describe('AssetDetailView', () => {
     await opened()
 
     const entries = w!.find('[data-history]').text()
-    expect(entries).toContain('Asset changed')
     expect(entries).toContain('Asset created from an invoice line')
+    expect(entries).toContain('Line: 1')
   })
 
   it('saves a change from the version shown, says so, and cannot be sent twice', async () => {

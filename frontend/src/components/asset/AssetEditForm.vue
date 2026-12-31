@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, reactive } from 'vue'
+import { computed, onMounted, reactive, ref } from 'vue'
 import { patchAsset } from '@/api/assets'
 import type { AssetKind, AssetPatch, AssetView } from '@/api/types'
 import ReloadLatest from '@/components/ReloadLatest.vue'
@@ -18,10 +18,17 @@ const KINDS: AssetKind[] = ['ASSET', 'PROPERTY']
 const form = reactive<{ name: string; kind: string; inUseFrom: string }>({ name: props.asset.name, kind: props.asset.kind, inUseFrom: props.asset.inUseFrom })
 const kinds = computed(() => KINDS.map((k) => ({ value: k, label: t(`assets.kind.${k}`) })))
 const monthError = computed(() => (form.inUseFrom ? null : t('assets.month.invalid')))
+/** Shown at the Name field once a save found it empty. */
+const nameError = ref<string | undefined>()
 
 onMounted(() => document.getElementById('asset-name')?.focus())
 
 const save = useAction(async () => {
+  nameError.value = form.name.trim() ? undefined : t('assets.detail.nameNeeded')
+  if (nameError.value) {
+    document.getElementById('asset-name')?.focus()
+    return
+  }
   if (monthError.value) throw new Error(monthError.value)
   const body: AssetPatch = {}
   if (form.name !== props.asset.name) body.name = form.name.trim()
@@ -42,8 +49,19 @@ const save = useAction(async () => {
   <form class="panel panel-pad stack" :aria-label="t('assets.detail.edit')" @submit.prevent="save.run()">
     <h2 class="section-title">{{ t('assets.detail.edit') }}</h2>
     <div class="form-grid">
-      <FormField id="asset-name" :label="t('assets.detail.name')" size="full">
-        <template #default="f"><input :id="f.id" v-model="form.name" class="input" autocomplete="off" maxlength="200" :aria-describedby="f.describedby" /></template>
+      <FormField id="asset-name" :label="t('assets.detail.name')" size="full" :error="nameError">
+        <template #default="f">
+          <input
+            :id="f.id"
+            v-model="form.name"
+            class="input"
+            :class="{ invalid: f.invalid }"
+            autocomplete="off"
+            maxlength="200"
+            :aria-invalid="f.invalid || undefined"
+            :aria-describedby="f.describedby"
+          />
+        </template>
       </FormField>
       <FormField id="asset-kind" :label="t('assets.detail.kind')" size="half">
         <template #default="f"><FormSelect :id="f.id" v-model="form.kind" :options="kinds" :describedby="f.describedby" /></template>

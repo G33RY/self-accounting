@@ -216,16 +216,20 @@ Each row shows the kind, the first month of use, the deducted VAT and the status
 line. `/assets/:id` shows the facts with the month until which the VAT can be adjusted, each purchase
 line with its invoice link and VAT (or why it is unknown), the sale, lost links (Dismiss) and the
 history in the server's words. Edit, "Mark as disposed of" (or "Take back the disposal") and Delete
-(after a confirmation) write with `If-Match`; a line can be taken off. All calls are in
-`src/api/assets.ts`.
+(after a confirmation) write with `If-Match`; a line can be removed from the asset, after a
+confirmation. All calls are in `src/api/assets.ts`.
 
 On the invoice page each saved line has its asset controls (`LineAssetActions`): a purchase line shows
 an "Asset: <name>" chip linking to its asset, or "Make it an asset" (a new asset, its name and month
 prefilled from the line and the delivery date, or an upgrade of an asset in use) and "Not an asset";
 a sale line has the "Sells asset" picker of the assets in use. They save at once, so they wait while
-the form has unsaved changes. "Not an asset" and the sale link save through the invoice `PATCH`, which
-resends every line with its links (`assetId`, `soldAssetId`, `notAsset`): a line edit that dropped them
-would clear them. `src/lib/invoice-form.spec.ts` pins that.
+the form has unsaved changes. "Not an asset" and the sale link save through
+`PUT /api/v1/invoices/{id}/lines/{lineNo}/asset-mark` (`markInvoiceLine` in `src/api/review.ts`), which
+changes only that line; a page opened before another change gets "Reload the latest". The invoice
+`PATCH` still resends every line with its links (`assetId`, `soldAssetId`, `notAsset`): a line edit
+that dropped them would clear them. `src/lib/invoice-form.spec.ts` pins that. Removing a line that is
+in an asset, or sells one, asks first. The invoice's history shows an asset entry's line and asset,
+the asset as a link while it exists.
 
 A VAT return that waits for a capital asset answer (`CAPITAL_ASSET_ADJUSTMENT_UNANSWERED`) shows the
 questions (`CapitalAssetPanel`, `GET /api/v1/filings/{id}/capital-asset-adjustments`): the asset sold or

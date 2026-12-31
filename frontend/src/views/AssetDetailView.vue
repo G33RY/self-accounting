@@ -10,9 +10,11 @@ import ReloadLatest from '@/components/ReloadLatest.vue'
 import StatusChip from '@/components/StatusChip.vue'
 import AssetEditForm from '@/components/asset/AssetEditForm.vue'
 import DateInput from '@/components/form/DateInput.vue'
-import { t } from '@/i18n'
+import FormField from '@/components/form/FormField.vue'
+import { locale, t } from '@/i18n'
 import { statusTone, unknownVatText } from '@/lib/assets'
 import { useAction, useResource } from '@/lib/async'
+import { datePattern, isIsoDate } from '@/lib/date-input'
 import { formatDate, formatDateTime, formatMonth, serverText } from '@/lib/format'
 import { paths } from '@/lib/paths'
 import { toast } from '@/lib/toast'
@@ -29,6 +31,10 @@ const entries = computed(() => (history.data.value ?? []).slice().sort((a, b) =>
 /** Which form is open; at most one at a time. */
 const mode = ref<'edit' | 'dispose' | 'delete' | null>(null)
 const disposedOn = ref('')
+/** What is wrong with the typed disposal day, shown at the field. */
+const disposedOnError = ref<string | null>(null)
+/** The purchase line ("invoiceId-lineNo") whose taking off waits for the owner's yes. */
+const takingOff = ref<string | null>(null)
 
 function shown(updated: AssetView) {
   asset.data.value = updated
@@ -36,10 +42,18 @@ function shown(updated: AssetView) {
   void history.reload()
 }
 
+function disposalDayProblem(): string | null {
+  if (!disposedOn.value) return t('assets.detail.disposedOnNeeded')
+  return isIsoDate(disposedOn.value) ? null : t('assets.detail.disposedOnInvalid', { pattern: datePattern(locale.value) })
+}
+
 const dispose = useAction(async () => {
-  const a = asset.data.value!
-  if (!disposedOn.value) throw new Error(t('assets.detail.disposedOnNeeded'))
-  shown(await patchAsset(a, { disposed: true, disposedOn: disposedOn.value }))
+  disposedOnError.value = disposalDayProblem()
+  if (disposedOnError.value) {
+    document.getElementById('asset-disposed-on')?.focus()
+    return
+  }
+  shown(await patchAsset(asset.data.value!, { disposed: true, disposedOn: disposedOn.value }))
   toast(t('assets.detail.disposedSaved'))
 })
 const undoDisposal = useAction(async () => {
@@ -49,10 +63,12 @@ const undoDisposal = useAction(async () => {
 const remove = useAction(async () => {
   await deleteAsset(props.id)
   toast(t('assets.detail.deleted'))
-  await router.push(paths.assets)
+  // Back must not lead to the asset that is gone.
+  await router.replace(paths.assets)
 })
 const takeOff = useAction(async (invoiceId: string, lineNo: number) => {
   shown(await removeAssetLine(props.id, invoiceId, lineNo))
+  takingOff.value = null
   toast(t('assets.detail.takenOff'))
 })
 const dismiss = useAction(async (invoiceId: string) => {
@@ -64,6 +80,7 @@ function open(next: 'edit' | 'dispose' | 'delete') {
   mode.value = mode.value === next ? null : next
   remove.error.value = null
   dispose.error.value = null
+  disposedOnError.value = null
 }
 </script>
 
@@ -91,7 +108,7 @@ function open(next: 'edit' | 'dispose' | 'delete') {
     </PageHeader>
 
     <AsyncState :loading="asset.loading.value" :error="asset.error.value" :has-data="!!asset.data.value" @retry="asset.reload">
-      <template v-if="current">
+      <div v-if="current" class="stack">
           <p v-if="undoDisposal.error.value" class="field-error" role="alert">{{ undoDisposal.error.value }}</p>
           <ReloadLatest v-if="undoDisposal.stale.value" @reload="asset.reload" />
 
@@ -109,8 +126,11 @@ function open(next: 'edit' | 'dispose' | 'delete') {
           <form v-if="mode === 'dispose'" class="panel panel-pad stack" :aria-label="t('assets.detail.dispose')" @submit.prevent="dispose.run()">
             <h2 class="section-title">{{ t('assets.detail.dispose') }}</h2>
             <p class="small secondary">{{ t('assets.detail.disposeHint') }}</p>
-            <label for="asset-disposed-on" class="label">{{ t('assets.detail.disposedOn') }}</label>
-            <DateInput id="asset-disposed-on" v-model="disposedOn" :invalid="!!dispose.error.value" />
+            <div class="form-grid">
+              <FormField id="asset-disposed-on" :label="t('assets.detail.disposedOn')" size="short" :error="disposedOnError ?? undefined">
+                <template #default="f"><DateInput :id="f.id" v-model="disposedOn" :invalid="f.invalid" :describedby="f.describedby" /></template>
+              </FormField>
+            </div>
             <p v-if="dispose.error.value" class="field-error" role="alert">{{ dispose.error.value }}</p>
             <ReloadLatest v-if="dispose.stale.value" @reload="asset.reload" />
             <div class="row">
@@ -183,12 +203,26 @@ function open(next: 'edit' | 'dispose' | 'delete') {
                   <button
                     type="button"
                     class="btn btn-sm btn-ghost"
-                    :disabled="takeOff.pending.value"
+                    :aria-expanded="takingOff === `${p.invoiceId}-${p.lineNo}`"
                     :aria-label="t('assets.detail.takeOffLabel', { n: p.lineNo, number: p.invoiceNumber ?? '—' })"
-                    @click="takeOff.run(p.invoiceId, p.lineNo)"
+                    @click="takingOff = takingOff === `${p.invoiceId}-${p.lineNo}` ? null : `${p.invoiceId}-${p.lineNo}`"
                   >
                     {{ t('assets.detail.takeOff') }}
                   </button>
+                </div>
+                <div
+                  v-if="takingOff === `${p.invoiceId}-${p.lineNo}`"
+                  class="notice notice-warning stack-sm take-off"
+                  role="alertdialog"
+                  :aria-label="t('assets.detail.takeOffLabel', { n: p.lineNo, number: p.invoiceNumber ?? '—' })"
+                >
+                  <p class="small">{{ t('assets.detail.takeOffAsk', { n: p.lineNo, number: p.invoiceNumber ?? '—' }) }}</p>
+                  <div class="row">
+                    <button type="button" class="btn btn-sm btn-danger" :disabled="takeOff.pending.value" @click="takeOff.run(p.invoiceId, p.lineNo)">
+                      {{ t('assets.detail.takeOffYes') }}
+                    </button>
+                    <button type="button" class="btn btn-sm btn-ghost" @click="takingOff = null">{{ t('assets.detail.takeOffNo') }}</button>
+                  </div>
                 </div>
               </li>
             </ul>
@@ -215,7 +249,7 @@ function open(next: 'edit' | 'dispose' | 'delete') {
               </template>
             </AsyncState>
           </section>
-      </template>
+      </div>
     </AsyncState>
   </div>
 </template>
@@ -234,9 +268,14 @@ function open(next: 'edit' | 'dispose' | 'delete') {
 
 .purchase {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--s-3);
   justify-content: space-between;
   padding: var(--s-3) 0;
+}
+
+.take-off {
+  flex-basis: 100%;
 }
 
 .history {

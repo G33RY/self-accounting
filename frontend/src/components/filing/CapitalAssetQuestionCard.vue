@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, reactive, ref, useId } from 'vue'
+import { computed, reactive, ref, useId, watch } from 'vue'
 import { api, unwrap } from '@/api/client'
 import { ifMatch } from '@/api/etag'
 import type { CapitalAssetAdjustmentKind, CapitalAssetAnswer, CapitalAssetQuestion } from '@/api/types'
@@ -10,7 +10,7 @@ import FormField from '@/components/form/FormField.vue'
 import { locale, t } from '@/i18n'
 import { unknownVatText } from '@/lib/assets'
 import { useAction } from '@/lib/async'
-import { formatDateInSentence, formatHuf, formatMonthInSentence, hufMoney, parseAmount } from '@/lib/format'
+import { amountInput, formatDateInSentence, formatHuf, formatMonthInSentence, hufMoney, parseAmount } from '@/lib/format'
 import { startJob } from '@/lib/jobs'
 import { paths } from '@/lib/paths'
 import { toast } from '@/lib/toast'
@@ -29,6 +29,17 @@ const q = computed(() => props.question)
 const editing = ref(!q.value.answer)
 const form = reactive<{ adjustment: CapitalAssetAdjustmentKind | ''; base: string; tax: string }>({ adjustment: '', base: '', tax: '' })
 const errors = reactive<{ adjustment?: string; base?: string; tax?: string }>({})
+watch(
+  () => form.adjustment,
+  () => (errors.adjustment = undefined),
+)
+
+/** Changing an answer starts from the one given, so one figure can be corrected without typing the rest again. */
+function change() {
+  const given = q.value.answer
+  Object.assign(form, { adjustment: given?.adjustment ?? '', base: amountInput(given?.baseHuf ?? null), tax: amountInput(given?.taxHuf ?? null) })
+  editing.value = true
+}
 
 const prompt = computed(() => {
   const asset = q.value.asset
@@ -45,6 +56,12 @@ function answerText(answer: CapitalAssetAnswer): string {
   }
   if (answer.adjustment === 'EXTRA_DEDUCTION' && answer.taxHuf) return `${label}: ${formatHuf(answer.taxHuf)}`
   return label
+}
+
+/** The asset a purchase line is in; the question's own asset is already named above, so it is "this asset". */
+function purchaseAsset(p: CapitalAssetQuestion['purchases'][number]): string {
+  if (!p.assetId) return t('assets.questions.inNoAsset')
+  return p.assetId === q.value.asset?.id ? t('assets.questions.thisAsset') : (p.assetName ?? t('assets.questions.inNoAsset'))
 }
 
 /** A whole forint amount above 0, or the message that says how to fix it. */
@@ -111,7 +128,7 @@ const save = useAction(async () => {
           <span>
             <RouterLink :to="paths.invoice(p.invoiceId)">{{ p.invoiceNumber ?? t('assets.detail.openInvoice') }}</RouterLink>
             · {{ t('assets.detail.line', { n: p.lineNo }) }} ·
-            <span :class="{ muted: !p.assetName }">{{ p.assetName ?? t('assets.questions.inNoAsset') }}</span>
+            <span :class="{ muted: !p.assetName }">{{ purchaseAsset(p) }}</span>
           </span>
           <Money v-if="p.deductedVatHuf" :value="p.deductedVatHuf" />
           <span v-else class="secondary">{{ unknownVatText(p.deductedVatUnknown ?? '') }}</span>
@@ -124,7 +141,7 @@ const save = useAction(async () => {
 
     <div v-if="q.answer && !editing" class="row-between">
       <p class="small">{{ t('assets.questions.answered', { answer: answerText(q.answer) }) }}</p>
-      <button type="button" class="btn btn-sm" @click="editing = true">{{ t('assets.questions.change') }}</button>
+      <button type="button" class="btn btn-sm" @click="change">{{ t('assets.questions.change') }}</button>
     </div>
 
     <form v-else class="stack-sm" novalidate @submit.prevent="save.run()">

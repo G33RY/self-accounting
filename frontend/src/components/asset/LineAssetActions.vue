@@ -9,6 +9,7 @@ import FormSelect from '@/components/form/FormSelect.vue'
 import MonthInput from '@/components/form/MonthInput.vue'
 import { t } from '@/i18n'
 import { useAction } from '@/lib/async'
+import { formatMonth } from '@/lib/format'
 import type { LineLinks } from '@/lib/invoice-form'
 import { paths } from '@/lib/paths'
 import { toast } from '@/lib/toast'
@@ -36,7 +37,9 @@ const NEW = ''
 const n = computed(() => props.line?.lineNo ?? 0)
 const ids = computed(() => ({ target: `asset-target-${n.value}`, kind: `asset-kind-${n.value}`, name: `asset-name-${n.value}`, month: `asset-month-${n.value}` }))
 
-const inAsset = computed(() => props.assets.find((a) => a.id === props.line?.assetId) ?? null)
+/** The asset just made of or joined by this line, shown until the reloaded invoice names it. */
+const joined = ref<AssetView | null>(null)
+const inAsset = computed(() => props.assets.find((a) => a.id === props.line?.assetId) ?? joined.value)
 const inUse = computed(() => props.assets.filter((a) => a.status === 'IN_USE'))
 const kinds = computed(() => KINDS.map((k) => ({ value: k, label: t(`assets.kind.${k}`) })))
 const targets = computed(() => [{ value: NEW, label: t('assets.line.newAsset') }, ...inUse.value.map((a) => ({ value: a.id, label: a.name }))])
@@ -46,14 +49,21 @@ const sellable = computed(() => [
 ])
 
 const formOpen = ref(false)
+const formEl = ref<HTMLFormElement | null>(null)
 const form = reactive({ target: NEW, kind: 'ASSET', name: '', inUseFrom: '' })
+/** An asset in use the line joins: an upgrade, counted from that asset's first month of use. */
+const upgradeOf = computed(() => (form.target === NEW ? null : (inUse.value.find((a) => a.id === form.target) ?? null)))
+/** Only a blocked action waits for a save: a line already in an asset has none. */
+const blocked = computed(() => !!props.line && props.disabled && !(props.purchase && inAsset.value))
 
 async function openForm() {
   Object.assign(form, { target: NEW, kind: 'ASSET', name: props.line?.description ?? '', inUseFrom: props.purchaseMonth })
   create.error.value = null
   formOpen.value = true
   await nextTick()
-  document.getElementById(ids.value.target)?.focus()
+  // Mid-screen, clear of the invoice page's sticky Save bar at the bottom.
+  formEl.value?.scrollIntoView?.({ block: 'center' })
+  document.getElementById(ids.value.target)?.focus({ preventScroll: true })
 }
 
 const create = useAction(async () => {
@@ -61,6 +71,7 @@ const create = useAction(async () => {
   if (form.target !== NEW) {
     const asset = await addAssetLine(form.target, props.invoiceId, line.lineNo)
     toast(t('assets.line.added'))
+    joined.value = asset
     formOpen.value = false
     emit('created', asset)
     return
@@ -68,6 +79,7 @@ const create = useAction(async () => {
   if (!form.inUseFrom) throw new Error(t('assets.month.invalid'))
   const asset = await createAsset({ invoiceId: props.invoiceId, lineNo: line.lineNo, kind: form.kind as AssetKind, name: form.name, inUseFrom: form.inUseFrom })
   toast(t('assets.line.created'))
+  joined.value = asset
   formOpen.value = false
   emit('created', asset)
 })
@@ -114,8 +126,14 @@ function sells(assetId: string) {
         </template>
       </div>
 
-      <form v-if="formOpen && !inAsset && !line.notAsset" class="asset-form stack-sm" :aria-label="t('assets.line.formTitle', { n })" @submit.prevent="create.run()">
-        <p class="small strong">{{ t('assets.line.formTitle', { n }) }}</p>
+      <form
+        v-if="formOpen && !inAsset && !line.notAsset"
+        ref="formEl"
+        class="asset-form stack-sm"
+        :aria-label="t(upgradeOf ? 'assets.line.addTitle' : 'assets.line.formTitle', { n })"
+        @submit.prevent="create.run()"
+      >
+        <p class="small strong">{{ t(upgradeOf ? 'assets.line.addTitle' : 'assets.line.formTitle', { n }) }}</p>
         <div class="form-grid">
           <FormField :id="ids.target" :label="t('assets.line.target')" size="full">
             <template #default="f"><FormSelect :id="f.id" v-model="form.target" :options="targets" :describedby="f.describedby" /></template>
@@ -132,6 +150,9 @@ function sells(assetId: string) {
             </FormField>
           </template>
         </div>
+        <p v-if="upgradeOf" class="small secondary">
+          {{ t('assets.line.upgrade', { n, name: upgradeOf.name, month: formatMonth(upgradeOf.inUseFrom) }) }}
+        </p>
         <p v-if="create.error.value" class="field-error" role="alert">{{ create.error.value }}</p>
         <div class="row">
           <button type="submit" class="btn btn-primary btn-sm" :disabled="disabled || create.pending.value">
@@ -155,7 +176,7 @@ function sells(assetId: string) {
       </template>
     </FormField>
 
-    <p v-if="line && disabled" class="xs muted">{{ t('assets.line.saveFirst') }}</p>
+    <p v-if="blocked" class="xs muted">{{ t('assets.line.saveFirst') }}</p>
     <p v-if="link.error.value" class="field-error" role="alert">{{ link.error.value }}</p>
   </div>
 </template>
