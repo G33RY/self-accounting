@@ -427,6 +427,7 @@ function reloadLatest() {
 function onAssetCreated() {
   void invoice.reload()
   void assets.reload()
+  historyKey.value++
 }
 
 async function applyResult(result: InvoiceDetail) {

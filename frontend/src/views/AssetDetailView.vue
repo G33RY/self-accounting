@@ -178,7 +178,7 @@ function open(next: 'edit' | 'dispose' | 'delete') {
                 <dd>
                   {{ formatDate(current.sale.issueDate) }} ·
                   <RouterLink :to="paths.invoice(current.sale.invoiceId)">{{ current.sale.invoiceNumber ?? t('assets.detail.openInvoice') }}</RouterLink>
-                  · {{ t('assets.detail.line', { n: current.sale.lineNo }) }}
+                  <span class="line-no">· {{ t('assets.detail.line', { n: current.sale.lineNo }) }}</span>
                   <span v-if="current.sale.partnerName" class="xs muted note">{{ current.sale.partnerName }}</span>
                 </dd>
               </template>
@@ -193,7 +193,7 @@ function open(next: 'edit' | 'dispose' | 'delete') {
                 <div class="row-main">
                   <div class="row-title">
                     <RouterLink :to="paths.invoice(p.invoiceId)">{{ p.invoiceNumber ?? t('assets.detail.openInvoice') }}</RouterLink>
-                    <span class="secondary"> · {{ t('assets.detail.line', { n: p.lineNo }) }}</span>
+                    <span class="secondary line-no"> · {{ t('assets.detail.line', { n: p.lineNo }) }}</span>
                   </div>
                   <div class="row-meta">{{ [p.description, p.partnerName, formatDate(p.issueDate)].filter(Boolean).join(' · ') }}</div>
                 </div>
@@ -255,6 +255,11 @@ function open(next: 'edit' | 'dispose' | 'delete') {
 </template>
 
 <style scoped>
+/* "line 1" never splits over two lines on a phone. */
+.line-no {
+  white-space: nowrap;
+}
+
 .note {
   display: block;
 }
