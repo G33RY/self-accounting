@@ -91,7 +91,7 @@ class BaseRateService(
     fun fetch(): BaseRateFetch? {
         val floor = ruleBook.selfCheckSurcharge?.baseRates?.value ?: return null
         val today = LocalDate.now(clock)
-        // MNB lists a rate on the day its decree was published, the day before it takes effect.
+        // From a day early, so the first confirmed change is in the answer even if MNB's range excludes its start.
         val answer = FetchedBaseRates(mnb.getBaseRates(floor.segments.minOf { it.from }.minusDays(1), today), today)
         return when (val merge = floor.extendedBy(answer)) {
             is BaseRateMerge.Extended -> {

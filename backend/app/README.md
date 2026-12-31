@@ -294,7 +294,7 @@ the file.
 - **MNB base rate.** The self-check surcharge (Art. 212. § (1)) uses the central bank base rate in
   force on each day. The rule book's confirmed history (`SelfCheckSurchargeRules`) is the floor; the
   `mnb-base-rate` job extends it with MNB's base-rate service (`alapkamat.asmx`, every rate since the
-  floor begins; a rate takes effect the day after its decree's publication date). An answer that
+  floor begins; MNB dates each rate by the day it takes effect). An answer that
   agrees with every confirmed day and leaves no gap is stored (`base_rate`) and makes the rate known
   up to the day of the check (`BaseRateService`). Any other answer is not used: the history stays as
   it was, a `MNB_BASE_RATE_REJECTED` alert says which day disagrees or is missing, and a self-check
