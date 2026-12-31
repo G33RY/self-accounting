@@ -164,6 +164,50 @@ describe('CapitalAssetPanel', () => {
     expect(w!.find('form').exists()).toBe(true)
   })
 
+  it('opens "Change the answer" with the answer given already filled in', async () => {
+    questions = [saleQuestion({ answer: { adjustment: 'PAYABLE', baseHuf: huf('145800'), taxHuf: huf('39366') } })]
+    await opened()
+
+    await w!.findAll('button').find((b) => b.text() === 'Change the answer')!.trigger('click')
+
+    expect((w!.find('input[type="radio"][value="PAYABLE"]').element as HTMLInputElement).checked).toBe(true)
+    const digits = (selector: string) => (w!.find(selector).element as HTMLInputElement).value.replace(/\D/g, '')
+    expect(digits('input[id$="-base"]')).toBe('145800')
+    expect(digits('input[id$="-tax"]')).toBe('39366')
+  })
+
+  it('drops "Choose an answer." once an answer is chosen', async () => {
+    questions = [saleQuestion()]
+    await opened()
+
+    await w!.find('form').trigger('submit')
+    await flushPromises()
+    expect(text()).toContain('Choose an answer.')
+
+    await choose('EXTRA_DEDUCTION')
+    expect(text()).not.toContain('Choose an answer.')
+  })
+
+  it('says the return waits for an answer only while a question is unanswered', async () => {
+    questions = [saleQuestion()]
+    await opened()
+    expect(text()).toContain('This return waits for your answer.')
+    w!.unmount()
+
+    questions = [saleQuestion({ answer: { adjustment: 'NONE' } })]
+    await opened()
+    expect(text()).not.toContain('waits for your answer')
+    expect(text()).toContain('The app never works out the amount')
+  })
+
+  it('names the asset the question is about once, and its own purchase lines as "this asset"', async () => {
+    questions = [saleQuestion()]
+    await opened()
+
+    expect(text().match(/Work laptop/g)).toHaveLength(1)
+    expect(text()).toContain('this asset')
+  })
+
   it('asks again when the question changed since it was answered, showing the old answer', async () => {
     questions = [saleQuestion({ previousAnswer: { adjustment: 'NONE' } })]
     await opened()

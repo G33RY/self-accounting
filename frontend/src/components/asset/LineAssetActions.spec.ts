@@ -101,6 +101,36 @@ describe('LineAssetActions on a purchase line', () => {
     expect(post.mock.calls[0]).toEqual(['/api/v1/assets/{id}/lines', { params: { path: { id: laptop.id } }, body: { invoiceId: INVOICE, lineNo: 3 } }])
   })
 
+  it('says a line added to an asset in use is an upgrade counted from that asset’s first month of use', async () => {
+    mounted(lineFixture({ lineNo: 3, description: 'Memory' }))
+
+    await button('Make it an asset').trigger('click')
+    const target = w!.findAllComponents(FormSelect).find((s) => s.props('options').some((o: { label: string }) => o.label === 'Work laptop'))!
+    target.vm.$emit('update:modelValue', laptop.id)
+    await flushPromises()
+
+    expect(w!.text().replace(/ /g, ' ')).toContain('Line 3 is added to “Work laptop” as an upgrade, counted from that asset’s first month of use, July 2026.')
+    expect(w!.find('form').attributes('aria-label')).toBe('Add line 3 to an asset')
+  })
+
+  it('shows the new asset’s chip as soon as it is created, before the invoice is loaded again', async () => {
+    post.mockResolvedValue({ data: assetFixture({ id: testId(53), name: 'Laptop 14"' }) })
+    mounted(lineFixture({ lineNo: 2, description: 'Laptop 14"' }))
+
+    await button('Make it an asset').trigger('click')
+    await w!.find('form').trigger('submit')
+    await flushPromises()
+
+    expect(w!.findComponent(RouterLinkStub).text()).toBe('Asset: Laptop 14"')
+    expect(hasButton('Make it an asset')).toBe(false)
+  })
+
+  it('does not ask to save first on a line already in an asset, where nothing waits', () => {
+    mounted(lineFixture({ lineNo: 2, assetId: laptop.id }), { disabled: true })
+
+    expect(w!.text()).not.toContain('Save or undo your changes first')
+  })
+
   it('keeps what the owner typed and says why when the server refuses', async () => {
     post.mockRejectedValue(new Error('Give the asset a name.'))
     mounted(lineFixture({ lineNo: 2, description: 'Laptop' }))
@@ -147,7 +177,7 @@ describe('LineAssetActions on a purchase line', () => {
     setLocale('hu')
     mounted(lineFixture({ lineNo: 2 }))
 
-    expect(hasButton('Eszköz lesz belőle')).toBe(true)
+    expect(hasButton('Felvétel eszközként')).toBe(true)
   })
 })
 

@@ -50,4 +50,15 @@ describe('a date field', () => {
     expect((input.element as HTMLInputElement).value).toBe('2026-13')
     w.unmount()
   })
+
+  it('keeps a day typed in words as it was typed, rather than squeezing its digits into a date', async () => {
+    const w = render('')
+    const input = w.find('input')
+    await input.trigger('focus')
+    await input.setValue('20 December 2026')
+
+    expect((input.element as HTMLInputElement).value).toBe('20 December 2026')
+    expect(w.emitted('update:modelValue')!.at(-1)).toEqual(['20 December 2026'])
+    w.unmount()
+  })
 })

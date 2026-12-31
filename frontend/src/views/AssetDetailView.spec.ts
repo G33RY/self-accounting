@@ -7,7 +7,8 @@ import { testId } from '@/test/ids'
 import { toasts } from '@/lib/toast'
 
 const push = vi.fn()
-vi.mock('vue-router', () => ({ useRouter: () => ({ push }), useRoute: () => ({ query: {} }) }))
+const replace = vi.fn()
+vi.mock('vue-router', () => ({ useRouter: () => ({ push, replace }), useRoute: () => ({ query: {} }) }))
 
 let asset: AssetView = assetFixture()
 const history = [
@@ -53,6 +54,7 @@ afterEach(() => {
   patch.mockReset()
   del.mockReset()
   push.mockReset()
+  replace.mockReset()
   toasts.value = []
   setLocale('en')
 })
@@ -160,7 +162,7 @@ describe('AssetDetailView', () => {
     expect(w!.text()).toContain('Disposed of')
   })
 
-  it('asks before deleting, then goes back to the library; a refusal is shown as the server words it', async () => {
+  it('asks before deleting, then goes back to the library so Back skips the deleted asset; a refusal is shown as the server words it', async () => {
     del.mockRejectedValueOnce(new Error('This asset cannot be deleted: a sale names it, or you answered its sale\'s VAT question.'))
     await opened()
 
@@ -169,12 +171,59 @@ describe('AssetDetailView', () => {
     await button('Yes, delete it').trigger('click')
     await flushPromises()
     expect(w!.text()).toContain('This asset cannot be deleted')
-    expect(push).not.toHaveBeenCalled()
+    expect(replace).not.toHaveBeenCalled()
 
     del.mockResolvedValueOnce({ data: undefined })
     await button('Yes, delete it').trigger('click')
     await flushPromises()
-    expect(push).toHaveBeenCalledWith('/assets')
+    expect(replace).toHaveBeenCalledWith('/assets')
+    expect(push).not.toHaveBeenCalled()
+  })
+
+  it('refuses a disposal day that is not a real day, keeps what was typed and says how to write it', async () => {
+    await opened()
+
+    await button('Mark as disposed of').trigger('click')
+    await w!.find('input#asset-disposed-on').setValue('20 December 2026')
+    await button('Save disposal').trigger('click')
+    await flushPromises()
+
+    expect(patch).not.toHaveBeenCalled()
+    expect((w!.find('input#asset-disposed-on').element as HTMLInputElement).value).toBe('20 December 2026')
+    expect(w!.text()).toContain('Write the day as yyyy-mm-dd, year first, or pick it from the calendar.')
+    expect(w!.find('input#asset-disposed-on').attributes('aria-invalid')).toBe('true')
+  })
+
+  it('marks an empty name at the Name field and sends nothing', async () => {
+    await opened()
+
+    await button('Edit').trigger('click')
+    await w!.find('input#asset-name').setValue('')
+    await w!.find('form').trigger('submit')
+    await flushPromises()
+
+    expect(patch).not.toHaveBeenCalled()
+    const name = w!.find('input#asset-name')
+    expect(name.attributes('aria-invalid')).toBe('true')
+    expect(w!.find(`#${name.attributes('aria-describedby')!.split(' ')[0]}`).text()).toBe('Give the asset a name.')
+  })
+
+  it('asks before taking a line off the asset, and says how to add it back', async () => {
+    del.mockResolvedValue({ data: assetFixture({ version: 2 }) })
+    await opened()
+
+    await button('Remove from asset').trigger('click')
+    expect(del).not.toHaveBeenCalled()
+    expect(w!.text()).toContain('Take line 1 of invoice LAP-0077 off this asset?')
+    await button('Keep it').trigger('click')
+    expect(del).not.toHaveBeenCalled()
+
+    await button('Remove from asset').trigger('click')
+    await button('Yes, remove it').trigger('click')
+    await flushPromises()
+
+    expect(del.mock.calls[0]?.[0]).toBe('/api/v1/assets/{id}/lines/{invoiceId}/{lineNo}')
+    expect(toasts.value.map((t) => t.message)).toContain('Line taken off the asset. To add it back, open its invoice.')
   })
 
   it('names a line NAV no longer has and lets the owner dismiss it', async () => {
