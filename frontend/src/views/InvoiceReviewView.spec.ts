@@ -937,4 +937,15 @@ describe('InvoiceReviewView lines in the asset library', () => {
     expect(make.attributes('disabled')).toBeDefined()
     expect(w!.text()).toContain('Save or undo your changes first')
   })
+
+  it("shows the new entry in the invoice's history once a line becomes an asset", async () => {
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'Laptop' })] }))
+    const history = w!.findComponent({ name: 'InvoiceHistory' })
+    const before = history.props('refreshKey')
+
+    w!.findComponent({ name: 'LineAssetActions' }).vm.$emit('created', assetFixture())
+    await flushPromises()
+
+    expect(history.props('refreshKey')).not.toBe(before)
+  })
 })

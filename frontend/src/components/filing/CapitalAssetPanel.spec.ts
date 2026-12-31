@@ -191,7 +191,7 @@ describe('CapitalAssetPanel', () => {
   it('says the return waits for an answer only while a question is unanswered', async () => {
     questions = [saleQuestion()]
     await opened()
-    expect(text()).toContain('This return waits for your answer.')
+    expect(text()).toContain('This return waits for your answer. The app never works out the amount')
     w!.unmount()
 
     questions = [saleQuestion({ answer: { adjustment: 'NONE' } })]

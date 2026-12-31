@@ -116,10 +116,15 @@ class AssetHistoryIT : IntegrationTest() {
             }.andReturn()
             .response.contentAsString
 
-    private fun invoiceHistory(id: String): String =
+    private fun invoiceHistory(
+        id: String,
+        language: String = "en",
+    ): String =
         mockMvc
-            .get("/api/v1/audit-log") { param("size", "200") }
-            .andExpect { status { isOk() } }
+            .get("/api/v1/audit-log") {
+                param("size", "200")
+                header("Accept-Language", language)
+            }.andExpect { status { isOk() } }
             .andReturn()
             .response.contentAsString
             .let { JsonPath.parse(it).read<List<Any>>("$.items[?(@.subjectId == '$id')]") }
@@ -204,9 +209,12 @@ class AssetHistoryIT : IntegrationTest() {
         titles(history).first() shouldBe "Line marked as not an asset"
         titles(history) shouldNotContain "Invoice corrected"
         details(history, 0) shouldBe listOf("Line: 1")
+        // The same words as the line's button, „Nem tárgyi eszköz”.
+        titles(invoiceHistory(id, "hu")).first() shouldBe "Sor megjelölve: nem tárgyi eszköz"
 
         mark(id, """{"notAsset":false}""").andExpect { status { isOk() } }
         titles(invoiceHistory(id)).first() shouldBe "“Not an asset” mark taken off a line"
+        titles(invoiceHistory(id, "hu")).first() shouldBe "A „nem tárgyi eszköz” jelölés levéve egy sorról"
     }
 
     @Test
