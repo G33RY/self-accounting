@@ -313,14 +313,7 @@ class VatEngine(
         issues: MutableList<Issue>,
     ): Map<String, VatReturnRow> {
         val acc = RowAccumulator()
-        capitalAssetAdjustment?.let { acc.add(CAPITAL_ASSET_ADJUSTMENT_ROW, it.base, it.tax) }
-        capitalAssetExtraDeduction?.let { acc.add(CAPITAL_ASSET_EXTRA_DEDUCTION_ROW, Forint.ZERO, it) }
-        if (!exempt) {
-            for (line in inPeriod.filter { it.capitalAsset }) {
-                val deducted = line.deductibleTax() ?: continue
-                if (deducted.isPositive || deducted.isNegative) acc.add(CAPITAL_ASSET_PURCHASE_ROW, line.netHuf, deducted)
-            }
-        }
+        capitalAssetRows(inPeriod, capitalAssetAdjustment, capitalAssetExtraDeduction, exempt, acc)
         for (line in inPeriod) {
             if (line.kind == VatLineKind.DEDUCTION_REVERSAL) {
                 acc.add(DEDUCTION_REVERSAL_ROW, Forint.ZERO, line.vatHuf)
@@ -355,6 +348,26 @@ class VatEngine(
             }
         }
         return acc.rounded()
+    }
+
+    /**
+     * Rows 35 and 75, the owner's answers to the capital asset questions, and row 77: the base and the deducted VAT
+     * of the period's purchase lines that are capital assets (none for an AAM taxpayer, who deducts nothing).
+     */
+    private fun capitalAssetRows(
+        inPeriod: List<VatLine>,
+        adjustment: CapitalAssetAdjustment?,
+        extraDeduction: Money?,
+        exempt: Boolean,
+        acc: RowAccumulator,
+    ) {
+        adjustment?.let { acc.add(CAPITAL_ASSET_ADJUSTMENT_ROW, it.base, it.tax) }
+        extraDeduction?.let { acc.add(CAPITAL_ASSET_EXTRA_DEDUCTION_ROW, Forint.ZERO, it) }
+        if (exempt) return
+        for (line in inPeriod.filter { it.capitalAsset }) {
+            val deducted = line.deductibleTax()
+            if (deducted != null && !deducted.isZero) acc.add(CAPITAL_ASSET_PURCHASE_ROW, line.netHuf, deducted)
+        }
     }
 
     /** A purchase with a row in the return; an AAM taxpayer deducts nothing (rows 64–70 stay empty). */
