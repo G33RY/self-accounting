@@ -864,18 +864,61 @@ describe('InvoiceReviewView lines that do not add up to the totals', () => {
 describe('InvoiceReviewView lines in the asset library', () => {
   afterEach(() => {
     assets = []
+    put.mockReset()
   })
 
-  it('marks a saved purchase line not an asset at once, resending its values unchanged', async () => {
+  const removeButton = (n: number) => w!.findAll('button').find((b) => (b.attributes('aria-label') ?? b.text()) === `Remove line ${n}`)!
+
+  // A mark sent as a whole-invoice correction confirmed the invoice's classification and rewrote every line's basis.
+  it('marks a saved purchase line not an asset at once through its own route, sending nothing else of the invoice', async () => {
     const inv = invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'USB cable' })] })
+    put.mockResolvedValue({ data: inv })
     await open(inv)
 
     await w!.findAll('button').find((b) => b.text() === 'Not an asset')!.trigger('click')
     await flushPromises()
 
-    const body = patch.mock.calls.at(-1)?.[1]?.body
-    expect(body.lines).toHaveLength(1)
-    expect(body.lines[0]).toMatchObject({ description: 'USB cable', notAsset: true, assetId: null, soldAssetId: null })
+    expect(patch).not.toHaveBeenCalled()
+    const [url, options] = put.mock.calls.at(-1)!
+    expect(url).toBe('/api/v1/invoices/{id}/lines/{lineNo}/asset-mark')
+    expect(options.params.path).toEqual({ id: inv.id, lineNo: 1 })
+    expect(options.params.header['If-Match']).toBe(`"${inv.version}"`)
+    expect(options.body).toEqual({ soldAssetId: null, notAsset: true })
+  })
+
+  it('asks before removing a line that is in an asset, and keeps it on "no"', async () => {
+    const laptop = assetFixture()
+    assets = [laptop]
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(false)
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'Laptop', assetId: laptop.id })] }))
+
+    await removeButton(1).trigger('click')
+
+    expect(ask).toHaveBeenCalledWith('Line 1 is in the asset “Work laptop”. Remove it? When you save, it is taken off that asset.')
+    expect(w!.find('input[id$="description"]').exists()).toBe(true)
+    ask.mockRestore()
+  })
+
+  it('removes a line in an asset once the owner says yes', async () => {
+    const laptop = assetFixture()
+    assets = [laptop]
+    const ask = vi.spyOn(window, 'confirm').mockReturnValue(true)
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'Laptop', assetId: laptop.id })] }))
+
+    await removeButton(1).trigger('click')
+
+    expect(w!.find('input[id$="description"]').exists()).toBe(false)
+    ask.mockRestore()
+  })
+
+  it('removes a line in no asset without asking', async () => {
+    const ask = vi.spyOn(window, 'confirm')
+    await open(invoiceDetailFixture({ lines: [lineFixture({ lineNo: 1, description: 'USB cable' })] }))
+
+    await removeButton(1).trigger('click')
+
+    expect(ask).not.toHaveBeenCalled()
+    ask.mockRestore()
   })
 
   it('shows the asset a line is in, linking to it', async () => {

@@ -1,4 +1,4 @@
-import { flushPromises, mount } from '@vue/test-utils'
+import { flushPromises, mount, RouterLinkStub } from '@vue/test-utils'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 import type { AuditEntry } from '@/api/types'
 import { setLocale } from '@/i18n'
@@ -26,6 +26,30 @@ const manualDraft = {
 afterEach(() => setLocale('en', { remember: false }))
 
 describe('InvoiceHistory', () => {
+  it('shows the line and the asset of an asset-link entry, the asset as a link', async () => {
+    invoiceHistory.mockResolvedValue([
+      {
+        ...manualDraft,
+        id: 'h-asset',
+        action: 'INVOICE_LINE_IN_ASSET',
+        actionLabel: text('Line added to an asset'),
+        details: '{"line":1,"assetId":"a-1","assetName":"Laptop"}',
+        detailLines: [
+          { text: text('Line: 1'), detail: 'line', link: null },
+          { text: text('Asset: Laptop'), detail: 'assetId', link: { type: 'asset', id: 'a-1' } },
+        ],
+      },
+    ])
+    const w = mount(InvoiceHistory, { props: { invoiceId: 'inv-1', currency: 'HUF', refreshKey: 0 }, global: { stubs: { RouterLink: RouterLinkStub } } })
+    await flushPromises()
+
+    expect(w.text()).toContain('Line added to an asset')
+    expect(w.text()).toContain('Line: 1')
+    const link = w.findComponent(RouterLinkStub)
+    expect(link.text()).toBe('Asset: Laptop')
+    expect(link.props('to')).toBe('/assets/a-1')
+  })
+
   // The owner's words: one History reason showed in English on the Hungarian screen.
   it("shows an entry's reason as the server words it in the reader's language", async () => {
     setLocale('hu', { remember: false })

@@ -158,7 +158,7 @@ describe('CapitalAssetPanel', () => {
     questions = [schemeExitQuestion({ answer: { adjustment: 'EXTRA_DEDUCTION', taxHuf: huf('5000') } })]
     await opened()
 
-    expect(text()).toContain('Your answer: Further VAT to deduct (row 75)')
+    expect(text()).toContain('Your answer: Further VAT to deduct (line 75)')
     expect(w!.find('form').exists()).toBe(false)
     await w!.findAll('button').find((b) => b.text() === 'Change the answer')!.trigger('click')
     expect(w!.find('form').exists()).toBe(true)

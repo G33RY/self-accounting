@@ -76,6 +76,39 @@ describe('VatReturnResult, line 31', () => {
   }
 })
 
+// Lines 35 and 75 hold the owner's answers to the capital asset questions; line 77 is the part of line 76 that is
+// VAT on capital asset purchases.
+describe('VatReturnResult, capital asset lines 35, 75 and 77', () => {
+  afterEach(() => setLocale('en'))
+
+  for (const [language, descriptions] of [
+    [
+      'en',
+      [
+        'VAT to pay back on a capital asset, as you answered',
+        'Further VAT to deduct on a capital asset, as you answered',
+        'Of line 76: purchases of capital assets',
+      ],
+    ],
+    [
+      'hu',
+      [
+        'Tárgyi eszköz miatt visszafizetendő áfa, a válaszod szerint',
+        'Tárgyi eszköz miatt további levonható áfa, a válaszod szerint',
+        'A 76. sorból: tárgyi eszközök beszerzése',
+      ],
+    ],
+  ] as const) {
+    it(`have their descriptions, not a dash (${language})`, () => {
+      setLocale(language, { remember: false })
+      const rows = { '35': { code: '35', base: 0, tax: 12 }, '75': { code: '75', base: 0, tax: 8 }, '77': { code: '77', base: 0, tax: 54 } }
+      const w = mount(VatReturnResult, { props: { result: { form: '2665', vat: { rows } } } })
+
+      expect(w.findAll('tbody tr td.wide').map((td) => td.text())).toEqual(descriptions)
+    })
+  }
+})
+
 // Goods acquired from another member state go on the A60's sheet 02 (26A60 guide).
 describe('VatReturnResult, A60 sheet of goods acquired', () => {
   afterEach(() => setLocale('en'))
