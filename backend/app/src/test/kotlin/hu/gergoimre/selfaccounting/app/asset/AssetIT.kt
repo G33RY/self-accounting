@@ -119,6 +119,16 @@ class AssetIT : IntegrationTest() {
         """{"description":"Used laptop","vatRate":0.27,"netAmount":"150000","vatAmount":"40500","grossAmount":"190500",""" +
             """"vatTreatment":"DOMESTIC_SALE"$extra}"""
 
+    /** The owner confirms a storno NAV reported, which arrives waiting for their review. */
+    private fun confirm(stornoId: String) =
+        mockMvc
+            .post("/api/v1/invoices/$stornoId/confirm") {
+                idempotencyKey()
+                ifMatch(mockMvc.currentETag("/api/v1/invoices/$stornoId"))
+                contentType = MediaType.APPLICATION_JSON
+                content = """{"overrideReason":"the storno reverses the invoice in full"}"""
+            }.andExpect { status { isOk() } }
+
     private fun vatFilingId(periodStart: String): UUID =
         jdbc
             .sql(
@@ -329,13 +339,7 @@ class AssetIT : IntegrationTest() {
                     .sale("SALE-0042-S", "2026-11-20", -150_000, -40_500)
                     .modifying(NavOperation.STORNO, "SALE-0042", 1),
             )
-        mockMvc
-            .post("/api/v1/invoices/$stornoId/confirm") {
-                idempotencyKey()
-                ifMatch(mockMvc.currentETag("/api/v1/invoices/$stornoId"))
-                contentType = MediaType.APPLICATION_JSON
-                content = """{"overrideReason":"the customer returned the invoice"}"""
-            }.andExpect { status { isOk() } }
+        confirm(stornoId)
 
         asset(id).andExpect {
             jsonPath("$.status") { value("IN_USE") }
@@ -411,11 +415,13 @@ class AssetIT : IntegrationTest() {
     fun `a purchase stornoed in its own period takes its VAT off row 77 too`() {
         val laptopId = laptop()
         idOf(create(laptopId))
-        imported(
-            TestInvoices
-                .purchase("LAP-0077-S", "2026-07-20", -400_000, -108_000, supplier = "Example Computers Kft")
-                .modifying(NavOperation.STORNO, "LAP-0077", 1),
-        )
+        val stornoId =
+            imported(
+                TestInvoices
+                    .purchase("LAP-0077-S", "2026-07-20", -400_000, -108_000, supplier = "Example Computers Kft")
+                    .modifying(NavOperation.STORNO, "LAP-0077", 1),
+            )
+        confirm(stornoId)
         settle()
 
         val july = storedVat("2026-07-01")
