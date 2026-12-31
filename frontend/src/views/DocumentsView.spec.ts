@@ -70,6 +70,15 @@ describe('DocumentsView, whether each invoice is paid', () => {
     expect(rowOf('EX-2026-204').find('.payment-state').exists()).toBe(false)
   })
 
+  // The owner (2026-12-31): “Yes, show "Paid, not matched yet" on invoices with a Paid on date and no match.”
+  it('says an invoice with a paid date but no matched payment is paid, not matched yet', async () => {
+    listInvoices.mockResolvedValue([sale(6, 'EX-2026-206', { status: 'UNPAID', unpaid: huf('127000'), byBank: huf('0'), inCash: huf('0') }, { paidDate: '2026-11-20' })])
+    w = mount(DocumentsView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    await flushPromises()
+
+    expect(rowOf('EX-2026-206').find('.payment-state').text()).toBe('Paid, not matched yet')
+  })
+
   it('says it in Hungarian', async () => {
     setLocale('hu', { remember: false })
     await open()
@@ -77,6 +86,15 @@ describe('DocumentsView, whether each invoice is paid', () => {
     expect(rowOf('EX-2026-201').find('.payment-state').text()).toBe('Kifizetve')
     expect(rowOf('EX-2026-202').find('.payment-state').text()).toBe(`Részben fizetve, ${formatMoney('63500', 'HUF')} kifizetetlen`)
     expect(rowOf('EX-2026-203').find('.payment-state').text()).toBe('Kifizetetlen')
+  })
+
+  it('says paid, not matched yet in Hungarian', async () => {
+    setLocale('hu', { remember: false })
+    listInvoices.mockResolvedValue([sale(6, 'EX-2026-206', { status: 'UNPAID', unpaid: huf('127000'), byBank: huf('0'), inCash: huf('0') }, { paidDate: '2026-11-20' })])
+    w = mount(DocumentsView, { global: { stubs: { RouterLink: RouterLinkStub } } })
+    await flushPromises()
+
+    expect(rowOf('EX-2026-206').find('.payment-state').text()).toBe('Fizetve, még nincs párosítva')
   })
 })
 
